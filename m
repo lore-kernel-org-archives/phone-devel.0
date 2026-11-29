@@ -1,60 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.120
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795863167;
-	b=ZNuii3X5SdEKh7yk1eZOBFwiLnf13CyBx+GGXvFnMVsHsBOfmHtOEETf5iF7r6t9f3+K
-	 GkQNy4pM7CciS0qyE/4aRKloLH59omtryEmS94ABwUaTJtpGsrGYfdK2js6Fdcn2dFoPA
-	 vLB/0CGELcngvRFlKLkmMY+ZsHbllbQHXrVAOYOhC3oh6OvN6cgQbc3531jHsKUiFQZB3
-	 yGK/b0mFh/jY4FClHql9aFkKrj7nBKxYYAi46L6Fg/RVveLeKFkQp4HcL3Ssp9g3dxDu4
-	 +ZuZW+RwmuNMOBGzize48//2W6i8yvBy7MePR5g34AbMmAs/fsFXbtFXRPK6AgU72nA==
+	t=1795915501;
+	b=4tV2Jpt5t3XTwvB30Y8sE02GN0TmB0R11ANJwv3GEsG41yvO0JExA186IXtsLVaGwFYq
+	 n2DCMn01LEW6N1PAkxbD2uM67QRp/P1DgykJqKiopfT4+y5n7Z5wj5QeGfLlVnf6aywue
+	 KF71TQU593BaWRVjiMg/REhlS/YiJ2qlhlhTnd6nzEX5610O9EN46ECJvZkf4c0frSoRL
+	 z9RVezh0uIQxOSpXfLt+D6N+mKceeGqN99BhrCr+50fHEvBGTO6tCm4BXjlEUPiqr2Ogz
+	 ffqHMl7HzOQmgLjKHfHwQBX4oU3H/GgVa4yOrRLy/UVbGZQx3rOXHGmKPr3J4++6jdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795863167;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=KlHnILjUPTtjVoCWz6pQ3Lktg1m0yXJ/ItcCfbuWGyI=;
-	b=YpkaQvsor4FkyEuT2hBnxyiiRpd2AONweIVciSRFd9vGscam4471Y+1CXF/p1cfiIwYb
-	 qg+8SrrOkbiCAyav08AC5zxYQeNxZJQsj9CnRHswUWZhtBg9gq+BCSctnKHr3exauopOJ
-	 fX9Shi4UsVIJQLW/CXTQpDuwtPA+XiOGvtdw+vZjmyG0bMEwdam5AFb+QijsweR6IhxI6
-	 u9IlqgdAp2pUTe9UKbO5xbaOS3ABWQ4v1KeOyjgwLynuAu8z50cis+20qUz8O/mCZLFtv
-	 2wj/8Psequ2r2ROAyGSHqnN6GJi9YmORiersMAUfy8kYtUP/ejyxDrVh9GlGzWpOU8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795915501;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HdrGvd78M4fG8yfF3BHlifj6muXqJSAVUt9SwrKNb2k=;
+	b=SCWB/5bMUfQ8i2yRHatIXzJaR6ir3LfGnJ47iZYmr0TCy1O+1TI041dNvpefFq81/yNy
+	 F0PADB3AAmns060kR4QDW04pvDT7kvyA1S7P0tIAINqoj+mCeuoVUcYUjtnNUXvnm4h1l
+	 jU/Y7/kGF/+eJJWw+vGP+rz2iiHvWn10UrsB4O52TYlIrd1qxo+TfgrDeV2KgtI1dzIB0
+	 Yc0MllKHtT2BYYeFNGjTD8KKXYIuDlxAJeOauhC4a/ELzAjdb/nYY0xS3joLdPoXoIM8Y
+	 0Cj+ytiBPwXts93f7Ch5Tp0Bz2AtiD0UdbBYAJvIo2uHGqTPHtRxjuKrHp3ym0m03WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=K+sBPR5y;
-	arc=none smtp.remote-ip=79.135.106.120
-Received: from mail-106120.protonmail.ch (mail-106120.protonmail.ch [79.135.106.120])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMIAyrO6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EBBC606A31C;
-	Sat, 28 Nov 2026 10:52:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EBBC606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACF6606A31C;
+	Sun, 29 Nov 2026 01:25:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=K+sBPR5y
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1795863164; x=1796122364;
-	bh=KlHnILjUPTtjVoCWz6pQ3Lktg1m0yXJ/ItcCfbuWGyI=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=K+sBPR5yN1xgXKNq5BF1dgeLlntdcnzXXf1CSyHKGHRGQf4pL2dGx+O6LaF3HK764
-	 LHCrheTsMPVFj6Z9qPBGp242dXeWVUFmRNxA7+GeskjqMfZxGbuHpOhYPwaU74DkyJ
-	 BK7J22vq1+A/PTsainQjDu2uCZSGpfOY59iQMTW2N4gSqkHB7JZs8dE9pj0wJ+fa+x
-	 wGQ4WZdlKNmnoUWFQIdbFPh/I71qZnRql+76GJvJztLkbJw6tTv8HzNps0NIwUFGzt
-	 CN4MhzDnh1g1MVnsO6TK0M6nKihiaICHhrfByAcN/MZAQYgAvsIi22yvt224mhcy9t
-	 xD/r+bm3tBxVg==
-Date: Sat, 28 Nov 2026 10:52:39 +0000
-To: iasnezhkov@gmail.com
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, amergnat@baylibre.com, me@adomerle.pw, devicetree@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, phone-devel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 3/3] soc: mediatek: mtk-pmic-pwrap: Add MT6789 support
-Message-ID: <ozzQ46TkxnIE8zoFks-r8Rm4I2MGBrq1Ys2tEBV8B5IjFow5fHkZyAR10oOavJAoWHNumRPWsxFjQB3AOPOsD-DHYmo9vMO7gc4zLhm07jA=@protonmail.com>
-In-Reply-To: <20261128043629.67417-4-iasnezhkov@gmail.com>
-References: <20261128043629.67417-1-iasnezhkov@gmail.com> <20261128043629.67417-4-iasnezhkov@gmail.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: ce35320c6ce7da8373b685fc8c31552bcf20b7b1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMIAyrO6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C83F1F00896;
+	Sun, 29 Nov 2026 01:25:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795915501;
+	bh=HdrGvd78M4fG8yfF3BHlifj6muXqJSAVUt9SwrKNb2k=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=hMIAyrO6ny6hTEnD9oRFpqOBeGvTW7Fr+vUv1ViBz2GxwDGkQvWc3xmSmzMP+Y7O+
+	 JiJbQ5IC9+7U3hitmC7QtuQ0QaMKSxSRVVhvR1oZwJiZNsCAGACRTIVEft/CL1a2w2
+	 YdO4wlfabkuc6NLD01JjD0+5BMpB84cgi1H73L2aeuqdlCsNFSQ2BCftqUvhBeVYlj
+	 cEuXd6C0lgwY1DqtteioM6YN9qtoFxox2gSi55bQBYHB5yuc+OO8cJC6o7Ou6+2sWV
+	 aduYiInCAMXwKh3RKnqDlaaqTQ0UIIqS9gDAudFLZXz9eNOsDjtLU+rA7DBbXpl3FF
+	 26PewLGibwAbQ==
+Date: Sun, 29 Nov 2026 01:24:56 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: "Luca Weiss" <luca.weiss@fairphone.com>
+Cc: "David Lechner" <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>, "Rafael J.
+ Wysocki" <rafael@kernel.org>, "Zhang Rui" <rui.zhang@intel.com>, "Lukasz
+ Luba" <lukasz.luba@arm.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
+ "Laxman Dewangan" <ldewangan@nvidia.com>, "Bjorn Andersson"
+ <andersson@kernel.org>, "Konrad Dybcio" <konradybcio@kernel.org>, "Hans de
+ Goede" <hansg@kernel.org>, "Jens Reidel" <adrian@mainlining.org>, "Casey
+ Connolly" <casey.connolly@linaro.org>, "Val Packett" <val@packett.cool>,
+ "Daniel Lezcano" <daniel.lezcano@kernel.org>,
+ <~postmarketos/upstreaming@lists.sr.ht>, <phone-devel@vger.kernel.org>,
+ <linux-arm-msm@vger.kernel.org>, <linux-iio@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-pm@vger.kernel.org>,
+ <devicetree@vger.kernel.org>
+Subject: Re: [PATCH v4 1/5] iio: adc: qcom-spmi-adc5: Add battery thermal
+ channels
+Message-ID: <20261129012456.526c5670@jic23-hlaptop>
+In-Reply-To: <DN2H797ASILD.3P89IOZH1IU1H@fairphone.com>
+References: <20261117-bat-temp-adc-v4-0-14d5d309ebfa@fairphone.com>
+	<20261117-bat-temp-adc-v4-1-14d5d309ebfa@fairphone.com>
+	<20261122031305.0fdc69cd@jic23-hlaptop>
+	<DN2H797ASILD.3P89IOZH1IU1H@fairphone.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -64,41 +75,139 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi,
+On Mon, 23 Nov 2026 10:17:21 +0100
+"Luca Weiss" <luca.weiss@fairphone.com> wrote:
 
-On Saturday, November 28th, 2026 at 6:36 AM, Ilia Snezhkov via B4 Relay <de=
-vnull+iasnezhkov.gmail.com@kernel.org> wrote:
+> Hi Jonathan,
+> 
+> On Sun Nov 22, 2026 at 4:13 AM CET, Jonathan Cameron wrote:
+> > On Tue, 17 Nov 2026 09:23:11 +0100
+> > Luca Weiss <luca.weiss@fairphone.com> wrote:
+> >  
+> >> Add the BAT_THERM channels with millivolt as output, which can then be
+> >> used along with information regarding the NTC in the battery, to get the
+> >> actual battery temperature.
+> >> 
+> >> A static lookup table in the ADC driver won't work since different
+> >> devices have different Ohm and Beta values in their battery NTCs, for
+> >> example a NTC can be 10kOhm & B=3435K.
+> >> 
+> >> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>  
+> > Given this is independent of the following elements other than
+> > the dtsi changes, do you want me to pick it up now?
+> >
+> > You may need to use numeric values in dtsi until the header
+> > catches up then chase with a patch flipping to the defines next cycle.
+> > That's how we normally avoid that dependency slowing things down.  
+> 
+> Sounds good from my side. Thank you!
+> 
+> I think realistically, there's no other option than what's implemented
+> in this patch, even if PATCH 2/5 (dt-bindings change for generic-adc) is
+> not reviewed yet. But I hope the dt maintainers will be okay with that
+> as well.
+> 
+I'm going to hold off on this until patch 2 discussion resolves.
 
-> From: Arseniy Velikanov <me@adomerle.pw>
->=20
-> Add PMIC-Wrapper support for the MediaTek MT6789 (Helio G99/G99+/G100/
-> G200 and tablet/IoT variant MT8781) SoC.
->=20
-> MT6789 uses the PMIF-SPI arbiter interface with the same register layout
-> as MT8195/MT6833:
+J
+> Regards
+> Luca
+> 
+> >
+> > Thanks,
+> >
+> > Jonathan
+> >  
+> >> ---
+> >>  drivers/iio/adc/qcom-spmi-adc5.c         |  6 ++++++
+> >>  drivers/iio/adc/qcom-vadc-common.c       | 16 ++++++++++++++++
+> >>  include/linux/iio/adc/qcom-vadc-common.h |  3 +++
+> >>  3 files changed, 25 insertions(+)
+> >> 
+> >> diff --git a/drivers/iio/adc/qcom-spmi-adc5.c b/drivers/iio/adc/qcom-spmi-adc5.c
+> >> index d57ba8526e0c..24ac84580570 100644
+> >> --- a/drivers/iio/adc/qcom-spmi-adc5.c
+> >> +++ b/drivers/iio/adc/qcom-spmi-adc5.c
+> >> @@ -542,6 +542,12 @@ static const struct adc5_channels adc5_chans_pmic[ADC5_MAX_CHANNEL] = {
+> >>  					SCALE_HW_CALIB_DEFAULT)
+> >>  	[ADC5_XO_THERM_100K_PU]	= ADC5_CHAN_TEMP("xo_therm", 0,
+> >>  					SCALE_HW_CALIB_XOTHERM)
+> >> +	[ADC5_BAT_THERM_30K_PU]	= ADC5_CHAN_VOLT("bat_therm_30k_pu", 0,
+> >> +					SCALE_HW_CALIB_THERM_VOLT)
+> >> +	[ADC5_BAT_THERM_100K_PU] = ADC5_CHAN_VOLT("bat_therm_100k_pu", 0,
+> >> +					SCALE_HW_CALIB_THERM_VOLT)
+> >> +	[ADC5_BAT_THERM_400K_PU] = ADC5_CHAN_VOLT("bat_therm_400k_pu", 0,
+> >> +					SCALE_HW_CALIB_THERM_VOLT)
+> >>  	[ADC5_BAT_ID_100K_PU]	= ADC5_CHAN_TEMP("bat_id", 0,
+> >>  					SCALE_HW_CALIB_DEFAULT)
+> >>  	[ADC5_AMUX_THM1_100K_PU] = ADC5_CHAN_TEMP("amux_thm1_100k_pu", 0,
+> >> diff --git a/drivers/iio/adc/qcom-vadc-common.c b/drivers/iio/adc/qcom-vadc-common.c
+> >> index b03cf584b165..101b3c724f8d 100644
+> >> --- a/drivers/iio/adc/qcom-vadc-common.c
+> >> +++ b/drivers/iio/adc/qcom-vadc-common.c
+> >> @@ -309,6 +309,10 @@ static int qcom_vadc_scale_hw_calib_therm(
+> >>  				const struct u32_fract *prescale,
+> >>  				const struct adc5_data *data,
+> >>  				u16 adc_code, int *result_mdec);
+> >> +static int qcom_vadc_scale_hw_calib_therm_volt(
+> >> +				const struct u32_fract *prescale,
+> >> +				const struct adc5_data *data,
+> >> +				u16 adc_code, int *result_mV);
+> >>  static int qcom_vadc7_scale_hw_calib_therm(
+> >>  				const struct u32_fract *prescale,
+> >>  				const struct adc5_data *data,
+> >> @@ -333,6 +337,7 @@ static int qcom_vadc7_scale_hw_calib_die_temp(
+> >>  static const struct qcom_adc5_scale_type scale_adc5_fn[] = {
+> >>  	[SCALE_HW_CALIB_DEFAULT] = {qcom_vadc_scale_hw_calib_volt},
+> >>  	[SCALE_HW_CALIB_THERM_100K_PULLUP] = {qcom_vadc_scale_hw_calib_therm},
+> >> +	[SCALE_HW_CALIB_THERM_VOLT] = {qcom_vadc_scale_hw_calib_therm_volt},
+> >>  	[SCALE_HW_CALIB_XOTHERM] = {qcom_vadc_scale_hw_calib_therm},
+> >>  	[SCALE_HW_CALIB_THERM_100K_PU_PM7] = {
+> >>  					qcom_vadc7_scale_hw_calib_therm},
+> >> @@ -583,6 +588,17 @@ static int qcom_vadc_scale_hw_calib_therm(
+> >>  				 voltage, result_mdec);
+> >>  }
+> >>  
+> >> +static int qcom_vadc_scale_hw_calib_therm_volt(
+> >> +				const struct u32_fract *prescale,
+> >> +				const struct adc5_data *data,
+> >> +				u16 adc_code, int *result_mV)
+> >> +{
+> >> +	*result_mV = qcom_vadc_scale_code_voltage_factor(adc_code,
+> >> +				prescale, data, MICRO / MILLI);
+> >> +
+> >> +	return 0;
+> >> +}
+> >> +
+> >>  static int qcom_vadc_scale_hw_calib_die_temp(
+> >>  				const struct u32_fract *prescale,
+> >>  				const struct adc5_data *data,
+> >> diff --git a/include/linux/iio/adc/qcom-vadc-common.h b/include/linux/iio/adc/qcom-vadc-common.h
+> >> index 3bf4c49726a7..7586016ff14d 100644
+> >> --- a/include/linux/iio/adc/qcom-vadc-common.h
+> >> +++ b/include/linux/iio/adc/qcom-vadc-common.h
+> >> @@ -93,6 +93,8 @@ struct vadc_linear_graph {
+> >>   *	voltage (uV) with hardware applied offset/slope values to adc code.
+> >>   * @SCALE_HW_CALIB_THERM_100K_PULLUP: Returns temperature in millidegC using
+> >>   *	lookup table. The hardware applies offset/slope to adc code.
+> >> + * @SCALE_HW_CALIB_THERM_VOLT: Returns voltage in mV of a temperature channel.
+> >> + *	The hardware applies offset/slope to adc code.
+> >>   * @SCALE_HW_CALIB_XOTHERM: Returns XO thermistor voltage in millidegC using
+> >>   *	100k pullup. The hardware applies offset/slope to adc code.
+> >>   * @SCALE_HW_CALIB_THERM_100K_PU_PM7: Returns temperature in millidegC using
+> >> @@ -114,6 +116,7 @@ enum vadc_scale_fn_type {
+> >>  	SCALE_PMI_CHG_TEMP,
+> >>  	SCALE_HW_CALIB_DEFAULT,
+> >>  	SCALE_HW_CALIB_THERM_100K_PULLUP,
+> >> +	SCALE_HW_CALIB_THERM_VOLT,
+> >>  	SCALE_HW_CALIB_XOTHERM,
+> >>  	SCALE_HW_CALIB_THERM_100K_PU_PM7,
+> >>  	SCALE_HW_CALIB_PMIC_THERM,
+> >>   
+> 
+> 
+> 
 
-mt6833 is not upstream, and mt8195 has different offsets for pwrap.
-Please either say 'similar' or reword this part.
-
-> bank 3 interrupt registers (INT_EN at 0x450, INT_FLG
-> at 0x458, INT_CLR at 0x45C, mask 0x180000, matching PMIF_IRQ_*_3 in
-> drivers/spmi/spmi-mtk-pmif.c) and WACS2 software interface at
-> 0x880..0x8A8.
->
-> Register offsets and wrapper parameters are verified on
-> live MT6789 hardware (iKKO MindOne, MT6366 PMIC).
->=20
-> Signed-off-by: Arseniy Velikanov <me@adomerle.pw>
-> Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
-> ---
-
-Aside from the commit message, this looks fine to me. Though please
-wait around a week before sending a new revision. This series went
-from v2 to v5 very quickly, and Angelo and others may still want time
-to take a look at it.
-
-Best regards,
-Roman
