@@ -1,112 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052126;
-	b=RGwj/i57gBqZUHG6j1vWSDBDB5Y3az0Fmh1oK9nEuzXWFsm2iJsXQWwPK5AXJ1eCqJBY
-	 urgt2KPc+mDTj8dybtcq0uJRS+8Exm23GbLNDMis8+s38r59Tr8skAtfdCCsSPAHRv0mB
-	 3dkugm3+tokuFZZbCVBK6s3eRueSnl98aQeabAH4/E7z1FC35um3IunJzU+tqmu/uYTKl
-	 yA2g23GHLPT5q8ALoyCtP+y+BDQPrVJJMoIUnEyY3UW32f4BI+9C4CKYo8JmjVJRDnBw7
-	 SArOq+45rC7aN7U2fctOpb1kfDBLmyRKTlElPQdbH+tdI3nQD5ON5NoXp+QT5YlV/RA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052126;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=GXrX4Pjlyn7d9Hwm9BeDEwYvxTzmp9qXRVS7qs1m0ec=;
-	b=UX/Muyjjy08nfB5YP6F3WlaMOabN6B7evBTRwRoN8Z39hERyT9iq2cqWJ6JmjtqhQdRV
-	 PqMm02ivraG3RVNkeASMPcJpYbuFvG7O7TEdz1s4OgZSkcMUZfIK9UjVSFFinEt0rvccv
-	 TPCx4dbsJV7qcvln8A1+j49ae5Z7CHgSpunlcIyqg4NHvEj6M6hwHPP509Co6i6mTpZgx
-	 i8Ha3n9NRbj4FaBddkrlwXrLDA9HQF88amJfch2KNDJNfrWLrlbb+Ft1n5NEfnar0PKqV
-	 ViEEfAYT/TQXn5tjpzqMKhgxt5caflWyqlOuR0suqK+7XJ8sOpf70cqE19pbwAD5oOQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hx47CPH8;
-	arc=none smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796053749;
+	b=xJec9rsaT7RNsxL81RiaWYJnLnPe46ZuYbmgXLil6eepFu0OTNsGXQ6H3ySSj9Td4ZDg
+	 7xXAVGzweQLzERMDrlIGdr7ej/ZXL8zlcqCBzpNjQVjkyDUGPyHgghA4GtYLawRYPm1V+
+	 Fn4z/MRidRfSs00P76FSBEfvjOyXV1M4qcpJDVFtjfBkUO64CeHknQbcREFuBhjF/LeG0
+	 VCtNm6Jjvc+u2aiMda3ZRs9LY9MvWAoJZdlil/FsMyXxHZchHm1e0XX7zeXV/WUPONnA2
+	 8R5zCdxS/3DojEcWLsIdGxZJJxDhdHCYhdJEK9Yopkb0EKZJ8iKuEt+GUcxWVeNCOIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053749;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=+qkW6VHZvazuuQX0G0Y9koiWlmDZh7cDA4h//bFJ+D8=;
+	b=edJEQARRLzgeH6O5gTys0Sg9fNApTfG2z7pi5NIb05GgybpzQ0Ks7Pdy+lUFggEWNpPo
+	 DRhggU++1EmkO72j2X2wZygfNzduuvH7aeppC4GHIso+jpn7nxBFeOLY8JeXJgqz+qxYL
+	 x1U6zAk/Q795e8Sm83VF8QqCkf2hm4Q9A6j987G5o9HPI5SNtxMM5xAt5xFJgAAX/t8RR
+	 9sntWX5rJLErVSTweY1LzO55Ry82+NpSbQdr1xwtp8v35qCSaCLuIYKty215GMTd7AHyN
+	 z5ECcx+FWGeL2NUGVQi7KOPHEZn6WBGR0fnMEvAW9MhTH/hdcr6StlvS4tEm94fMcjw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmxkAZMN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF53B606A31C;
+	Mon, 30 Nov 2026 15:49:09 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmxkAZMN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796053749;
+	b=2vEXa8Vkoe4LaTAWqAEoq4YEsyUyzqI+z8cTkjfGQNksz6mvfTwOUsNN8VB0YWXx02Pn
+	 YlFLdojfwKGCQCiAdRuvgZdjzr0JX8I9Ud71GWvIK6S8UXX5kDWvqTaz/rH3fxk1Bplql
+	 Aju+BMXkLX5Ux611tVvwZr1RE0RafhNu0zp8APy8mxfcThNQnJl09RL5QnQn+SgAZLMwL
+	 rV3v8h+YxYiezngjLsttppx66Zqs58+t0mH8/tMDcKljZAW/BkZvNTOWBvz1ucsGrvNox
+	 lR9S9s24Af+3y81ZoWQKw8M6W0a6ot0QmlPen1WAWeF0+2RdsMZnLzYG1cw+3ul74nA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796053749;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=+qkW6VHZvazuuQX0G0Y9koiWlmDZh7cDA4h//bFJ+D8=;
+	b=HT/IYzC0PIgeir5hBfy6Op/ZqD5JyPBNzS4qdZVESLprn2Rfu30TjTGhPHz4o+aE6UcS
+	 ewIq9+l9kgKxkaoTCdu9nAZjo1rRX+I/J2dba9HsBmjCgoAmZmvhXhJJQxTnr6Zg0TzD3
+	 phzOp2us7uKrSi49RXU6XhhF1KTFqFiH9hUnmSvdUG9ccMDr6INHP/dwXIUVUUvIzyf6J
+	 MOs1Hfaf7B83rQiq8VCzr8CNv2n8cbO+pEfMdF+3fW4YIMgA3voOYzwqOc7gCYEj8MUDD
+	 +YDcsn7NK+2tszsS6f5kSLAp6sdx+Qy3kDIHoAYvi1xFUuiZfZXHMKphzJ9oGi9k12g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF57C606A33D
-	for <phone-devel@vger.kernel.org>; Mon, 30 Nov 2026 15:22:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF57C606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hx47CPH8
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3ab30b3212aso86355891fa.0
-        for <phone-devel@vger.kernel.org>; Mon, 30 Nov 2026 07:22:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796052124; x=1796656924; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GXrX4Pjlyn7d9Hwm9BeDEwYvxTzmp9qXRVS7qs1m0ec=;
-        b=hx47CPH8tywz+i2N6ucZRLDlORkzFGXUNgrYh38xafnUP5gpc5sJc+v6zlS0rM59vF
-         9EU7zyUd9P1rxDGtPUE8K/SWfKRdefYZchwtH7BXqDvEtwIGFlDWaJllkoLeo2M83o2p
-         plPawixPfssxWpSw6hbr8cgP7AjwWdqALGIT17V9+WI1LQF9rxWeSbEMOtvpajM4vYvp
-         dn93ylW3lL6BBcJotfMiGLUMyOIWERTHbPL/ePgvZwjJ71ljsoxwqm1Q0jR9GBBOqhKG
-         7WfJKDmHkzleML70sVzme/Nf5YC/Pez5rr9c7p05i7kiKPT2s9SPCVXy1e2s1n3z2H41
-         HTOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052124; x=1796656924;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GXrX4Pjlyn7d9Hwm9BeDEwYvxTzmp9qXRVS7qs1m0ec=;
-        b=vpy1lR3ZnZLXL+cns3C4F/sCHy76tsqbMzbUPD1vaMsLMKz2c54SM8pmnFoIdDE0qw
-         WvsJE0rKCJ9aIcklgayEHvmNHv/jGUsDEuupEFtUSap9VlXWzpnk8WiOsDXMdyjK9/Jb
-         Bvfq7stpZkRkPlZDb58F7YsEHg4sJQhOCfWpRNkKrWhs7dQZE4riBkry6a/HgTKTXgY+
-         4Q7qMKCopUYeNIcqJfulEr6+lKB/luhSmQAFW5qPh4fNeXxrviKhnwgIYpyIG2d/fhp3
-         tYJ7wEt+M2L25zgQs3nGhJ2BjlC5Eha350YWfdngDVEB21OFQ78No7XXKstqtDWTAWjC
-         I1Pg==
-X-Forwarded-Encrypted: i=1; AL+hErGiDqLB6YW8OAb5t8CMa1P40lslzJ0Uk5BJFdXARPMfIh6AFAzctZ8LV6xSu6nN8zHIRoc2AojMtFhVkA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+feVIoSEJQqijownaK+m46NszNgdjX61SYe1zTMJCS2ccyuH1f
-	F6xPCjGrvKONKmc8q3iPMRvlcORfcSmjxJ6ZR33ixZUZPSt3D+d8YtUO
-X-Gm-Gg: AZFdTZd2OF9AwdKAa6VGH3aDU0mdSu7FiJqmcMPdyOPmJFbZm97A0egewaFZJIYBLym
-	AWq5Qg9kIKQmTFaWqhXwsrwGvaBRnRF1rWIWlZJzsbSOgGwdwlm5sKj1vqr6/yd1/Q2vbWLlh2x
-	rfMgnx3ajl3X+5RBthmufSfCgcowOJgRYBX59ena3XTVY5Letgrfb5OYPCoFUmI5jndyhJe0TJq
-	mihMWI4bwcYH8vt3aR6X9CRkxgdyEBrhQg/hVq8Ixn7WNGj+19sP+xfK+vhk6ak1tNCjK79xJi8
-	Mx/0EaEzuIzF9uukoR4aXzVPvrulHA36jaAPakNSWmXI2IH60/VnXU8vPT1SFSlL0mHNi6QWq+Q
-	2TEUW4XDxsAPUdz0bLV9iKfrCbL3OTc7e696g7Yt1mAOMFmhV2MZjKVkwUxU10pDqL6tSDJ2RXz
-	NZzB9e/wgZeCFw/KBojL09PcmAXztLlSGUBsir4vn6YxrfJCza9lHQGEpRceb86H9jcCzCWcVwk
-	hUQgumC4eEIb+fmrP83nXl+c80hpUbvEI9e9XeE/NYmd7SaQz9rHWfegBmEd2ApyvbyLmtvEfXq
-	wZnWWC3TNmq9qKZ5d3nyAHBW7JjK57na/UBd+vwyZzo257bmvyPRQD6veRaZSewz+qsZHs/IPXx
-	GoOb4CJClySWrkiCiubgXN7yhTZaJKEMrBJRFOdIZnMF57ZxJRsgys6kj9dGh+X4dGfwTYMs3Tp
-	2IBoSBv57X/oxZr5ScV9xS/r+4kjVD3vmlMYQmrevch/P/gDSxij60
-X-Received: by 2002:a05:6512:31c8:b0:5c3:3ec5:8edf with SMTP id 2adb3069b0e04-5c33ec5910dmr4202843e87.56.1796052123758;
-        Mon, 30 Nov 2026 07:22:03 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bcff86c4sm8221636e87.22.2026.11.30.07.22.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:22:03 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
-	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-	Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
-	Casey Connolly <casey@connolly.tech>,
-	linux-arm-msm@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH v8 8/9] arm64: dts: qcom: pm660: Add haptics node
-Date: Mon, 30 Nov 2026 17:21:57 +0200
-Message-ID: <20261130152157.1120287-2-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130-qcom-pmi8998-haptics-v8-8-a64ecd72d3bb@ixit.cz>
-References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz> <20261130-qcom-pmi8998-haptics-v8-8-a64ecd72d3bb@ixit.cz>
+	by smtp.kernel.org (Postfix) with ESMTPS id 732041F00898;
+	Mon, 30 Nov 2026 15:48:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796053749;
+	bh=+qkW6VHZvazuuQX0G0Y9koiWlmDZh7cDA4h//bFJ+D8=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=FmxkAZMN5IVy/mYqLTZUYgCCnpn0iLV8r6a//4EgOwWQTw+W4i964GXlu0UzZcOsG
+	 KlB321iaGu59O+/+YqCw1EbEBSPjrg1kzHeyFutMzvOZjUUJ9xQNZa682I97We9VU2
+	 Xgs60Fg06mRskKfiDGC7W7AiuSzlqDhpU0a9U91l1UrepJVjRxnWU6PE9FK7+GDy6c
+	 Q7o1/srNSZbkpN7BisrNBYRt8L7GHz5jZCU8MdW9B83K6Lns1eyVGogKpWG5NpUIjl
+	 dQBydAshBf0smlJ8vXOVF4yN3pIylCsy+sTJ3J8pTJe9Rsx5HBNKN5csUh8W8sQNIS
+	 LnNnld8VqeI0g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DFD6C4E92A;
+	Mon, 30 Nov 2026 15:48:55 +0000 (UTC)
+From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
+To: rafael@kernel.org, daniel.lezcano@kernel.org
+Cc: rui.zhang@intel.com, lukasz.luba@arm.com, linux-pm@vger.kernel.org, 
+ phone-devel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] thermal: core: drop duplicate CDEV_STATE_UPDATE netlink
+ events
+Date: Mon, 30 Nov 2026 15:48:55 +0000
+Message-Id: <20261130154855.95907-1-iasnezhkov@gmail.com>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -116,12 +87,141 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796053735; l=4851;
+ i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
+ bh=U5PQ8WXftCP6fNuFsTpnl0jBQfbBRfXc6q7BviETLxE=;
+ b=ovzZJMnxWfHrFGMtKiNFSd5gMUn/YB7X3wMnarYj98qckXg+uFx/U7zIpTTVTwcnJzjMxkyVJ
+ UtAChIPnNQCDCwY97Hn1vKZzWoobaiV25uHg5oCQQOH+3QGN2ofIEb8
+X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
+ pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
+X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
+ auth_id=1643
+X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+Reply-To: iasnezhkov@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, 30 Nov 2026 01:13:55 +0100, David Heidelberg wrote:
-> Add the haptics module of the PM660 PMIC at 0xc000 on USID 1. It stays
-> disabled until a board configures its actuator.
+From: Ilia Snezhkov <iasnezhkov@gmail.com>
 
-Works with this node enabled on a Lenovo S5 Pro (ERM motor).
+thermal_cdev_set_cur_state() calls thermal_notify_cdev_state_update()
+unconditionally on every governor update even when the cooling device
+target state did not change. Under polling governors such as
+power_allocator, a thermal zone bound to multiple cooling devices
+(for example little CPU, big CPU and GPU) broadcasts identical
+THERMAL_GENL_EVENT_CDEV_STATE_UPDATE netlink messages on every polling
+tick even when each cooling device stays at state 0 or holds a steady
+throttling level.
 
-Tested-by: Andrey Derkach <gabin278@gmail.com> # on PM660 (Lenovo S5 Pro, ERM)
+On Android devices running Pixel Thermal HAL's ThermalWatcher (which
+logs every received CDEV_STATE_UPDATE event at INFO level), this
+generates ~12 redundant netlink broadcasts per second under warm
+workloads (~25% of total logcat output during sustained benchmarks)
+without representing any actual state transition.
+
+Track the last notified cooling state in struct thermal_cooling_device
+(initialized from the existing get_cur_state() call in
+thermal_cooling_device_add(), invalidated to THERMAL_CSTATE_INVALID on
+sysfs cur_state_store() and thermal_cooling_device_update() under
+cdev->lock), and emit thermal_notify_cdev_state_update() only when the
+state actually changes.
+
+Leave cdev->ops->set_cur_state(), thermal_cooling_device_stats_update(),
+and thermal_debug_cdev_state_update() untouched so drivers that rely on
+periodic set_cur_state() invocations keep their existing behavior and no
+extra per-tick get_cur_state() hardware reads are introduced.
+
+Tested on an MT6789 smartphone (Linux 6.18) with power_allocator across
+a 45C-52C thermal sweep via kprobe on thermal_notify_cdev_state_update():
+102 trace_cdev_update calls over 32 ticks emitted 19 netlink
+notifications (state transitions only) with 0 consecutive duplicates,
+and sysfs cur_state writes invalidated last_state as expected.
+
+Fixes: 55cdf0a283b8 ("thermal: core: Add notifications call in the framework")
+Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
+---
+Found and drafted with an AI coding assistant.
+
+ drivers/thermal/thermal_core.c    | 4 ++++
+ drivers/thermal/thermal_helpers.c | 8 ++++++--
+ drivers/thermal/thermal_sysfs.c   | 1 +
+ include/linux/thermal.h           | 1 +
+ 4 files changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/thermal/thermal_core.c b/drivers/thermal/thermal_core.c
+index e8d4da0..43b592f 100644
+--- a/drivers/thermal/thermal_core.c
++++ b/drivers/thermal/thermal_core.c
+@@ -1040,6 +1040,9 @@ int thermal_cooling_device_add(struct thermal_cooling_device *cdev,
+ 	if (ret)
+ 		current_state = ULONG_MAX;
+ 
++	cdev->last_state = current_state <= cdev->max_state ?
++			   current_state : THERMAL_CSTATE_INVALID;
++
+ 	thermal_cooling_device_setup_sysfs(cdev);
+ 
+ 	ret = device_add(&cdev->device);
+@@ -1188,6 +1191,7 @@ void thermal_cooling_device_update(struct thermal_cooling_device *cdev)
+ 		return;
+ 
+ 	thermal_cooling_device_stats_reinit(cdev);
++	cdev->last_state = THERMAL_CSTATE_INVALID;
+ 
+ 	list_for_each_entry(ti, &cdev->thermal_instances, cdev_node) {
+ 		if (ti->upper == cdev->max_state)
+diff --git a/drivers/thermal/thermal_helpers.c b/drivers/thermal/thermal_helpers.c
+index b1152ad..4f13eb6 100644
+--- a/drivers/thermal/thermal_helpers.c
++++ b/drivers/thermal/thermal_helpers.c
+@@ -144,7 +144,8 @@ int thermal_zone_get_temp(struct thermal_zone_device *tz, int *temp)
+ }
+ EXPORT_SYMBOL_GPL(thermal_zone_get_temp);
+ 
+-static int thermal_cdev_set_cur_state(struct thermal_cooling_device *cdev, int state)
++static int thermal_cdev_set_cur_state(struct thermal_cooling_device *cdev,
++				      unsigned long state)
+ {
+ 	int ret;
+ 
+@@ -156,7 +157,10 @@ static int thermal_cdev_set_cur_state(struct thermal_cooling_device *cdev, int s
+ 	if (ret)
+ 		return ret;
+ 
+-	thermal_notify_cdev_state_update(cdev, state);
++	if (cdev->last_state != state) {
++		cdev->last_state = state;
++		thermal_notify_cdev_state_update(cdev, state);
++	}
+ 	thermal_cooling_device_stats_update(cdev, state);
+ 	thermal_debug_cdev_state_update(cdev, state);
+ 
+diff --git a/drivers/thermal/thermal_sysfs.c b/drivers/thermal/thermal_sysfs.c
+index 0c2313c..863bcd5 100644
+--- a/drivers/thermal/thermal_sysfs.c
++++ b/drivers/thermal/thermal_sysfs.c
+@@ -558,6 +558,7 @@ cur_state_store(struct device *dev, struct device_attribute *attr,
+ 	if (result)
+ 		return result;
+ 
++	cdev->last_state = THERMAL_CSTATE_INVALID;
+ 	thermal_cooling_device_stats_update(cdev, state);
+ 
+ 	return count;
+diff --git a/include/linux/thermal.h b/include/linux/thermal.h
+index 306ad17..494feea 100644
+--- a/include/linux/thermal.h
++++ b/include/linux/thermal.h
+@@ -124,6 +124,7 @@ struct thermal_cooling_device {
+ 	int id;
+ 	const char *type;
+ 	unsigned long max_state;
++	unsigned long last_state;
+ 	struct device device;
+ 	void *devdata;
+ 	void *stats;
+-- 
+2.54.0 (Apple Git-157)
+
+
+
