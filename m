@@ -1,84 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796077633;
-	b=KkoQS3b18B9XwR1fTMkVltQYxBOJIjmaAKMOYjUOkH7jn+9CM32XZ2Yo7NSzmoiLYyak
-	 nfjHHad/hKNreBmE6vWLhPvLn6S2J7xhYyUpE1oZsdJGWWcH1+vP51/oklg55fYD9Xfst
-	 ROrxRw17Op4dFMaD516zrh7CS/vdhWsIf2G9VOzmlB4gqfiEZ6T0ZMvoeu2K7vtvQFJfN
-	 AMmhgjCHcPMrU+qdMRnrl/8ViwtAQAPI9UTUNLvtNkPNaZ97elqszCUrcDUQ6OajFujVf
-	 WPs5JuMf8HB5KpPs6swa0pcZaskaCk+LcnxgX3bEYriytMQi/9qKWOEkpxxjXNmxJcA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796077633;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=nX1XaJ/MZdHiwxueZNmwVU0tfBKIlu6euKoQ3y+HQVQ=;
-	b=HRQxAeEV/eiNBZEgNCTp9JY/t8NtDEUYT76ow/ugpWPWg9Z1duPzVlFcHaQEv70NDtIc
-	 OnDrzgzPmKSptqDN/yA61rn+rzt0Y8z0Gu57uvhzWYlDyubJqj70ilF+VItK7Qbt/3Gfv
-	 9f1d9ZjFOq05QucYci4FkD+plkeR/pZsZI18sL+ZB3nez67fDwdxX1uUZOYjZ5srNj8w/
-	 HTEbHS19ciDvjYG+tLAgNyxT59hLZf2CZ8rqaiBg6gRF/Fc7ljAoKiorL0/tczgOtival
-	 fJqQzCSsa98gU0x4TBFBy+G+z2ofKlSV0AOsFYD1rSBwutVhytxxmeMOZd70VnYho8Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fe5EkThd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AAFD606A336;
-	Mon, 30 Nov 2026 22:27:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fe5EkThd
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796077632;
-	b=l1KSxo+w4D5Nvs4zvqQYj98F/tQ2YbAYJGfg2X9YA9DWcUYr/AClpdXLUVKX7KCUFu+D
-	 vxdrrR/mG/gwsVYnQuaao1SZOXaO5eKJM5P1WvasqZq94ZwRJYtYvoTe+XylpNOjYKObc
-	 j45C4EFCyE2gBRGIFZ9mQUFYL+IOpJnD7G4MCNHLZlc61rRgLUwQTBrZzKplhG+CCdiBh
-	 Fr1aTw0+j5A59zgJUXwBjXDlsnGJBNamwFdWoljs02lUUdCZmvh2iIpV/X4+4CCYytKXs
-	 UN7T+79/P1SKLUwRK42S2omSXY7ikDCoCFPDhG/1/W4X/0ZJ/KBBlGHqH/udz0zBm8g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796077632;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=nX1XaJ/MZdHiwxueZNmwVU0tfBKIlu6euKoQ3y+HQVQ=;
-	b=cGsHIe9KhGl6QeXHFe40pdN88GsUQOhjTre8ksOObc2LNYuDWeEmGsqG3ovh+yBxKhl/
-	 BZDrDahH75dGq6o96xy5+XrBDspwbLSJfs+QURmhdW9xjw7WZBrIncxEdshQsAhUrM79O
-	 0GH+m4tOAaty+bc0s9ypnD2/jarUZXpzfeSBqNkdyE/a1L9LfwmBiAFh28hgA2CLnR2vr
-	 iybHASTTSMXZ5phm/1Tk+ZjrFpo4XUF2GsHg553uUHzK2xcGjPxkLHWa+UZQnw4u1Q8sh
-	 KfE6SD5WgFSmWLGjECTDacjZADPS0DcD7totxAWdkpvQs4RvXmLbBBxSFtajCLD9EMQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796082983;
+	b=kmk7nOscbZvU2GYmhcNY0QKdT+Bca+zo+629fMjLMfdEHqPFosjbVilD74bKeXt+IpC9
+	 oE39fzQE6ynf1p1Sv6QApxAE6gk0JKH/E3uV2mlqdouh3JQ8OnwlI7t9KvG+GFz2Snipa
+	 YpQKEo1TAbu/7lhqX2eDJbIYADK5gqzEogxslJvyXfaNORHUaGF4dAIS4KTgz5lciuYcB
+	 Pfk+eomZ2VqDoQuWrsbHsqo9CNW4+vWJEpThlNP5tbpKnCyqEuOxHYbdXW1+Zarfss0eg
+	 +AVHQvgmnOrhW9q0cZgxfV88/ACo5XDP6TSIE3rUgymIv+kAfVbFvrjEaTHtlD2iKXA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796082983;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=dDl4zjfEaB+pYJkq80cNF+53nmRG4IMLtw3MtxuPXfk=;
+	b=l8oad6zgQYYQX9gv5wOFien1Wg5zK6CHZYNh0WJ5uvyk5g3epa1O9C1t1ke/oGn+rPwa
+	 5euwuf1/n3H99wlwenTJbo4VfzVckCZg3veI9Y0TQ9Yc/xWzkcE07NGG8+He74AWmKNn1
+	 RkkqYbAeXiVNrl9Ahm5hAKdAmcsYRCOBsWiY6TTnHNwrpJaQs1lH3DOcZ8BHvysZAx49d
+	 6yQMnTaykbtcy/yrGrE0QcmZF24es9FFJgw+YW1oNmKncT81gPqTslgUdiNPeBZGfD5Y6
+	 6sz7bEdoYrJMG7rm7i+PkqGLG+6KjlN60mDRn41h53VBPlyz9rlzv6t7SgIYUoZiocw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=ch7t4Qvk;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7281B1F0089B;
-	Mon, 30 Nov 2026 22:27:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796077632;
-	bh=nX1XaJ/MZdHiwxueZNmwVU0tfBKIlu6euKoQ3y+HQVQ=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=fe5EkThdfKNgDxP26Xoop74pEQHOuAQo7Z2jUPgPdL20quRH05PKWw8/Su91mRL+F
-	 PmYvFjugHnMC5oF4dDvUC8DQY4/DbHD0I7Ra9FgRKeDJuA5AuaH0thHP+Gce98oz+5
-	 4QK5wnStyPGIGOxRbfj5zTv+j5J8NMDtKEGDe5xfTmSyPD12maowEO9vWGHQvBRgtv
-	 6baVOJIagYouailhuVt91cTpLW7KjPeHtuACqcTfb0CE/PQwX19kPuQe+xvQ1QrUUX
-	 a538BxT0IVYEvO7F+lUtokRZJfyZpnKqZhcaQgXixvStYjiYj42NPGu3CnJitYFtWB
-	 h5gvXxn+IwVWA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 05BA24EA0E;
-	Mon, 30 Nov 2026 22:27:00 +0000 (UTC)
-From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
-To: heikki.krogerus@linux.intel.com, gregkh@linuxfoundation.org, 
- linux@roeck-us.net
-Cc: badhri@google.com, shufan_lee@richtek.com, linux-usb@vger.kernel.org, 
- phone-devel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] usb: typec: tcpm: restart DRP toggling on Ra/Open in
- TOGGLING
-Date: Mon, 30 Nov 2026 22:26:59 +0000
-Message-Id: <20261130222659.37286-1-iasnezhkov@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4593B606A329;
+	Mon, 30 Nov 2026 23:56:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4593B606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=ch7t4Qvk
+Received: from [IPV6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e] (unknown [IPv6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id D602353404E0;
+	Tue, 01 Dec 2026 00:56:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1796082980;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=dDl4zjfEaB+pYJkq80cNF+53nmRG4IMLtw3MtxuPXfk=;
+	b=ch7t4QvkYMt5UIBpjfsr2ZnyLNdT9lvLUwq3wX4rVVKZCO5B6/x9l8MnAy/Sj2YHpDkZ3c
+	LAf4nmHZS2foHOnk+kY8oy72wz9ei8w1O4jq9Ias8ITWdpAB9sguaamtDo2NsHv9uPbJ57
+	F4XU6kn8CKle3vlD9V0T8F/VXegiXao=
+Message-ID: <dcc4edc7-cdd7-4a78-8502-3405b02acd91@ixit.cz>
+Date: Tue, 1 Dec 2026 00:56:19 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -88,108 +60,94 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796077619; l=4051;
- i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
- bh=9Z8nBwuB1zW4ozK+k2wk3A0sClbSTvQ1HSrJdcMNBjs=;
- b=KcOHes/v53ASlZxtQry+gvbOGB6jSGrUfLtQHsFKK7U3Kp+v4WU1BP4ZhWGHmzzYSKKFWz8uj
- aH7dNNsBDRdAlqONEorKTIEJa8I+57kTyyxxdlXPTrKgUuofrASGhMH
-X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
- pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
-X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
- auth_id=1643
-X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
-Reply-To: iasnezhkov@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998
+ haptics driver
+To: Andrey Derkach <gabin278@gmail.com>
+Cc: Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+ Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
+ Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+ Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org,
+ linux-input@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
+ phone-devel@vger.kernel.org
+References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
+ <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz>
+ <20261130152157.1120287-1-gabin278@gmail.com>
+ <527f2976-fdd2-41bd-8fa1-f6f155520d51@ixit.cz>
+ <20261130161634.1162156-1-gabin278@gmail.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261130161634.1162156-1-gabin278@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+On 30/11/2026 17:16, Andrey Derkach wrote:
+> On Mon, 30 Nov 2026 17:11:33 +0100, David Heidelberg wrote:
+>> but maybe that applies only to the pmi8998? [1]
+> 
+> On PM660 that bit does not exist. The driver writes 2, but the
+> register reads back 0. When I write 3, it reads back 1. So PM660 can
+> only do 400 or 800 mA.
 
-When a DRP port using a TCPCI controller such as RT1711H/RT1715 or its
-ETEK ET7303/ET7304 compatible silicon is connected via an e-marked
-USB-C cable (for example to a USB-C PD charger whose own port is
-temporarily open), the TCPC can stop DRP toggling during its Rp phase
-upon detecting a single Ra pull-down, reporting CC_STATUS with
-LOOKING4CONNECTION=0, CONNECTRESULT=0 (Rp), and (Ra, Open) or (Open, Ra).
+You been right, I took it from the driver qti-haptics, where 'qcom,ilim-ma' was 
+likely leftover from older leds-qpnp-haptics.c and thus removed later.
 
-In _tcpm_cc_change(), case TOGGLING only transitions out of TOGGLING
-for source (Rd), sink (Rp), audio accessory (Ra+Ra), and debug accessory
-(Rd+Rd / Rp+Rp) states. (Ra, Open) and (Open, Ra) fall through with no
-state change and no call to tcpm_start_toggling(). Because the TCPC has
-already exited hardware toggling, the port remains stuck presenting
-static Rp: PD chargers never see Rd and never source VBUS, and
-subsequent USB host connections fail to enumerate until another
-TCPC_CMD_LOOK4CONNECTION command is issued. (fusb302 already avoids this
-internally by restarting toggling in fusb302_handle_togdone_src() on
-unexpected CC states.)
+Current options are just set it to 800 mA for everyone, or expose the 
+configuration option. I'll go for the second one (and add back the DT property 
+for it).
 
-In _tcpm_cc_change(), under port->lock, when port->state is TOGGLING
-on a TYPEC_PORT_DRP port and the reported CC state is (Ra, Open) or
-(Open, Ra), restart DRP toggling starting in Rd via
-tcpm_start_toggling(port, TYPEC_CC_RD). Starting the next cycle in Rd
-lets an attached PD source detect Rd and apply VBUS instead of
-immediately re-triggering Rp+Ra. If tcpm_start_toggling() fails (for
-example on a transient bus error), fall back to SNK_UNATTACHED so the
-state machine does not remain stuck in TOGGLING with hardware toggling
-stopped.
+David
 
-Per TCPCI Rev 2.0 Table 4-15, while LOOKING4CONNECTION=1 the CC1/CC2
-fields report Open/Open (00b), never Ra, so (Ra, Open) and (Open, Ra)
-cannot false-trigger while a TCPCI controller is still toggling.
-
-The wedged (Ra, Open) failure mode was observed on an MT6789 smartphone
-using an ETEK ET7303 TCPC (RT1711H/RT1715 compatible) with Anker and
-Apple USB-C PD chargers over e-marked C-to-C cables.
-
-Fixes: f0690a25a140 ("staging: typec: USB Type-C Port Manager (tcpm)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
----
-Changes in v2:
-- Move recovery from rt1711h_irq() in tcpci_rt1711h.c into
-  _tcpm_cc_change() case TOGGLING in tcpm.c, serializing all TCPC writes
-  under port->lock via tcpm_start_toggling(port, TYPEC_CC_RD).
-- Fall back to SNK_UNATTACHED if tcpm_start_toggling() fails.
-- Update Fixes tag to f0690a25a140 and add stable@vger.kernel.org to Cc
-  (per Heikki Krogerus).
-
-v1 (withdrawn):
-https://lore.kernel.org/r/20261126003308.48940-1-iasnezhkov@gmail.com
-
-Testing note:
-- Regression-tested on an MT6789 smartphone with ETEK ET7303/RT1715
-  (tcpci_rt1711h without driver-local recovery) across 10 USB-C
-  PD/PPS, Type-C, and USB host attach/detach cycles in both
-  orientations with no regressions.
-- The wedged CC_STATUS=0x01 (LOOKING4CONNECTION=0, Rp, Ra/Open)
-  failure mode was directly captured in ET7303 I2C registers on the
-  same board.
-
-Found and drafted with an AI coding assistant.
-
- drivers/usb/typec/tcpm/tcpm.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
-index bf7fd63..91a7296 100644
---- a/drivers/usb/typec/tcpm/tcpm.c
-+++ b/drivers/usb/typec/tcpm/tcpm.c
-@@ -6624,6 +6624,14 @@ static void _tcpm_cc_change(struct tcpm_port *port, enum typec_cc_status cc1,
- 			tcpm_set_state(port, SRC_ATTACH_WAIT, 0);
- 		else if (tcpm_port_is_debug_sink(port) || tcpm_port_is_sink(port))
- 			tcpm_set_state(port, SNK_ATTACH_WAIT, 0);
-+		else if (port->port_type == TYPEC_PORT_DRP &&
-+			 ((port->cc1 == TYPEC_CC_RA &&
-+			   port->cc2 == TYPEC_CC_OPEN) ||
-+			  (port->cc1 == TYPEC_CC_OPEN &&
-+			   port->cc2 == TYPEC_CC_RA))) {
-+			if (!tcpm_start_toggling(port, TYPEC_CC_RD))
-+				tcpm_set_state(port, SNK_UNATTACHED, 0);
-+		}
- 		break;
- 	case CHECK_CONTAMINANT:
- 		/* Wait for Toggling to be resumed */
--- 
-2.54.0 (Apple Git-157)
-
+> 
+> I don't have a PMI8998 phone. Someone with one can check it by reading
+> 0xc052 after the driver loads.
 
