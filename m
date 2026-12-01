@@ -1,89 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123403;
-	b=JEF9uBAxalqzzEfHWKyVxgvPgfFabKv02v6duWPCug+GrRUWsuxBGNsfpUjI3fq6B7uS
-	 HX2KnUEqHCVv+8cJZB5DvQ0tqa/jmbKjXa+XBpftgSMS/h4EL8idsvNmdLgwiuDHDZqDv
-	 Zu43g5kAKlWu3/kvzTEYZAALGRKA+CZxbu+LFY0g8LAIUb/DGsej51gMfaxWP+/l8srmR
-	 5DvsY9YNh5uqPacKIk9uCz+0wLHxTc/1+sbpdWTQymrJ9jTPxsB8Btrz3YMuhxdtutpwN
-	 SSMnZ53cXYlYhng8BReo/CFI237SqiEwMYRHpB/UlCjC2aPIrIN+mOHfjOiOM0ZRYFQ==
+	t=1796128600;
+	b=Q4Yvwn3HZw1XoEDPk8/LBulE+/xmM7CTU2so5eWXAeFwQ5r2T7pg8DFM+qYhNgHULqC/
+	 lYEt7+ijSdZ/88/dYCDVQ9OmttIJ7mrAtsAU3Uj5dHqCHlGOCx8gSKtjMcTrCEOhrsvBl
+	 ye/UdrjXZF3h9QGKl1TsAeajTZOckn1MZTFAQhN0neeIGnpJmLlaU6qhM/rf1htlPG5PO
+	 8VZ/ji6iRmRFmLr68UM6hpefhLEH4/4HMYcBYXNkhG8r1gI80KzN3yYFNnmMgoMJPopPZ
+	 3e1dmN/kjo0ZNNv/fdppncNAXYp3Uf/zzTAh+L5mez8yhijJL2ZjjLAxe8q66v4N68A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123403;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=StsO7ZMaBepoxcdtrKSBVqPNWUmTeyuSgauX0Vp+T44=;
-	b=NX/10X4/9+/367ccn4rjf2GYnZMVToojCHPE9Bhv7TDurnkmXcfYffTQma1XxVeb2zp2
-	 uYx56yxy2I+UZh+1tuhhKEPcPyWYEP1IHQXabhP6KkRVMV3odDhJL4nQuu1uqB4ckyyJe
-	 r+VMdSv1pr/WgRfc1+r5TLmjh1Lkts68QHRAUYQ2OcFkat1fTh3qNdFvSGzrQSwYVPXvu
-	 BsKZH8Kd9yWUISwYSuP1tMPwhsDi5X0UDaDKpMMizcAU7A8I1nlZmgYnij1nJk3JzQ83L
-	 PgCq35zGoN+jnt/6d/FI95JaICUcL2ypw4xEOJtrukAFGQ5HdCsR76+WpNU/ZQ5aIoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128600;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=asbt3oDGjp6tpEVexhb2h85ioG5b5yUp2llE6JLy//0=;
+	b=rcWo4fBDaVZVkkRbzgg4BljCZhyaZTTTs2lzzIWK3RqvrDzfPLaLxEeK/2S9o9eV+bSK
+	 rKcDBUvTDbaW5K1Uz3UAm+xDZe5h+ts1FGMgdQVpaAHWM98wVlLEcqrhjrLu6DoMKNP1w
+	 dKD/+elT8kX6tk+/SmKJIIzW9xzci5+exD8VvIaDwCnffPC5hGZomjSmsYNuqeOPoh3Fc
+	 wpA2enqti06G3hOvy+CFUjLVYN9zTf10KW7AyZpGSITdRBJrXCHd57bLSH4zR+cQFG7qh
+	 OAPztUncV91Bu6CljbM/eCkaFHna4yLXqdKd2WA4JCWA95reObHBX3+w8E03dqIeJqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fairphone.com;
-	spf=pass smtp.mailfrom=fairphone.com;
-	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=lKrbxjK+;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=athIkcmn;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C078606A33A
-	for <phone-devel@vger.kernel.org>; Tue,  1 Dec 2026 11:10:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C078606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB440606A31A;
+	Tue,  1 Dec 2026 12:36:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB440606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=lKrbxjK+
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c516a574bffso888573666b.3
-        for <phone-devel@vger.kernel.org>; Tue, 01 Dec 2026 03:10:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fairphone.com; s=fair; t=1796123399; x=1796728199; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=StsO7ZMaBepoxcdtrKSBVqPNWUmTeyuSgauX0Vp+T44=;
-        b=lKrbxjK+AdSNyE3FwsWV5JHjPIXQq6ffJ7LoruGe+2HcVDL2Zlegb4ar1RbcAZjydw
-         gKRPRksdvVu056TZKlDdc3cdszMXv8mvQ1pjh29ACiJ+Dlle61dVQqGivPT/3Xee8vSo
-         wC8I6iXpSjWYgaALQsk90vy9R5WYt44SreVBbA2sYWIYv3DVckkJ0TL4T+5nzlf8f1mK
-         N6IWnvByxsfSkLyvizQzrf4C2Pm1ofeMGGdAVsLzTbHx8RG/cDc4tVO99pa5eeB7GG7I
-         qIoP0Sl8WuHLNKElgkbcloidAeXZcWglGvK/gzgaMekG6rAZYospYumefqdU5nM4CY8W
-         3rrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796123399; x=1796728199;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=StsO7ZMaBepoxcdtrKSBVqPNWUmTeyuSgauX0Vp+T44=;
-        b=kSJuxVh7s84qeQ9cKd9lH0A6gUO/xVOoHzKvPaQqF0dbHvG8FzDaCKehaMmF4UNyey
-         N7veyGCo/NFVqfZ/EeZ0bTU//KERxRx3o0Ga4vtV2FNoVZPpFZ7aWqus4/7tsjFv07lx
-         lWvMJ4mQNVcAXnDFgWqT9bA3BI1yux6PVHH4r01sJuhAm+fmsnmqoU3Vfr8XYZ9NMEDz
-         8o3P9ZNlh6Bk6nieIiPzHX0nlLMyFn2bHkwsEYBbe1/OVQ1Wqa61JUTb+ENoaldCoRNR
-         LWESn11C15PWPH/JvfIEhFsX64CJkVbMfh+H1JULfsOmK+sggceoimaa0pOxy6uQpMmd
-         AD5A==
-X-Forwarded-Encrypted: i=1; AL+hErFHMvQoHjoalzUe+COsO4kJPj+i/JVQ249YDA7zc/loXM66bKO8vOY4TGJWE/7C7gJfBU/z4zBu5HFEdg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/nJbN1tQLUpL5kailRWmYBolgBIZxUG44H6K1zFJtzyte+SpYO
-	7YvFVWyiVp2no3nW2ADWQPdjfIJO5gXS7/zrMgyx3UjF4lGVUsWmKSoD+VYSQ5H2Yxk=
-X-Gm-Gg: AZFdTZfmNw9Y6wAzA1ZkUUZmje8q33WuLZnY7ZL8jZnpAqGSQ7aa9FORFkHC6gCIfCw
-	hArhdep8kF07S9vH3vXSYzPyMT/CLVT+KSrpAXc4upeSZAnEys186NkAIOHimFEfWgIjuvgj+6t
-	tJfCIAGd2Lk5dghNLZHsnw64bbtHMKtEqVOPLYgEEj+QiHYB0O1N2TRkiaHg8eJ70fB+VKxLR7o
-	eLa1bddzLNg3ZU/4IpceViAIq73vvQknrj/q2UeSa8RP/Xp9j+I2waeIXlACSjACyv8Moh6kTNb
-	12HaPTbPgwbst6CydoavHZajknl6odF/dQt68Qg92n3/XLgsiSOZh2OCOXzger8zW7Cr0YnQiWN
-	BhHw84xkRGEpnh3eubKSiSfMrMacWKlf6Q395BgJOA962CZsyx7Qd/FZ56xdyeEYFy0X9TSVMvD
-	qs2cxAYWqYB7qlsUKIvrvCpodFJ0SwdHOts6AXrsMZd/QZfPUZH8BoWmIo5K3IKA5pMSXPeojyJ
-	7deLYmfvhfYypL8P1qnXybabM6TZb8R2yxzZuOq+2H+5XLV6pD/Cs/d/vTRYTMSVLHUO3RWBftB
-	6rvNt7OA6c8drQVz08wMbdkA9luMUecLC/9jaNOgPTQHaeTlOiEEScXKOZGyco5OlpdmFKDhG9q
-	MoNf8Wa7nVMchR6Mx7+wxqKUKmx++Uw==
-X-Received: by 2002:a17:907:e8d:b0:c52:3150:1034 with SMTP id a640c23a62f3a-c5231501223mr1431766b.33.1796123399444;
-        Tue, 01 Dec 2026 03:09:59 -0800 (PST)
-Received: from [172.16.220.101] (144-178-202-138.static.ef-service.nl. [144.178.202.138])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ad00d2asm1290254666b.3.2026.12.01.03.09.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 03:09:59 -0800 (PST)
-From: Luca Weiss <luca.weiss@fairphone.com>
-Date: Tue, 01 Dec 2026 12:09:56 +0100
-Subject: [PATCH] arm64: dts: qcom: sm8650: Fix swapped CSI*PHY &
- CSI*PHYTIMER clocks
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=athIkcmn
+Received: from [IPV6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e] (unknown [IPv6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 122C3534030F;
+	Tue, 01 Dec 2026 13:36:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1796128597;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=asbt3oDGjp6tpEVexhb2h85ioG5b5yUp2llE6JLy//0=;
+	b=athIkcmnjOZn8tgCwmqFEqjftHOxD8Pl4f7CfAQSo7UuVVXULYQJRubRpZTECno7zETYNl
+	uirkd2yok1FDBoX1cZfX5F7u5ToEUb4PLtgIOXe8mB0rsIhUCZsreHwsW4pllOaJko+yii
+	wAGrdTqXD3TluWOPiVr4pSLjXRs3kzE=
+Message-ID: <27873012-04b4-49e5-b8c7-48389d0d6b29@ixit.cz>
+Date: Tue, 1 Dec 2026 13:36:36 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -93,79 +60,94 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/9] dt-bindings: display: panel: s6e3ha8: Adjust to
+ reflect the DDIC and panel used
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Dzmitry Sankouski <dsankouski@gmail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Marco Mattiolo <marco.mattiolo@hotmail.it>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Petr Vorel <petr.vorel@gmail.com>, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, phone-devel@vger.kernel.org
+References: <20261125-crosshatch-panel-v4-0-120adc58e737@ixit.cz>
+ <20261125-crosshatch-panel-v4-1-120adc58e737@ixit.cz>
+ <20261201-annoying-mega-gorilla-cddeec@quoll>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261201-annoying-mega-gorilla-cddeec@quoll>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-sm8650-camss-clocks-v1-1-23004083a876@fairphone.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCQAxG4auUrA3MDLaoVxEXmfhXo7aViYpQe
- ndHXX6L92ZyFIPTrpmp4GVu01gRVw3pWcYT2I7VlELqYgqRfdh0bWCVwZ31NunVuYVgmwXrLD3
- V8l7Q2/t33R/+9me+QB/fFS3LB7E5diJ3AAAA
-X-Change-ID: 20261201-sm8650-camss-clocks-5eae9bae4baf
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- Luca Weiss <luca.weiss@fairphone.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796123398; l=1880;
- i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
- bh=6PC5QFS2iWVbeAHj8BVf1vCKvoxgv/329C+ZgJYb85g=;
- b=08NaXdaopSEEr5De2IGLs42L/T4w0zI9j9YZMXamYoLXN2xPkGTob4DK6HZ4P6mZvo7nQzCkc
- yeL2FgcadaTA5wBf7naPfDMFEI+N+T9q8hbBIQI+QniBKSbzd1uOuhX
-X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
- pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
 
-While CSI PHY 0 uses CSIPHY0_CLK for "csiphy0" and CSI0PHYTIMER_CLK for
-"csiphy0_timer", the CSI PHYs 1-5 have those swapped around.
+On 01/12/2026 07:05, Krzysztof Kozlowski wrote:
+[...]
+>>   properties:
+>>     compatible:
+>> -    const: samsung,s6e3ha8
+>> +    oneOf:
+>> +      - const: samsung,s6e3ha8-amb577px01
+> 
+> Just make it an enum already, to avoid changing the same lines twice.
 
-Fix this situation by swapping the clocks around to match.
+Thanks for the review(s), sent (hopefully) final revision incl. change to enum 
+early :)
 
-Found by manual code review. Since in the current camss driver both
-clocks get the same rate set, I don't expect any changes in behavior.
+David
 
-Fixes: e8560ac937d9 ("arm64: dts: qcom: sm8650: Add CAMSS device tree node")
-Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
----
-Not tested on a device.
----
- arch/arm64/boot/dts/qcom/sm8650.dtsi | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/qcom/sm8650.dtsi b/arch/arm64/boot/dts/qcom/sm8650.dtsi
-index 86fbb0fd6472..bb771c95c3bc 100644
---- a/arch/arm64/boot/dts/qcom/sm8650.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8650.dtsi
-@@ -5492,16 +5492,16 @@ camss: isp@acb6000 {
- 				 <&camcc CAM_CC_CSID_CLK>,
- 				 <&camcc CAM_CC_CSIPHY0_CLK>,
- 				 <&camcc CAM_CC_CSI0PHYTIMER_CLK>,
--				 <&camcc CAM_CC_CSI1PHYTIMER_CLK>,
- 				 <&camcc CAM_CC_CSIPHY1_CLK>,
--				 <&camcc CAM_CC_CSI2PHYTIMER_CLK>,
-+				 <&camcc CAM_CC_CSI1PHYTIMER_CLK>,
- 				 <&camcc CAM_CC_CSIPHY2_CLK>,
--				 <&camcc CAM_CC_CSI3PHYTIMER_CLK>,
-+				 <&camcc CAM_CC_CSI2PHYTIMER_CLK>,
- 				 <&camcc CAM_CC_CSIPHY3_CLK>,
--				 <&camcc CAM_CC_CSI4PHYTIMER_CLK>,
-+				 <&camcc CAM_CC_CSI3PHYTIMER_CLK>,
- 				 <&camcc CAM_CC_CSIPHY4_CLK>,
--				 <&camcc CAM_CC_CSI5PHYTIMER_CLK>,
-+				 <&camcc CAM_CC_CSI4PHYTIMER_CLK>,
- 				 <&camcc CAM_CC_CSIPHY5_CLK>,
-+				 <&camcc CAM_CC_CSI5PHYTIMER_CLK>,
- 				 <&camcc CAM_CC_CSID_CSIPHY_RX_CLK>,
- 				 <&gcc GCC_CAMERA_HF_AXI_CLK>,
- 				 <&camcc CAM_CC_QDSS_DEBUG_XO_CLK>,
-
----
-base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
-change-id: 20261201-sm8650-camss-clocks-5eae9bae4baf
-
-Best regards,
---  
-Luca Weiss <luca.weiss@fairphone.com>
+> 
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> 
+> Best regards,
+> Krzysztof
 
