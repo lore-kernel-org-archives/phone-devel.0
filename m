@@ -1,82 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796139821;
-	b=uKSQDxraR1uVQQGMYKBrZ2JX70z/pNciSHe8ic3rf669rkBuzhwgyMDVfGe4IJGXJ1z+
-	 a2W/zP8POduIAZEm1UFb+tPFl8KmCZxcauCkXj6EBzmvIRQuSerIaCYTFT5xaqiXnERhF
-	 jjBmOSM1YDwzt4aw/dmWqF3Tq8Buq9VW9PUec2Ar60fWQlCbExFRVsT14s3jUH4RuRV0b
-	 d2FAk+WrMALkeu8lrEN2wpQn+LvC27/qz64MQ8kwwHzic/TaCupdlnN3+CmAE6XYzS6DB
-	 bEWHvfeA1u6Pe2dDRZgCHZxK8IOz8WleuHx4zuv319Kgp173pg9FRzgr224I/gzmwvg==
+	t=1796140897;
+	b=Jk1+KNf2jv5WikKsaJb65vRW1DGM1L6sSIQT7t/meHKjScp4s7k4pywSlAmUQauFNK1s
+	 wW1mAylrYttDLP6Em/58amZ6L+5wWc4koK18HQgrcotZoZh2gVTx6oOl9JkihqmK7ljNb
+	 bS5T9Dw7lj04DqzNRmAG6X9bo/fru4Jwe17SbOho/K8W4904zi5Uh6JwjmkLQat+eEerl
+	 el1U3s/4peGXHc/+C0nl6Njs6Dr65g5oeG5O7Ni6C7yUpE1Z4EIX6IF0dxwK+rqRyh8Vr
+	 lH87+QoRc2qCGxZRu+hUIsvs3rhiIHGP13gdYBzBf0XGZ4rW486DZYXszxchl1TZ+HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796139821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796140897;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=1IEbUVRjDsAWTDmJyZvplXc0qppPNfcj6o8EnYyeeU4=;
-	b=pEaSzCpkHcO2xr8WjATq1TygaqkTyHaeN4HasMVxDrf5JLGE5S8Tg5aZ/jqZW0P5qXZt
-	 d6v+8AwWXxf7KSeoY+oNtjmCyHVHhPPL7li6arzhhMhKCzf7lTcJ3sjEBbX9gBXyJaFwM
-	 mz35ZkLUkndY+KBfBqCJMtH5+KwpAjDhgkzf7AW16TXp0+hf+4uu4qlEFhs+4o/SZ8EbO
-	 Jdo08y3I5uFS2UabpZcmrP4ifyUIjNY4PP2Ho04WMyHQaN/gsiKxp7radYI/Q9+Oz9z5Y
-	 7HTnpq9uhV4ImrxUUOKXcuY2ADMXRc1b/U+Bw6UXpUf129bTncn583leYFXbJ6QGRsw==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=lMl5IXbGHa83E06NU1k/TONKS+5EE6baG36YERm3uw0=;
+	b=hULvgvM+0eHMeCe9gk4AlNFSc8ODCTKYBq2IFARRT3+ScZn4mf11XM8XyT5T8K4CCOhB
+	 pSIFRdBpJ/FOsv8mKCxnf6CLb2Nor8CxHivCp/2ycKXqne16jG+RqxjIJD55z6vw5abBy
+	 TJ4n7FQZNerGR+FybUitkggpdlP/fmOxO6A6JPZBND4A/ZYohq/qoddqjNEdS+QtrADmr
+	 sRqXpX+y0KnOYd3CrkX4rXLoaIpEKz7HCS3u/Qa3ryO4A5vfEHWBWAzzBmRqQ50+Kyo5q
+	 /8vQCrlgTTc6HbVV+zt3P0LLEvuf0ZgCVY/AcnzvYc8gxJJRYHPv+YH7CUTclvZ3itg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fairphone.com;
 	spf=pass smtp.mailfrom=fairphone.com;
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=1S8NK+3n;
+	arc=none smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6AAB606A32A
-	for <phone-devel@vger.kernel.org>; Tue,  1 Dec 2026 15:43:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6AAB606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A919606A32C
+	for <phone-devel@vger.kernel.org>; Tue,  1 Dec 2026 16:01:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A919606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6ae305e3bd9so8375150a12.0
-        for <phone-devel@vger.kernel.org>; Tue, 01 Dec 2026 07:43:35 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=1S8NK+3n
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so13094915a12.0
+        for <phone-devel@vger.kernel.org>; Tue, 01 Dec 2026 08:01:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fairphone.com; s=fair; t=1796139814; x=1796744614; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=1IEbUVRjDsAWTDmJyZvplXc0qppPNfcj6o8EnYyeeU4=;
-        b=0dkcy8EEM2U6jvhR282b61oLghO0DQEE9xFf0ADMvuU1D+Jh8F5aGmlNWD/xy4cgw5
-         39XCy3FDBSZmUqLPObqg/aNUww5EB/8dYrGVUuMZDOYzyAy1HUbjb98m0h95bF3dzn4L
-         ZH6UB/bfQPsjD7wuGE/9fkqkkEWmBxe0bR6jbpHX7UREul7h//s0i1kKzecYZAi9P32U
-         dgwVMOwuFGF2Pb3zqxw0Bh/CLyMKQ2ASr1a4rmvssSagmstEifI4fIO6Qrfye9396CHf
-         J7G2bNoLGTnQTVEAXtUsMR09jXu4U7lytkaAt2XbTS7KRLO92bw9MrkwduUYu05t/y4X
-         VebA==
+        d=fairphone.com; s=fair; t=1796140896; x=1796745696; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lMl5IXbGHa83E06NU1k/TONKS+5EE6baG36YERm3uw0=;
+        b=1S8NK+3nhzA97rs7xeRQFaFl6HRfnmQyhqHRWo+UyVkUzzvgjSLxbWGfxsiTbOWpNz
+         LOXX7oIQXcKygG6O/qyHXB6FiRuQHqPA2nsvmmtX/aKpv0JegcDnayq6h3ZHfVyirsaH
+         RCnoLZ6nQzuXq1F620VsyU9PemKZvo3Sdye7hEXJjqLGmS5oKdktBCWxwYyOEY12wvB+
+         tXmwxq30p7efZDgIZkrYOwcqHo3DmfJ1WqqjBRFvgjdZtTQklXhZweiy5M1htEAAzN0l
+         NmdkAzcw1GfocqhBKMXs2rK62s0E4doKlqe2TYXvY1yewF0D7TVky7gkvL3vZoCVXlvB
+         FYnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796139814; x=1796744614;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796140896; x=1796745696;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1IEbUVRjDsAWTDmJyZvplXc0qppPNfcj6o8EnYyeeU4=;
-        b=sB5S11inXZ7I9UbekI3yqhVI9xaz2yUOLurAM+rEpIGuUknKTppeJu9370wrEsoOvK
-         bULfRCOW+bbEZgvZp82Ywr8V4YipWY7zJpiUbgJlWjBaxxmtH/nDwqH8bvUJKyMvFe3e
-         EU7TOapoldQYyw90UuW0w+mxwv5rEypU9JDDxTZnMv/DXJvFQ783KqYFTv9fizFyg9f7
-         fdzl74EsiSulRnnwiBevtFVdm2Tf2j63xkQmHP250DdJvU/jrOMoi+2Ykoh6lL4r3kfQ
-         9KR1AKb57R8Moc2fAOmTTCBgGCBrAKBsDuAxxrCZJOsl34lE1y6w2Qs73rZKJOHf4Ass
-         F9SA==
-X-Forwarded-Encrypted: i=1; AL+hErHRFJP7lDigULz4oyxJ/KBwoGS5WAvllg1wb0cNcU6juRmQSbtNcjuFk6flv9pc78xDmGhzS3hkSb2Xnw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/AfsHJLavFehLDo9nJRO/a6lulSp5P/EwgcllJvpVdLZvRD+Sw
-	Javz/O1QhyZI0CUqRSjmKJ387pj3HmEjM7gVFt5jveUwIF4ABESgIeyjODi1Zb2lCis=
-X-Gm-Gg: AZFdTZdDGrsLAwISwdLNMwtZsorh4VARosgTeeZyzTRHhgVk2YZj54/d0knElEbzrBK
-	izYULyNSnD4a2G2xRTm2zXX9syOyUQ3/0k8QVa2Uw0PO0AuFruoVjJQ0AA11NDEpkfFVqQhJHfs
-	tY0qiinC6r6cOExRDuTy6XGjYdGat8LV1yUGFNG9xgiBFzrOBvEa02vEFPh/j+OXuSntYRwGB1+
-	f47OcWd4ed0b1HFWN7RZ9L1lYqzUJmMM8XHR/ireToA1vCY7Onl/aqqE29xOxDpUo/vO5rVVr1F
-	0ghcqXeAMwoKKfbMEyEmHyz5L2tYgBbcTw0fnix3RnzOq2TTJDyJB1/Z85v199gF4LuoxJ7BoKe
-	ww2G+y+dJH78vGEu/a4+FZbUYE2imkr7yqliriiNlaMReMyEqBGZBO8CgKqJ47X2R/29SzBnFpj
-	OAuiXEedWG/sJn95Uz8iDCjzx7TzakJJ8E7VHfFGQAJ+CEm1U1CG5gr0PrkWcdwPTPAqV3vGDVx
-	h2cqw/A0m90d3IzjhEFx4rsVySWPg3BsaK5I7EsLU23TLgGDPDq7hpG/QJKM7YYj27U9lhGFagm
-	CPEwBHJXBf9jHKrMeEn8td++zJUzxdkeEYYSKmKX0Xfezy+NmTSTY8uhBejFbGsKQUwTyjpt1A=
-	=
-X-Received: by 2002:a05:6402:210d:b0:6ac:c1fc:8a98 with SMTP id 4fb4d7f45d1cf-6ba37ec77e3mr29249632a12.42.1796139814218;
-        Tue, 01 Dec 2026 07:43:34 -0800 (PST)
-Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bb11ff543fsm8174694a12.2.2026.12.01.07.43.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 07:43:33 -0800 (PST)
+        bh=lMl5IXbGHa83E06NU1k/TONKS+5EE6baG36YERm3uw0=;
+        b=SfY5Gi76ggZolzv7/VswWVZxPkGoFjxpMDizWpbH4MJK541kie2ggL15lwelgszirI
+         rOZ64jvfPEeVS19dzRQw+1kCR9H+biNG8Tny5X6aaIFo1rxvHOmKCxDsUwHawjvcPt+P
+         o8pkFAP6gs4itRn/v0tzNgGwlg2bowtAsHRCB/8l/Xgqi3pBQjh4B90K+vtIBIb6tJpd
+         RUzOd9PVUiLj3+QNxBrc1k6sYqTUwRjirrqDliy+uKrbNzzLdcryNFsmpjEOtqbATqv7
+         23bEqoKJQFLS/YnI+HPZYRMNI4ZPbXSiLy1tljt539ci3beWuwVhDo69W/x+Mri24UPr
+         M/rw==
+X-Forwarded-Encrypted: i=1; AL+hErGR08licm/FPLZJ6uTyN57y6Ng9DL23yrOjSpxgXq3hwZXIXk0BdYHQhkDC2+Mb5BerNfrsjJGuLvnXNg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/VYs5+TJw4/cmUU6XmvyNm/XttxXeURQOeNDmLvqHEh85S7adi
+	0pKMnciAsKQx/DrSWpoeyxPU1vedMBeNm1nybup4N+j99EkjiYjZfyBpMsfUHr0LlLc=
+X-Gm-Gg: AZFdTZdhapIcnVXi0yDhevVGlDQRiccqLdQ+snxnHa3s/1OCt9CmLJFEv6jlEkb3aO5
+	tLlXZkqY8aN3xeaLFqn6cetBB11DHljhA72W1Vh99veKQJ2acafsWtSCi3lUJoAAWlYIvzY5TQj
+	WwnIRLzt+isOWUeiZnFpry1QyMG6DdHgMiidx6VXUweMybPMZZqge+StyvBBulmKyBwJoP1a2L5
+	2YvinK5HabTYucWYGSe5wBHJKcX2Qx1UiY4TD3akFsl8Nr3p7dAce9XzQKWKaPv9R2hbK87NFQE
+	8mXNy2kZDndnGtDISXCo78XgPyEdnOM2fMVlQhir7vTnAMT5jAk8DEa9+MkWIVdHyypcNcwIoXR
+	UMaRhiCYChr3zIQCudWg+X6tiuRflz7j9NsHoqkTpm7mD9PgG7dMCaO8zE4mrkHYTeUV+ZErLdv
+	z/XJEjCT8Z29tPSe6XBswjtVE874rCI95M6PZt0sVH8tsA9PPK/yrfY/gc+ukIx4rv00trCzy6l
+	UYwwGDgapcojuO6mRL8OXCMy0BgnhV49oF5PjiQCybEkvGtuli4rahMO6Yq/SnRUvMP5Qzh2acu
+	xIH2dJdNLMydsPK/mLhhWoaI7G+DX8aF8Y4vDBJjB1rrmCfJb3+AaMvG82GeptQyLTRiyDPx5II
+	TO14UdTo=
+X-Received: by 2002:a05:6402:1813:b0:6bc:4863:5704 with SMTP id 4fb4d7f45d1cf-6bc48635b62mr1293522a12.31.1796140895917;
+        Tue, 01 Dec 2026 08:01:35 -0800 (PST)
+Received: from [172.16.220.101] (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370e8ad0sm15395305a12.18.2026.12.01.08.01.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 08:01:35 -0800 (PST)
+From: Luca Weiss <luca.weiss@fairphone.com>
+Date: Tue, 01 Dec 2026 17:01:18 +0100
+Subject: [PATCH v2 1/2] dt-bindings: media: qcom,sm8650-camss: Fix swapped
+ clocks in example
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -85,70 +93,69 @@ List-Subscribe: <mailto:phone-devel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 16:43:33 +0100
-Message-Id: <DN9IFB18B5ST.PTF44W4P0SNA@fairphone.com>
-Cc: "Jonathan Cameron" <jic23@kernel.org>, "David Lechner"
- <dlechner@baylibre.com>, =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- "Andy Shevchenko" <andy@kernel.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Zhang Rui" <rui.zhang@intel.com>, "Lukasz Luba"
- <lukasz.luba@arm.com>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Laxman Dewangan" <ldewangan@nvidia.com>,
- "Bjorn Andersson" <andersson@kernel.org>, "Konrad Dybcio"
- <konradybcio@kernel.org>, "Hans de Goede" <hansg@kernel.org>, "Jens Reidel"
- <adrian@mainlining.org>, "Casey Connolly" <casey.connolly@linaro.org>, "Val
- Packett" <val@packett.cool>, "Daniel Lezcano" <daniel.lezcano@kernel.org>,
- <~postmarketos/upstreaming@lists.sr.ht>, <phone-devel@vger.kernel.org>,
- <linux-arm-msm@vger.kernel.org>, <linux-iio@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-pm@vger.kernel.org>,
- <devicetree@vger.kernel.org>
-Subject: Re: [PATCH v4 2/5] dt-bindings: thermal: generic-adc: Document
- #io-channel-cells
-From: "Luca Weiss" <luca.weiss@fairphone.com>
-To: "Luca Weiss" <luca.weiss@fairphone.com>, "Rob Herring" <robh@kernel.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
-References: <20261117-bat-temp-adc-v4-0-14d5d309ebfa@fairphone.com>
- <20261117-bat-temp-adc-v4-2-14d5d309ebfa@fairphone.com>
- <20261118164229.GA2892053-robh@kernel.org>
- <DMZ2LUM6AWXG.4IUB01OTC2NF@fairphone.com>
-In-Reply-To: <DMZ2LUM6AWXG.4IUB01OTC2NF@fairphone.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-sm8650-camss-clocks-v2-1-aa78a823751b@fairphone.com>
+References: <20261201-sm8650-camss-clocks-v2-0-aa78a823751b@fairphone.com>
+In-Reply-To: <20261201-sm8650-camss-clocks-v2-0-aa78a823751b@fairphone.com>
+To: Bryan O'Donoghue <bod@kernel.org>, 
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
+ linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, Luca Weiss <luca.weiss@fairphone.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796140894; l=1920;
+ i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
+ bh=H4QjsnvIbg9JkMc4Cz5Mkrg1qyb1fGwXrk0DnzQSSLo=;
+ b=4DB6+6Crf8BDzdh7NkSNARwlXJsc5hP1z32Rpo2at30+4oxuFYgrzH/l96upJAv9zKltWTEnN
+ B/xZarxqKCnCejgB6QCHyhu22CExxGd3WD0N2Kxp10jmaPGyh7UKKzd
+X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
+ pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
 
-Hi Rob,
+While CSI PHY 0 uses CSIPHY0_CLK for "csiphy0" and CSI0PHYTIMER_CLK for
+"csiphy0_timer", the CSI PHYs 1-5 have those swapped around.
 
-On Thu Nov 19, 2026 at 10:13 AM CET, Luca Weiss wrote:
-> On Wed Nov 18, 2026 at 5:42 PM CET, Rob Herring wrote:
->> On Tue, Nov 17, 2026 at 09:23:12AM +0100, Luca Weiss wrote:
->>> Document the property to allow using this sensor with io-channels.
->>>=20
->>> This means that the output of generic-adc-thermal can be used as an
->>> input into a different node.
->>>=20
->>> As a specific example, generic-adc-thermal takes in an ADC io-channel i=
-n
->>> Volt, outputs temperature in degC, which can then be consumed by a fuel
->>> gauge driver to provide the battery temperature readings to user space.
->>
->> But this is already a thermal-sensor provider, why wouldn't the fuel=20
->> gauge use that provider?=20
->
-> thermal-sensors =3D <&my_generic_adc_thermal>; could work, yes, but IIO i=
-s
-> way more flexible and can support the required use case very well.
->
-> From what I can see no device binding (or Linux) uses thermal-sensors
-> apart from thermal zones, so actually doing this for another device
-> feels like re-inventing the wheel when IIO already exists.
->
-> Please also see the cover letter from the RFC[0] under "1. Do not
-> implement IIO device in generic-adc-thermal"
->
-> [0] https://lore.kernel.org/linux-arm-msm/20251010-bat-temp-adc-v1-0-d51e=
-c895dac6@fairphone.com/
+Fix this situation by swapping the clocks around to match.
 
+Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+---
+ Documentation/devicetree/bindings/media/qcom,sm8650-camss.yaml | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Do you have any more feedback for this?
+diff --git a/Documentation/devicetree/bindings/media/qcom,sm8650-camss.yaml b/Documentation/devicetree/bindings/media/qcom,sm8650-camss.yaml
+index 9c8de722601e..4d9f37915196 100644
+--- a/Documentation/devicetree/bindings/media/qcom,sm8650-camss.yaml
++++ b/Documentation/devicetree/bindings/media/qcom,sm8650-camss.yaml
+@@ -254,16 +254,16 @@ examples:
+                      <&camcc CAM_CC_CSID_CLK>,
+                      <&camcc CAM_CC_CSIPHY0_CLK>,
+                      <&camcc CAM_CC_CSI0PHYTIMER_CLK>,
+-                     <&camcc CAM_CC_CSI1PHYTIMER_CLK>,
+                      <&camcc CAM_CC_CSIPHY1_CLK>,
+-                     <&camcc CAM_CC_CSI2PHYTIMER_CLK>,
++                     <&camcc CAM_CC_CSI1PHYTIMER_CLK>,
+                      <&camcc CAM_CC_CSIPHY2_CLK>,
+-                     <&camcc CAM_CC_CSI3PHYTIMER_CLK>,
++                     <&camcc CAM_CC_CSI2PHYTIMER_CLK>,
+                      <&camcc CAM_CC_CSIPHY3_CLK>,
+-                     <&camcc CAM_CC_CSI4PHYTIMER_CLK>,
++                     <&camcc CAM_CC_CSI3PHYTIMER_CLK>,
+                      <&camcc CAM_CC_CSIPHY4_CLK>,
+-                     <&camcc CAM_CC_CSI5PHYTIMER_CLK>,
++                     <&camcc CAM_CC_CSI4PHYTIMER_CLK>,
+                      <&camcc CAM_CC_CSIPHY5_CLK>,
++                     <&camcc CAM_CC_CSI5PHYTIMER_CLK>,
+                      <&camcc CAM_CC_CSID_CSIPHY_RX_CLK>,
+                      <&gcc GCC_CAMERA_HF_AXI_CLK>,
+                      <&camcc CAM_CC_QDSS_DEBUG_XO_CLK>,
 
-Regards
-Luca
+-- 
+2.56.1
+
