@@ -1,56 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230444;
-	b=vMJsyBRws3jFdiifuyCmxbo5I6fTBt31v+ZLUUbk3mJyhIJU+79aMFOc3k/dmWX8QP/H
-	 0L32q+4XUqpNxegWs4cAYFzJUcQj+L9vPejIJAX+pHMKofppyVGMwVH5jWiOQ2+7cghTU
-	 xibutY7LkJtIOKqCHKlbQIxlcFVz+6dhy6x3RJs12Dl+qmlBigg837uc4Sygq4YI3rcmt
-	 3FGeYE9ER9NqOlMRsSNdNsecPz9cIPZNM143tdII+COdnXW6KwOtYfCSdBpQGreEleq0I
-	 l7L6N47Mz8qXKEOne52fe4gdDhU5LVDj77FYCjvW6MKoBejN1bXuMPu15op87eqruXQ==
+	t=1796234213;
+	b=uVh9tFIjXLKMBXNZHqoBMa2kSt5u1RK0RDiT6unER2IqYKCUrxCaPl06d99vEKZmTYAe
+	 Ug8mmuiiorwfM3GjOTGkmk+MOfs7SLxwCE+thSUXECzuvMEOEDcKQUfXDdlP+EWirTgg+
+	 07S/J5ahYmRaO62CNTwKhofEZzkFkGZL9H9axRlYsYuacWXEVrBk2f+lmQo8YIF3ZaEro
+	 mHMWAgUsWtfJl5npMxKh0V1rDB8nUr27Ygs+goVk4hDjOYx/sEr9Ie3mb9t6j2lt8xFMc
+	 vErA7v9mE5QqayDVN2toGltFsQIXPCZd1yvR0hMOASWt+VXB7qklBkn5l6osiyhTEpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230444;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=xECWzvRWDwjNSPBPQ1F9+Y4BZ0jj8AOF+50KNQ/Lkfs=;
-	b=Dhcw5xtHd/vs0Ax+kQoM0leejR7baCTMR/6djre6JlwqdCU9FgTcYU27euxSdjcrhLJY
-	 +v4uBbij2RNkmKWJugGx6xUeQtFX0LUBDYscHr9lXSdme+se9KqVJp4FoAlK15/aXnhww
-	 R+sLoRvc5rioXr4mV5heZj5kUA7VvIL8BCFVUaA42i5N/LjCPFTnW7EoT2Op8IUnQxWmX
-	 cWygIJ34XmoGxU/3upJmCkf/tHTmOHdyUakHzKI5zIOPD01XqWHR0isNyUgffMd4m7clN
-	 MQzuL08OARClF3OkiSRLUi5w+J6RUzZei2XYz1aFRAy+FhV1w9dTr7xzCRbxAVKWQfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234213;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=a+9NtUzcNgz5bP4rewu+U4U8S19Yz2gff/r7Jv4EpOA=;
+	b=xYIzr8KGl+KfChcwS0rLRrrh8987qlB/2xD6ztxZ5Coch9VbzqLDpDpFQRXKDOIqczKs
+	 pzWAUBA50zwowuOI6dlflAxauG6xDdLw13TXYTaAZapNpch7BUQFaL9GLKSmOlRRpRo8k
+	 pRnGkbpWoir+vbY7GNxHKbrre1cfoFyYnrhc06ePS9s75z+03Znh7nZ55uBQfocjrqlfQ
+	 ycjMz5OERYLYZA41AT6+snO8IDWLNP04CLfrXCDV0e/+yyRIICps+q3+moUboz1V5bcuS
+	 uz6eWteqjDNBo1YuAMIHelqMvcCAVQ+62GoMYnT5YB5jCMezXA0G8SoI4Em0hp3HUmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=x7Xc5Lf3;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MoSFQ6U1;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B42C2606A322;
-	Wed,  2 Dec 2026 16:54:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B42C2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11649606A32C
+	for <phone-devel@vger.kernel.org>; Wed,  2 Dec 2026 17:56:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11649606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=x7Xc5Lf3
-Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 564AC5340103;
-	Wed, 02 Dec 2026 17:53:55 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1796230435;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=xECWzvRWDwjNSPBPQ1F9+Y4BZ0jj8AOF+50KNQ/Lkfs=;
-	b=x7Xc5Lf32CN/l2UnImuJ9xQOiltuUMiGWJDTCJfMqhJ4tpma8lrs5wDhXQE+pa1NaoPJPQ
-	bcd2j/SSUDPmX5KNGYHoB7JRkCNoq+c5dgddv35vz8o0ztujuF+hzeTklaoq3M/etxvmvF
-	WYPQ1TCjseTn5YqMC+dxmbpUZaRiqQs=
-Message-ID: <9bc0a648-dc3d-4559-b17d-15164aff75c6@ixit.cz>
-Date: Wed, 2 Dec 2026 17:53:54 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MoSFQ6U1
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so2349461966b.2
+        for <phone-devel@vger.kernel.org>; Wed, 02 Dec 2026 09:56:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796234210; x=1796839010; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=a+9NtUzcNgz5bP4rewu+U4U8S19Yz2gff/r7Jv4EpOA=;
+        b=MoSFQ6U1JtiT9m8qcl1sujwiBPfCHVRO4cJNlLCnpvfY3dw5c4PLtKfZ71x8bGgD6J
+         YZJKFp0i1wDaMLvsgyTAme+ge7KgQDFnP1lT/i7jcLpEfpLBebl9g4H6UVMUGduQd4vL
+         CtgtLpxg9VGj9/5g7WtpJCEGEevK0mvODjiPOj9VKkF/4gOJon7PGJcIqDRQAwPODf52
+         y5lpudQ2KFN5a3oYVC0ih1h8cD++JqPad316zriT7iFzeboy28djuHVL1ZYYmt6Zsy8Y
+         0DYm9kys2oPb/GTkqxKaELLz6nXSRWmAZFjxD9uY9jnKm8AV8tEKBL1oyvKrqD6EXkGc
+         mhtA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796234210; x=1796839010;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=a+9NtUzcNgz5bP4rewu+U4U8S19Yz2gff/r7Jv4EpOA=;
+        b=jl7KrNLeKYZHxChgrWp9qaNrGGvllefjXHkhmDbOGBorbDx3JItaTENXfsQTLK5xez
+         41tB3AnV23WmunIgjnUIVTQ5YCVioGse5fngA6bDQwHCtJu++7YfkUtcYLQxNA/QsDvd
+         0pdbDOCXzxhMVY1ZJAwQBmV/jnLMd6DlON4Tko79YI8wlR3FTiNiC4XjJaPzVNvM1UK+
+         hbnnQJfQHlHRwZBlrL2QEGiqOj1v3670wLzdi6O0fkDJOZvBzPBfPmRGSV7F35jdvSd/
+         hpJ9LbrrSaxv0VqXMSGkCuGwgq7KNRGDzcOFnvI1ScVa5ER9ELQKFRG1gilGgM1wcgRD
+         Roxw==
+X-Forwarded-Encrypted: i=1; AL+hErGi4qrjLomarkfxF8l0k5/f/H57ZXjbdvoMf5oGDpSnqaXipksj2AgRmrYrOnaKLpMUgpW4LVkkABhiTw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+kwOV69fvlcWrQjpi1hnEPsk///ZcLMBDc9qf4Aq378XnQGIK1
+	cp07TqMg0Es9/XmM/4IDmlO95jK326HbDCexOJYgeVM+HpzXRHyNcxpq
+X-Gm-Gg: AZFdTZcwHUKYOMTTezW4ZcD0IgpVmQAqljrHu0SS7khQ0V6lGLVu+sKSeSex4XIJ3aA
+	/dChnC3j/VgTCTpDEGiite/xZeoVXpdzUhvopTpBzbLujRYc2mBGJPcoM34KxCW7fJKTBkMaJeZ
+	tswMkH1q9GTUdTdVajpHsojW8SzvIBsGgcH/1RjEnZ/ZN8hWWvFnhJcTaZTJNX08J7dCYH3suZ9
+	qZjq8nOYTRcR/cecFDE4/T/uCMR/gCOh7NNISFsaVWXPJqXWAzzDzRcCjvSAlerVfj3vUAVYjRw
+	1agNbSEez4/CxqrXQ1GvbLiWaj2lC7Rj3bMQuYRtuK/IlfVgFCnxikmGuuIKZCeGg2PJiszHlE4
+	6kBuH/IXDrg5GYI3O5OhCni/QRTn/k0belXMvJ5XGg8asKZk0MBnfRQphGZKDsbU1kwqAVL3Oz2
+	fYGUpOKzeIrB+IYYtJ04mpClslWsKRLTU/l1yhjI5weeiV6TePH45aoR2NNjH6lgjS5FOM4UshA
+	YxMIjQlv6XTyCwCIap8S+33Kz/SO1kRiaInWwWY95gF2f1SVmePJOWBoqKNpScFnftrLW1qM9rs
+	ZTBeNCKxDfYvju9wEiCK7RUmlETkF+hKLbY0RfjeyuBm
+X-Received: by 2002:a17:906:694f:b0:c50:ff1c:22be with SMTP id a640c23a62f3a-c513aace676mr2532567766b.16.1796234210430;
+        Wed, 02 Dec 2026 09:56:50 -0800 (PST)
+Received: from crispy-cucumber.local ([79.133.247.80])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aea6e29sm1349184966b.43.2026.12.02.09.56.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 09:56:50 -0800 (PST)
+From: Erikas Bitovtas <erikas99876@gmail.com>
+Date: Wed, 02 Dec 2026 19:56:15 +0200
+Subject: [PATCH v2] arm64: dts: qcom: sm7125-samsung: add fuel gauge
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -60,140 +90,177 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] drm/panel: visionox-rm69299: Move off/sleep DSI
- commands to disable()
-To: Doug Anderson <dianders@chromium.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- =?UTF-8?Q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>,
- Alexander Martinz <amartinz@shiftphones.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- phone-devel@vger.kernel.org
-References: <20261126-visionox-rm69299-enable-v2-0-d4aca6d50b05@ixit.cz>
- <20261126-visionox-rm69299-enable-v2-1-d4aca6d50b05@ixit.cz>
- <CAD=FV=UPCEp5ZredhChXckoCbopbpLFgD3kRAvfm1RdOzWqp-A@mail.gmail.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <CAD=FV=UPCEp5ZredhChXckoCbopbpLFgD3kRAvfm1RdOzWqp-A@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-sm7125-samsung-fuelgauge-v2-1-4a8f2977d50f@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WPzWrDMBCEX8XonC1ahci1T3mPkoMirRWFyE71Y
+ 1KC371rJ9BTLwsDM/PtPEWmFCiLvnmKRHPIYRpZqF0j7MWMniA41kJJpREVQo4tqgNkE3MdPQy
+ Vbt5U9plDa7WRtkNtBcfviYbw2Kq/Ti+d6/lKtqx9b0ei78rM8rL9IfmDDYgMtC1+SvD3AC4aM
+ G3b6b3rCK3tZ1x7ziYT2CnGUPpmpEeBLcxHrOBLyGVKP9tEDqyc95r9/2tmBARy1tEgpdE0HH0
+ 04fbBGHFaluUXzUN6zzkBAAA=
+X-Change-ID: 20261121-sm7125-samsung-fuelgauge-a57c6a0c916c
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
+ Erikas Bitovtas <erikas99876@gmail.com>
+X-Mailer: b4 0.15.2
 
-On 02/12/2026 04:33, Doug Anderson wrote:
-> Hi,
-> 
-> On Thu, Nov 26, 2026 at 11:57 AM David Heidelberg via B4 Relay
-> <devnull+david.ixit.cz@kernel.org> wrote:
->>
->> From: Guido Günther <agx@sigxcpu.org>
->>
->> With prepare_prev_first set, DRM calls visionox_rm69299_unprepare()
->> after the display controller timing engine has been stopped and before
->> the DSI host bridge post_disable() resets the video engine. Sending the
->> display-off and enter-sleep DCS commands from unprepare() therefore
->> causes DSI timeouts on every screen blank/unblank on the SHIFT6mq:
->>
->> dmesg:
->>    msm_dsi ae94000.dsi: [drm:dsi_cmds2buf_tx] *ERROR* wait for video done timed out
->>    dsi_cmds2buf_tx: cmd dma tx failed, type=0x5, data0=0x28, len=4, ret=-110
->>    panel-visionox-rm69299 ae94000.dsi.0: sending DCS SET_DISPLAY_OFF failed: -110
->>
->> Move the display-off and enter-sleep DCS commands into a new disable()
->> callback so they execute while the DSI link is still active, while
->> keeping the power-on and initialization commands in prepare() where the
->> link is in LP11 before video starts.
->>
->> Fixes: 4a92ef0c57df ("drm/panel: visionox-rm69299: Make use of prepare_prev_first")
->> Signed-off-by: Guido Günther <agx@sigxcpu.org>
->> [David: keep power-on and init commands in prepare() per v1 review]
->> Signed-off-by: David Heidelberg <david@ixit.cz>
->> ---
->>   drivers/gpu/drm/panel/panel-visionox-rm69299.c | 10 +++++++++-
->>   1 file changed, 9 insertions(+), 1 deletion(-)
->>
->> diff --git a/drivers/gpu/drm/panel/panel-visionox-rm69299.c b/drivers/gpu/drm/panel/panel-visionox-rm69299.c
->> index 4309e04c35c4b..bca1004656e45 100644
->> --- a/drivers/gpu/drm/panel/panel-visionox-rm69299.c
->> +++ b/drivers/gpu/drm/panel/panel-visionox-rm69299.c
->> @@ -184,30 +184,37 @@ static int visionox_rm69299_power_on(struct visionox_rm69299 *ctx)
->>   static int visionox_rm69299_power_off(struct visionox_rm69299 *ctx)
->>   {
->>          gpiod_set_value(ctx->reset_gpio, 0);
->>
->>          return regulator_bulk_disable(ARRAY_SIZE(visionox_rm69299_supplies),
->>                                        ctx->supplies);
->>   }
->>
->> -static int visionox_rm69299_unprepare(struct drm_panel *panel)
->> +static int visionox_rm69299_disable(struct drm_panel *panel)
->>   {
->>          struct visionox_rm69299 *ctx = panel_to_ctx(panel);
->>          struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
->>
->>          ctx->dsi->mode_flags &= ~MIPI_DSI_MODE_LPM;
->>
->>          mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
->>
->>          /* 120ms delay required here as per DCS spec */
->>          mipi_dsi_msleep(&dsi_ctx, 120);
->>
->>          mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
->>
->> +       return dsi_ctx.accum_err;
-> 
-> The above should be `return 0;`. The old code didn't consider it a
-> fatal error if mipi_dsi_dcs_set_display_off_multi() and
-> mipi_dsi_dcs_enter_sleep_mode_multi() failed. You shouldn't either.
-> The best you can do is continue on and try to power off.
+Samsung Galaxy A52 and A72 use Silicon Mitus SM5714 interface PMIC,
+which includes a fuel gauge as one of its features. Enable GPI DMA and
+I2C controllers, add battery bindings and enable the interface PMIC fuel
+gauge.
 
-Good point, thanks. I'll be in v3.
+Signed-off-by: Erikas Bitovtas <erikas99876@gmail.com>
+---
+Samsung Galaxy A52 and A72 use Silicon Mitus SM5714 interface PMIC which
+includes a fuel gauge to measure battery state of charge. Add device
+tree bindings for their lithium-ion 4,500 and 5,000 mAh batteries
+respectfully, enable GPI DMA and I2C controllers and enable the SM5714
+fuel gauge.
 
-David
+Tested on Samsung Galaxy A72. The driver reports the same SoC and energy
+as on Android.
+
+This patch depends on a currently unmerged series for SC7180 GPI DMA:
+https://lore.kernel.org/all/20261112-sc7180-gpi-dma-v1-0-2a8eceb49563@gmail.com/
+---
+Changes in v2:
+- Included additional properties for batteries. The values were taken
+  from vendor code (https://github.com/LineageOS/android_kernel_samsung_sm7125/blob/lineage-24.0/arch/arm64/boot/dts/samsung/drivers/)
+  as follows:
+  - battery,low_temp_topoff -> trickle-charge-current-microamp
+  - fuelgauge,sw_v_empty_voltage -> voltage-min-design-microvolt
+  - battery,full_condition_vcell -> voltage-max-design-microvolt
+  - battery,recharge_condition_vcell -> re-charge-voltage-microvolt
+  - battery,max_charging_current -> constant-charge-current-max-microamp
+- Link to v1: https://patch.msgid.link/20261123-sm7125-samsung-fuelgauge-v1-1-edcdef00a6ef@gmail.com
+
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+---
+ arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts   |  6 ++++
+ arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts   |  6 ++++
+ .../arm64/boot/dts/qcom/sm7125-samsung-common.dtsi | 41 ++++++++++++++++++++++
+ 3 files changed, 53 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
+index ecba5be8164e..33ce9e454017 100644
+--- a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
++++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
+@@ -15,6 +15,12 @@ / {
+ 	qcom,board-id = <0x22 0x6>;
+ };
+ 
++&battery {
++	charge-full-design-microamp-hours = <4500000>;
++	trickle-charge-current-microamp = <225000>;
++	constant-charge-current-max-microamp = <2800000>;
++};
++
+ &rmtfs_mem {
+ 	reg = <0x0 0xf4f00000 0x0 0x202000>;
+ };
+diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts b/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
+index f18d03de1585..fef0db054e1f 100644
+--- a/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
++++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
+@@ -15,6 +15,12 @@ / {
+ 	qcom,board-id = <0x22 0x5>;
+ };
+ 
++&battery {
++	charge-full-design-microamp-hours = <5000000>;
++	trickle-charge-current-microamp = <250000>;
++	constant-charge-current-max-microamp = <2700000>;
++};
++
+ &rmtfs_mem {
+ 	reg = <0x0 0xf3700000 0x0 0x202000>;
+ };
+diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
+index 59ef4921f31e..a90e3b3184cd 100644
+--- a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
+@@ -22,6 +22,14 @@ / {
+ 
+ 	qcom,msm-id = <QCOM_ID_SM7125 0x0>;
+ 
++	battery: battery {
++		compatible = "simple-battery";
++		device-chemistry = "lithium-ion";
++		voltage-min-design-microvolt = <3200000>;
++		voltage-max-design-microvolt = <4330000>;
++		re-charge-voltage-microvolt = <4310000>;
++	};
++
+ 	chosen {
+ 		#address-cells = <2>;
+ 		#size-cells = <2>;
+@@ -379,6 +387,25 @@ &dispcc {
+ 	status = "disabled";
+ };
+ 
++&gpi_dma0 {
++	status = "okay";
++};
++
++&gpi_dma1 {
++	status = "okay";
++};
++
++&i2c4 {
++	status = "okay";
++
++	fuel-gauge@71 {
++		compatible = "siliconmitus,sm5714-fuel-gauge";
++		reg = <0x71>;
++
++		monitored-battery = <&battery>;
++	};
++};
++
+ &pm6150l_gpios {
+ 	key_vol_up_default: key-vol-up-default-state {
+ 		pins = "gpio8";
+@@ -421,6 +448,20 @@ &qfprom {
+ 	vcc-supply = <&vreg_l11a_1p8>;
+ };
+ 
++/* External pull-up */
++&qup_i2c4_default {
++	drive-strength = <2>;
++	bias-disable;
++};
++
++&qupv3_id_0 {
++	status = "okay";
++};
++
++&qupv3_id_1 {
++	status = "okay";
++};
++
+ &sdhc_2 {
+ 	vmmc-supply = <&vreg_l9c_2p95>;
+ 	vqmmc-supply = <&vreg_l6c_3p0>;
+
+---
+base-commit: 368dbf53b0d21903f0b6d13a223c0a40ac7c2da8
+change-id: 20261121-sm7125-samsung-fuelgauge-a57c6a0c916c
+prerequisite-change-id: 20261111-sc7180-gpi-dma-a77963d9e1cc:v1
+prerequisite-patch-id: 70dc64e33232cae6744eeb11e8f53e099eb49c1f
+prerequisite-patch-id: 1ba00e1d0ffd80fa49f64e8b627ab07ce9478e74
+
+Best regards,
+--  
+Erikas Bitovtas <erikas99876@gmail.com>
 
