@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230238;
-	b=YyPpOpCm/812b+OEoDcriQOBx74B+zwCB57IfM5p49+260fdf5vGXXV6hpOkBD8Y5Kmz
-	 dcj41XpHmErxJgb5iSk/tgbBQ11Bd3mXi9OgOKtL66HYrHZ48jXgQb1T8LKqq3hY+t/4u
-	 h/+UfBK4qsnVuiRO8VcUaKI3PnVrdDWe83gpW3fidarK/CRu9SaA/tY3WmzLspSDE2cFf
-	 q24E2Hcme8/Af8SknVtT0Hk0Y5l2/u5aWEsYDJ47OUbOsQ+0gELhvqOOhH5YN4VZ2QJPg
-	 Ibq3U5mPglqwaCprmiElyWQVkQC7nZWsbI8LxNBcKb8w2yakBm0Yti9ZUi/zZGakdwg==
+	t=1796230444;
+	b=vMJsyBRws3jFdiifuyCmxbo5I6fTBt31v+ZLUUbk3mJyhIJU+79aMFOc3k/dmWX8QP/H
+	 0L32q+4XUqpNxegWs4cAYFzJUcQj+L9vPejIJAX+pHMKofppyVGMwVH5jWiOQ2+7cghTU
+	 xibutY7LkJtIOKqCHKlbQIxlcFVz+6dhy6x3RJs12Dl+qmlBigg837uc4Sygq4YI3rcmt
+	 3FGeYE9ER9NqOlMRsSNdNsecPz9cIPZNM143tdII+COdnXW6KwOtYfCSdBpQGreEleq0I
+	 l7L6N47Mz8qXKEOne52fe4gdDhU5LVDj77FYCjvW6MKoBejN1bXuMPu15op87eqruXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230238;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-AI-Review-Draft;
-	bh=3up3qPRpRShHIibHGbwZoExlQW/R98LloUSGEdJGWAU=;
-	b=PeNNYKoJh+SGSA8jXPdmcW2PF2Ezg4UJ0wKx6XE1LebHSd/oTLrI70PtTq1c268SZwco
-	 ws+D/59klxhDnWvXtJoyOT85iwAhV9X6yw5O8TNwedXMTuPLgnAnS7hXgEvrWMhRymvqH
-	 9YpZn3BTPEAa70cKOoTDMEv/vjG8EyfQ+KGO0gEprbvNlHVVMykYulMKqjooMDF/a2J2N
-	 oLgY/qw+BFHxsoznMOJdl2qau0pW1dh6EuHhUH0Bi9OINpN1CEnGTxpQWwRRl+m+kMkCQ
-	 WyyIBB8RKynv60AYGDzxVO2ZeQOivWaaM6o667SX5mJJiTlOQPz05N07xmFP0d13zGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230444;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=xECWzvRWDwjNSPBPQ1F9+Y4BZ0jj8AOF+50KNQ/Lkfs=;
+	b=Dhcw5xtHd/vs0Ax+kQoM0leejR7baCTMR/6djre6JlwqdCU9FgTcYU27euxSdjcrhLJY
+	 +v4uBbij2RNkmKWJugGx6xUeQtFX0LUBDYscHr9lXSdme+se9KqVJp4FoAlK15/aXnhww
+	 R+sLoRvc5rioXr4mV5heZj5kUA7VvIL8BCFVUaA42i5N/LjCPFTnW7EoT2Op8IUnQxWmX
+	 cWygIJ34XmoGxU/3upJmCkf/tHTmOHdyUakHzKI5zIOPD01XqWHR0isNyUgffMd4m7clN
+	 MQzuL08OARClF3OkiSRLUi5w+J6RUzZei2XYz1aFRAy+FhV1w9dTr7xzCRbxAVKWQfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ctxqtumc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=x7Xc5Lf3;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91FAE606A339;
-	Wed,  2 Dec 2026 16:50:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B42C2606A322;
+	Wed,  2 Dec 2026 16:54:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B42C2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ctxqtumc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CE961F0089A;
-	Wed,  2 Dec 2026 16:50:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796230238;
-	bh=3up3qPRpRShHIibHGbwZoExlQW/R98LloUSGEdJGWAU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ctxqtumcGm1Y2SIXL08LK/vX5e2Jjw4tqqOMPRHR629G8jcGTCNXdJVb5pzVcSSAf
-	 w0FLQ3H/VFaGEhqDUcsxJw4qznmdfQjPfBnLebGnnc3zvpWOVdDonyryPm8IWLkkwn
-	 CvjJ/w5cigAHVqiSmMZSSPQyRHYsWhibbOV2aQ3Zz13nnCId8y+esBOvyM/A0FZIqr
-	 6otke5zpW8lEpKODHWYZfQN6KYVY71jU12lJ9rIiD6/xIIUtbjt8DT3bGNRaChNGnU
-	 DzSeOQJ+cM0X+5Yvk5tqNT3RtwMlsmwgc6cqmYswyFwVImgn4GIKHM9aKXVF/XrEqE
-	 94tDFheJ/1QBg==
-Date: Wed, 2 Dec 2026 16:50:32 +0000
-From: Lee Jones <lee@kernel.org>
-To: sajattack@postmarketos.org
-Cc: Pavel Machek <pavel@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Nikita Travkin <nikitos.tr@gmail.com>,
-	Alexey Min <alexeymin@minlexx.ru>, David Heidelberg <david@ixit.cz>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Nikita Travkin <nikita@trvn.ru>, linux-leds@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	phone-devel@vger.kernel.org, ~postmarketos/upstreaming@lists.sr.ht
-Subject: Re: [PATCH v8 4/4] leds: aw2013: Add AW2027 support
-Message-ID: <179622740097.84330.8400831410006108725@kernel.org>
-References: <20261126-aw2013-aw20xx-rename-v8-0-b6960baa102c@postmarketos.org>
- <20261126-aw2013-aw20xx-rename-v8-4-b6960baa102c@postmarketos.org>
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=x7Xc5Lf3
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 564AC5340103;
+	Wed, 02 Dec 2026 17:53:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1796230435;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=xECWzvRWDwjNSPBPQ1F9+Y4BZ0jj8AOF+50KNQ/Lkfs=;
+	b=x7Xc5Lf32CN/l2UnImuJ9xQOiltuUMiGWJDTCJfMqhJ4tpma8lrs5wDhXQE+pa1NaoPJPQ
+	bcd2j/SSUDPmX5KNGYHoB7JRkCNoq+c5dgddv35vz8o0ztujuF+hzeTklaoq3M/etxvmvF
+	WYPQ1TCjseTn5YqMC+dxmbpUZaRiqQs=
+Message-ID: <9bc0a648-dc3d-4559-b17d-15164aff75c6@ixit.cz>
+Date: Wed, 2 Dec 2026 17:53:54 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -65,379 +60,140 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126-aw2013-aw20xx-rename-v8-4-b6960baa102c@postmarketos.org>
-X-AI-Review-Draft: <20261126-aw2013-aw20xx-rename-v8-4-b6960baa102c@postmarketos.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] drm/panel: visionox-rm69299: Move off/sleep DSI
+ commands to disable()
+To: Doug Anderson <dianders@chromium.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ =?UTF-8?Q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>,
+ Alexander Martinz <amartinz@shiftphones.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ phone-devel@vger.kernel.org
+References: <20261126-visionox-rm69299-enable-v2-0-d4aca6d50b05@ixit.cz>
+ <20261126-visionox-rm69299-enable-v2-1-d4aca6d50b05@ixit.cz>
+ <CAD=FV=UPCEp5ZredhChXckoCbopbpLFgD3kRAvfm1RdOzWqp-A@mail.gmail.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <CAD=FV=UPCEp5ZredhChXckoCbopbpLFgD3kRAvfm1RdOzWqp-A@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-> From: Paul Sajna <sajattack@postmarketos.org>
->
-> The AW2027 is basically the same as the AW2013.
->
-> It differs in:
-> - the max current (30mA rather than 15)
-> - the number of current levels for colour-mixing (16 rather than 4)
-> - the supply voltage max
-> - the charge indicator (unsupported by our driver at this time)
->
-> The max current register (imax) also moves from LCFG to GCR2, and the
-> selectable current levels for colour-mixing (LCFG_CUR) take their place.
->
-> The current driver implementation provided here sets the global imax to
-> it's maximum, and scales each led to the closest value using the local
-> imax. It's the best result achievable short of adding custom sysfs
-> entries and mucking up the linux interfaces.
->
-> Comparison of all AW20XX chips https://www.awinic.com/en/productCompareList?id=47&ids=1022,74,96,75,72,71,928,927,73,76,578
-> AW2027 datasheet: https://doc.awinic.com/doc/202507/77b87097-27bf-48cd-af9b-9b615064c1e1.pdf
-> Vendor driver: https://www.awinic.com/en/driver/AW2027DNR/454
->
-> Reviewed-by: Nikita Travkin <nikita@trvn.ru>
-> Signed-off-by: Paul Sajna <sajattack@postmarketos.org>
-> ---
->  drivers/leds/leds-aw2013.c | 180 ++++++++++++++++++++++++++++++++++++---------
->  1 file changed, 145 insertions(+), 35 deletions(-)
->
-> diff --git a/drivers/leds/leds-aw2013.c b/drivers/leds/leds-aw2013.c
-> index 7fe7e9dae903..246f6ac1fd15 100644
-> --- a/drivers/leds/leds-aw2013.c
-> +++ b/drivers/leds/leds-aw2013.c
-> @@ -1,5 +1,5 @@
->  // SPDX-License-Identifier: GPL-2.0+
-> -// Driver for Awinic AW2013 3-channel LED driver
-> +// Driver for Awinic AW20XX 3-channel LED drivers
+On 02/12/2026 04:33, Doug Anderson wrote:
+> Hi,
+> 
+> On Thu, Nov 26, 2026 at 11:57 AM David Heidelberg via B4 Relay
+> <devnull+david.ixit.cz@kernel.org> wrote:
+>>
+>> From: Guido Günther <agx@sigxcpu.org>
+>>
+>> With prepare_prev_first set, DRM calls visionox_rm69299_unprepare()
+>> after the display controller timing engine has been stopped and before
+>> the DSI host bridge post_disable() resets the video engine. Sending the
+>> display-off and enter-sleep DCS commands from unprepare() therefore
+>> causes DSI timeouts on every screen blank/unblank on the SHIFT6mq:
+>>
+>> dmesg:
+>>    msm_dsi ae94000.dsi: [drm:dsi_cmds2buf_tx] *ERROR* wait for video done timed out
+>>    dsi_cmds2buf_tx: cmd dma tx failed, type=0x5, data0=0x28, len=4, ret=-110
+>>    panel-visionox-rm69299 ae94000.dsi.0: sending DCS SET_DISPLAY_OFF failed: -110
+>>
+>> Move the display-off and enter-sleep DCS commands into a new disable()
+>> callback so they execute while the DSI link is still active, while
+>> keeping the power-on and initialization commands in prepare() where the
+>> link is in LP11 before video starts.
+>>
+>> Fixes: 4a92ef0c57df ("drm/panel: visionox-rm69299: Make use of prepare_prev_first")
+>> Signed-off-by: Guido Günther <agx@sigxcpu.org>
+>> [David: keep power-on and init commands in prepare() per v1 review]
+>> Signed-off-by: David Heidelberg <david@ixit.cz>
+>> ---
+>>   drivers/gpu/drm/panel/panel-visionox-rm69299.c | 10 +++++++++-
+>>   1 file changed, 9 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/drivers/gpu/drm/panel/panel-visionox-rm69299.c b/drivers/gpu/drm/panel/panel-visionox-rm69299.c
+>> index 4309e04c35c4b..bca1004656e45 100644
+>> --- a/drivers/gpu/drm/panel/panel-visionox-rm69299.c
+>> +++ b/drivers/gpu/drm/panel/panel-visionox-rm69299.c
+>> @@ -184,30 +184,37 @@ static int visionox_rm69299_power_on(struct visionox_rm69299 *ctx)
+>>   static int visionox_rm69299_power_off(struct visionox_rm69299 *ctx)
+>>   {
+>>          gpiod_set_value(ctx->reset_gpio, 0);
+>>
+>>          return regulator_bulk_disable(ARRAY_SIZE(visionox_rm69299_supplies),
+>>                                        ctx->supplies);
+>>   }
+>>
+>> -static int visionox_rm69299_unprepare(struct drm_panel *panel)
+>> +static int visionox_rm69299_disable(struct drm_panel *panel)
+>>   {
+>>          struct visionox_rm69299 *ctx = panel_to_ctx(panel);
+>>          struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
+>>
+>>          ctx->dsi->mode_flags &= ~MIPI_DSI_MODE_LPM;
+>>
+>>          mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
+>>
+>>          /* 120ms delay required here as per DCS spec */
+>>          mipi_dsi_msleep(&dsi_ctx, 120);
+>>
+>>          mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
+>>
+>> +       return dsi_ctx.accum_err;
+> 
+> The above should be `return 0;`. The old code didn't consider it a
+> fatal error if mipi_dsi_dcs_set_display_off_multi() and
+> mipi_dsi_dcs_enter_sleep_mode_multi() failed. You shouldn't either.
+> The best you can do is continue on and try to power off.
 
-Can you convert this to a C-style comment please?
+Good point, thanks. I'll be in v3.
 
->  #include <linux/i2c.h>
->  #include <linux/leds.h>
-> @@ -20,13 +20,15 @@
->  #define AW2013_GCR 0x01
->  #define AW2013_GCR_ENABLE BIT(0)
->
-> +#define AW20XX_GCR2 0x04
-> +
->  /* LED channel enable register */
->  #define AW2013_LCTR 0x30
->  #define AW2013_LCTR_LE(x) BIT((x))
->
->  /* LED channel control registers */
->  #define AW2013_LCFG(x) (0x31 + (x))
-> -#define AW2013_LCFG_IMAX_MASK (BIT(0) | BIT(1)) // Should be 0-3
-> +#define AW2013_IMAX_MASK (BIT(0) | BIT(1)) // Should be 0-3
+David
 
-Here too.  Not sure how this slid through.
-
->  #define AW2013_LCFG_MD BIT(4)
->  #define AW2013_LCFG_FI BIT(5)
->  #define AW2013_LCFG_FO BIT(6)
-> @@ -51,6 +53,16 @@
->
->  #define AW2013_TIME_STEP 130 /* ms */
->
-> +/* AW2027-specific defines */
-> +#define AW2016_23_27_33_CHIPID 0x09 /* vendor shared same chipid between several chips */
-> +#define AW2027_REG_MAX 0x7f /* copied from vendor driver, but only up to 0x3F is documented */
-> +#define AW2027_LOCAL_IMAX_MASK GENMASK(3, 0)
-> +
-> +#define AW2027_GLOBAL_IMAX_15MA 0
-> +#define AW2027_GLOBAL_IMAX_30MA 1
-> +#define AW2027_GLOBAL_IMAX_5MA  2
-> +#define AW2027_GLOBAL_IMAX_10MA 3
-> +
->  struct aw2013;
->
->  struct aw2013_led {
-> @@ -60,16 +72,91 @@ struct aw2013_led {
->  	unsigned int imax;
->  };
->
-> +struct aw2013_chipdef {
-> +	u8 chip_id;
-> +	const struct regmap_config *regmap_cfg;
-> +	u32 default_imax;
-> +	u32 local_imax_mask;
-> +	bool gcr2_imax;
-> +	unsigned int current_levels;
-> +	unsigned int current_max_ua;
-> +};
-> +
->  struct aw2013 {
->  	struct mutex mutex; /* held when writing to registers */
->  	struct regulator_bulk_data regulators[2];
->  	struct i2c_client *client;
->  	struct aw2013_led leds[AW2013_MAX_LEDS];
->  	struct regmap *regmap;
-> +	const struct aw2013_chipdef *cdef;
->  	int num_leds;
->  	bool enabled;
->  };
->
-> +static const struct regmap_config aw2013_regmap_config = {
-> +	.reg_bits = 8,
-> +	.val_bits = 8,
-> +	.max_register = AW2013_REG_MAX,
-> +};
-> +
-> +static const struct regmap_config aw2027_regmap_config = {
-> +	.reg_bits = 8,
-> +	.val_bits = 8,
-> +	.max_register = AW2027_REG_MAX,
-> +};
-> +
-> +static const struct aw2013_chipdef aw2013_chipdef = {
-> +	.chip_id = AW2013_RSTR_CHIP_ID,
-> +	.regmap_cfg = &aw2013_regmap_config,
-> +	.default_imax = 1, /* 5mA */
-> +	.gcr2_imax = false,
-> +	.local_imax_mask = AW2013_IMAX_MASK,
-> +	.current_levels = 4,
-> +	.current_max_ua = 15000,
-> +};
-> +
-> +static const struct aw2013_chipdef aw2027_chipdef = {
-> +	.chip_id = AW2016_23_27_33_CHIPID,
-> +	.regmap_cfg = &aw2027_regmap_config,
-> +	.default_imax = 3, /* 6mA */
-> +	.gcr2_imax = true,
-> +	.local_imax_mask = AW2027_LOCAL_IMAX_MASK,
-> +	.current_levels = 16,
-> +	.current_max_ua = 30000,
-> +};
-> +
-> +/**
-> + * aw2013_microamp_to_imax() - Finds the closest current step to the given microamp
-> + * @microamp: Desired current in microamps
-> + * @cdef: Chip definition
-> + *
-> + * Return: The closest current-step to the given microamp, rounded down
-> + * and limited by the max current step possible for the chip.
-> + */
-> +static inline u32 aw2013_microamp_to_imax(u32 microamp, const struct aw2013_chipdef *cdef)
-> +{
-> +	u32 max_current_step = cdef->current_levels - 1;
-> +	u32 closest_current_step_floor = (microamp * max_current_step) / cdef->current_max_ua;
-> +
-> +	return min_t(u32, closest_current_step_floor, max_current_step);
-> +}
-> +
-> +static int aw2027_set_global_imax(struct aw2013 *chip)
-> +{
-> +	return regmap_update_bits(chip->regmap,
-> +				 AW20XX_GCR2,
-> +				 AW2013_IMAX_MASK,
-> +				 AW2027_GLOBAL_IMAX_30MA);
-> +}
-
-I very much dislike abstraction for the sake of it.
-
-Just use regmap_update_bits() directly from the call-site.
-
-> +static int aw20xx_set_local_imax(struct aw2013 *chip, struct aw2013_led *led, u32 imax)
-> +{
-> +	return regmap_update_bits(chip->regmap,
-> +				 AW2013_LCFG(led->num),
-> +				 chip->cdef->local_imax_mask,
-> +				 imax);
-> +}
-
-As above.
-
->  static int aw2013_chip_init(struct aw2013 *chip)
->  {
->  	int ret;
-> @@ -81,11 +168,25 @@ static int aw2013_chip_init(struct aw2013 *chip)
->  		return ret;
->  	}
->
-> +	if (chip->cdef->gcr2_imax) {
-> +		/*
-> +		 * AW2027 supports 4-step global imax, and also a 16-step control for limiting
-> +		 * individual current per LED. This doesn't map to the single value the
-> +		 * devicetree provides super well, so set global imax to maximum, and
-> +		 * local imax to whatever gets us closest to the value in the devicetree.
-> +		 */
-> +		ret = aw2027_set_global_imax(chip);
-> +		if (ret) {
-> +			dev_err(&chip->client->dev,
-> +				"Failed to set maximum global current: %d\n",
-> +				ret);
-> +			return ret;
-> +		}
-> +	}
-> +
-> +	/* AW2013 only supports 4-step individual current per LED */
->  	for (int i = 0; i < chip->num_leds; i++) {
-> -		ret = regmap_update_bits(chip->regmap,
-> -					 AW2013_LCFG(chip->leds[i].num),
-> -					 AW2013_LCFG_IMAX_MASK,
-> -					 chip->leds[i].imax);
-> +		ret = aw20xx_set_local_imax(chip, &chip->leds[i], chip->leds[i].imax);
->  		if (ret) {
->  			dev_err(&chip->client->dev,
->  				"Failed to set maximum current for led %d: %d\n",
-> @@ -291,9 +392,9 @@ static int aw2013_probe_dt(struct aw2013 *chip)
->  		init_data.fwnode = of_fwnode_handle(child);
->
->  		if (!of_property_read_u32(child, "led-max-microamp", &imax)) {
-> -			led->imax = min_t(u32, imax / 5000, 3);
-> +			led->imax = aw2013_microamp_to_imax(imax, chip->cdef);
->  		} else {
-> -			led->imax = 1; // 5mA
-> +			led->imax = chip->cdef->default_imax;
->  			dev_info(&chip->client->dev,
->  				 "DT property led-max-microamp is missing\n");
->  		}
-> @@ -303,17 +404,12 @@ static int aw2013_probe_dt(struct aw2013 *chip)
->
->  		mutex_lock(&chip->mutex);
->  		chip->num_leds = ++i;
-> -		if (chip->enabled) {
-> -			ret = regmap_update_bits(chip->regmap,
-> -						 AW2013_LCFG(led->num),
-> -						 AW2013_LCFG_IMAX_MASK,
-> -						 led->imax);
-> -			if (ret) {
-> -				mutex_unlock(&chip->mutex);
-> -				return ret;
-> -			}
-> -		}
-> +		ret = aw20xx_set_local_imax(chip, led, led->imax);
-
-Why is this being written unconditionally when 'chip->enabled' is false?
-Since aw2013_probe() just reset the chip and leaves it disabled, won't
-the first aw2013_chip_enable() call (for instance when a default trigger
-activates during devm_led_classdev_register_ext()) reset the chip again
-and overwrite this register via aw2013_chip_init() anyway?
-
->  		mutex_unlock(&chip->mutex);
-> +		if (ret)
-> +			return dev_err_probe(&chip->client->dev, ret,
-> +					"Failed to set maximum current for led %d\n",
-> +					led->num);
->
->  		ret = devm_led_classdev_register_ext(&chip->client->dev,
->  						     &led->cdev, &init_data);
-> @@ -332,18 +428,18 @@ static void aw2013_chip_disable_action(void *data)
->  	aw2013_chip_disable(data);
->  }
->
-> -static const struct regmap_config aw2013_regmap_config = {
-> -	.reg_bits = 8,
-> -	.val_bits = 8,
-> -	.max_register = AW2013_REG_MAX,
-> -};
->
->  static int aw2013_probe(struct i2c_client *client)
->  {
->  	struct aw2013 *chip;
-> +	const struct aw2013_chipdef *cdef;
->  	int ret;
->  	unsigned int chipid;
->
-> +	cdef = device_get_match_data(&client->dev);
-> +	if (!cdef)
-> +		return -ENODEV;
-> +
->  	chip = devm_kzalloc_obj(&client->dev, *chip);
->  	if (!chip)
->  		return -ENOMEM;
-> @@ -355,9 +451,10 @@ static int aw2013_probe(struct i2c_client *client)
->  	mutex_lock(&chip->mutex);
->
->  	chip->client = client;
-> +	chip->cdef = cdef;
->  	i2c_set_clientdata(client, chip);
->
-> -	chip->regmap = devm_regmap_init_i2c(client, &aw2013_regmap_config);
-> +	chip->regmap = devm_regmap_init_i2c(client, chip->cdef->regmap_cfg);
->  	if (IS_ERR(chip->regmap)) {
->  		ret = dev_err_probe(&client->dev, PTR_ERR(chip->regmap),
->  				    "Failed to allocate register map\n");
-> @@ -390,7 +487,7 @@ static int aw2013_probe(struct i2c_client *client)
->  		goto error_reg;
->  	}
->
-> -	if (chipid != AW2013_RSTR_CHIP_ID) {
-> +	if (chipid != chip->cdef->chip_id) {
->  		ret = dev_err_probe(&client->dev, -ENODEV,
->  				    "Chip reported wrong ID: %x\n",
->  				     chipid);
-> @@ -403,21 +500,28 @@ static int aw2013_probe(struct i2c_client *client)
->  		goto error_reg;
->  	}
->
-> +	mutex_unlock(&chip->mutex);
-> +
-> +	ret = devm_add_action(&client->dev, aw2013_chip_disable_action, chip);
-> +	if (ret)
-> +		goto error_reg_no_mutex;
-> +
-> +	ret = aw2013_probe_dt(chip);
-> +	if (ret) {
-> +		dev_err_probe(&client->dev, ret,
-> +			      "Failed to parse devicetree\n");
-> +		goto error_reg_no_mutex;
-> +	}
-> +
->  	ret = regulator_bulk_disable(ARRAY_SIZE(chip->regulators),
->  				     chip->regulators);
->  	if (ret) {
->  		dev_err_probe(&client->dev, ret,
->  			      "Failed to disable regulators\n");
-> -		goto error;
-> -	}
-> -
-> -	mutex_unlock(&chip->mutex);
-> -
-> -	ret = devm_add_action(&client->dev, aw2013_chip_disable_action, chip);
-> -	if (ret)
->  		return ret;
-> +	}
-
-Why move regulator_bulk_disable() after aw2013_probe_dt()?  If a default
-LED trigger activates during devm_led_classdev_register_ext() inside
-aw2013_probe_dt(), aw2013_chip_enable() will enable the regulators a
-second time and then disabling them here will leave the regulator
-enable count out of sync with 'chip->enabled' or cut power to an active
-LED when the last reference is dropped.
-
->
-> -	return aw2013_probe_dt(chip);
-> +	return 0;
->
->  error_reg:
->  	regulator_bulk_disable(ARRAY_SIZE(chip->regulators),
-> @@ -426,10 +530,16 @@ static int aw2013_probe(struct i2c_client *client)
->  error:
->  	mutex_unlock(&chip->mutex);
->  	return ret;
-> +
-> +error_reg_no_mutex:
-> +	regulator_bulk_disable(ARRAY_SIZE(chip->regulators),
-> +			       chip->regulators);
-> +	return ret;
->  }
->
->  static const struct of_device_id aw2013_match_table[] = {
-> -	{ .compatible = "awinic,aw2013", },
-> +	{ .compatible = "awinic,aw2013", .data = &aw2013_chipdef },
-> +	{ .compatible = "awinic,aw2027", .data = &aw2027_chipdef },
->  	{ /* sentinel */ },
->  };
->
-> @@ -446,5 +556,5 @@ static struct i2c_driver aw2013_driver = {
->  module_i2c_driver(aw2013_driver);
->
->  MODULE_AUTHOR("Nikita Travkin <nikitos.tr@gmail.com>");
-> -MODULE_DESCRIPTION("AW2013 LED driver");
-> +MODULE_DESCRIPTION("AW20XX LED driver");
->  MODULE_LICENSE("GPL v2");
->
-> -- 
-> 2.56.0
->
->
-
--- 
-Lee Jones
