@@ -1,72 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796190395;
-	b=oKwE66EsoiBVkDo6cRztYlHJiVtssVAVmvu5m4MPivkvHRjms4WU/LSNoau9w0qeZ5CR
-	 qNDjyqsGqoRe0dtJjztJRuCAbdvxwVwU6nLILS9u4of6NBryZ1CaVaG6XXtKhMRJpK6MB
-	 Pk0DySFZZa9OiYtZlc/VeSJUD2TCxbn+xCyvyEuaQLSyUFKMg8N6RmstL1tXpV9HTs1z1
-	 HrgHgZAdypwhZrEltVjH09D0QAOeKn1sz98mOZ0/Y3OEBxi3fJMabaWxk2cHoyjs1hyLw
-	 jDp2hMnBS5Qi+Me98kkJ/SjKQWLpwak7d7mICvbeyPzK1Nd5v/MeB6t6hO4BUmi3pug==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796190395;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
-	 X-ZohoMailClient;
-	bh=AII/WK/zSy9rRMdNlM4LypKtpr6pb4PkVgCQoa13bzo=;
-	b=rVKLL+/O5BcVeZb5qa4Pa161HscG51hpqQsRQwjTI8ZGik6hXMy8NXm73zwEiVLqjqA4
-	 XNG7E+HdjAfgr4i2yWVOSRi+tRsCNNNVk/P1b5qi3Go9Nu1Vsk14LH9IzSsiWg3elKuBs
-	 ex8edN7qHSvNvlZ8JpSpWW1c3i+nkxLbLKCCdqVWZAolIF2z8n/lL/EOhVLHno3cifacN
-	 WtCIxrkZNPACZBV6WpKn6IC9DYm5R1GdDWr4NDechLTy75/p4Axyu2gDuY7ulWE19rIba
-	 a8c/4HUHoGVLoAcq3yEatNMm+sO47cCWHCJjLRQK5lfVaIO3yTXrX/rAExm51cE4oug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=DtDM+DRt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796213074;
+	b=u0oyIy4JudbdfR3McPXM5UBXpH37Wj5SBWesIZSl22CeITs6zwSd4GQRe1Sj8UPvX3gI
+	 JAOoyJKbP498/XSeICTBLweVNINTJI+JvVbwKai/l9QYNe0drMktkbO9jj/DCJk2Nf1Y9
+	 zrUnj9it8VZ8ByD98W9Kn+YjWfllfq5vXKsnnrXTvU7NVsau025s+jY7p3UCiFz9UPBoO
+	 VRY1faGgidYVETxNE1h1HUWnY5vK2euvUnZKdqwx7Lxqs5eQdkTDOt0Lg/u5YBI4KUEiN
+	 JPAdSYOSTT3AzDCrcZ775Tw5lhvGhICbMvmME3Yp8J4buWonQtfkI0gEklnkBf7iK+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213074;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WpBifcBWludrpwpfH6HJ31FF3niiNLp2/1tWRo02fF0=;
+	b=ehLjQdt3fi8RDC3LjU8gy1gFB7s6evFUNyVL7MDWO+LiLoJd3107ppJHqMDtYqztlYxG
+	 OOXUlEUtiTjmHZHN5dyGtUq+1idOcDNx43tq/Ko97WxUp/ClFIjaIlN9ZQzYCrXH7E+Xu
+	 9PmomQFxE5GwLG8UVnM7kbjJQNYeAK7Sbe4m1Q1HFtGb6NwfDR+9MLnpMwBAlatZD41CH
+	 WsKMudr1FyILsoaIF6tRtttoK1UcmFUrcL5T5H9VFHpaU38z6vbqz3VBC2VmmC7g+MaVT
+	 CbU7Q572ZNN1FnH1HBote13cc91VADfpMfb/BpU21DikmWEYT9QFjgrpHGj1QJO61SQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NrB6yvYX;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D128A606A33D;
-	Wed,  2 Dec 2026 05:46:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D128A606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 860F1606A31A
+	for <phone-devel@vger.kernel.org>; Wed,  2 Dec 2026 12:04:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 860F1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=DtDM+DRt
-ARC-Seal: i=1; a=rsa-sha256; t=1796190348; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=G2ciWuvuRdUrMjh34w/amdpb+aTTYOB4b1r8tCrBNBaPmHI7q88S3PqDgTtnNgxBcop3UpmgLLffxCgB0QNuRqQU7iDyJXzGljbl6kRpTB1bsMPvjHEVw9PFnMTnl0rUBWEIkYXAWKJmq44lsPMI7ipdMFkGvGnLfnUJDmPKhOM=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796190348; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=AII/WK/zSy9rRMdNlM4LypKtpr6pb4PkVgCQoa13bzo=; 
-	b=B1HgKXTxN9KGNrV/rtF9iEwd6ldraW7s4tURVemsi4cHsczaTxcNs+7QFFyLVsTqPrh9FiGtc3VwjdPrR2ocAVrm+n1qyOQvAW95b6S1A/7OioKDuWUSBR9KKpT2UrYAPNYxN0E+j1Ui+wLOBJSu8yg1XFOGCb7fGgElzWZ76Hs=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=DtDM+DRt/Hq9drlKIMKRvCVfRb4TsIybSoPYgZuF4nVkrARl8nyICaYbko85Zz0focm80o5IqS85LzJIen/2HEiFFQ2kFvrUShsuRuk73ogoyoSsrzrofPlg4dd8Jksqi5Dz7jIIdF8zwyhkAecOjH5mINyQMRwRW5d0tcEbslw=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=AII/WK/zSy9rRMdNlM4LypKtpr6pb4PkVgCQoa13bzo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796190346904165.2784218983361;
-	Tue, 1 Dec 2026 21:45:46 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id A8F7518205A; Wed, 02 Dec 2026 03:56:41 +0100 (CET)
-Date: Wed, 2 Dec 2026 03:56:41 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: david@ixit.cz
-Cc: Abel Vesa <abelvesa@kernel.org>, 
-	Alexey Minnekhanov <alexeymin@minlexx.ru>, Bjorn Andersson <andersson@kernel.org>, 
-	Casey Connolly <casey.connolly@linaro.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Markus Rathgeb <maggu2810@mailbox.org>, Rob Herring <robh@kernel.org>, Robin Snyders <robin@snyders.xyz>, 
-	Wesley Cheng <quic_wcheng@quicinc.com>, Richard Acayan <mailingradian@gmail.com>, 
-	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pm@vger.kernel.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH v3 04/12] power: supply: qcom_smbx: Stop clearing
- software control select
-Message-ID: <aw-Iwgd3mBTWXCMh@venus>
-References: <20261121-pmi8998-vbus-v3-0-91ba2e61a877@ixit.cz>
- <20261121-pmi8998-vbus-v3-4-91ba2e61a877@ixit.cz>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NrB6yvYX
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5126505cb3so1754553566b.0
+        for <phone-devel@vger.kernel.org>; Wed, 02 Dec 2026 04:04:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796213073; x=1796817873; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:sender:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WpBifcBWludrpwpfH6HJ31FF3niiNLp2/1tWRo02fF0=;
+        b=NrB6yvYXiwOUaJmclIpZvsYoiH8x+u698owbqR68RYp2tw41VvNXB23wFyCOIfvCaS
+         jC/NznutUHEGYf8ZZOEMyyQiCAKS6ke+OM2tyQp6yqiluryyUgMRbznXgBLdpjK+sHwG
+         oKGK6Bgr4XRLEFgxXsOICC5KGW7u6rx/iLXwdrZYkMkkY8PhVHqXklK5dOWo8vqJCN/c
+         Vq72ZFm4IAwbV1F/GZyja9Dbq+SfxQ/zHAmtX8imuHjHqwyHFS7AkEszzkyeMi2gfYxD
+         AWDCDUhmamjKl4p8ciZk3QvXngNjb3GAVxD5iCuQYYq/jXqvDnDpopdUbssvJ7KA8UeB
+         WDAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796213073; x=1796817873;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:sender:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=WpBifcBWludrpwpfH6HJ31FF3niiNLp2/1tWRo02fF0=;
+        b=EzJTauzGq8Hs3SXE99IRpI0KwRNVtYRVLfKCp5xIgPfKsu6+5FvElS529YdCr13/7S
+         k/QZDX5NFGuZUi6mXcnY+YKa05ChlzojK44ic3mD5H/JgPbDgOFkiSWKe8qOwVqwOl7s
+         i45vGtaOzS5ZDUrpSybAlEWjxOGCbSBPZt+zhq+LUbkBdZvpl8HayYgHxM4piHMKziOl
+         x4LJz6hBTt1vi+iMv+I1QqFUHbgl0JgZfZeeYyxmuMC1jPkDC7fDvibwXuLWK13sWGPj
+         5WrjElg1qtm5GwqukrzxpxS/S47wgNucmn4CFCr1//MonNIH1Hb3AZ30AmxfeNe2UUKz
+         rgwg==
+X-Forwarded-Encrypted: i=1; AL+hErFpriVb3OUJMk1OWvc/QvMVu104Gjzr0ksD2nylDIcUumk15kMQBs81uCpHTgOAt8OihTg/QCvFBV87yg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+7ajTBSHQaIzMlzuQcvRkzLHSiIJIk0TkUaOhm4X6H49bYC/8f
+	DoGW8ZblEzMy4Wy64Yx5LFW074eCrKeM2vqcia83ZKH6a0gbXWl5E8Bs
+X-Gm-Gg: AZFdTZepVVBO1Eix3O0UsfRhJKQXna2lxJf/XbAHuJvZzGkhbRC9votxBznZ4yU/9XR
+	CGW+GTSyTIvEEP904azdV9AAmPuUS4zTIOnwt/fC3Jm+bIeYk1kio1JkgDnwqs4LQFVr/zVzfK5
+	TS8H0jb3X46BCCmaQUSAi8vJ/PA3ndbTuUkJ3XAB1jwqXL2Kp7Pa701GIvc7vZIhL4pCbf+JAEE
+	u0mTGFHXxILi/vNNDRA5GxflEY8C9WHiRGU8Gnsr84J7iN37Q8wSpdokVc5zwNDkliVCgwhM0DO
+	eH9wk0HGDVi9uYoVAVDRN1XHlA19LcVINb8MJs68ADh24zUXFGwAQDqS72xwd/0KhtS5A3FbrOH
+	yXaXJSr6Z1MHLm4B8sf8ToqoQdd6aJKfY47/OdwKg0qQMIEWdo15aZ5L+x8g2ilCgidRk3FUO5d
+	Qg46zJXXzEub/9MptABwX9skWlwadkzYMHrzWh0oPiaZ1fYf2e0Ql0enlNb/3+50fiSiCWFg0LD
+	JSMWfRpR8l19cke7oyqExC2/X1MyzhJfESgU7VUfnNPxnNhSGH/OsFDYhFWX0OtGrNsHiJnf8lw
+	d+s0ZUb1UqiKXB95iAsmUMu742nwxcxEoQs6k9mnl1tBI3YYz20=
+X-Received: by 2002:a17:907:c612:20b0:c51:2583:78b9 with SMTP id a640c23a62f3a-c513ab477e2mr2320139366b.34.1796213072770;
+        Wed, 02 Dec 2026 04:04:32 -0800 (PST)
+Received: from [192.168.0.68] ([79.133.247.80])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aeca720sm1330896666b.53.2026.12.02.04.04.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 04:04:32 -0800 (PST)
+Sender: Erikas Bitovtas <erikas99876@gmail.com>
+Message-ID: <354e99d1-da3b-4ce8-a52a-aaa4db41cd62@gmail.com>
+Date: Wed, 2 Dec 2026 14:04:31 +0200
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -76,123 +93,57 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ggj2bqfcuoajlczj"
-Content-Disposition: inline
-In-Reply-To: <20261121-pmi8998-vbus-v3-4-91ba2e61a877@ixit.cz>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.168.99
-X-ZohoMailClient: External
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: dts: qcom: sm7125-samsung: add fuel gauge
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Erikas Bitovtas <erikas99876@gmail.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org
+References: <20261123-sm7125-samsung-fuelgauge-v1-1-edcdef00a6ef@gmail.com>
+ <ae9fda95-6144-42bf-ac4c-ed9c59628c40@oss.qualcomm.com>
+Content-Language: en-US
+From: Erikas Bitovtas <xerikasxx@gmail.com>
+In-Reply-To: <ae9fda95-6144-42bf-ac4c-ed9c59628c40@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
 
---ggj2bqfcuoajlczj
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v3 04/12] power: supply: qcom_smbx: Stop clearing
- software control select
-MIME-Version: 1.0
 
-Hi,
+On 11/30/26 13:01, Konrad Dybcio wrote:
+> On 11/23/26 2:02 PM, Erikas Bitovtas wrote:
+>> Samsung Galaxy A52 and A72 use Silicon Mitus SM5714 interface PMIC,
+>> which includes a fuel gauge as one of its features. Enable GPI DMA and
+>> I2C controllers, add battery bindings and enable the interface PMIC fuel
+>> gauge.
+>>
 
-On Sat, Nov 21, 2026 at 11:37:58PM +0100, David Heidelberg via B4 Relay wro=
-te:
-> From: David Heidelberg <david@ixit.cz>
->=20
-> Charger should not touch OTG block registers now handled by the vbus
-> driver. This change stops clearing OTG_EN_SRC_CFG_BIT (software control
-> select).
->=20
-> Signed-off-by: David Heidelberg <david@ixit.cz>
-> ---
+[---snip---]
 
-Acked-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+>> +&battery {
+>> +	charge-full-design-microamp-hours = <4500000>;
+> 
+> This binding:
+> 
+> Documentation/devicetree/bindings/power/supply/battery.yaml
+> 
+> accepts a million properties. Does your downstream tree give you
+> data for any of them?
+> 
+> Konrad
 
-Greetings,
+Hello Konrad,
 
--- Sebastian
+Samsung has its own bindings for describing battery which are different
+from batterydata:
+https://github.com/LineageOS/android_kernel_samsung_sm7125/blob/lineage-24.0/arch/arm64/boot/dts/samsung/drivers/atoll-sec-a72q-battery-common.dtsi
+trickle-charge-current-microamp can be taken from
+battery,low_temp_topoff and constant-charge-current-max-microamp from
+battery,max_charging_current.
+There are probably more, but I'm not sure.
 
->  drivers/power/supply/qcom_smbx.c | 14 --------------
->  1 file changed, 14 deletions(-)
->=20
-> diff --git a/drivers/power/supply/qcom_smbx.c b/drivers/power/supply/qcom=
-_smbx.c
-> index c6188c915703a..a4f5ffd3cd6e5 100644
-> --- a/drivers/power/supply/qcom_smbx.c
-> +++ b/drivers/power/supply/qcom_smbx.c
-> @@ -96,28 +96,16 @@
->  #define USBIN_ICL_CHANGE_RT_STS_BIT			BIT(6)
->  #define USBIN_SOURCE_CHANGE_RT_STS_BIT			BIT(5)
->  #define USBIN_PLUGIN_RT_STS_BIT				BIT(4)
->  #define USBIN_OV_RT_STS_BIT				BIT(3)
->  #define USBIN_UV_RT_STS_BIT				BIT(2)
->  #define USBIN_LT_3P6V_RT_STS_BIT			BIT(1)
->  #define USBIN_COLLAPSE_RT_STS_BIT			BIT(0)
-> =20
-> -#define OTG_CFG						0x153
-> -#define OTG_RESERVED_MASK				GENMASK(7, 6)
-> -#define DIS_OTG_ON_TLIM_BIT				BIT(5)
-> -#define QUICKSTART_OTG_FASTROLESWAP_BIT			BIT(4)
-> -#define INCREASE_DFP_TIME_BIT				BIT(3)
-> -#define ENABLE_OTG_IN_DEBUG_MODE_BIT			BIT(2)
-> -#define OTG_EN_SRC_CFG_BIT				BIT(1)
-> -#define CONCURRENT_MODE_CFG_BIT				BIT(0)
-> -
-> -#define OTG_ENG_OTG_CFG					0x1C0
-> -#define ENG_BUCKBOOST_HALT1_8_MODE_BIT			BIT(0)
-> -
->  #define APSD_STATUS					0x307
->  #define APSD_STATUS_7_BIT				BIT(7)
->  #define HVDCP_CHECK_TIMEOUT_BIT				BIT(6)
->  #define SLOW_PLUGIN_TIMEOUT_BIT				BIT(5)
->  #define ENUMERATION_DONE_BIT				BIT(4)
->  #define VADP_CHANGE_DONE_AFTER_AUTH_BIT			BIT(3)
->  #define QC_AUTH_DONE_STATUS_BIT				BIT(2)
->  #define QC_CHARGER_BIT					BIT(1)
-> @@ -811,18 +799,16 @@ static const struct smb_init_register smb_init_seq[=
-] =3D {
->  	  .val =3D VCONN_EN_SRC_BIT },
->  	/*
->  	 * Disable Type-C factory mode and stay in Attached.SRC state when VCONN
->  	 * over-current happens
->  	 */
->  	{ .addr =3D TYPE_C_CFG,
->  	  .mask =3D FACTORY_MODE_DETECTION_EN_BIT | VCONN_OC_CFG_BIT,
->  	  .val =3D 0 },
-> -	/* Configure VBUS for software control */
-> -	{ .addr =3D OTG_CFG, .mask =3D OTG_EN_SRC_CFG_BIT, .val =3D 0 },
->  	/*
->  	 * Use VBAT to determine the recharge threshold when battery is full
->  	 * rather than the state of charge.
->  	 */
->  	{ .addr =3D FG_UPDATE_CFG_2_SEL,
->  	  .mask =3D SOC_LT_CHG_RECHARGE_THRESH_SEL_BIT |
->  		  VBT_LT_CHG_RECHARGE_THRESH_SEL_BIT,
->  	  .val =3D VBT_LT_CHG_RECHARGE_THRESH_SEL_BIT },
->=20
-> --=20
-> 2.55.0
->=20
->=20
-
---ggj2bqfcuoajlczj
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsPiOEACgkQ2O7X88g7
-+prTvQ//dqod7bAKtE3Y5iby+xffP1eWqrbDIAhqA8TZNz9DI7/973Kag5DtgrJ+
-0nBJw6MgmcVCunFSGh0tTQkQz3vJd1l4nTYENkkik3ATWM4Bun+3Q6hn1U/bBr8T
-8BwAxQoigek8sUV6V0s+jnUhJEeb5IadXEg5O5Ykpx9evQWdzG5+8corX8UqyuG6
-GWlrfhABAM0+dIBf86gzIpvPAiNPQpUwtPOymEdOcGmCKeWkQary3CV4Xt6zoKzO
-DyvpRUMHXQmgznfW81zQgMdUJfztZ1cakMxWgt1cBsXgx/lsF/tbSznwr7ZDl0rb
-DFzqUwgUiW7/miJShL3r2ntvWrFc5wJ6crAEFLEITCI7OfGh+njB3hlbRDs4cj6n
-D3cM4P6eCEl49Qd7JZu56ahUy9CuqutcMVTcAZF0aeplJY7DPVc7zBEu0tAHIxbN
-uv16Q6sKKq5wHIh3odRa6c38jTjG6Ir4HswrRg6uUedzzg8C1GK2idxV9uC4fM8A
-BMviwdM1eE+VwyF8X5Zun6H398RGRJ+/7+3Em0xs+DeiD9T+zDDbbAKuIHBzCxIL
-KnkEGxphhlihdEYebhxr0BFJlgXkkaeFSyvupoHwFKo0VaOJsrsP2X/UzLnphZGq
-nmWhXcuidbQvBJYB+GqCNkEtsiji/P3pQ2gSlf3TUz5bXvWCxJ0=
-=g5iQ
------END PGP SIGNATURE-----
-
---ggj2bqfcuoajlczj--
+Respectfully,
+Erikas Bitovtas
