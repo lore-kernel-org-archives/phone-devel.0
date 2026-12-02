@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796252610;
-	b=Haf6+IfyINzPW0lgUm7OIXjAcPK2QSsY8h1Ny0lKdk0o2oOq966dIQ+VU8PBABaHF603
-	 gZ/5bbmeZiITbMPKYjZp/mTLGpXCprpo+CBIxllJPGvSYRCHHWHcM+qf6NAKAf8JuG3VU
-	 rjzTd+ao02V11+yza3zpMQquwkhx8MoJaSx+IpA76DLvGNdAv4wZ9Y5m8pNmY1RYBgQ/N
-	 g/tmjAbTJhbBYrpkP0TEO1uARqWG6f642GvyY7+RoZVBn5kPtUX9fG5cn6JY8GZETWb08
-	 +yKf3bAuiUbsIsPl+Hr6UgDSd18MIzQuv/dVzogFM+wAvXQ47Wg11wvPrzcLiYob5zQ==
+	t=1796252612;
+	b=e2xrDeMjxqybp2VsWFzQLmJG93tjgS29dSG+FiRF33yRp4UkEAusbr3za7L2d5XW8IDW
+	 oRpMsqW8JRGY79DWz90yh8Y8HkUrOaHVXAMbd7uAhsYX1hS8roEE1JaizNVKYAHPleo/W
+	 AQRNhnAkILnR9cKyRDOV6NjMgHBS5fsIIUEu/T+UIEpRM01MTfT3OvubPc4I8vgosuqBd
+	 iTE3lXh4Ar4KWcLn9+hC5DEkVvNJrhLNXBne4ey/hRDDEpTpaD7NFP42IW2WuSqVuoMom
+	 l4vTTC7hPhU8usiiA/G4qhIOZS8lhXreStRk7ULGWnHG6VHd49tbekE56BRyNE+v0oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796252610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796252612;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Qt6FpgVhtq8bWY4WaFvek0WId5PZ3GtllPvitMx419E=;
-	b=SchUR/FjU1PVBr4X5ThPNZrBnTWDNLqXDIi5BnMdoBMK49qVax/ADz4sovoZfMnu8ca5
-	 jEsU0byGLbum2UsSh1PGd+7By2LAiobxFzvRS4uxHBo4kAmqlm8fFWVpw/BSdZmcRRhgu
-	 31LfJV/MbV/Kf1H7fVa1eGD1kesFUF+9LJVGCbPn7Asb4MKtXyp5DM3N2Wfm2dIe7NLC9
-	 yGjtBZbJNWArZ13nVWsxRACAUxF929Au7M/GO+ea8v7k+Nb/ZS974FufU3BjoVNmhSPtt
-	 ALsO55W/1NbmUwXuSPAkLGLxdTiuwedCdIF9H5A1QVja2myKU152co5zO34qL7bEhtQ==
+	bh=mczNEhVPJl8/MIUVdMy9wfHSfUYpNvQK3dAx8NHOuOY=;
+	b=fkRyfBwUnczVJfZSyKsRttT6BZvZKBfI5R8gqIURDt7joooAzSWRQQ4ImDtNFIdfXbnZ
+	 ghea4Kx9GeoenegAzGSsjsfP4wlz0Fp5RXjWZNa2L3/X1jgc75pXsT/reawOhn4vCNewK
+	 PNP2aGwwBoQV1eBKgdVjLVBuNS8bQCplUa07Jz9vnJ7qJuWIFm/9HBxJqjH70t/qsJNfj
+	 O+UeQL6zcPezbq2cnOm2WT62ujbEuDWuJpTiQMrCoURCAg5Dzgh6kYrALxJbFMvHB+TA1
+	 stDPd2LT1mtUsPd6iXr0zo7SJLEavaJMYmRQhMYoPTeMYOGtrhvzHJuhcCu+K4XM/Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RnWx4CeQ;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lczwm7Su;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B9B1606A687
-	for <phone-devel@vger.kernel.org>; Wed,  2 Dec 2026 23:03:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B9B1606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBFB3606A691
+	for <phone-devel@vger.kernel.org>; Wed,  2 Dec 2026 23:03:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBFB3606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RnWx4CeQ
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so181624f8f.0
-        for <phone-devel@vger.kernel.org>; Wed, 02 Dec 2026 15:03:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lczwm7Su
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c84abcb549so2676223f8f.1
+        for <phone-devel@vger.kernel.org>; Wed, 02 Dec 2026 15:03:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796252609; x=1796857409; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796252610; x=1796857410; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Qt6FpgVhtq8bWY4WaFvek0WId5PZ3GtllPvitMx419E=;
-        b=RnWx4CeQQIrJJ8biiei3cF4Cb6HeAiOqwdvURFOshL/36q7khLRlr1v6f0BVZHqflT
-         OilQ+dh9x29vRD4QgSqimX7ly+n79P8Nz7Z3+Q8JJJ3wQgRS3x/GAUzmMJZVJrk0StRI
-         e4vnOMHaIa7nRvf2C9kSFsxa65Pl+BRRvcqHkHZrH50v7JdSHlR5EHWRW1jDUIvBIlf+
-         lSKK7QA8xsTQ1yLZzlnDl1qJXjXPIz28s3hrHa4BR7uVfGvBwFzpi6iMiBrh0aZcWpQR
-         wel5/QAsJxNvgBRZ+CaNfoQ9ixT1nQyaWX1LwnLSSLH7mXMT02GVZJo5bIHjk/mUKns7
-         Z1tg==
+        bh=mczNEhVPJl8/MIUVdMy9wfHSfUYpNvQK3dAx8NHOuOY=;
+        b=lczwm7SuXNadfUdelGgzz+VCkBdL0jHgTH5NKAm5/9NKdvvjxS2+T6E4epHt2IRLPh
+         iRFFAcKMtyVB6hY4MGLIw5itTN/I8jIc1xFWr3onrMUfi3en/fYueEeHu6aREZtgRNeb
+         1c0xhBWnWykCscbl+cu47zinBynhjqJ1awcYAE0ICGaFlbGcAd+EaNerEPVIrRKX7Hr3
+         9YLjRtSx0CFLUNvcWSb0b5R+jMvc7K7pRqhrEXCishLuot4kkFPV6V6wgw08vtyI6EMY
+         ntOHbQnlRnsExuItRyj6sCYqIWfMLJp8FG/TlsyJgvaYIOUA3w2xM+1ExNo3kvgA+78d
+         PG3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796252609; x=1796857409;
+        d=1e100.net; s=20260707; t=1796252610; x=1796857410;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Qt6FpgVhtq8bWY4WaFvek0WId5PZ3GtllPvitMx419E=;
-        b=iQ7vcnx5gPIACDHPym1ok6xEX7tIWQPyab20gW4/soSwRh4q1puoycUs3bBctlHB5Q
-         mpExbQiZMZMCJpSKf3VrpRfOZ2TZj6nXZZONyKyQGrwr355A/5dPBMfgjso2HTZBBdkA
-         LnuMCi26JnHg9rMQKtou7uMnDHlTXI8H2D126VZ8TCOcOSFM/eQa1itfINYGeZwxWrsa
-         hF9LgUpgM+0jp8X1i1LJAoWbgbSkLNELuBN/p4shKSMPd/alG8LeLXgukr/IgRnNkEmg
-         jOYEaSGBOGojLRPyNc7JOtDo6F/z9+49Lb6IIpXbOBqy9WJClNPRsqOHzvjMLy5/A7zU
-         0Dcw==
-X-Forwarded-Encrypted: i=1; AL+hErFSSyc3QZzrW2YQmxC89wW+n5/D3TwEXLoMvvyLJT5wGQo85TiNDdmly3EfQLGHZvgpcGi1Im56UV1zZw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+vhwRsF1SRgLZoEJe3+xtJ/YCF9Ton08pq6EW2cUR+MrhDQCHV
-	U+RcN4elKCbgXaC96XARwVmiPwX0uLAJ2b1ESabg8xyjxt5F01k1liSz
-X-Gm-Gg: AZFdTZfoMvh8w6/aV+wH/43E1Lj7ZPBsSPLVG8DgsE7zJmf5CM1w1Jt6tIfCi1Ug/4V
-	DKEb9n2NwFs93oeqyEvgl20YpitCPNQLiesPOsmse5CO6WiEcsCDx93PSux38ngt3xIIZSrcCwF
-	ldGgM9ks+8+REQZ/CR+wtFmPCYJGEDED3tF1sJqHC96XpJcOaqR6h7RkeVXRklWqGmXI5Jhbei4
-	E6aWLCSE6CqGQazO555Cv6sfyntUfbDlh49i+J/3moSAXlyDPFABuGtuuSuV1U9aSTZgIC8hKku
-	eEvOgUYYKe8Pybgk6WU/X2LkUN2WePt7GY3e0QiZqUALeQBfFeFWdQWRGGYUOiBZXIHvEFpSb4m
-	wTRU2h6xsiEXv7gcDUJr9Z4kqXAKhqUaTtxZ1pmd+Cu0U9tBORG9x7SCLH30GlbckUhOd951MCm
-	tqHYZ/34n1WFaO/6rF8qxn999iXYykFOXhG2I0d1B+VSHWOVdLDXQzezePSZILZV/IzA0vqDvV8
-	MzF3yioVmMOkhcriOYeKn7QMlv2fnpdrqgGhQZagcps9r3ILGB+Ykcuo02Ud0hszAZHDZA0t4aj
-	7wLM5Ucch+Gq7kc8lYtN4LbYRF6RcMli0WICiRAp
-X-Received: by 2002:a5d:5955:0:b0:493:72f7:1d5b with SMTP id ffacd0b85a97d-4cf4c994b17mr220536f8f.29.1796252608615;
-        Wed, 02 Dec 2026 15:03:28 -0800 (PST)
+        bh=mczNEhVPJl8/MIUVdMy9wfHSfUYpNvQK3dAx8NHOuOY=;
+        b=E7dfCV60GT222Yawp7tJDvnjgMYdVS8/091iNGooD8gHt5pdLbsjoZzpO+oRjHDF7h
+         Gvv4kDWMqeNLnNEBXYYnGpS00mxyu9OsiTlBIPDeToQziA1/78CHQzdRAWHhcKCOS8UK
+         lC8GxoFFfoVQ3J86eYn66UjZm6iBhIwbhCoIVaqeBUWQy2CFss5P8vQ/bZUk4gd/3m47
+         LSS/HLtufRO/zvAC7hIHbmgmWos4IuWcFGqs6Yaqj5M6/PYhQ4VTjwe1aDAYRvbZAuUj
+         Wx7GnmBi0Fd5uDLgFAMv4bebQnJ4oxFoVTpM3ivUhx+CMBMtGaJsjz8juednK+9AcEMd
+         Vw6A==
+X-Forwarded-Encrypted: i=1; AL+hErENVtOZJbgzZmYQAjQhsW6i2vDaXmdjW2d5ms8gC8yZBDVaTbgy37wWXz9/nZ/EE5xexyb2RJA1VkI2ng==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9aY06Ro6gbRrg9wsOnIy5DsapLAlL8mDXpaS5wlwOiCT3JEeO9
+	GWDh6XFkdWEMjsSP6o0DPSD8iT+fhW0N/1xtVELpNBn+vzg3PnQgWqEA
+X-Gm-Gg: AZFdTZeWgFgsWBfHwQwkg5206nDCHK4kPC+TOZGRwnDK2R+GNNm+3i/99fuiEpDFSnT
+	8GI0FFdfstTQoBKH/4O7MVFlqlD0uW3DxthlIGUViHMjQ2axRTbIQ9WpLOOaytdarCr+hQfMav4
+	2/3wSTauFVMW1QtcxtePTSuLsr/HKXag3rXJzPeEiucTBzsl8lYNL1q97+z3qmcGqojJEbedyLi
+	P2nFcbhbP6+8bEPJ3A49qi/jGVER+eTD2NQnPNf0RI6BOYzBJOWIt5aF9MzEsQXibSQxx0rNtLc
+	MQYvz4S7hxeVcptuXL7EvCCMb3r/lkuErrsQRfPjSiN0t5BB/jtUmzXNBjh02sPwULAYlhKtTfG
+	zok2BBmn7neCRAJkUxYanGp6/dhkXIjSXWOhJfAAAMp7McGRXLnsWLtRy2qOYRS18qs+UJ2LMM6
+	VBmNslRMkXPvNJYuX9pLYZyGv1zIRDCxylE87x3A5XvVTsBBZVdAc36ONk4rSC86BWzyn1oaB4e
+	3YGmlP9MGbGSJx7+jqnosh9UzkBusFqsXBqHBnrokAbVmIozua0dj2Q6uoree33iTeC5raFfc3d
+	hdc3E/312dYNv/TpqqgMq3yMstnr/aRiwSTKONF9grgDkuVCrsejijZlPLzcPw==
+X-Received: by 2002:a05:6000:2506:b0:48d:ba3b:af36 with SMTP id ffacd0b85a97d-4abb47b0f64mr95538215f8f.37.1796252610257;
+        Wed, 02 Dec 2026 15:03:30 -0800 (PST)
 Received: from unknown.m0rf30.ray ([2a02:b021:8011:256b:d13a:b0f2:c168:28e9])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab658e2c8csm81180838f8f.2.2026.12.02.15.03.27
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab658e2c8csm81180838f8f.2.2026.12.02.15.03.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 15:03:28 -0800 (PST)
+        Wed, 02 Dec 2026 15:03:29 -0800 (PST)
 From: Gianluca Boiano <morf3089@gmail.com>
 To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
 	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
@@ -91,9 +91,9 @@ Cc: linux-media@vger.kernel.org,
 	David Heidelberg <david@ixit.cz>,
 	stable@vger.kernel.org,
 	Gianluca Boiano <morf3089@gmail.com>
-Subject: [PATCH v2 1/5] media: qcom: camss: Don't stream sub-devices upstream of the sensor
-Date: Thu,  3 Dec 2026 00:02:58 +0100
-Message-ID: <26622f24a0976cffcba708f78dff43c5e733554c.1796251498.git.morf3089@gmail.com>
+Subject: [PATCH v2 2/5] media: qcom: camss: Look up link frequency from the sub-device on the CSI-2 link
+Date: Thu,  3 Dec 2026 00:02:59 +0100
+Message-ID: <5d19d927b932406078059b4365a796e1c49f141c.1796251498.git.morf3089@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796251498.git.morf3089@gmail.com>
 References: <cover.1796251498.git.morf3089@gmail.com>
@@ -108,65 +108,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-video_start_streaming() and video_stop_streaming() walk the media
-pipeline from the video node upstream and call s_stream on every
-sub-device they find, including every sub-device behind the one that is
-linked to the CSIPHY. That is fine for a sensor that is a single
-sub-device, but a sensor that consists of several sub-devices gets
-s_stream called on each of them, not just on the one that is linked to
-the CSIPHY.
+camss_find_sensor_pad() returns the pad of the first sub-device found
+upstream of the CSIPHY that has the MEDIA_ENT_F_CAM_SENSOR function. This
+is the pixel array for a sensor that consists of several sub-devices, such
+as a MIPI CCS one, and the link frequency and the pixel rate are then
+looked up from the controls of the pixel array.
 
-The MIPI CCS driver is such a sensor: it exposes a pixel array, a binner
-and a scaler sub-device, and the scaler (or the binner when there is no
-scaler) is the one linked to the CSIPHY. Streaming is started by that
-sub-device and covers the whole sensor. Calling s_stream also on the
-binner and on the pixel array is at best redundant and, as the CCS
-enable_streams operation only accepts the sensor's source pad, makes the
-pixel array fail with -EINVAL, so streaming cannot be started.
+The pixel array does not have a link frequency control, and the pixel rate
+it has is the rate at which pixels are read out from the array, not the
+one on the CSI-2 bus. The link frequency used for the CSIPHY clock and
+the settle count and the pixel clock used for the VFE clock rate are then
+derived from the wrong rate. On Sony IMX376 that is 800 MHz instead of
+400 MHz at a 500 MHz link frequency, and the kernel warns:
 
-This is not specific to CCS. Other drivers that have a sensor on one end
-of a pipeline, e.g. ipu3-cio2, rkisp1, ti-cal, ipu6 and rcar-vin, start
-only the sub-device that is directly connected to them and leave
-propagating the start request upstream to that sub-device.
+  v4l2_get_link_freq_ctrl: Link frequency estimated using pixel rate:
+  result might be inaccurate
 
-Do the same in CAMSS: after the first sub-device that is not part of CAMSS
-(i.e. the one that was bound by the async notifier, which is the one whose
-host private data points to the CSIPHY), stop walking the pipeline.
+The controls describing the CSI-2 bus (V4L2_CID_LINK_FREQ and the CSI-2
+V4L2_CID_PIXEL_RATE) are those of the sub-device that transmits on the
+bus, i.e. the one that CAMSS has bound. Return the pad of that sub-device
+instead, as the other CSI-2 receiver drivers do.
+
+For a sensor consisting of a single sub-device the result is the same.
 
 Signed-off-by: Gianluca Boiano <morf3089@gmail.com>
 ---
- drivers/media/platform/qcom/camss/camss-video.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/media/platform/qcom/camss/camss.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/platform/qcom/camss/camss-video.c b/drivers/media/platform/qcom/camss/camss-video.c
-index 0852eb6f1..93fb9b933 100644
---- a/drivers/media/platform/qcom/camss/camss-video.c
-+++ b/drivers/media/platform/qcom/camss/camss-video.c
-@@ -284,6 +284,14 @@ static int video_start_streaming(struct vb2_queue *q, unsigned int count)
- 		ret = v4l2_subdev_call(subdev, video, s_stream, 1);
- 		if (ret < 0 && ret != -ENOIOCTLCMD)
- 			goto error;
-+
-+		/*
-+		 * Only the sub-device bound to CAMSS has host private data set
-+		 * (to the CSIPHY). It is responsible for starting whatever is
-+		 * upstream of it, e.g. the other sub-devices of a CCS sensor.
-+		 */
-+		if (v4l2_get_subdev_hostdata(subdev))
-+			break;
- 	}
+diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
+index c54185c93..cf86bf04d 100644
+--- a/drivers/media/platform/qcom/camss/camss.c
++++ b/drivers/media/platform/qcom/camss/camss.c
+@@ -4513,6 +4513,10 @@ void camss_disable_clocks(int nclocks, struct camss_clock *clock)
+  * camss_find_sensor_pad - Find the media pad via which the sensor is linked
+  * @entity: Media entity to start searching from
+  *
++ * The sensor pad is the source pad of the sub-device bound to CAMSS, i.e. the
++ * one that transmits on the CSI-2 bus. For a sensor made of several sub-devices
++ * this is not necessarily the pad of the pixel array.
++ *
+  * Return a pointer to sensor media pad or NULL if not found
+  */
+ struct media_pad *camss_find_sensor_pad(struct media_entity *entity)
+@@ -4530,7 +4534,7 @@ struct media_pad *camss_find_sensor_pad(struct media_entity *entity)
  
- 	return 0;
-@@ -325,6 +333,9 @@ static void video_stop_streaming(struct vb2_queue *q)
- 			dev_err(video->camss->dev, "Video pipeline stop failed: %d\n", ret);
- 			return;
- 		}
-+
-+		if (v4l2_get_subdev_hostdata(subdev))
-+			break;
- 	}
+ 		entity = pad->entity;
  
- 	video_device_pipeline_stop(vdev);
+-		if (entity->function == MEDIA_ENT_F_CAM_SENSOR)
++		if (v4l2_get_subdev_hostdata(media_entity_to_v4l2_subdev(entity)))
+ 			return pad;
+ 	}
+ }
 -- 
 2.56.1
 
