@@ -1,64 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796249170;
-	b=hWhq/vD8IoPx+86l0vz7tQQ4+8ZjHZK8uoSm9RggqKoJ/ZbZ8PxXiRgrk+eps+zltomw
-	 NI134Ehpzz0eCC11w20yGDKc27ZV+MXkBniLJcs24ismmgG5aD4unMATI/BhWvPBGM1pZ
-	 KftRVeeK4F7IXzV0Z2NJVG5zR+FMAQmkoGEZgVYKlCqB3vg+jlEKT36m2nuetZLkF5HCz
-	 5L79lhHMKqyD6/o6WlqK4vUboMEqCbXORQ5F0eljIpiUv6IaSExqwJO/xV9A2uPFOYj/B
-	 8BV/sfd81DK6x4PmvunQZrm9I/yW30ekPPm8zPDzh9c+2VwZnVfhhFjHY7h9GOSPrdQ==
+	t=1796251661;
+	b=exm6GMsXxvV/tQd+rjRpm5SbhWYAo8j4JZqqk/lWYEIDi9Wa08NE1f3VFmwmlDeNrsN9
+	 HbGhXcvf8cc+FV/uAykB6s4+BcL/Ny4rPfvZem40/Y2KvfbZHPGkw3Y594y/kLHb4baD/
+	 pR3f4+Ak0r1jzxFSWgF8GUPLD1gnH7kCh3IQOPGCBsqDMe397cZIODcsmIIyN67zQScFA
+	 aCxzJjgHZ+OUvgJsnyXiMhXkfEeU+Ov7/w8ssSzcwX//X3uXJ80psTC5RoapMQZizKD88
+	 O5k1u2iaY2Wif8QC4VqjQw23iw8Gw6ZBuN1uWxmldZn8s47Kv7OaosfjPdqJ/MsDifA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796249170;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796251661;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=a5m7T69XtGS0Bxn8GIN3IW5CZmWfAlYW1Y3g1VJT6Jk=;
-	b=fLoY/H5QrxB65l3jJV5HtYMpW1SceVzNdvUlVRLSM2nwQ88W9TdMHx1rlRIX/hUNMUFb
-	 3GBtJPVVI2btqtdITw1O+8ny6kGlsIAHqSOhKuWnvoZoMnRulcLe6R8v+NUjjsc5uj7Ts
-	 CCRIZCtVbsCl6eJXInW1nkY+86rYfYsnNiROpTME4f/JoS8UtGf1PCSthuZLz651ZFBkX
-	 Sr9g1QcmursMcRfx+MkUBIxeLqt5lUu5aVuYGZBQb6l4Hkvh44g3UlU1ysqVCebGnX51F
-	 J8c5gBoxL6b4mNJMLQHUZSKe5HhLHLMiDCPh2klQ44/ZYtIpJ5ixamb26KnqsJDBs9w==
+	bh=aKwd2lakGOR8anohevj++ovsNiOuv0aGwbOIkLxy2vg=;
+	b=e3atAUaEKnEGMfXbP3LeLF5E/xYUrvNm6TgAk3GotGirqXjHUs8mUc0ay0khUzOS+Mlk
+	 eZWi/PQ3+qdbYV7/tauyjh8Z4pt6ao7EwKw+69zuJEqMrmvUxE4Xv1/gROtk5XMZC/L4K
+	 PWos0iR0k8sNn82saLoE4omF/UzL9L3ixiZoKdOmHF+AToYWjj4WpaHzbHLxNrRS2iOL1
+	 pTo/z70pajz1IeGsvRZhcMYBn1IbjER/duCiYXMEMhZ6ZSdXTP17AhzYjZttFYeC/eqdF
+	 2blNmWDYtdQI+d111/05DV8oe1Ql4UvJoiQXr/OptC07xqL9seokZ7P3ky5IcEZwr+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5Vj0FKn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nb+XfsgO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6759E606A692;
-	Wed,  2 Dec 2026 22:06:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDEAE606A6BF;
+	Wed,  2 Dec 2026 22:47:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5Vj0FKn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16B031F00893;
-	Wed,  2 Dec 2026 22:06:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nb+XfsgO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F47D1F008A0;
+	Wed,  2 Dec 2026 22:47:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796249170;
-	bh=a5m7T69XtGS0Bxn8GIN3IW5CZmWfAlYW1Y3g1VJT6Jk=;
+	s=k20260515; t=1796251661;
+	bh=aKwd2lakGOR8anohevj++ovsNiOuv0aGwbOIkLxy2vg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q5Vj0FKnUhJk8UyJs3edD3GxavjXhpJ393IfbjtQ+JTUu9fFkE/jJtcYvLi1vDgep
-	 ANZO8RfJIujOA2s8nurpiDEqkpwnj3ydLjjQzish3kITrSekeWPZrW3eF3+r6YBxOx
-	 J91IESO8Tjv2nDd8KeIPgWxzGCAJo70i+7AzPwss8LiBBn45LURDOlENYfS8dyecnV
-	 JY19jZ4/xtMFq1/c/abysH0ZrPvEfAvTIoW/xzwsj+ouDOs/P9P7QYDlw9cJOI9NmW
-	 RIHVAlgGaLSzkAWBTn+VcLEd8Qp56Prp5HYvfc3zTB5mh/5YVk4nTawneZYvGJ/ZJQ
-	 faInH3e67LKOA==
+	b=nb+XfsgOzzljNs6zowPRFB9zGsQR0VBQ4VS7l6eCUsHYx7d3/Aa5DlvEN1UphrJJA
+	 5ks7lqu3nKMAQFTgVmJ/1e25oz+GhgN+LLcpyQhNSjQzd79Cl6HGgfoJKM0zpv7B9W
+	 tkQsBaJV5ILnMIJGrHdbbOkRma7Czn8NkFFqS0jsnYbJqiCner04HE9rVRohq7k6n6
+	 gvpzi6jQsvNO6qlgd3kg2UKqZnrUL+EtspO1Fz/mJf0LB2DXbZPE3XKYvW/AF4341a
+	 /SG2qaYd27GrUY4684epuvqzEcZMgrU0SoVfQPMsAMCrKqdISZdGHS8LurbHwfH09J
+	 T6LBhxRZJJKnw==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Luca Weiss <luca.weiss@fairphone.com>
-Cc: ~postmarketos/upstreaming@lists.sr.ht,
-	phone-devel@vger.kernel.org,
+	Amir Dahan <system64fumo@tuta.io>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	David Heidelberg <david@ixit.cz>,
+	Paul Sajna <sajattack@postmarketos.org>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: sm8650: Fix swapped CSI*PHY & CSI*PHYTIMER clocks
-Date: Wed,  2 Dec 2026 16:05:54 -0600
-Message-ID: <179624915618.215017.12342934669232166338.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	phone-devel@vger.kernel.org,
+	~postmarketos/upstreaming@lists.sr.ht
+Subject: Re: [PATCH v2] arm64: dts: qcom: sdm845-lg-judyln: Drop qcom,te-source property
+Date: Wed,  2 Dec 2026 16:47:19 -0600
+Message-ID: <179625164015.296460.15955522628832910733.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201-sm8650-camss-clocks-v1-1-23004083a876@fairphone.com>
-References: <20261201-sm8650-camss-clocks-v1-1-23004083a876@fairphone.com>
+In-Reply-To: <20261127-judyln-panel-glitch-fix-v2-1-f47fd12a04d9@postmarketos.org>
+References: <20261127-judyln-panel-glitch-fix-v2-1-f47fd12a04d9@postmarketos.org>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -72,21 +75,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Tue, 01 Dec 2026 12:09:56 +0100, Luca Weiss wrote:
-> While CSI PHY 0 uses CSIPHY0_CLK for "csiphy0" and CSI0PHYTIMER_CLK for
-> "csiphy0_timer", the CSI PHYs 1-5 have those swapped around.
+On Fri, 27 Nov 2026 09:51:14 -0700, Paul Sajna wrote:
+> It was introduced without proper verification, and causes
+> graphical glitches on the display.
 > 
-> Fix this situation by swapping the clocks around to match.
+> The default value of mdp_vsync_p is correct.
 > 
-> Found by manual code review. Since in the current camss driver both
-> clocks get the same rate set, I don't expect any changes in behavior.
+> Fixes: c6c66aa3ef33 ("arm64: dts: qcom: sdm845-lg-judyln: Add display panel")
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: sm8650: Fix swapped CSI*PHY & CSI*PHYTIMER clocks
-      commit: 50a4a952f88c2cfaf4d7c91169f834784f62bd98
+[1/1] arm64: dts: qcom: sdm845-lg-judyln: Drop qcom,te-source property
+      commit: 8b9ed8e58dd61600a1a3fe1adaea9095dd0d2339
 
 Best regards,
 -- 
