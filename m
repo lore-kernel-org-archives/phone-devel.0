@@ -1,101 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.73
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326612;
-	b=FuRN2NO+qtpwpNGaOrCFGkdn5GdY9k34uUOCyiDHvdnz5xE+I4zMwFZYoFvMt+Gbgjsy
-	 zvQFKE/L2GJm9RsZKO6gMSUiuA+UIpgIN7N8qBZ/9jrQeFjzirWVG5ipVe9b7Ew2GWzxe
-	 YCWTQKoOD4WpCkf0DMFcXnrc+X00Ll8WA+vqXZILCJ72c23k9LmIlQzZoXa+IFLibhhcI
-	 Z8Uj0YxchW/KnL77iVBVCkC9chDDh8umGDsikj12qhhFMq9RnMb61E+RVag23C2j4Qd1u
-	 wEyixtew/PFhzqfhyhtZMYaIYy+3xJ4gHqdBUvePRP3OZYGzz4CRBQQMaNH/zOt/2ag==
+	t=1796326742;
+	b=Qyqqzg8Cwq/OZMnCeBp56ddamVAnPUJ+lnXV4+xGxGk/lZNrh9RgK2PLfH7yXaWQlqXh
+	 vErpELa9rwF01YquB56faW3mNl6sgtdBCwaXRfO1qLAcK2pFQoxqortsE4doarHcrDLl2
+	 zf8Vt0CT+aBCF4BCa/dKqDvr+wTc+Xg1idkCKN3xnBs/dyKpAz+Zexcewf9t4ugGopU5B
+	 PoFK4FPfV8zLNdcwuCfqkoDwafl+bnxmJ/bv4o0ijkpD8kHZksNYcquca2vuWu4OB+HMY
+	 awrxTeM03U74uFLiABeP/k6AhQl6uERzAX30PLPNBELSInqZeAZDiO6Q7nsdxBf6nmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326612;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=tA07IC8OB2afDi9BhpR+BPuDqy0a5jR9kMPeR1BoTiY=;
-	b=XB1EFLRk7XfoBXYUX84eQZR5TDsAjLU7vEuEntc0mMvvmz5eqlFXhOSz60lQCgD/zCNT
-	 wjHNmDOaytJOSTt8dqrkhLScvdxHJMvpgFqA4i6zUwDL5mZxH3WoBZXGSNgaCae2XXK0M
-	 k5UfyuMHZWEfML83RoG1M5q8V3RkK57XGy/TLkC+QQuwOFQWEM03WnOCW+rtMr9FUtQrn
-	 B8k6rvYPV+1eGBfdsbpgyfCtz1/Jk3SKXDW5IqRJQaNQa0xgq/hMSxWUYB26O8YmvLfGv
-	 h1/Y+1biQaduciQyFtbt8262kyDMG2SVpuoyYL0AWw8qCIRcjtvNX209AcPalT0WeMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326742;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
+	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
+	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
+	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=fVgxp67Oxn2zON+yZYfyGCOx2CHAmbRX0EOhXZyMAzA=;
+	b=nJtYReBuQtlgYsCwdfCaSNAxck8U4mRH6pFjP8f9FUj0+GyTYUiU679ESxtSlU9NZP3S
+	 NI5D5sZtQXd86zo3ydUVlHskKebp8XpKcmrqM2Po8DwR9VGwSyKTV2QeCPx8OgyUBqC+S
+	 Nc7E0k1nZqcMG12kKVChR9bWYUV9n9WAPseUoLNBfz4y7kEIQ5y2F2bsYNjPP5aSEQYFr
+	 xnF2wAipIuhNvZMjUiaeCzhVit4alcNosG66Ch+aiMd++nVhhgkhYwB8vc7boqIO7XB18
+	 xJfnGbghVc+m3Tx7nH4ccDMRg3Hsd91BlbDNKt4NvU9rcEPklWM7g4C0w3lMNfu705g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=exTprx2Q;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=lineageos.org;
+	spf=pass smtp.mailfrom=fe-bounces.lineageos.org;
+	dkim=pass header.d=lineageos.org header.i=@lineageos.org header.a=rsa-sha256 header.s=fe-2eefaa527c header.b=pkwUvH2V;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=USsGN0W2;
+	arc=none smtp.remote-ip=121.127.44.73
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84BD260A2628
-	for <phone-devel@vger.kernel.org>; Thu,  3 Dec 2026 19:36:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84BD260A2628
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6803060A3827
+	for <phone-devel@vger.kernel.org>; Thu,  3 Dec 2026 19:39:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6803060A3827
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lineageos.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.lineageos.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=exTprx2Q
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-492690dd5daso177481f8f.1
-        for <phone-devel@vger.kernel.org>; Thu, 03 Dec 2026 11:36:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796326611; x=1796931411; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tA07IC8OB2afDi9BhpR+BPuDqy0a5jR9kMPeR1BoTiY=;
-        b=exTprx2Q11LK7GGlTZ7O+rYSPgmbhFKxxiEHbQYmlfmHTPJhTi8nQ1h/LYnLH6/aG3
-         +dO0KF2Y7nzgGJMlAUSvN0wPrA9pyKoI3FPooui9Mr6aLNioK/X+kE141wkeLh6CX2eZ
-         AMVxlYTvfjnr8HQMI9a+16TQZ+Sb9+dgNfnyHa9DEfquHQbANlCR3oFOmWkgRYeq8rAg
-         Sm6wfOy0YZTXNGvqogeBPNUomozI1eX+pqj4zy/OJFFczRl9oYkux/DDj2VlpHG528Aa
-         gC4NQMTjg06oEpVupA9pO3HXM6Bc0MEQT+T10W/aImk1ahe5L33McWvWymDUcyLrOvCH
-         5BPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796326611; x=1796931411;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tA07IC8OB2afDi9BhpR+BPuDqy0a5jR9kMPeR1BoTiY=;
-        b=unyXyqIRWpPsTiTZ++Cx1obd8tpkOsGoe3I2sv8Lfw/lT9qe+ztEJHqP79LFVIgBV9
-         5O4VRI2/44/N7fUBxg2utelttob/DKf6x1I3WWFVz5hWJ4ZikCqpKffp9aUhLklp5mHK
-         /1iSvIHksY5N14VvI00HJAO4luCPsOVJ4z7byDbZoqVi8L0adxg1szKz/xKfbjSkFc1A
-         Ai3IY4bv+rfkSJ3ZJwZ8DpahWISioMyrXdjNaUHr2q4zxkXb13bugzXkSV9dLwYHcBnO
-         IE1A2Kda9rMBUMwjw92wC8D6MWkd6Siai9X9WKJnvba/TymLcUppViVj9WzQiJDczrkJ
-         N2NA==
-X-Forwarded-Encrypted: i=1; AL+hErHMR0e+oRpVZRYWIpKb7VZpZS4Wg+1pqFFYFP9UZEnnTAA9+x3gS43keXjifunMcH+F6SBsRyoTyiHD4g==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Lc1aZpvqSYp/uAbVRGGpqgaOolfOYid69FwYMRCieYUjiK9kd
-	zTqiWPt+OwLhwHz0SDqwEp9EbPF03Qq7cZhGWl8j7rXvsxjmpyZiO53SoCMlESHMzm4=
-X-Gm-Gg: AZFdTZcWvkA5JCAR6q7unmb/ttjy4py11TA1sjZJ4Xqm6VQmGA7CmCzmtBVijiy66hJ
-	feOFWWt1GAY+nmqc1KLXteS3fr7UCGAV+R88mM3l0X1bGI28fEFjlZo2ngW1M9lubvYoLWn2TlT
-	uifwxdR2+aAWXXpQtXEpmUj82W25vwqyrWqzdHWa9pny6LW5bXlP3dbJTUISTGCE0/cQIQgBkg0
-	1eDleC/q+r4J1tRwfa9uMXJ/kF9chNoYpGGN35ol1XB9u3vjoWtr4RhK3NnddL9PJwYiX5UC9MZ
-	In9N1YGpdOezGhnNn5spvty0m0a89C5P87GPk623RWCJo2zEt4GwN3jqXdtO8mCoWBhG9ujLYB/
-	BqAarsYSnHGGY65ndyp8LkPxweJCWkH0mjbw1lubAQqsliPVa3Xd7lXkPQFKMMSkvOpiCx2zUb5
-	J4UuDUlmpDQ53FHKUInRnganhys392v0dQUQJDWaHG1sfFpbSmeNdMAe+UczrFI1aT3MgEngkZL
-	KZNbL7zdv3JsVn+nreGpagA53Yc7q/32OJ5G1nxhkd/pBcKZS3He0ZLou0H3KVq6xEtPRUsYiQ5
-	Zn+qj7JtpdMx9U+kadgVcVNTxzS5vXaCdB59M/1t4/kWO7tYzA==
-X-Received: by 2002:a05:600c:a087:b0:4a2:5267:3cd4 with SMTP id 5b1f17b1804b1-4bb887c9fbamr919847495e9.3.1796326610851;
-        Thu, 03 Dec 2026 11:36:50 -0800 (PST)
-Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe008d0c8sm105223395e9.6.2026.12.03.11.36.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 11:36:50 -0800 (PST)
-From: Neil Armstrong <neil.armstrong@linaro.org>
-To: Jessica Zhang <jesszhan0024@gmail.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-In-Reply-To: <20261123-vantage-panel-v4-0-e9c2f15b318d@yahoo.com>
-References: <20261123-vantage-panel-v4-0-e9c2f15b318d@yahoo.com>
-Subject: Re: [PATCH v4 0/2] Add support for the BOE ILI97680A AMOLED panel
- of the Motorola Signature
-Message-Id: <179632660999.1541542.11754613581696231926.b4-ty@b4>
-Date: Thu, 03 Dec 2026 20:36:49 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=lineageos.org header.i=@lineageos.org header.a=rsa-sha256 header.s=fe-2eefaa527c header.b=pkwUvH2V;
+	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=USsGN0W2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lineageos.org;
+ h=Content-Transfer-Encoding: MIME-Version: Message-ID: Date: Subject: Cc:
+ To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-2eefaa527c;
+ t=1796326735; bh=fVgxp67Oxn2zON+yZYfyGCOx2CHAmbRX0EOhXZyMAzA=;
+ b=pkwUvH2Vsm+UM70f/yvqxmbfhSjCfSdZU4jWZal+JMRGjENattXCTNsEn92q16ym426V2NrMD
+ JgYWwuKKkMDUwFKYBETqtFAfCczQPT3SWXlYHTAq+JNSJoW7q+L65eSaa51M0ajl0HQQxodn6EQ
+ 9B7KQInJKNjQbipYqxwXD2c=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=Content-Transfer-Encoding: MIME-Version: Message-ID: Date: Subject: Cc:
+ To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default;
+ t=1796326735; bh=fVgxp67Oxn2zON+yZYfyGCOx2CHAmbRX0EOhXZyMAzA=;
+ b=USsGN0W2YkUK1xMPbn7obW0UnD7phir8ptgrZnmVrLfX8KMoEOz3r5JMsL7QUg6NerQvZk1Fa
+ UjQmgOvXDzoXNc3+3cKsfsR931A21A5DRNt5flqhXkXvsdYH60DvWNsWaeKKYIpPVmmXiRuLGVG
+ E2azrt5X1sFDKwgHdR0FHOc=
+CFBL-Feedback-ID: 6b11c54eee74d5a95bc02f23:f5f62bd6a9ee61428cc923cce34b9956
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b11c54eee74d5a95bc02f23
+X-Forward-Email-Sender: rfc822; tturner@lineageos.org,
+ smtp.forwardemail.net, 121.127.44.73
+X-Forward-Email-Version: 2.19.47
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+From: Thomas Turner <tturner@lineageos.org>
+To: semen.protsenko@linaro.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	peter.griffin@linaro.org
+Cc: alim.akhtar@samsung.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	tturner@lineageos.org,
+	alexey.klimov@linaro.org,
+	phone-devel@vger.kernel.org
+Subject: [PATCH] arm64: dts: exynos850-a217f: Move ramoops past the debug snapshot header
+Date: Thu,  3 Dec 2026 19:38:48 +0000
+Message-ID: <20261203193848.2516002-1-tturner@lineageos.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -105,31 +88,38 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-Hi,
+The ramoops region at 0xf0000000 was coming back empty after a reset,
+as S-Boot keeps its debug snapshot header there and reinitialises that
+memory on every boot.
 
-On Mon, 23 Nov 2026 00:38:33 +0530, Venkat Yadlapati wrote:
-> The Motorola Signature uses a 1264x2780 BOE AMOLED panel driven by an
-> Ilitek ILI97680A. It is a MIPI DSI command mode panel with DSC 1.2
-> compression on four lanes. This series adds the devicetree binding and a
-> driver for it.
-> 
-> Two things are specific to this panel. The DSC picture parameter set is
-> written to a vendor register on command page 7 instead of being sent as a
-> standard PPS packet, and the brightness range is 0 to 16180 over DCS.
-> 
-> [...]
+The vendor kernel places its kernel log area right after the header, at
+0xf0010000, and that range is preserved across resets, so move the
+ramoops region there.
 
-Thanks, Applied to https://gitlab.freedesktop.org/drm/misc/kernel.git (drm-misc-next)
+Fixes: 3836879a69ff ("arm64: dts: exynos: Add initial support for Samsung Galaxy A21s (SM-A217F)")
+Signed-off-by: Thomas Turner <tturner@lineageos.org>
+---
+ arch/arm64/boot/dts/exynos/exynos850-a217f.dts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-[1/2] dt-bindings: display: panel: Add Ilitek ILI97680A
-      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/188876601fd211ea57c8507634410bdfaec7cb0d
-[2/2] drm/panel: Add Ilitek ILI97680A DSC command mode panel driver
-      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/a5646fb87c1c70c9da9f2f173029d5b6cd4773cf
-
+diff --git a/arch/arm64/boot/dts/exynos/exynos850-a217f.dts b/arch/arm64/boot/dts/exynos/exynos850-a217f.dts
+index b5b66c015e1e..774995e66034 100644
+--- a/arch/arm64/boot/dts/exynos/exynos850-a217f.dts
++++ b/arch/arm64/boot/dts/exynos/exynos850-a217f.dts
+@@ -86,9 +86,9 @@ reserved-memory {
+ 		#address-cells = <2>;
+ 		#size-cells = <1>;
+ 
+-		ramoops@f0000000 {
++		ramoops@f0010000 {
+ 			compatible = "ramoops";
+-			reg = <0x0 0xf0000000 0x200000>;
++			reg = <0x0 0xf0010000 0x200000>;
+ 			record-size = <0x20000>;
+ 			console-size = <0x20000>;
+ 			ftrace-size = <0x100000>;
 -- 
-Neil
+2.47.3
 
