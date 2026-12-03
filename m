@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294145;
-	b=uJNA2h/GalJQu32M5odoKTp4L2/NcCnOJZ73gZMoGmC7W7Syh+obg4R4mVgrbz9eRFkq
-	 gPh5Zt3SBEw9VXSqoEft3f62jPAGBofQt6OHVHuyhwsSj7ekaxN7GTVPwRoYpSdQUKjAT
-	 211CaDQO9esGKk5cfmQ9jHSFqha0VZ0KMxkvmmUKYwj2cTJ636mQ6eHJTvI3222tuKkZ0
-	 5lrizkxcH70aiExXADhMmCwnfHqad+m/5zQAhxuv50EMWMqkXVEYUaiSGjPSUOkl1pKRU
-	 Y7gaRld+yW10GyLqX9eqmqL3AlxSaKk84vcNscg0spJzfO2PSyvZ/Ic45xBZsmIO3rg==
+	t=1796294406;
+	b=g0bNcFTTIEJlzA8XPZhhkai7GwQqCnlQGpZ3sxFS0JK0c1parqV+MUq9F8dOaAtdrQaf
+	 Sjj3WsVrOr26a2ZSJTMBRusXta2mk8dquJlHUbIEJRPKXXBbFXknra/HItZzhDQbKOQp1
+	 rt5xsa2TEmkl51amNfb22KfKTUrjoZoHNNHRyemh/HU5GXLW9ttQlogRukwyBiPIhQEfu
+	 6FHjlDmpCUD+3guRTBRgzR/EaJh8HwW4MBUk10cXO8ShrEERPc1ZW+KQBziOMXadFumk2
+	 OBF+lIltn1yFmdEfl43SvbB6DoYrkYe2OY8Ral4/YNAfq8UjTBuqmVleoeO3rv9mB8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294406;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
 	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=gfIDk4zqt5/xD5Fhi3fDGFyNOtWLQnZjWWo+OWQKz8g=;
-	b=eFFsNqkUhRhkIIIHfIiVCF6+5ELnLvCMtXkv92JwTPMGHgaRftQSGQg5hHbqtpZQ7T1P
-	 t5BsBT1X4CR5pRJMmrZ6/8IHqKLBtBpMRXqNsiuHIJKXBtXrlq6SsHp6DtoCEcRByT2Qc
-	 3gufkrzqWZ32b4CMJ5+vRNQfDOYYuSseLGW8ItqgIdl4lsWlHdhsspAXIEcavfygbSsBo
-	 27pMtM6wrOQCfnMLUx40hjyJ1WCb6MiMxdXy6UDhD4D/ZHmmbeFcAgzNKehoxgZ6J2qIf
-	 VPdCSnPN+Q7oJWVfD0PNcg19CIYCPIIHc71VYBkk+IOEFBJfhdE+BgQIxImDJD4hiCQ==
+	bh=F1GzR4KYXSOfXmuMcPZ+apKa+pnbcf81X8y2PTihkKE=;
+	b=vbqou0DE51bS5VmNKL81H9FhaR+KxJYhtB+jlDJtcrlS65YWnsIi+wTirBbMq3D6WbJa
+	 fXpPm+rsbtLpU0BNrvDx/OJxstHaCVYtaw1HOez/mw0yKhjwHrgk+2cvBu7e0d1AFbYFu
+	 xeEgepDdKfJJpOEPqUh8/Qw+dP34J4nSK+JDlxJTgh+KdhiD7fJf/yaq+yS2WYHUU65s4
+	 DKkMK+xYEBz9xcVHa74kzZw4hKOzFdWJcS8uncY68lz2NwlbiUT012Bf6UN68Kpa84Br7
+	 lSe64dJ5orh/lYmYsw+p+Oa2DFswn2ws8dOSqcwZXuJq0cFeR1WueRahe29MR5bQq5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XZeiyFcP;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="kbX/SGn6";
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D05AE606A32F
-	for <phone-devel@vger.kernel.org>; Thu,  3 Dec 2026 10:35:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D05AE606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C104D606A32F
+	for <phone-devel@vger.kernel.org>; Thu,  3 Dec 2026 10:40:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C104D606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XZeiyFcP
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so78016205e9.2
-        for <phone-devel@vger.kernel.org>; Thu, 03 Dec 2026 02:35:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kbX/SGn6
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso2257204f8f.1
+        for <phone-devel@vger.kernel.org>; Thu, 03 Dec 2026 02:40:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796294143; x=1796898943; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796294404; x=1796899204; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gfIDk4zqt5/xD5Fhi3fDGFyNOtWLQnZjWWo+OWQKz8g=;
-        b=XZeiyFcPwbdapTRP1MxYGe/oHPt8Y8EfrHgXRr1108nApKuKt2HoLMpNUPp5QOiErB
-         FpJDI4oYITPCvE7HBbgjxPp6lxq8CwPycbROryE+WhGnva8GoYi/vn7DEulGB+l621Th
-         SwN4k05FG2u7wzai65+fGVoypfy0/TSU1pKDbAvzz8ALBkxTgivJmUVpL9zuIryzA+ob
-         bbLkqUA5BTUyCVVVnWtq5HvISUMxrE8WxqjPO3d9Pwq8ENC5shyQ/zmHX8ZOgdfJc/49
-         7BzITRQtEfjsB+ttbqhcTJZxK6E8Y55H0J8IfPQJbR0Om+8cxU8GVx9j0qzzCvFZJLVF
-         tm7w==
+        bh=F1GzR4KYXSOfXmuMcPZ+apKa+pnbcf81X8y2PTihkKE=;
+        b=kbX/SGn69xIlWZcd84oXDmos61z42KeipKWq80c10O/vt6woQ4arxjPvQO9UvWt5Rt
+         bDZ6cOTe4dU+zuhl3nDOZI9DVr/lWZf21gW+616+Dw8WDuTmKL/ZfZHyeFl88IFSzERL
+         UaIVc5NQv0CAOClAfwVEnc8vEfk/kQwReds1EbtYmgzynflvLWRcjIMyEaiQnhzlBVFr
+         9lvgPrhUED0tkJ9V53uPO+P4mP/hmg2AicVvD/haE2cc/8j1+0VCTj5Y11T03Tu3Pom5
+         /NHAIPGp4I77O99LowhT8GBMisUD68e/7gRswdQ4ODNBX+IIntLV+bBT98VREVnlMQ5k
+         LNEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294143; x=1796898943;
+        d=1e100.net; s=20260707; t=1796294404; x=1796899204;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gfIDk4zqt5/xD5Fhi3fDGFyNOtWLQnZjWWo+OWQKz8g=;
-        b=Ay26a8MGP0DWM5EKO3ECPabBaI7VT8PngZT3tbn7huxrEVm836K8PU2Q9sndrdyGWQ
-         EOlS9Rfc5XLKBUf1UaDns91QSuj3vRUwMg/1nzqmlvBsDL2STmasTcI/2nwmQuD9QrK1
-         hywL2GmHrNw+zQW4S4dRSWo0zmZ3Ct1vBHG72YlE01c6LuX21uG1oD7Me0YsJWL4vEh6
-         u2fxZPiuL9LhjgyXp+xAow3z3nLjRvr0N0Mr4LeSFJUMGynxZI2yKrBrmM1v5yu0E1yN
-         Z3+dnfEnoxzTMkIAd0QEvShf2m9b8Frcm/7bZp/K7DRB8BHpeAG6h7Oo2VfsN6SdIzeO
-         YelQ==
-X-Forwarded-Encrypted: i=1; AL+hErHGLJbVrDOpDGhMwe0a41vhllL4gqMkSKnIWlImhrdy3MoRcyGiSdiB5+qD9B3728rLeZcI1diDgVvW/Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9gESarOSTw1c8ue1Oh6Eu6CTD6cPL5pU3rxQ2V6BYmzlHkSjq2
-	oz9fI4XG6lIpfpW5e6ZT8PwarGLDOLbMzo2XXqRwo8Winn+IQ2mfkLTi7xsEpQ3+OMs=
-X-Gm-Gg: AZFdTZedGA3LVsg3c1lR4N+45OFWaJuO7UaSyOBR7SB428d7sGq23ANwD3Ib8RQ7/VU
-	IrJc7mvWTMUDfUjRQVL3wa29l49qa+0dQrOwAljl21LtJcaTsqcxlzqvVjphCz/OSfnCxeuagrp
-	FH2PxHKlcssJkphwHH9z1eXIN7xdPshO+5hRutA3DoBQYgCpVUPL/pifW3ySybPofuA6GC17PDS
-	e42N4cRQYAZdCJl7otlQOt0yy1y5cIy9NeYnHf4bhTGfkQ4HTor0kdexAjQmpSJlOCfT3ZKRI1R
-	T3/OnP/a7u4SJUB15jWfAjb7c8/bK/u8pIjR12pI+1PUQL0TAFaIMSmYqqzqSWzAgwUrzUCrlWx
-	j8KQd6qRZco3KGF73Gv3Vhrw8C1utz9ihIYc2rEjNuEQrRvuLddPUrk+CiLs2USSsId0wR5BoUR
-	VktEuOPyxR3vY8qDzp5dht2iyGQvbaXj2nNNNYcbJnxO7LwfWXmk5ojGKUJekR9/wSjn4XrzmTb
-	qn0nRiWaLWVfTuZ2RRS5h3cotgX3uWvNE4H0wV8EMd38afGjPIO7JlVgmzo6p9b46Aq/uidgY0K
-	VVymlutMRmlF87DNpQOC4rER4xoI1zJh/3nyi7FdhAxjsBeMhHyXvcT4DSDvRlsOrVSXgw+2FVz
-	Pgkkfg48=
-X-Received: by 2002:a05:600c:37c9:b0:4a4:4d57:8487 with SMTP id 5b1f17b1804b1-4bb887fe7f7mr726321265e9.5.1796294143080;
-        Thu, 03 Dec 2026 02:35:43 -0800 (PST)
+        bh=F1GzR4KYXSOfXmuMcPZ+apKa+pnbcf81X8y2PTihkKE=;
+        b=RRhuODkZDYRmAp7jv9Nr4zNFplZZe6ZyP0ImUO6TdY2hDqb/ZGWXNti1Qd7rMA0dxL
+         HX24tJTklcV9bXJe/JosPYh3Q+2FkgR1wu5FzwJJh8pPfL8r4WLDgWzFeYl1WulkgbbR
+         jlbXmY5gzR+4ZxKvyMd0Yeo1mnixJfHbCRO9oh4HpYLjwkd9E/GV9uFSNoTb2RKm8voo
+         4eDU1khcszzTVy836VicU2yOevoNwTKE4/sjhXX1b8MAbsj1/AdmyaF+R7Pd4NeERuWR
+         GpsYiyGszyUGFBFLmNWhUZaRHGtWpuUTr8HfuC38Xb1i+9+80wQQM/sf/U4eMOiDnG2D
+         fK/A==
+X-Forwarded-Encrypted: i=1; AL+hErHJ+s7XRhBUhR9Yb49LZJHPI5XZVyGVTgKBqhotoLjFAPQnMMJBeyLJ9j4Sea6JHUHKJE0zWEF81/CJbA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ObEya5ZH/kxELoxG6ZNf2EWqSLOPocXiPHjBIUx13pqNz26yF
+	U5bxzbYD8BJxSlU+nZh7ONdAq61cNAQM962b7DH+nZoOV+frC0ZLRG1+s0jJN/+LCRA=
+X-Gm-Gg: AZFdTZd4kkXD8ocxqEafHeU+KAtIC4itphjeM+OSuCMcPTvi6jwzpwdhDHSqaAWTZFC
+	xeGsG3nQqK4phxMdCCEY6GK4EFmcd3yY+KZmCXixlUveqZbXEZxkkBxtT/n7iysDGYeOc8vMD7z
+	RPm0oiYDsoHSHyevGfhKdx2j1xuISkZQG2x82TFIwxGFoZHnhPRKlA1LrsaJrQpL+XleDInJMJz
+	m+OJ8seUc9RhwwhL9oSbomMh6HbfXmZ7x6z1+5S8BE83g9WpP4P9U/38N0pDzq163CtZePPfhnb
+	pXoxesUxBQaG6nrZCksdH8aOigA/oeL8M0Xbh04mbayF+r3ZiHN1C9WAbuuEMHS1yDsNBeml+xw
+	R1tz21oDJ2UBcW675ZTvi9lGKiOfG6ht6pxv6NS1q922rpp9E0Ht30XlhiPDMZOXQUeo5KbMaaM
+	r30JN2BKOg4JPCy9QUeIDG0bRAz6SqTqvZhGio/ysxQmGXEXMOaF9FwGoZX3dxSSMoTy01zU6AC
+	x1SKxTa6dWB23vZxQI2RBWQzH0giRdRA0zMASxEwqhux9f9nECofmC2exMjAy++MQcMBYEOotGn
+	s7oS+wuJWGRh1knl3GwfT0CElweyK1QlP88ak1MbO5cerSH6L3YJfnLvbZI6vqhpkgoZW4eY75E
+	L2NWJD+U=
+X-Received: by 2002:a05:6000:2501:b0:4ac:4592:19ab with SMTP id ffacd0b85a97d-4ac45921a1cmr79341784f8f.18.1796294403906;
+        Thu, 03 Dec 2026 02:40:03 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0030c6fsm70252125e9.2.2026.12.03.02.35.42
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67f281sm79892799f8f.22.2026.12.03.02.40.03
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 02:35:42 -0800 (PST)
-Message-ID: <13d4ebe3-6ccb-414d-8401-93411077b71a@linaro.org>
-Date: Thu, 3 Dec 2026 11:35:41 +0100
+        Thu, 03 Dec 2026 02:40:03 -0800 (PST)
+Message-ID: <9c7a655a-a3fd-4767-a329-78793fc72e6a@linaro.org>
+Date: Thu, 3 Dec 2026 11:40:02 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -96,25 +96,18 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
 Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v3 3/5] drm/panel: lg-sw43408: split enable/disable from
- prepare/unprepare
-To: david@ixit.cz, Abel Vesa <abelvesa@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Casey Connolly <casey.connolly@linaro.org>,
- Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Jessica Zhang <jesszhan0024@gmail.com>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
+Subject: Re: [PATCH v4 2/2] drm/panel: Add Ilitek ILI97680A DSC command mode
+ panel driver
+To: venkat.yadlapati@yahoo.com, Jessica Zhang <jesszhan0024@gmail.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- Maxime Ripard <mripard@kernel.org>, Rob Herring <robh@kernel.org>,
- Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Vinod Koul <vkoul@kernel.org>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
- phone-devel@vger.kernel.org
-References: <20261125-fix-blueline-panel-v3-0-914b4a30b73e@ixit.cz>
- <20261125-fix-blueline-panel-v3-3-914b4a30b73e@ixit.cz>
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org
+References: <20261123-vantage-panel-v4-0-e9c2f15b318d@yahoo.com>
+ <20261123-vantage-panel-v4-2-e9c2f15b318d@yahoo.com>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -141,145 +134,582 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <20261125-fix-blueline-panel-v3-3-914b4a30b73e@ixit.cz>
+In-Reply-To: <20261123-vantage-panel-v4-2-e9c2f15b318d@yahoo.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 11/25/26 14:08, David Heidelberg via B4 Relay wrote:
-> From: David Heidelberg <david@ixit.cz>
+On 11/22/26 20:08, Venkat Yadlapati via B4 Relay wrote:
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 > 
-> Separate display blanking (enable/disable) from panel power sequencing
-> (prepare/unprepare), matching DRM panel conventions and other SDM845
-> AMOLED panel drivers:
+> Add a driver for the 1264x2780 BOE AMOLED panel driven by an Ilitek
+> ILI97680A, found in the Motorola Signature. The panel runs in DSI
+> command mode on four lanes with DSC 1.2 at 10 bits per component and
+> 8 bits per pixel, two 632x20 slices per line.
 > 
-> - Move MIPI_DCS_SET_DISPLAY_OFF, MIPI_DCS_ENTER_SLEEP_MODE, and the
->    100 ms sleep into sw43408_disable(), leaving sw43408_unprepare() to
->    handle panel power-down.
-> - Move MIPI_DCS_SET_DISPLAY_ON and the 50 ms delay into sw43408_enable().
+> The picture parameter set is not taken from the standard DSC PPS packet
+> but written to a vendor register on command page 7. Brightness is
+> controlled through DCS with a range of 0 to 16180.
 > 
-> Signed-off-by: David Heidelberg <david@ixit.cz>
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 > ---
->   drivers/gpu/drm/panel/panel-lg-sw43408.c | 32 +++++++++++++++++++++++---------
->   1 file changed, 23 insertions(+), 9 deletions(-)
+>   MAINTAINERS                                    |   1 +
+>   drivers/gpu/drm/panel/Kconfig                  |  16 +
+>   drivers/gpu/drm/panel/Makefile                 |   1 +
+>   drivers/gpu/drm/panel/panel-ilitek-ili97680a.c | 495 +++++++++++++++++++++++++
+>   4 files changed, 513 insertions(+)
 > 
-> diff --git a/drivers/gpu/drm/panel/panel-lg-sw43408.c b/drivers/gpu/drm/panel/panel-lg-sw43408.c
-> index 7f7d7b6b17f61..7123ad18744cf 100644
-> --- a/drivers/gpu/drm/panel/panel-lg-sw43408.c
-> +++ b/drivers/gpu/drm/panel/panel-lg-sw43408.c
-> @@ -38,33 +38,38 @@ struct sw43408_panel {
->   	struct drm_dsc_config dsc;
->   };
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index e3d7b88a50e8..e2a8093c328a 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -13044,6 +13044,7 @@ ILITEK ILI97680A PANEL DRIVER
+>   M:	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+>   S:	Maintained
+>   F:	Documentation/devicetree/bindings/display/panel/ilitek,ili97680a.yaml
+> +F:	drivers/gpu/drm/panel/panel-ilitek-ili97680a.c
 >   
->   static inline struct sw43408_panel *to_panel_info(struct drm_panel *panel)
->   {
->   	return container_of(panel, struct sw43408_panel, base);
->   }
+>   IMAGIS TOUCHSCREEN DRIVER
+>   M:	Markuss Broks <markuss.broks@gmail.com>
+> diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
+> index 26ffa2378f55..070f152f01e2 100644
+> --- a/drivers/gpu/drm/panel/Kconfig
+> +++ b/drivers/gpu/drm/panel/Kconfig
+> @@ -353,6 +353,22 @@ config DRM_PANEL_ILITEK_ILI9488
+>   	  Say Y if you want to enable support for panels based on the
+>   	  Ilitek ILI9488 controller.
 >   
-> -static int sw43408_unprepare(struct drm_panel *panel)
-> +static int sw43408_disable(struct drm_panel *panel)
->   {
->   	struct sw43408_panel *sw43408 = to_panel_info(panel);
->   	struct mipi_dsi_multi_context ctx = { .dsi = sw43408->link };
-> -	int ret;
->   
->   	mipi_dsi_dcs_set_display_off_multi(&ctx);
->   
->   	mipi_dsi_dcs_enter_sleep_mode_multi(&ctx);
->   
->   	mipi_dsi_msleep(&ctx, 100);
->   
-> -	gpiod_set_value(sw43408->reset_gpio, 1);
-> +	return ctx.accum_err;
+> +config DRM_PANEL_ILITEK_ILI97680A
+> +	tristate "Ilitek ILI97680A-based DSC command mode panels"
+> +	depends on OF
+> +	depends on DRM_MIPI_DSI
+> +	depends on BACKLIGHT_CLASS_DEVICE
+> +	select DRM_DISPLAY_DSC_HELPER
+> +	select DRM_DISPLAY_HELPER
+> +	help
+> +	  Say Y here if you want to enable support for Ilitek ILI97680A-based
+> +	  DSI command mode panels with DSC, such as the 1264x2780 BOE panel in
+> +	  the Motorola Signature. The panel is driven in command mode with
+> +	  Display Stream Compression and its brightness is controlled over DCS.
+> +
+> +	  To compile this driver as a module, choose M here: the module
+> +	  will be called panel-ilitek-ili97680a.
+> +
+>   config DRM_PANEL_ILITEK_ILI9805
+>   	tristate "Ilitek ILI9805-based panels"
+>   	depends on OF
+> diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
+> index 365f2e73f6b4..3ac5685662e3 100644
+> --- a/drivers/gpu/drm/panel/Makefile
+> +++ b/drivers/gpu/drm/panel/Makefile
+> @@ -34,6 +34,7 @@ obj-$(CONFIG_DRM_PANEL_ILITEK_ILI7836A) += panel-ilitek-ili7836a.o
+>   obj-$(CONFIG_DRM_PANEL_ILITEK_IL9322) += panel-ilitek-ili9322.o
+>   obj-$(CONFIG_DRM_PANEL_ILITEK_ILI9341) += panel-ilitek-ili9341.o
+>   obj-$(CONFIG_DRM_PANEL_ILITEK_ILI9488) += panel-ilitek-ili9488.o
+> +obj-$(CONFIG_DRM_PANEL_ILITEK_ILI97680A) += panel-ilitek-ili97680a.o
+>   obj-$(CONFIG_DRM_PANEL_ILITEK_ILI9805) += panel-ilitek-ili9805.o
+>   obj-$(CONFIG_DRM_PANEL_ILITEK_ILI9806E_CORE) += panel-ilitek-ili9806e-core.o
+>   obj-$(CONFIG_DRM_PANEL_ILITEK_ILI9806E_DSI) += panel-ilitek-ili9806e-dsi.o
+> diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili97680a.c b/drivers/gpu/drm/panel/panel-ilitek-ili97680a.c
+> new file mode 100644
+> index 000000000000..ce2cf24bcf09
+> --- /dev/null
+> +++ b/drivers/gpu/drm/panel/panel-ilitek-ili97680a.c
+> @@ -0,0 +1,495 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Ilitek ILI97680A based DSI command mode panel with DSC, as found in the
+> + * Motorola Signature (BOE 1264x2780).
+> + *
+> + * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> + */
+> +
+> +#include <linux/backlight.h>
+> +#include <linux/delay.h>
+> +#include <linux/gpio/consumer.h>
+> +#include <linux/module.h>
+> +#include <linux/regulator/consumer.h>
+> +
+> +#include <drm/display/drm_dsc.h>
+> +#include <drm/display/drm_dsc_helper.h>
+> +#include <drm/drm_mipi_dsi.h>
+> +#include <drm/drm_modes.h>
+> +#include <drm/drm_panel.h>
+> +#include <drm/drm_probe_helper.h>
+> +
+> +#define ILI97680A_SWITCH_PAGE		0xff
+> +#define ILI97680A_PPS			0x81
+> +/*
+> + * The panel takes the PPS through a vendor register, as five zero bytes
+> + * followed by the first 94 bytes of the PPS.
+> + */
+> +#define ILI97680A_PPS_LEN		94
+> +
+> +struct ili97680a {
+> +	struct drm_panel panel;
+> +	struct mipi_dsi_device *dsi;
+> +	struct drm_dsc_config dsc;
+> +	struct gpio_desc *reset_gpio;
+> +	struct regulator_bulk_data *supplies;
+> +};
+> +
+> +/* In power-on order */
+> +static const struct regulator_bulk_data ili97680a_supplies[] = {
+> +	{ .supply = "vddio", .init_load_uA = 300000 },
+> +	{ .supply = "vdd", .init_load_uA = 300000 },
+> +	{ .supply = "vci", .init_load_uA = 100000 },
+> +};
+> +
+> +static inline struct ili97680a *to_ili97680a(struct drm_panel *panel)
+> +{
+> +	return container_of(panel, struct ili97680a, panel);
 > +}
 > +
-> +static int sw43408_unprepare(struct drm_panel *panel)
-> +{
-> +	struct sw43408_panel *sw43408 = to_panel_info(panel);
->   
-> -	ret = regulator_bulk_disable(ARRAY_SIZE(sw43408_supplies), sw43408->supplies);
-> +	gpiod_set_value(sw43408->reset_gpio, 1);
->   
-> -	return ret ? : ctx.accum_err;
-> +	return regulator_bulk_disable(ARRAY_SIZE(sw43408_supplies),
-> +				      sw43408->supplies);
->   }
->   
->   static int sw43408_program(struct drm_panel *panel)
->   {
->   	struct sw43408_panel *sw43408 = to_panel_info(panel);
->   	struct mipi_dsi_multi_context ctx = { .dsi = sw43408->link };
->   	struct drm_dsc_picture_parameter_set pps;
->   
-> @@ -97,20 +102,16 @@ static int sw43408_program(struct drm_panel *panel)
->   			       0x00, 0x00, 0x00, 0x19, 0x19, 0x19, 0x19, 0x19,
->   			       0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19,
->   			       0x16, 0x16);
->   	mipi_dsi_dcs_write_seq_multi(&ctx, 0xcb, 0x80, 0x5c, 0x07, 0x03, 0x28);
->   	mipi_dsi_dcs_write_seq_multi(&ctx, 0xc0, 0x02, 0x02, 0x0f);
->   	mipi_dsi_dcs_write_seq_multi(&ctx, 0x55, 0x04, 0x61, 0xdb, 0x04, 0x70, 0xdb);
->   	mipi_dsi_dcs_write_seq_multi(&ctx, 0xb0, 0xca);
->   
-> -	mipi_dsi_dcs_set_display_on_multi(&ctx);
-> -
-> -	mipi_dsi_msleep(&ctx, 50);
-> -
->   	sw43408->link->mode_flags &= ~MIPI_DSI_MODE_LPM;
->   
->   	drm_dsc_pps_payload_pack(&pps, sw43408->link->dsc);
->   
->   	mipi_dsi_picture_parameter_set_multi(&ctx, &pps);
->   
->   	sw43408->link->mode_flags |= MIPI_DSI_MODE_LPM;
->   
-> @@ -119,16 +120,27 @@ static int sw43408_program(struct drm_panel *panel)
->   	 * PPS 1 if pps_identifier is 0
->   	 * PPS 2 if pps_identifier is 1
->   	 */
->   	mipi_dsi_compression_mode_ext_multi(&ctx, true,
->   					    MIPI_DSI_COMPRESSION_DSC, 1);
->   	return ctx.accum_err;
->   }
->   
-> +static int sw43408_enable(struct drm_panel *panel)
-> +{
-> +	struct sw43408_panel *sw43408 = to_panel_info(panel);
-> +	struct mipi_dsi_multi_context ctx = { .dsi = sw43408->link };
+> +#define ili97680a_switch_page(dsi_ctx, page) \
+> +	mipi_dsi_dcs_write_seq_multi((dsi_ctx), ILI97680A_SWITCH_PAGE, \
+> +				     0x5a, 0xa5, (page))
 > +
-> +	mipi_dsi_dcs_set_display_on_multi(&ctx);
-> +	mipi_dsi_msleep(&ctx, 50);
-> +
-> +	return ctx.accum_err;
+> +static void ili97680a_reset(struct ili97680a *ctx)
+> +{
+> +	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+> +	usleep_range(3000, 4000);
+> +	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
+> +	usleep_range(1000, 2000);
+> +	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+> +	usleep_range(1000, 2000);
+> +	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
+> +	msleep(20);
 > +}
 > +
->   static void sw43408_reset(struct sw43408_panel *ctx)
->   {
->   	gpiod_set_value(ctx->reset_gpio, 0);
->   	usleep_range(9000, 10000);
->   	gpiod_set_value(ctx->reset_gpio, 1);
->   	usleep_range(1000, 2000);
->   	gpiod_set_value(ctx->reset_gpio, 0);
->   	usleep_range(9000, 10000);
-> @@ -217,18 +229,20 @@ static int sw43408_backlight_init(struct sw43408_panel *ctx)
->   	if (IS_ERR(ctx->base.backlight))
->   		return dev_err_probe(dev, PTR_ERR(ctx->base.backlight),
->   				     "Failed to create backlight\n");
->   
->   	return 0;
->   }
->   
->   static const struct drm_panel_funcs sw43408_funcs = {
-> +	.disable = sw43408_disable,
->   	.unprepare = sw43408_unprepare,
->   	.prepare = sw43408_prepare,
-> +	.enable = sw43408_enable,
->   	.get_modes = sw43408_get_modes,
->   };
->   
->   static const struct of_device_id sw43408_of_match[] = {
->   	{ .compatible = "lg,sw43408", }, /* legacy */
->   	{ .compatible = "lg,sw43408-lh546wf1-ed01", },
->   	{ /* sentinel */ }
->   };
+> +static void ili97680a_send_pps(struct mipi_dsi_multi_context *dsi_ctx,
+> +			       const struct drm_dsc_config *dsc)
+> +{
+> +	struct drm_dsc_picture_parameter_set pps;
+> +	u8 buf[1 + 5 + ILI97680A_PPS_LEN] = { ILI97680A_PPS };
+> +
+> +	drm_dsc_pps_payload_pack(&pps, dsc);
+> +	memcpy(&buf[6], &pps, ILI97680A_PPS_LEN);
+> +	mipi_dsi_dcs_write_buffer_multi(dsi_ctx, buf, sizeof(buf));
+> +}
+> +
+> +static void ili97680a_on(struct ili97680a *ctx,
+> +			 struct mipi_dsi_multi_context *dsi_ctx)
+> +{
+> +	dsi_ctx->dsi->mode_flags |= MIPI_DSI_MODE_LPM;
+> +
+> +	ili97680a_switch_page(dsi_ctx, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x4d, 0x01);
+> +	ili97680a_switch_page(dsi_ctx, 0x4f);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xa1, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xa2, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xa3, 0xa4);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xa4, 0x0a);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xa5, 0x48);
+> +	ili97680a_switch_page(dsi_ctx, 0x71);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x85, 0x00, 0x80, 0x0a, 0xf3, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x86, 0x00, 0x66, 0x09, 0x8f, 0x04, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x87, 0x00, 0x60, 0x09, 0x36, 0x14, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x88, 0x00, 0x53, 0x08, 0x84, 0x24, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x89, 0x00, 0x46, 0x07, 0xd2, 0x04, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x8a, 0x00, 0x80, 0x18, 0xb3, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x8b, 0x00, 0x66, 0x17, 0xc2, 0x04, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x8c, 0x00, 0x60, 0x17, 0x86, 0x14, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x8d, 0x00, 0x53, 0x17, 0x0e, 0x24, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x8e, 0x00, 0x46, 0x16, 0x95, 0x04, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x8f, 0x00, 0x80, 0x26, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x90, 0x00, 0x66, 0x25, 0x99, 0x04, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x91, 0x00, 0x60, 0x25, 0x80, 0x14, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x92, 0x00, 0x53, 0x25, 0x4c, 0x24, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x93, 0x00, 0x46, 0x25, 0x19, 0x04, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x94, 0x00, 0x80, 0x04, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x95, 0x00, 0x66, 0x04, 0x00, 0x04, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x96, 0x00, 0x60, 0x04, 0x00, 0x14, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x97, 0x00, 0x53, 0x04, 0x00, 0x24, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x98, 0x00, 0x46, 0x04, 0x00, 0x04, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x99, 0x0c, 0x19, 0x00, 0x80, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x9a, 0x0a, 0x7b, 0x00, 0x66, 0x04, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x9b, 0x0a, 0x13, 0x00, 0x60, 0x14, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x9c, 0x09, 0x43, 0x00, 0x53, 0x24, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x9d, 0x08, 0x74, 0x00, 0x46, 0x04, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x9e, 0x04, 0x00, 0x0a, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xa3, 0x04, 0x00, 0x16, 0x80, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xa4, 0x04, 0x00, 0x16, 0x00, 0x04, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb2, 0x19, 0xec, 0x00, 0x80, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb3, 0x18, 0xbd, 0x00, 0x66, 0x04, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb4, 0x18, 0x71, 0x00, 0x60, 0x14, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb5, 0x17, 0xda, 0x00, 0x53, 0x24, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb6, 0x17, 0x42, 0x00, 0x46, 0x04, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xcb, 0x25, 0xb9, 0x00, 0x80, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xcc, 0x25, 0x61, 0x00, 0x66, 0x04, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xcd, 0x25, 0x4b, 0x00, 0x60, 0x14, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xce, 0x25, 0x1f, 0x00, 0x53, 0x24, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xcf, 0x24, 0xf2, 0x00, 0x46, 0x04, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe4, 0x04, 0x00, 0x00, 0x80, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe5, 0x04, 0x00, 0x00, 0x66, 0x04, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe6, 0x04, 0x00, 0x00, 0x60, 0x14, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe7, 0x04, 0x00, 0x00, 0x53, 0x24, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe8, 0x04, 0x00, 0x00, 0x46, 0x04, 0x00);
+> +	ili97680a_switch_page(dsi_ctx, 0x49);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe0, 0x01);
+> +	ili97680a_switch_page(dsi_ctx, 0x5b);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc8, 0x03, 0x06, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc9, 0x04, 0x07, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xca, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xcb, 0x06, 0x07, 0x03);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xcc, 0x01, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xcd, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xce, 0x09, 0x09, 0x07);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xcf, 0x03, 0x02, 0x02);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd0, 0x02, 0x01, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd1, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd2, 0x16, 0x12, 0x13);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd3, 0x09, 0x07, 0x07);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd4, 0x07, 0x06, 0x06);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd5, 0x03, 0x03, 0x02);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd6, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd7, 0x19, 0x15, 0x16);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd8, 0x0b, 0x08, 0x08);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd9, 0x09, 0x07, 0x07);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xda, 0x04, 0x04, 0x03);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xdb, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xdc, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xdd, 0x24, 0x21, 0x1f);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xde, 0x13, 0x10, 0x0d);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xdf, 0x10, 0x0e, 0x0c);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe0, 0x09, 0x09, 0x06);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe1, 0x01, 0x02, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe2, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe3, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe4, 0x2e, 0x2b, 0x26);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe5, 0x1b, 0x17, 0x12);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe6, 0x18, 0x15, 0x10);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe7, 0x0e, 0x0f, 0x09);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe8, 0x04, 0x04, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe9, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xea, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xeb, 0x00, 0x00, 0x00);
+> +	ili97680a_switch_page(dsi_ctx, 0x5c);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x80, 0x02, 0x02, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x81, 0x02, 0x02, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x82, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x83, 0x04, 0x04, 0x02);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x84, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x85, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x86, 0x08, 0x07, 0x07);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x87, 0x02, 0x02, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x88, 0x01, 0x01, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x89, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x8a, 0x13, 0x11, 0x10);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x8b, 0x07, 0x07, 0x05);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x8c, 0x06, 0x06, 0x04);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x8d, 0x01, 0x02, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x8e, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x8f, 0x16, 0x14, 0x12);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x90, 0x09, 0x08, 0x06);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x91, 0x07, 0x07, 0x04);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x92, 0x02, 0x02, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x93, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x94, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x95, 0x30, 0x2c, 0x18);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x96, 0x0e, 0x0d, 0x08);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x97, 0x0b, 0x0b, 0x06);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x98, 0x05, 0x05, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x99, 0x01, 0x01, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x9a, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x9b, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x9c, 0x45, 0x33, 0x1d);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x9d, 0x12, 0x11, 0x09);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x9e, 0x0f, 0x0f, 0x07);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x9f, 0x07, 0x08, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xa0, 0x01, 0x01, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xa1, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xa2, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xa3, 0x00, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xce, 0x10, 0x18, 0x10);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xcf, 0x10, 0x18, 0x10);
+> +	ili97680a_switch_page(dsi_ctx, 0x06);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc6, 0x01);
+> +	ili97680a_switch_page(dsi_ctx, 0x08);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd2, 0x05);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xed, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x45, 0xff);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xee, 0xff, 0xfd, 0xff, 0xfd, 0xf9, 0xfa, 0xbe, 0x76);
+> +	ili97680a_switch_page(dsi_ctx, 0x00);
+> +	ili97680a_switch_page(dsi_ctx, 0x03);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x90, 0x01, 0x80, 0x23);
+> +	ili97680a_switch_page(dsi_ctx, 0x08);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe0, 0x22);
+> +	ili97680a_switch_page(dsi_ctx, 0x09);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xa1, 0x03);
+> +	ili97680a_switch_page(dsi_ctx, 0x1e);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc1, 0x70);
+> +	ili97680a_switch_page(dsi_ctx, 0x05);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x83, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x84, 0x01);
+> +	ili97680a_switch_page(dsi_ctx, 0x1c);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xe1,
+> +				     0x10, 0x80, 0x9a, 0x65, 0x59, 0x54, 0x69, 0x95,
+> +				     0x56, 0x6a, 0x55, 0x99, 0x9a, 0x55, 0x55, 0x25,
+> +				     0x58, 0x55, 0x66, 0xa2);
+> +	ili97680a_switch_page(dsi_ctx, 0x20);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd5, 0x10);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbc, 0x06);
+> +	ili97680a_switch_page(dsi_ctx, 0x02);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xab, 0xaf, 0x86);
+> +	ili97680a_switch_page(dsi_ctx, 0x4b);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xee, 0x10);
+> +	ili97680a_switch_page(dsi_ctx, 0x03);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbd, 0xd1);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbb, 0x29);
+> +	ili97680a_switch_page(dsi_ctx, 0x1c);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd3, 0x43);
+> +	ili97680a_switch_page(dsi_ctx, 0x08);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc8, 0x62);
+> +	ili97680a_switch_page(dsi_ctx, 0x21);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xa4, 0x38);
+> +	ili97680a_switch_page(dsi_ctx, 0x23);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x85, 0x15);
+> +	ili97680a_switch_page(dsi_ctx, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xfb, 0x08);
+> +	ili97680a_switch_page(dsi_ctx, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x5e, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x60, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x61, 0x08);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x35);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x53, 0x20);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x51, 0x00, 0x00);
+> +	ili97680a_switch_page(dsi_ctx, 0x24);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x85, 0x31);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x89, 0x31);
+> +	ili97680a_switch_page(dsi_ctx, 0x2d);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xce, 0x55);
+> +	ili97680a_switch_page(dsi_ctx, 0x24);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x86, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x8a, 0x00);
+> +	ili97680a_switch_page(dsi_ctx, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x53, 0x20);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x60, 0x00);
+> +	ili97680a_switch_page(dsi_ctx, 0x2d);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x98, 0x01, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xcd, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x83, 0x01, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xf2, 0x01);
+> +	ili97680a_switch_page(dsi_ctx, 0x07);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x8a, 0x01);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x8b, 0x21, 0xe0);
+> +	ili97680a_send_pps(dsi_ctx, &ctx->dsc);
+> +	ili97680a_switch_page(dsi_ctx, 0x00);
+> +	mipi_dsi_dcs_exit_sleep_mode_multi(dsi_ctx);
+> +	mipi_dsi_msleep(dsi_ctx, 120);
+> +	ili97680a_switch_page(dsi_ctx, 0x53);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x86, 0x3d);
+> +	ili97680a_switch_page(dsi_ctx, 0x51);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xa1, 0xac, 0xac, 0xac, 0xac, 0x22, 0x22);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xa2, 0xac, 0xa5, 0xa5, 0xa5, 0x22, 0x22);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xa3, 0xa5, 0x98, 0x98, 0x98, 0x22, 0x22);
+> +	ili97680a_switch_page(dsi_ctx, 0x52);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x81, 0xe2, 0x94, 0x77, 0x77, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x82, 0x77, 0x76, 0x76, 0x76, 0x00, 0x00);
+> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x83, 0x76, 0x6e, 0x6e, 0x6e, 0x00, 0x00);
+> +	ili97680a_switch_page(dsi_ctx, 0x00);
+> +	mipi_dsi_dcs_set_display_on_multi(dsi_ctx);
+> +	mipi_dsi_msleep(dsi_ctx, 20);
+> +}
+> +
+> +static int ili97680a_off(struct ili97680a *ctx)
+> +{
+> +	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
+> +
+> +	ctx->dsi->mode_flags |= MIPI_DSI_MODE_LPM;
+> +
+> +	ili97680a_switch_page(&dsi_ctx, 0x00);
+> +	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
+> +	mipi_dsi_msleep(&dsi_ctx, 20);
+> +	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
+> +	mipi_dsi_msleep(&dsi_ctx, 190);
+> +
+> +	return dsi_ctx.accum_err;
+> +}
+> +
+> +static int ili97680a_prepare(struct drm_panel *panel)
+> +{
+> +	struct ili97680a *ctx = to_ili97680a(panel);
+> +	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
+> +	int ret;
+> +
+> +	ret = regulator_bulk_enable(ARRAY_SIZE(ili97680a_supplies), ctx->supplies);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	ili97680a_reset(ctx);
+> +	ili97680a_on(ctx, &dsi_ctx);
+> +	if (dsi_ctx.accum_err) {
+> +		gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+> +		regulator_bulk_disable(ARRAY_SIZE(ili97680a_supplies), ctx->supplies);
+> +		return dsi_ctx.accum_err;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static int ili97680a_unprepare(struct drm_panel *panel)
+> +{
+> +	struct ili97680a *ctx = to_ili97680a(panel);
+> +	int ret;
+> +
+> +	ret = ili97680a_off(ctx);
+> +	if (ret < 0)
+> +		dev_err(&ctx->dsi->dev, "Failed to un-initialize panel: %d\n", ret);
+> +
+> +	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+> +	regulator_bulk_disable(ARRAY_SIZE(ili97680a_supplies), ctx->supplies);
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct drm_display_mode ili97680a_mode = {
+> +	.clock = (1264 + 31 + 16 + 32) * (2780 + 58 + 2 + 42) * 60 / 1000,
+> +	.hdisplay = 1264,
+> +	.hsync_start = 1264 + 31,
+> +	.hsync_end = 1264 + 31 + 16,
+> +	.htotal = 1264 + 31 + 16 + 32,
+> +	.vdisplay = 2780,
+> +	.vsync_start = 2780 + 58,
+> +	.vsync_end = 2780 + 58 + 2,
+> +	.vtotal = 2780 + 58 + 2 + 42,
+> +	.width_mm = 72,
+> +	.height_mm = 157,
+> +	.type = DRM_MODE_TYPE_DRIVER,
+> +};
+> +
+> +static int ili97680a_get_modes(struct drm_panel *panel,
+> +			       struct drm_connector *connector)
+> +{
+> +	return drm_connector_helper_get_modes_fixed(connector, &ili97680a_mode);
+> +}
+> +
+> +static const struct drm_panel_funcs ili97680a_panel_funcs = {
+> +	.prepare = ili97680a_prepare,
+> +	.unprepare = ili97680a_unprepare,
+> +	.get_modes = ili97680a_get_modes,
+> +};
+> +
+> +static int ili97680a_bl_update_status(struct backlight_device *bl)
+> +{
+> +	struct mipi_dsi_device *dsi = bl_get_data(bl);
+> +	u16 brightness = backlight_get_brightness(bl);
+> +	int ret;
+> +
+> +	dsi->mode_flags &= ~MIPI_DSI_MODE_LPM;
+> +
+> +	ret = mipi_dsi_dcs_set_display_brightness_large(dsi, brightness);
+> +
+> +	dsi->mode_flags |= MIPI_DSI_MODE_LPM;
+> +
+> +	return ret;
+> +}
+> +
+> +static const struct backlight_ops ili97680a_bl_ops = {
+> +	.update_status = ili97680a_bl_update_status,
+> +};
+> +
+> +static struct backlight_device *ili97680a_create_backlight(struct mipi_dsi_device *dsi)
+> +{
+> +	struct device *dev = &dsi->dev;
+> +	const struct backlight_properties props = {
+> +		.type = BACKLIGHT_RAW,
+> +		.brightness = 7001,
+> +		.max_brightness = 16180,
+> +	};
+> +
+> +	return devm_backlight_device_register(dev, dev_name(dev), dev, dsi,
+> +					      &ili97680a_bl_ops, &props);
+> +}
+> +
+> +static int ili97680a_probe(struct mipi_dsi_device *dsi)
+> +{
+> +	struct device *dev = &dsi->dev;
+> +	struct ili97680a *ctx;
+> +	int ret;
+> +
+> +	ctx = devm_drm_panel_alloc(dev, struct ili97680a, panel,
+> +				   &ili97680a_panel_funcs, DRM_MODE_CONNECTOR_DSI);
+> +	if (IS_ERR(ctx))
+> +		return PTR_ERR(ctx);
+> +
+> +	ret = devm_regulator_bulk_get_const(dev, ARRAY_SIZE(ili97680a_supplies),
+> +					    ili97680a_supplies, &ctx->supplies);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
+> +	if (IS_ERR(ctx->reset_gpio))
+> +		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio),
+> +				     "Failed to get reset-gpios\n");
+> +
+> +	ctx->dsi = dsi;
+> +	mipi_dsi_set_drvdata(dsi, ctx);
+> +
+> +	dsi->lanes = 4;
+> +	dsi->format = MIPI_DSI_FMT_RGB101010;
+> +	dsi->mode_flags = MIPI_DSI_CLOCK_NON_CONTINUOUS;
+> +
+> +	ctx->panel.prepare_prev_first = true;
+> +	ctx->panel.backlight = ili97680a_create_backlight(dsi);
+> +	if (IS_ERR(ctx->panel.backlight))
+> +		return dev_err_probe(dev, PTR_ERR(ctx->panel.backlight),
+> +				     "Failed to create backlight\n");
+> +
+> +	/* This panel only works with DSC */
+> +	dsi->dsc = &ctx->dsc;
+> +	ctx->dsc.dsc_version_major = 1;
+> +	ctx->dsc.dsc_version_minor = 2;
+> +	ctx->dsc.slice_height = 20;
+> +	ctx->dsc.slice_width = 632;
+> +	ctx->dsc.slice_count = 1264 / ctx->dsc.slice_width;
+> +	ctx->dsc.bits_per_component = 10;
+> +	ctx->dsc.bits_per_pixel = 8 << 4; /* 4 fractional bits */
+> +	ctx->dsc.block_pred_enable = true;
+> +
+> +	drm_panel_add(&ctx->panel);
+> +
+> +	ret = mipi_dsi_attach(dsi);
+> +	if (ret < 0) {
+> +		drm_panel_remove(&ctx->panel);
+> +		return dev_err_probe(dev, ret, "Failed to attach to DSI host\n");
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static void ili97680a_remove(struct mipi_dsi_device *dsi)
+> +{
+> +	struct ili97680a *ctx = mipi_dsi_get_drvdata(dsi);
+> +	int ret;
+> +
+> +	ret = mipi_dsi_detach(dsi);
+> +	if (ret < 0)
+> +		dev_err(&dsi->dev, "Failed to detach from DSI host: %d\n", ret);
+> +
+> +	drm_panel_remove(&ctx->panel);
+> +}
+> +
+> +static const struct of_device_id ili97680a_of_match[] = {
+> +	{ .compatible = "motorola,vantage-boe-ili97680a" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, ili97680a_of_match);
+> +
+> +static struct mipi_dsi_driver ili97680a_driver = {
+> +	.probe = ili97680a_probe,
+> +	.remove = ili97680a_remove,
+> +	.driver = {
+> +		.name = "panel-ilitek-ili97680a",
+> +		.of_match_table = ili97680a_of_match,
+> +	},
+> +};
+> +module_mipi_dsi_driver(ili97680a_driver);
+> +
+> +MODULE_DESCRIPTION("DRM driver for Ilitek ILI97680A based DSC command mode panels");
+> +MODULE_LICENSE("GPL");
 > 
 
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
