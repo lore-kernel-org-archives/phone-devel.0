@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324935;
-	b=nPQ6PUztnOPJ/WE0uAj/7d0GLzQjqCL7Nspaz4rYrym7KjqPnNTXejmDY6PHbhTS/sKW
-	 pk7uPzdt7VmaMj57LR1LklgHyxoj4IxLFm+yBT+g7VpOzMA/MfmcSp6N6COG7VmQ0GZAk
-	 SANnmrykERyQ22EbQISo95Q34gaQ/2SiJry2EexCw7uJFD1+EurezyIqAvvEbJgIlBgEk
-	 xC3odlKwH7bzCo02ZYAsa5NPyPE7KEI8VtBD/Y6g0p0JyaMt2h98BzWAs9jn2RcHd6agR
-	 opaO4TPkPpSPPTmksMEJlxKyiWl4LPdx/CU1piRqDkNdcdyyYIIouY7QSoEN44ZeIsw==
+	t=1796325193;
+	b=xXqZiCxazk0gbMrlA1C0cBVFpa1Ke2DUGHzp1H2y0AqB8sQWZQA7Xd/HNKRRCqd9wyar
+	 wZIAsDXOcWf9u+I2/9cydsrvlLx45kmgJZKqVFs2z3rncvf5zTubG6Q2ltvvpMTQxXZg4
+	 Lk74uHsfBEIX/UNIXYQNG50IaKXQ6gHrtEnng8+jR7rZi0NeT09F/AjdXCCc9TlKtkoff
+	 U4EAr6dTMz6V8jmW2wTGGSROo9YTszZyPWWQFc8/yhRfYcQFL1c8prscUW0tomu5Eu2I9
+	 SHsXxhILUXKU0vZpUTeHBGR1d8vpECN7rpTG0kZptPRiiPaO6ditx2lr+IIYDUYrEng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325193;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=xR9X3qIiYwZYVgUL5Vkv7wJylzX2QWSwA4+uDRAQ3h8=;
-	b=SkpcRnVfrABWQT9NWXZVYnISmwWGrpOfD55al3VHkkSmNvFtsgpzGNJzWU11h3s7qTa9
-	 nBN89zg3p6YWZy7kWFZo3zitgBUV5unz72Jd2FAEfrwARFLUNoXt3kv4Mbh7X9CzzekHq
-	 mhoTEGA9kBjpJG1MjdMDa9zr/GYcBTHRnpfMkTDeTlnibIXDqdij/xG9jJVhE8AuI6wuu
-	 pN9LAj25AaDlTctC6YGV2ZhIws2qXUBaC52rtgLqAlnFzePloPfAVs1g9/RORamYovu6W
-	 srQiUyJ70qWyB6JiWE2dRCZjJUQzvSgGF13kgznIpcO6GETt/2r6PesdRvQ5x/HSfqw==
+	bh=42wTZ5fraF+lQQJX0i1wVd2x0DneMBQXw8tnuSci45I=;
+	b=W7Tzr/Ls13u2qAh0IufvrutI+rSh4DM/ZG4ks/4+uvpjTcnFHfIBgOuOesim15FDNRVx
+	 IQoW1GCxR0N7BviN04Ea6HTcmWNlhk8EjQ0QaPXxEGRXlfkC6SyORyzLXasxbrKV8P4ga
+	 xi+LoiWEA1rzjA0WM8wKk1vNyFglhO7mXOv4oK5aHK5EGZQLZJgRGxgzb1g1RcEk9HWOx
+	 4ZiLmNI/AX0geVQRoPU/doxAoRjWwOKY+ywbbvcjgvTUe8fV60XsO9VhKPdZvFZEZJsOX
+	 2/xviXSZ1roM6/BEEPocmPJdIaNtg8fxwmmWV0QeZsQKPQ2JkAGUuFfBF15sRZZ3sLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nura.eco;
 	spf=pass smtp.mailfrom=nura.eco;
-	dkim=pass header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=et7ewzYU;
-	arc=none smtp.remote-ip=95.215.58.21
-Received: from mta1.migadu.com (out-21.mta1.migadu.com [95.215.58.21])
+	dkim=pass header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=l8yfO9us;
+	arc=none smtp.remote-ip=95.215.58.86
+Received: from mta1.migadu.com (out-86.mta1.migadu.com [95.215.58.86])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8572606A330
-	for <phone-devel@vger.kernel.org>; Thu,  3 Dec 2026 19:08:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8572606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5169606A338
+	for <phone-devel@vger.kernel.org>; Thu,  3 Dec 2026 19:13:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5169606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nura.eco
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nura.eco
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=et7ewzYU
+	dkim=pass (2048-bit key, unprotected) header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=l8yfO9us
 X-Envelope-To: phone-devel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Hfj3tcx99gJ/0udvILUCZhx62sSM2d1Ex8KEUs9Ir5w=;
+DKIM-Signature: a=rsa-sha256; bh=/u95vgmYtqJAsWw49KWpMYHFY0dRLZ8JoyvtZjA3zIE=;
  c=simple/simple; d=nura.eco;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796324932; v=1; x=1796929732;
- b=et7ewzYU4nqGwWrR7jaxgh7ptWVR1ji8B8qvHTLqfyBlQlhJKHNVt+HArc7F//3FpkspnLzl
- ZDsdEctdt7w66FImlZcSVxts+blXEWZng/vao+/Z9UsFlUgfSiJzkF1hm3kVc+1nF4jsRv5EvoJ
- FiTHTf64brcimgV7vq6Xxd15CAIyMZvPTxGFKFt+ZRitdsW6kxQwft5fBArp0B1b/cAWdLnkpLE
- 8c1qRuLJnmUKM8ywEJoi5ptnkQfL+SpwPb3hglzsZlKigCGpgRMA6v3L8D1ody8VLBlHnBx78Ea
- 2/WxGGy9Y569krrO/YPdPD8BCIiXMpLgcyJv/eDqOWHww==
+ t=1796325191; v=1; x=1796929991;
+ b=l8yfO9usXgwkeUIyYt0/TkgvPAVzwSAAErwCp5Fg2cT+zu9wvzNNQwuxUq0frlKob5SIWept
+ fj45ZWZhXc3yS9w7kQQJ3GCnaJxog9fUdv7i5d78GyjwigfsZZ8yIt/dxrPDWIFoq3OzaDrvBv+
+ VvAkluo7YGqEpFAyAq2uUv8TrR7igsppV8WQIguOeP9dmtcjILQIbxNtt1mho61iibPXh+wIUHV
+ wd3WtpEdhDLsFfJwD75mNIvjGXEkAOyXjR3lyxYe/oq6t8Xf4bUlLo2B7G35dQKDTCpkj/S5Xiz
+ sskG4UG1Mn60HIjwUnvrlESdoA/DQx2UMjqGKAgDQnV7w==
 X-Envelope-To: phone-devel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fe75eafff5b9c17a;
-	Thu, 03 Dec 2026 19:08:52 +0000
-X-Mizu-Trace-ID: fe75eafff5b9c17a
+Received: by smtp.migadu.com with ESMTPS id 9e1f8da651f0c695;
+	Thu, 03 Dec 2026 19:13:10 +0000
+X-Mizu-Trace-ID: 9e1f8da651f0c695
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <17452920-b9d5-42f2-bf92-6f4c0b9ad147@nura.eco>
-Date: Thu, 3 Dec 2026 12:08:47 -0700
+Message-ID: <63257343-2b13-4c16-8dbb-eb9850ada94f@nura.eco>
+Date: Thu, 3 Dec 2026 12:13:07 -0700
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -82,13 +82,14 @@ Content-Transfer-Encoding: 7bit
 
 On 12/2/26 9:50 AM, Lee Jones wrote:
 
-> Why move regulator_bulk_disable() after aw2013_probe_dt()?  If a default
-> LED trigger activates during devm_led_classdev_register_ext() inside
-> aw2013_probe_dt(), aw2013_chip_enable() will enable the regulators a
-> second time and then disabling them here will leave the regulator
-> enable count out of sync with 'chip->enabled' or cut power to an active
-> LED when the last reference is dropped.
+> I very much dislike abstraction for the sake of it.
+>
+> Just use regmap_update_bits() directly from the call-site.
 
-I needed the regulators to be active during the probe call for the 
-register write to set the max current.
+Sure, can do. An earlier rev of this that wasn't submitted was slightly more complex than the single call.
+Now that I've reduced it I can eliminate it entirely if you prefer.
+
+-- 
+Hal: They're going for the kernel!
+Margo: Colonel Who?
 
