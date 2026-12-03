@@ -1,65 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267042;
-	b=NlRoTRhcQPcM+7ncldTEUBRJ4L/pFg1TtOqWU2DQdKFRQua/lDZX4g/DR/HtCR6kzZY3
-	 LzHV5R8sElfOPNKadiiIR5WTh3AqAXTdfkCxC/VRljWW3WOLZn2kADwgKw+TJmBp54FAz
-	 LAQz4bsOG8Ev/WgZI6nYBd25vax+WXOQagkMsLozvljI4fPFR9hqTRcNEoLO76CPayBuH
-	 ITsksiH08dZO+eKB1uZPIOJlo3f1SkOsz4YkXv1guVixeeAn6cwSEY1WTK9eZbhtFy9HD
-	 jiv0EFW0vVC6QUfs4+fLs7VdXAyFbqMTiOr9nXWFOUIcFOgpXzkhV02RUmiosIwtdMQ==
+	t=1796269746;
+	b=ICzFZC7jmYfiYQDUxd8mKOfmb3p0QfZXOYrmkio1avhPCFqI6WNRM43Byd9jHKPdwhh+
+	 jj4jRJIEG1r9T59ptz5NiEib/U7qpm45L+irc1OwmQW3HrzlAK9LAddd9aT3vvyCgeQA5
+	 pLIcv03QYmLo3UD0+WO8QBkjbtKUlxk1y/+Ocv3z1zz3YtRGGTWJO+9yz1buuNZZ1NI0p
+	 EFcnlzbWsdWkyGfN4L+LcBpLrena8HFc5TIRV6XVyI8Y+umy3I8mOa2zeO/MnPfxfxNYK
+	 1Po3aLujuTrLKO8cNody9N8PfMPuQAvhNtG83sDbH6Em5WeFoz4SAH152SdROh+uiNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269746;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=X3lbVHu61eg5JujF3Mcym0p52EH+uvOwsWTj7ghk1K4=;
-	b=QTePyQgqOwhtJSJuiHu48etzoeB0W+qN0DZN3oZ1Gzsvi5+5i0Swkf2AN8zjYcNMLxIf
-	 krFE3htoJA5r0Q7ot76XmTeZKyyhqaCcut5+hNIDT/8AIwqiOfZuVzpQysn1FxJAtY4gs
-	 bvyEUbPJ0JO9B4txUKGnodoOTSz0zoxXLY7Ix3wSVM3k2k5OtGfnGd4UgP5WxwEzYG/k4
-	 BG/Gp+mLVSNNaeidViDNLN2X1B4cQg0pqRP5kDTjdmgGE8vQDAnVv5Gcb/Ydn/CvGPq/x
-	 8rGwJQ4ZRWhrMvbWmFVxSW+j3upB/r2WypDdyTupYWlinFhNsjbzQEV5L2kpf7cOFFw==
+	bh=s6pSj1Iuwakj98LP+4OafeMIRQqeCONYdCgBUb8NRcY=;
+	b=ln2jR52hgf2HW+rjilgniAa+72Uihl17PSsFUQYyRbiS6QfV1Y5HciVct1DfPQ1OW98v
+	 wqbEVHV48v9ZY6wAVLxbS4VDwqmTp4kck85e2VPbBlWUDCCoiHTIZi0qUCE0eL1vdwuKT
+	 g30bC0EO/TFmE+xxWGetcaY5vPH1wf722OJf8AeifRkubdWK49HzB84WL/RSYybTPBU36
+	 Ef1KjLecpQqNjScgObB9enzgrztLRlUtfV6byk8r6Qu/8soZ3xTzOWXnd1YcTgj2m0ko/
+	 8xqeCCqFT2yTz5WAzH1K1EREOmRD2udcSFc00y3Ye65pv6u7z/Ji8ZEZUiW/GoFmAPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YYVgeM9D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBbhEnsC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59EDE606A69B;
-	Thu,  3 Dec 2026 03:04:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE360606A69C;
+	Thu,  3 Dec 2026 03:49:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YYVgeM9D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80911F0089C;
-	Thu,  3 Dec 2026 03:03:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBbhEnsC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E16561F00898;
+	Thu,  3 Dec 2026 03:49:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267041;
-	bh=X3lbVHu61eg5JujF3Mcym0p52EH+uvOwsWTj7ghk1K4=;
+	s=k20260515; t=1796269746;
+	bh=s6pSj1Iuwakj98LP+4OafeMIRQqeCONYdCgBUb8NRcY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YYVgeM9DZ4LVSYNE9PDEocZOB7wTpBvjD3ee5tTHnoQO0Vre05czaU5JUjpEQDFRC
-	 BpTEHJlW9slH+A8xOGjJAH5z8dUvSVVXCPHhrKKIW6QhbbPw81WNQobg1ttuOCUsZ9
-	 Rv0LPgVrrtZ3si2THA9DObjc/h0tZkr8Ehwb4oHOvEGyr1qQe951NADaNITqcArIAC
-	 Hfvnbm1jwT/sOIviFS+ko6Go0etr+KDGkNoxLX/7sBDIZtBi97NtKd41AH7Bhi6mDI
-	 cEdUlOVYZtmKV9sSTm60JQYEtQiWjwpEGb75jdrHlDihqojB1ZKzNmWHmB1Ao4ch1c
-	 XaPCaTGLdPUAw==
+	b=aBbhEnsCZ/iM2HyKdWDfzEWMv8c1+YGu3nqhIjFub0TEgH0bDk+HIA5Dl39wutm3G
+	 cMv28Gzb3ivw+ECHHDrwNo1043dJ2L4RMa4H/cWlwTEuVnO05yC90pkFqbbs3zhkoG
+	 2RgiC58e2kxDNEEaw0etttTEF4QSVKbJG6yDrlUPzvn3cwTlZ/BBao0aieXpQHq9Dx
+	 zzi/K4AvoOLcnscoySVm4vHDXSNsnLe0IdEce116NRxDL0B6v7CsB9Mahmtf3UZBEU
+	 f755MtFXrsxJz3TR99TvgLfu9td2+fcnYwfs5Lvh85+OOIlr/rzRpA4olxxXHQcIhC
+	 qQeBcS0g6aafg==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	David Heidelberg <david@ixit.cz>
-Cc: Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Petr Hodina <petr.hodina@protonmail.com>,
-	Richard Acayan <mailingradian@gmail.com>,
 	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH v11 0/2] Add initial dual front camera and rear flash support for Pixel 3 / 3 XL
-Date: Wed,  2 Dec 2026 21:03:36 -0600
-Message-ID: <179626703015.392760.8154667599231760421.b4-ty@b4>
+	Richard Acayan <mailingradian@gmail.com>
+Cc: phone-devel@vger.kernel.org
+Subject: Re: [PATCH v4 0/5] ADSP for SDM670 and sound on Google Pixel 3a
+Date: Wed,  2 Dec 2026 21:48:35 -0600
+Message-ID: <179626972546.564856.6822635364553065053.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261123-pixel3-camera-v11-0-d00195d180dc@ixit.cz>
-References: <20261123-pixel3-camera-v11-0-d00195d180dc@ixit.cz>
+In-Reply-To: <20261124015611.187024-1-mailingradian@gmail.com>
+References: <20261124015611.187024-1-mailingradian@gmail.com>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -73,18 +69,32 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 23 Nov 2026 14:28:09 +0100, David Heidelberg wrote:
-> Describe the dual front-facing IMX355 sensors (standard and wide)
-> and enable the PMI8998 flash LED with hardware-accurate limits.
+On Mon, 23 Nov 2026 20:56:06 -0500, Richard Acayan wrote:
+> This series adds a user for the SDM660 sound support code [1]. It also
+> adds the ADSP remoteproc for SDM670.
 > 
-> This brings up the basic camera topology and flash support in DT.
+> [1] https://lore.kernel.org/r/20260730174353.108023-1-mailingradian@gmail.com
+> 
+> Changes since v3 (https://lore.kernel.org/r/20261107022453.159341-1-mailingradian@gmail.com):
+> - remove sound-name-prefix (3-5/5)
+> - add newline before status (3/5)
+> - add review tags (3/5)
+> - drop applied patches (previously 1-4/9)
+> 
+> [...]
 
 Applied, thanks!
 
-[1/2] arm64: dts: qcom: sdm845-google: Add dual front IMX355 cameras
-      commit: 6fc94653297180fd16e1950007b77f01e7669063
-[2/2] arm64: dts: qcom: sdm845-google: Enable PMI8998 camera flash LEDs
-      commit: 8137059c4c71e8ec358cca8cb764c025784776e0
+[1/5] arm64: dts: qcom: sdm670: add adsp
+      commit: 2334f8419168336614b03c2279639614e5e94fb1
+[2/5] arm64: dts: qcom: sdm670-google: enable adsp
+      commit: 25e3e24ae3b02e1543981474a3387a987bdd0687
+[3/5] arm64: dts: qcom: pm660l: add analog audio codec
+      commit: ea7d19685166c74b08e1a990ad63f1c2eb18eef8
+[4/5] arm64: dts: qcom: sdm670: add digital audio codec
+      commit: f1c870040c17eaf67b34243c1b4863feee02bb60
+[5/5] arm64: dts: qcom: sdm670-google: add sound card
+      commit: 32cc7f38df582e528796de641753e001be75d880
 
 Best regards,
 -- 
