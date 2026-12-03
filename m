@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325727;
-	b=DjXm2OOD+v+fHOorpXD3jSrnjwXyACHnFUE01GYflMP5LwOkE5Su2DzAJ1WFVyBiO7h7
-	 KqiauTUj0D6hfvo2o/eRDUFPFoYxhx8ix2PSzwrLnlbkASQEZ9KdEVvszPvx5IJGAUcgw
-	 L0Lv7jYAwKEkP8DO5axIym0PGfpwl00BikMrBJkNSn0M8SEZC33PTF5x15X7bmQjh3Se/
-	 xEDGndFkIHUUu28gzMFCgdDkqPo1mmijbOoehfp2E68FN8UoawzOF8eGK9QxUJyiB839y
-	 i/5YAIh7YwqZQ2d0c6OBdYJfC0Iu6ZGCXvKM/S+L3rmZb+w7isXLkzYiqm/nXgeYx0A==
+	t=1796325741;
+	b=J14jmlTaV2hxC4/vK6H5NqOEUm9K5oWXCeaEzsx22jpTO8ReE0vssBSwhwtu8BW38MuD
+	 qI/7N2euPrOExYWfUqryBprvq4exLZJnjZg/MDNn4eXNdmTGIXDLAI70t0Tiwg8saRu9l
+	 Zge/kD5p/t0vvoNttE1CeePMppLS4LEOJvb6AC+T95Ba52zBwNOCQSGCQ5XFwbSutFLNV
+	 U4giYjBK0MW4yIgFVVTyCiASDWSNK6BkjzB/nkPAR+Yl87WmdDAdWX1qKQ2nT48qYRO5Q
+	 aVJ/++dqWQsGXuQipdZVAzaNEf5uJMo9tEu+R0TRh6/vNIQkl12hN+HTdN6N1gwdhbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325741;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
 	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=VdxcZG4OM8ECPb/h/0+QO11S7Z0pWnqAD3HuWbsha2k=;
-	b=Ty4fJz1c+yAgQ7DPwEAkE10gSDM0H2DiEzMjpxOAceLE47Pkpk7gXTnLRsM6br0366EX
-	 LqR15ozkzRhy/WW2qQrRWdjffff7dlsG+a53TbUjRwAM1lVWtz2LQ292/NaLIUkVZ7jSs
-	 ofWuLCso9y+RQXPR52WrJK+UbUy3fvIQhWLfdUCbex6akZ18TAbS0hBqA9kOoGsBCIR/u
-	 66yvyBfuGx6wzRD4JM50sQYw0WB7zSb4vT0CA03JbmK59TO+SwoJOgrG1buNVk697uvIL
-	 6O5KN9yucqmYo35XFrBFVbaxv8dBsHKKqJHZH+/nvI5DJ8XwLOVqXLjhzy1SP/YDfEA==
+	bh=0Xm/zgML7SNZTqjxAHnxmKa2jvmgWOyQBkGeWEenanQ=;
+	b=MdkqyX/J3VzMzpyh4UHS2mMAR0u9ng2Bx8m39W72kd4EEs/nxxSnXAKuDqJzJXTzF5Sv
+	 4s9Hhgz+dwKdyPE2oAiRDd67zZ5DcJkr8PJod401NlO2B3Dbung1TOJR83ydKb9857McY
+	 cTLKu5MgSoklQHqkMlBG4xaNFfisbaZHEeNBYErXC8VikLRPSJLTquYonI/z+22qFwRpj
+	 N21ENbeGVLjd49u01NvTDfngE9CNs5xXDEfXj0mokldHHdfLRdhp6vLsMvD0PRDQ5HZe8
+	 yXpXizaqGYgLRkyu+qihiL4PPvDvD0hmQ193bilmYOhpjo+dmX1kq89tLXrYndt8PEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cle6EMia;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Bs4Al0xh;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10FD3606A691
-	for <phone-devel@vger.kernel.org>; Thu,  3 Dec 2026 19:22:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10FD3606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2548B606A69D
+	for <phone-devel@vger.kernel.org>; Thu,  3 Dec 2026 19:22:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2548B606A69D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cle6EMia
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so1283125e9.2
-        for <phone-devel@vger.kernel.org>; Thu, 03 Dec 2026 11:22:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Bs4Al0xh
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb606491faso640865e9.3
+        for <phone-devel@vger.kernel.org>; Thu, 03 Dec 2026 11:22:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796325724; x=1796930524; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796325739; x=1796930539; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VdxcZG4OM8ECPb/h/0+QO11S7Z0pWnqAD3HuWbsha2k=;
-        b=cle6EMiaIIlkIU8sfF8zAAL7QqHHLwdGAH/sFeDDKnoUTv97zoJ+U57gsevwx52rGQ
-         XnbRlkjJ5M9fKtIT8vyVbudkzf8OCjHDV6I80fFdMKoRw+79NVrJBx3RwcvfuAmUQpP2
-         7TgQGRlVSSfdQBw1VzowPgh7JROrlWKQ8YZ5AQ/Fb1d/OnvNOxlg4rlv1eDkGRxSFtpF
-         png/p/2izhOtamKbp5/9KDAJCe0Gj/qh9ud++mfH+WoOyuALiHrAYV5XhQ/55vW9/5yC
-         LjZBty9xA+1t7S7VMBigDFsVOmM9SuC9fMVRW/rvNjfRvSOWAAsFsMF7K49GB4GV78T9
-         fsEA==
+        bh=0Xm/zgML7SNZTqjxAHnxmKa2jvmgWOyQBkGeWEenanQ=;
+        b=Bs4Al0xhPHXYTvkDi1wrL4dvWICeBgrmmHSK2aHCh4h53l6dmoVRSn5zOILL7X7DdO
+         /n3Dil8kNuN/lcHLSwKF6JOfl+KLz+oe4uGSpjXwxkHWHKz8bonmBQvVYMZT3DvDpg4z
+         SkfdxL45NqIYR9f1S0O7Mnv5J0t1iLurCWlLFKYrOqsRognaLWvrQrKjH6Pbmu+cZAUU
+         3UQEUOow3RCQqSfL5+wngRn4Lk2r4OLpWQHJ3o8tOabYoW2w5AFpYRzHo8a5FEZqNblw
+         JOTz29d6dyANxJ+HRHhhtQEUDN2ACuF2ihclAPjgpnEQ1OOWmEPTjDwnjmNCPBYL9SQ/
+         GndQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796325724; x=1796930524;
+        d=1e100.net; s=20260707; t=1796325739; x=1796930539;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VdxcZG4OM8ECPb/h/0+QO11S7Z0pWnqAD3HuWbsha2k=;
-        b=o221mC0Xstk9+C+lt2GyOBavjOCUtCZgv1Es+HnQhJvT0r5PY5TTC1zT4R7YTCCL4o
-         vgI6lI20MQftSizfPiHqNga6uBa+mOva30on4B3w+PSJ1PPrWQhuDEVhvluCSYMW/612
-         lBS0SDCy+/C+hymyKjuXKcPxjI0s3AM+ntwQA4B3TVDOz1C5J2mMHLPDq/sQpKDy1rb/
-         W2g/4YXxoMeafVncVKykwbVPvSC1VktfubXXIvG+OrqThfjOxeg0A7EiOWAkaGQUDFoj
-         7gjBMY0kehSFVWmYC1tU7qRbYp0kjyLqrF/1S+9JnXtme/UCy8S73nJQF2w++79Xmjhn
-         AcLw==
-X-Forwarded-Encrypted: i=1; AL+hErErNyEms4/3Wevg0wzjDxObqhfTd6l/mMpG/YCuuoxB8PTQH0dF8OO3wzS+YoyTWAaFFvqTgX69QdapVA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+BVp5efdZ1gz4ah0f93h7090vdZ4FqQ59ZUYcoYac0ZcLy2XFV
-	eoBHiVm6dcv9ZbPRBaXFFxUJG39M/2CEpZJ99RESRMH8x+ZKF6NH8KK8bPsGVASLBfU=
-X-Gm-Gg: AZFdTZdWIA813iIGt8AEbI/Qm3ulozHjqunvjpzYVxFcsfLvorxNn27JA+LlAGefxwa
-	6UYCN/SfawV/41lOXseRgYN0fJxlQ9IMk5vkn+x/c4x6Smq6r0B/RIAy8HVPR/q3yr2JCNomP5W
-	rY0+BPNhcyCD68w+1XrRx7FT6Gss4MgLX8kmFdSlR/wsH8meUNYpRaVAcj30XUW1ByCObO3WGkU
-	xy6mKLftXQFR5h1Lsa8ss7Jj5vA5YWPmGVebPva0gcLP6+JpwZhiRLO4E4ad/BV0q+4vwO8P3aA
-	OUFeWcFOJVpyHlbsa2eZFFB8xbd6vky4OLnCEAwmTquFth/TPqr6NiJqo1KdyADrWDLT6vEEaRb
-	DtJCH7Vqwh8ziwE729ef0e7Edi0oUHvQLh74mIT1crmqMVatfLj4Oovu5l24CXnbxCa76DLyNk3
-	boTxMMBL+A85ff36Lc0e1MZrfnqHg4VQIoruUt7117ZSvA/TKyNrEWHk7V2FUaTb4S/kY9GEgkm
-	RIaaQYzujbjl6P1WVPUXAwl2u1PtWYx5FMOjKT9yk1eAUud+eXQDd62KKPSo+UoE6zOUBa9ojCi
-	iqTxlyz2dOeDB50uYS83tChEeSwMloO/27KwPtlGdde3K1hly6UoJOpp0rdYjcy6psI9NdWTKss
-	1grYOC+QdPKQilbVAsbTv8I0rb/AO+Xc=
-X-Received: by 2002:a05:600c:83ca:b0:4a1:9661:14b5 with SMTP id 5b1f17b1804b1-4bb888176eamr933399475e9.29.1796325724197;
-        Thu, 03 Dec 2026 11:22:04 -0800 (PST)
+        bh=0Xm/zgML7SNZTqjxAHnxmKa2jvmgWOyQBkGeWEenanQ=;
+        b=DY9DhI8FxEMAVwFK7q/PrP0WWIdXzf4kZiL3H706E7qArpwsuGhFuKGhcSSCrsZU74
+         CwN6Ku3g/PWVAG04O8bjERN0AVgu42Nlv/70l5rXv9mAj0Xa1ihtSFNLz29aWmZjrUiw
+         XD9Swd7A6iwhrHAbqlA6YVc2P5jXs1zhGiGBL3jvS1XH43IvRU4mcibYUQxexGDTtUhb
+         LSvm5qktLeryHWasEdIp8oNl56QEuW0Zo5krWqEazRkuIzInM0Fj5QmOtdNzfBOx+DmG
+         wDCRD+hcCQwv1w7RpE+pakgBGL0IOu9MDBb3XOitzO11dvwgiGWVoqdC0kno3wk5hbjI
+         aoNg==
+X-Forwarded-Encrypted: i=1; AL+hErEDMuVIim0MtczglNDPmAzzROyqT8Pu+J6toYhGIDe8kQyyFiLrVbJRSLjEHqqmyPmwTkDZORdYHkIPQg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/gjRyffkbRPZsSvIHH2WHpt1sdpwNRalLEXIXb0RCRxCt/rVlq
+	25sXDof6ZSVFLK7H7itRQNZi7vfWBHgCjHut5OTOC9omFahOIM/5Y5lGTvL07fi9VkI=
+X-Gm-Gg: AZFdTZeiF4KWEoXTuWIxHVvMi33zP4vrTMUK+sf5QfZt+HeXNr4IXjzo7OeZjQPChoi
+	WS9PcSFa5x2W+mg+zdlJS/L0DXlDHhZK0obMc4dsIR/2qw1Gli6tpq66yHc1wO1ojgLcpS2SkWi
+	ZgmgWGvPQNJV7dN3zyScoHwv4pIloEQqlTpYPrINFZYyTzQ9MJm+b+gNqve0l7ewxGu7DjrDz3v
+	nyDyOwy8fNyjveQKygGCEdmFszGAKlV+8LLH5TRyUDArsf24THzLABcGTvEkj0M6M0osmhbOtnD
+	DgAInAGZCF71lkMhk9+ij/N3c0zA0nmyttWsJ2MBMOv7WzCA6Zrtjo8yXk4UoCo2Nbbgx0n6yP/
+	FvoM8FFRVHqPyU6FDDwsUl8JBchyw4USjRtmI+vuVeVO0rFAzJsVuJWT/hDNJH1NDhkBZKqNeqv
+	MVSToL6s2sCnBemcPTwYmN3kyPM0ibSbkkUNnj8Zp2oTac56Z9Fco/uoTVkQB8pPfcJMBYr6Evk
+	R0NTmXQfr+0M62Fh2vCg0Ey7iPc/RZGCGjoWZBmW1VdkXzK/B4L9XcC8L0BCddS2aMww9nRR2jZ
+	HC8w9bZTWif6mzpgXqwnfRUNZTod5WtBqtavxm0B2ac15Hs34MFpUpW2drgr2fW0VoxE5MkprN3
+	VgUuZaocsUPv8n15D1OTcQvc0uuAvbg==
+X-Received: by 2002:a05:600c:530f:b0:4a2:677:ad8e with SMTP id 5b1f17b1804b1-4bb8892a21amr803224065e9.34.1796325739525;
+        Thu, 03 Dec 2026 11:22:19 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9066f6e6sm632898625e9.3.2026.12.03.11.22.03
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbdff53b41sm113370555e9.0.2026.12.03.11.22.18
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 11:22:03 -0800 (PST)
-Message-ID: <6c4e3c7b-ee1e-4769-a4d7-6ea534728f9a@linaro.org>
-Date: Thu, 3 Dec 2026 20:22:02 +0100
+        Thu, 03 Dec 2026 11:22:18 -0800 (PST)
+Message-ID: <53498b87-cdbf-4e60-bcc7-20f7e0b2f66c@linaro.org>
+Date: Thu, 3 Dec 2026 20:22:17 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -96,7 +96,8 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
 Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH] drm/panel: boe-bf060y8m-aj0: Correct display pixel clock
+Subject: Re: [PATCH v2] drm/panel: boe-bf060y8m-aj0: Correct display pixel
+ clock
 To: Dang Huynh <dang.huynh@mainlining.org>,
  Jessica Zhang <jesszhan0024@gmail.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
@@ -106,7 +107,7 @@ To: Dang Huynh <dang.huynh@mainlining.org>,
  AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
 Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  phone-devel@vger.kernel.org
-References: <20261109-pro1x-display-pixelclock-v1-1-c81453fab5e4@mainlining.org>
+References: <20261109-pro1x-display-pixelclock-v2-1-670b1eeed6a9@mainlining.org>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -133,11 +134,11 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <20261109-pro1x-display-pixelclock-v1-1-c81453fab5e4@mainlining.org>
+In-Reply-To: <20261109-pro1x-display-pixelclock-v2-1-670b1eeed6a9@mainlining.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 11/8/26 22:32, Dang Huynh wrote:
+On 11/8/26 22:51, Dang Huynh wrote:
 > The driver has been using the wrong pixel clock ever since it's
 > submission.
 > 
@@ -145,14 +146,19 @@ On 11/8/26 22:32, Dang Huynh wrote:
 > which is 61Hz and the following formula can confirm this:
 > (1080 + 36 + 24 + 96) * (2160 + 16 + 1 + 15) * 61 / 1000
 > 
-> This causes the panel to show heavy signs of ghost touches, making
-> the display unusable for anything practical.
+> This causes the touchscreen on the F(x)tec Pro1x to show heavy
+> signs of ghost touches, making the touchscreen unusable for
+> anything practical.
 > 
-> After the pixel clock is corrected, the display no longer show any
-> sign of ghost touches.
+> After the pixel clock is corrected, the touchscreen no longer show
+> any sign of ghost touches.
 > 
 > Fixes: a19125a28112 ("drm/panel: Add BOE BF060Y8M-AJ0 5.99" AMOLED panel driver")
 > Signed-off-by: Dang Huynh <dang.huynh@mainlining.org>
+> ---
+> Changes in v2:
+> - The mentioned "panel" and "ghost touch" is the display unit on the F(x)tec Pro1x. Whoops!
+> - Link to v1: https://patch.msgid.link/20261109-pro1x-display-pixelclock-v1-1-c81453fab5e4@mainlining.org
 > ---
 >   drivers/gpu/drm/panel/panel-boe-bf060y8m-aj0.c | 2 +-
 >   1 file changed, 1 insertion(+), 1 deletion(-)
