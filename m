@@ -1,89 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325741;
-	b=J14jmlTaV2hxC4/vK6H5NqOEUm9K5oWXCeaEzsx22jpTO8ReE0vssBSwhwtu8BW38MuD
-	 qI/7N2euPrOExYWfUqryBprvq4exLZJnjZg/MDNn4eXNdmTGIXDLAI70t0Tiwg8saRu9l
-	 Zge/kD5p/t0vvoNttE1CeePMppLS4LEOJvb6AC+T95Ba52zBwNOCQSGCQ5XFwbSutFLNV
-	 U4giYjBK0MW4yIgFVVTyCiASDWSNK6BkjzB/nkPAR+Yl87WmdDAdWX1qKQ2nT48qYRO5Q
-	 aVJ/++dqWQsGXuQipdZVAzaNEf5uJMo9tEu+R0TRh6/vNIQkl12hN+HTdN6N1gwdhbg==
+	t=1796326609;
+	b=cLyp484w+4601dscZHdcL0nmtLVodUJqD6fLNrQ9XE2mb5qjHGTwPeRJ4OdoH1s4Y/Ph
+	 qnH+CZS/XYBagClDU8zHGrzkZMk3Jhyj3JyaaPNjHXNAbKL1ryC6pL4Z9AQ+BxZnYsvOw
+	 YJnGj1ayVaH4EkYa8VKwaOMq3q6A3+WRL4bAblki1oaPPBj9rvIQJSZ9TfRZYy/ldEtIw
+	 FpmPRAfdUzp0Upvpc9GYcL+1WePCEiO25YRnsvpkkKXLfp17Gbnt1ernxHSSNgkDmnWRw
+	 42TdMmjZXm7csSxpzIuvhk6uKMvKQFm7WU/k+75BcrdKMSTfC5NAwYAX6aEYeww8KkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326609;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=0Xm/zgML7SNZTqjxAHnxmKa2jvmgWOyQBkGeWEenanQ=;
-	b=MdkqyX/J3VzMzpyh4UHS2mMAR0u9ng2Bx8m39W72kd4EEs/nxxSnXAKuDqJzJXTzF5Sv
-	 4s9Hhgz+dwKdyPE2oAiRDd67zZ5DcJkr8PJod401NlO2B3Dbung1TOJR83ydKb9857McY
-	 cTLKu5MgSoklQHqkMlBG4xaNFfisbaZHEeNBYErXC8VikLRPSJLTquYonI/z+22qFwRpj
-	 N21ENbeGVLjd49u01NvTDfngE9CNs5xXDEfXj0mokldHHdfLRdhp6vLsMvD0PRDQ5HZe8
-	 yXpXizaqGYgLRkyu+qihiL4PPvDvD0hmQ193bilmYOhpjo+dmX1kq89tLXrYndt8PEQ==
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=Ezl5IU8oQIy9JhUodA4kLq0UFMYJKar7NA4oyCG/u1I=;
+	b=q6dsAED3WbeBHkT+CfotJyRXJdQHog3Kdz3KRkRNZaOqfjWkFgh0l/3PapA4c2rNyhNw
+	 uVyzXh+PcMRtSb7Xy7M3z0vyl0fgeRrhitNSRo209fS15fWNnQcDSjEj8a1dyDVBRZ61h
+	 1FXAdRq331T8u41gDSKaNxT+N56ZxmjnCjV2NUnO/p2hMrb1fqFQhlVhBJO4TfFzkFoyI
+	 Toerz0UkERjEFsvZ+kJJokbXgatAvmhUE9oFYVVDqEgWsnKgCnH4bgUKQL87CRnKv2jQc
+	 gpeT1lRwJJsMf9w6BTLbEPfYGiGig+R9GA5pVYrSwSxL2SowlX2TXs72zqQ03XMA2MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Bs4Al0xh;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LRR4znlo;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2548B606A69D
-	for <phone-devel@vger.kernel.org>; Thu,  3 Dec 2026 19:22:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2548B606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04ACF606A6A0
+	for <phone-devel@vger.kernel.org>; Thu,  3 Dec 2026 19:36:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04ACF606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Bs4Al0xh
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb606491faso640865e9.3
-        for <phone-devel@vger.kernel.org>; Thu, 03 Dec 2026 11:22:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LRR4znlo
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so1197275e9.3
+        for <phone-devel@vger.kernel.org>; Thu, 03 Dec 2026 11:36:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796325739; x=1796930539; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+        d=linaro.org; s=google; t=1796326607; x=1796931407; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0Xm/zgML7SNZTqjxAHnxmKa2jvmgWOyQBkGeWEenanQ=;
-        b=Bs4Al0xhPHXYTvkDi1wrL4dvWICeBgrmmHSK2aHCh4h53l6dmoVRSn5zOILL7X7DdO
-         /n3Dil8kNuN/lcHLSwKF6JOfl+KLz+oe4uGSpjXwxkHWHKz8bonmBQvVYMZT3DvDpg4z
-         SkfdxL45NqIYR9f1S0O7Mnv5J0t1iLurCWlLFKYrOqsRognaLWvrQrKjH6Pbmu+cZAUU
-         3UQEUOow3RCQqSfL5+wngRn4Lk2r4OLpWQHJ3o8tOabYoW2w5AFpYRzHo8a5FEZqNblw
-         JOTz29d6dyANxJ+HRHhhtQEUDN2ACuF2ihclAPjgpnEQ1OOWmEPTjDwnjmNCPBYL9SQ/
-         GndQ==
+        bh=Ezl5IU8oQIy9JhUodA4kLq0UFMYJKar7NA4oyCG/u1I=;
+        b=LRR4znlooI72wuEkbIVIFrwkWsHmiYfUzkIRxISrJYIV5qyySN6Jll1RbSnG1/u7iA
+         tyjpWtK7Cd3MymY8whAJJbmf3ra4DtdbYeIS/TC1J1MRmmbYQSLiv75YA+mLG4v7ByA0
+         6EQEm0bcPAGi0bCTq76tC9QsYJyH2+BHndn99Oi0/d317VpybzomGzbpWvpJ85eG8z9j
+         9iail9VBfOD8sgCxqTUdaAerz509829TLj528vSaC31iXVdM5JoGuG2kUlnhHVkiL91T
+         /zxiua7TSxRDN/ysb0hGsIo9zdItlYQHL0dLOv4YqQ2PwQW94I0Hycmb/UuRyM4f1Isi
+         OMsA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796325739; x=1796930539;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0Xm/zgML7SNZTqjxAHnxmKa2jvmgWOyQBkGeWEenanQ=;
-        b=DY9DhI8FxEMAVwFK7q/PrP0WWIdXzf4kZiL3H706E7qArpwsuGhFuKGhcSSCrsZU74
-         CwN6Ku3g/PWVAG04O8bjERN0AVgu42Nlv/70l5rXv9mAj0Xa1ihtSFNLz29aWmZjrUiw
-         XD9Swd7A6iwhrHAbqlA6YVc2P5jXs1zhGiGBL3jvS1XH43IvRU4mcibYUQxexGDTtUhb
-         LSvm5qktLeryHWasEdIp8oNl56QEuW0Zo5krWqEazRkuIzInM0Fj5QmOtdNzfBOx+DmG
-         wDCRD+hcCQwv1w7RpE+pakgBGL0IOu9MDBb3XOitzO11dvwgiGWVoqdC0kno3wk5hbjI
-         aoNg==
-X-Forwarded-Encrypted: i=1; AL+hErEDMuVIim0MtczglNDPmAzzROyqT8Pu+J6toYhGIDe8kQyyFiLrVbJRSLjEHqqmyPmwTkDZORdYHkIPQg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/gjRyffkbRPZsSvIHH2WHpt1sdpwNRalLEXIXb0RCRxCt/rVlq
-	25sXDof6ZSVFLK7H7itRQNZi7vfWBHgCjHut5OTOC9omFahOIM/5Y5lGTvL07fi9VkI=
-X-Gm-Gg: AZFdTZeiF4KWEoXTuWIxHVvMi33zP4vrTMUK+sf5QfZt+HeXNr4IXjzo7OeZjQPChoi
-	WS9PcSFa5x2W+mg+zdlJS/L0DXlDHhZK0obMc4dsIR/2qw1Gli6tpq66yHc1wO1ojgLcpS2SkWi
-	ZgmgWGvPQNJV7dN3zyScoHwv4pIloEQqlTpYPrINFZYyTzQ9MJm+b+gNqve0l7ewxGu7DjrDz3v
-	nyDyOwy8fNyjveQKygGCEdmFszGAKlV+8LLH5TRyUDArsf24THzLABcGTvEkj0M6M0osmhbOtnD
-	DgAInAGZCF71lkMhk9+ij/N3c0zA0nmyttWsJ2MBMOv7WzCA6Zrtjo8yXk4UoCo2Nbbgx0n6yP/
-	FvoM8FFRVHqPyU6FDDwsUl8JBchyw4USjRtmI+vuVeVO0rFAzJsVuJWT/hDNJH1NDhkBZKqNeqv
-	MVSToL6s2sCnBemcPTwYmN3kyPM0ibSbkkUNnj8Zp2oTac56Z9Fco/uoTVkQB8pPfcJMBYr6Evk
-	R0NTmXQfr+0M62Fh2vCg0Ey7iPc/RZGCGjoWZBmW1VdkXzK/B4L9XcC8L0BCddS2aMww9nRR2jZ
-	HC8w9bZTWif6mzpgXqwnfRUNZTod5WtBqtavxm0B2ac15Hs34MFpUpW2drgr2fW0VoxE5MkprN3
-	VgUuZaocsUPv8n15D1OTcQvc0uuAvbg==
-X-Received: by 2002:a05:600c:530f:b0:4a2:677:ad8e with SMTP id 5b1f17b1804b1-4bb8892a21amr803224065e9.34.1796325739525;
-        Thu, 03 Dec 2026 11:22:19 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbdff53b41sm113370555e9.0.2026.12.03.11.22.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 11:22:18 -0800 (PST)
-Message-ID: <53498b87-cdbf-4e60-bcc7-20f7e0b2f66c@linaro.org>
-Date: Thu, 3 Dec 2026 20:22:17 +0100
+        d=1e100.net; s=20260707; t=1796326607; x=1796931407;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ezl5IU8oQIy9JhUodA4kLq0UFMYJKar7NA4oyCG/u1I=;
+        b=zJqiJEKasqMCzSR6C1yNy4RS1AH/QEX+GOLqB5goKmMBYFLqlkwkydmoT4Q9ZUTLaD
+         ZtBnXrJhVUa5UAbqQd/txxnpC5DOawjpJD6759x6lTIYkIlN3PgdtKeZj7QQNTEiU/Ol
+         /tI93ln0n+1mwIbVhWB5J9OZPacTAK9qVD76u/x7wgxxCq+1+ZoYF3VcNYfCFzs27g6+
+         1KAkVSzxFceoCjJtXytQn8Z/wAw7OKYfdaJJOmmT/UZhtSp++HBCVcnw+f7g9f38UwPu
+         QuXF2omQRzxpS1ZMdyRqlsOkJ5DB16pVj8mAdYCPcQ71jNhgFmTz3POj2wtoDf5eoiPc
+         ChAA==
+X-Forwarded-Encrypted: i=1; AL+hErG4hPLd9Hf5QL90aHi0mml6ZCdBgJTLd2K4PaTgHF26y36vDrF+dhljt+m4jLe0ywk3fnbZUf75NFXv5w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9oJg4eyc0g71CHSyLz3bMb/6T26BgXQGanX1DNj55avFIfKsWa
+	e8RW6JBLPqFZOugITMIJjImRazAM4psrg78t9O0t/6OoX0n60eIAUKdv0H79neex6TQ=
+X-Gm-Gg: AZFdTZf5lcZdFBYDKdMfHic/fAKolarjJFdWvmt/FEYNwvt7GLa76rBUQzgsd4I6z6G
+	X316Mvr/hcfx2k4ER9EtlSA2xwiD+grLnEXq5NM9PPJ47NaMPIEfi4SgVHFFqkrkFDih+9TSTFa
+	loyYZm60cIXlzSUpTAtQkmBqUwc7hprShWkQ3H1hc18Eq7Cq08htU4zQk//9X1vFYPcYHqzsYhn
+	lkgDEEtbRaRCHjN5V7Ll8JIlx+XI3i0eDsdE6fBxRTInBQkvR/bBWTNuaUXJ6QDqMxpyfupdn5k
+	vmNP4/DyKfHvIloFWoiC5w6lN6O7xBK5L97tkDrczZp7WA5/r6JFroUtFHW76DSOaOed7Wr9wPu
+	j+mhczEIl1aPLbyyx88bRgky5+Z7JAW1RvrWs3OlVea83g4wbJEV5YtQrtLixalh01AwWLpIkEu
+	0yMbrdiD4SShkDwsWKZmkL3SNI1YFI0xWhDH3JR1ds54ggeo/TfOA3YCpxMCgY2LalSOJ+8iqu6
+	RqXq8b7HjNHcCGHX3Oh61HFZVbTp/c6Vdh5MOIVIBVplsVx8HoY2LyF8rag/c3fp13AEGR3717e
+	S+x8abfhIBNfrDbtdBqnOPXQzdkTPq/AfWBZ7aQGxBZbGIOilQ==
+X-Received: by 2002:a05:600c:3ba3:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bb88813444mr1017697315e9.27.1796326607405;
+        Thu, 03 Dec 2026 11:36:47 -0800 (PST)
+Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe008d0c8sm105223395e9.6.2026.12.03.11.36.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 11:36:47 -0800 (PST)
+From: Neil Armstrong <neil.armstrong@linaro.org>
+To: Dzmitry Sankouski <dsankouski@gmail.com>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ David Heidelberg <david@ixit.cz>
+Cc: Marco Mattiolo <marco.mattiolo@hotmail.it>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Petr Vorel <petr.vorel@gmail.com>, dri-devel@lists.freedesktop.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Abel Vesa <abel.vesa@oss.qualcomm.com>
+In-Reply-To: <20261201-crosshatch-panel-v5-0-fe5a8c0a7fb2@ixit.cz>
+References: <20261201-crosshatch-panel-v5-0-fe5a8c0a7fb2@ixit.cz>
+Subject: Re: (subset) [PATCH v5 0/9] Pixel 3 XL display panel support
+Message-Id: <179632660653.1541542.12377092224886458793.b4-ty@b4>
+Date: Thu, 03 Dec 2026 20:36:46 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -93,99 +110,40 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v2] drm/panel: boe-bf060y8m-aj0: Correct display pixel
- clock
-To: Dang Huynh <dang.huynh@mainlining.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Sam Ravnborg <sam@ravnborg.org>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- phone-devel@vger.kernel.org
-References: <20261109-pro1x-display-pixelclock-v2-1-670b1eeed6a9@mainlining.org>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261109-pro1x-display-pixelclock-v2-1-670b1eeed6a9@mainlining.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-On 11/8/26 22:51, Dang Huynh wrote:
-> The driver has been using the wrong pixel clock ever since it's
-> submission.
-> 
-> The panel is 60Hz, but the mainline driver ran at 165268 Hz
-> which is 61Hz and the following formula can confirm this:
-> (1080 + 36 + 24 + 96) * (2160 + 16 + 1 + 15) * 61 / 1000
-> 
-> This causes the touchscreen on the F(x)tec Pro1x to show heavy
-> signs of ghost touches, making the touchscreen unusable for
-> anything practical.
-> 
-> After the pixel clock is corrected, the touchscreen no longer show
-> any sign of ghost touches.
-> 
-> Fixes: a19125a28112 ("drm/panel: Add BOE BF060Y8M-AJ0 5.99" AMOLED panel driver")
-> Signed-off-by: Dang Huynh <dang.huynh@mainlining.org>
-> ---
-> Changes in v2:
-> - The mentioned "panel" and "ghost touch" is the display unit on the F(x)tec Pro1x. Whoops!
-> - Link to v1: https://patch.msgid.link/20261109-pro1x-display-pixelclock-v1-1-c81453fab5e4@mainlining.org
-> ---
->   drivers/gpu/drm/panel/panel-boe-bf060y8m-aj0.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/gpu/drm/panel/panel-boe-bf060y8m-aj0.c b/drivers/gpu/drm/panel/panel-boe-bf060y8m-aj0.c
-> index 84c21c62a43e..b1f428e0808d 100644
-> --- a/drivers/gpu/drm/panel/panel-boe-bf060y8m-aj0.c
-> +++ b/drivers/gpu/drm/panel/panel-boe-bf060y8m-aj0.c
-> @@ -168,7 +168,7 @@ static int boe_bf060y8m_aj0_unprepare(struct drm_panel *panel)
->   }
->   
->   static const struct drm_display_mode boe_bf060y8m_aj0_mode = {
-> -	.clock = 165268,
-> +	.clock = (1080 + 36 + 24 + 96) * (2160 + 16 + 1 + 15) * 60 / 1000,
->   	.hdisplay = 1080,
->   	.hsync_start = 1080 + 36,
->   	.hsync_end = 1080 + 36 + 24,
-> 
-> ---
-> base-commit: ddfe51b0a0f5dc9e415cc2c8ad8db17532dd426b
-> change-id: 20261109-pro1x-display-pixelclock-8b00f09972fd
-> 
-> Best regards,
-> --
-> Dang Huynh <dang.huynh@mainlining.org>
+Hi,
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+On Tue, 01 Dec 2026 11:06:57 +0100, David Heidelberg wrote:
+> Introduce Samsung AMB630QY01 (Google Pixel 3 XL) panel.
+> 
+> Includes refactoring and improvements to the S6E3HA8 DDIC which is also
+> used by Samsung S9 (Korea version).
+> 
+> Patches 7 and 9 switch to the new compatibles, so they must not reach
+> the qcom tree before the driver patches land.
+> 
+> [...]
 
-Thanks,
+Thanks, Applied to https://gitlab.freedesktop.org/drm/misc/kernel.git (drm-misc-next)
+
+[1/9] dt-bindings: display: panel: s6e3ha8: Adjust to reflect the DDIC and panel used
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/a16d739987d029d76025e1a57a06cf63ba1034ae
+[2/9] dt-bindings: display: panel: s6e3ha8: Add AMB630QY01 panel
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/081bedc7cf324211011ea3c77e2a1ce47c826c72
+[3/9] drm/panel: s6e3ha8: Introduce AMB577PX01 panel compatible
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/9b1b064eb3c7e1841e3a34bf59283a4c2177659b
+[4/9] drm/panel: s6e3ha8: Prepare for supporting multiple panels
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/f092969d56bac4c31b4ca5dcc8ee4d7dfb28a494
+[5/9] drm/panel: s6e3ha8: Correct the polarity logic within
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/b42a60aeb1391e3fe1008f190af35d8b6435c826
+[6/9] drm/panel: s6e3ha8: Assert reset GPIO in unprepare
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/d50fa31a7069000228bcfc6ee7e507b97cf8856c
+[7/9] drm/panel: s6e3ha8: Add Samsung AMB630QY01 (Google Pixel 3 XL) panel
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/3475fc73c9382a0bd3d54632a7969a3aa7ce5835
+
+-- 
 Neil
+
