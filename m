@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796327601;
-	b=QrOzS54Sze8HXJGrJq3+UtxLczW4RDYF5mtUVGw7pWfg7LN+A26XRnhzzHQL2gKKcZ7z
-	 GQQVS6uZJ4bPrtKsCNdvks0IMjffs2VCZAFAo+MGfXniTaSUK3Msl8NpdsGxQhH+y8FOW
-	 Vpcbd702JVMBTQSVaknjEl65EtfdUgZLO1nRv2T/wGP7V/ootOb/dHRKv25ynbt2ziC9t
-	 MfszV3Qg3PyLXWI8ALWeLzfv23kErVkZ088SNYkU0HMMt9Mw8/TaeI/QBt5YwOi87DIU0
-	 LLeEix56mQV8mw2PP6yAErliR3SwRp0vkRVUygzdmjtaKkLmXQdUMyTzc6JI4JMpYKg==
+	t=1796327602;
+	b=IkJ1yHXKB73KBZ8N+tnOPCxVHw4yri/GSZzByyCG9cE4wVdWNoKHOdHXgHBp+vRsk//w
+	 EU1equqLJ1EKfRDWgw2aYNfB74kDDnuFxAW0zloPnvXTck7iLX/gNrK84vfaI7kHKXv2v
+	 eIU2Q/Hyk2N6M7eWnc2WIZNagovAxuQV86B1NDXMfVAM6cedZ9oA1VmZMtJ3l4BPgkBLo
+	 H2ffdKqUaUC5hgmJ6Em656BGoPCsqq3/INmKNUmSjgGR1vb+Kw2M4pWZVTn7KVqtAQ/iz
+	 A3xU+6YBRT+lHYteBuNgAmfGm+EdGOVT9e9c74JBzxIhlC7LyDokUfATZvCgPK61WQw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327601;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=k9ZDdbz3RJlXEweisfqbfhBBIWmkq+eDOwn0jPis9xM=;
-	b=aqdQaNSUCbmto+j7xIobxfYSQzOyRdzFhU994M0VGV1/G8tDOAQC5UusCasHk7dIG/Ks
-	 5GSjTTMwb+Up6WcJmpf53SsCL8MqUxK6L62g6ZgKDWufpVOzoGP05IjqVyAcSe1tS5NsX
-	 Br1i26jbytotxLRLBg7/KsGsgqKUwFFRGdu38AJJ5djfL7UVCC7ucb2Sg40O3nFD1OpgM
-	 bG2vVqAQf07il/J2KkgY8DIBeSpnjmWOPzhNR6p8O1Y6HHGgwfjyD0M0ZYoJ35uGAuIKn
-	 rTZ+SxhinQFc0rw1CuUYecRWvxe5xdqvyylI3zZS0ywBDzeiVe/vrvM+AX6FL2x9ECw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327602;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=okd7b1KuEDst0DuNMbQNUviZzEY1rZRqZh++Dq8Ld1Q=;
+	b=suRrShzl1g/jeNg3oO+MbEy07Iw5cxTLF8D1+Hk3Cl9Wu0y5iCmAyS7FUhsrD21Gvitr
+	 /jhI6aufTJg4Mii9ZckvI/BfBAbwfy1dNVzgZhaGnu4f09edMhvTLLRyANnxnzm5n1FNW
+	 0sl/lMtSvPLRfsIBCYCYbTkNOBTTNp9kQSVwA0J2IqiO23WdSWjt9+SXPACb54Vr+2yoc
+	 eiRgTgbwznmHBs7EypEhuk9MAlbYJgTT2ASWfx1rS7a/rpUccfzRATVIbCAumBG4K2kHX
+	 pPApmX3AXzI8jFfG7Q25CynWYcHzxwk5KEPZDS86fF+okDuoAYKSfCHSOz65QQHC+DQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltqh4etK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M3GqyB/4";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF81C606A322;
-	Thu,  3 Dec 2026 19:53:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AFB9606A33B;
+	Thu,  3 Dec 2026 19:53:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltqh4etK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3GqyB/4
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796327601;
-	b=a4jvWC/xyHvoBIT0Jfg929ueyVmUGOPrG3NdJd0y8MAVDS9MRHUiOEiwUImoAr+AT8ze
-	 /Q2/+Z7qssXj9OvTVG++KmO0ephJajde4pw9FSxam0Rm13p2scRZc+9DK3RfWQnxm+SW+
-	 tz+RFiikrLzQEfKZjD9KOmnQtXriF/YRd7rzIEzfIRAdqF+NrYIm/f4PsXlAkfaP4/Giu
-	 d7hyy8hVJD1P0ZovnV9wBEIg2WoMcU6UjZ8uvDvXTDtpighk9HpYsBmD0RkTCsjtVMNUe
-	 dBI7FRHmb9xtbWpDw2vaT8SUie76JqRyS4JGroAkZzZRbLeCFOOTSbfXMQDH7uzNWFw==
+	b=QLlJ0uZTP413Lr+w6u/sA3jBnZVqmShANrBZkIWBQNEdHLv25UkbexecZfuENHATeCg0
+	 GyMkwvcsJiZCaIrmGiBuqbuo2hDSxshFrEWjCJr/v6dcMSTCrokfDunBOWHbohAUTT4Rn
+	 8l9wF134Wxj4eCNp+kXMcW4aVRd4tQghgDCCMHPlrbk8B0Qg2CJ8HnZw6uAA/q1YIrdvW
+	 KQbRDVeaUQUkW6+K6c6b5EKmGU+UCfLt6cyF8noThMGjSPsxLIIZdZokY0WEqpUXaDD8z
+	 iBEsDl1uvy2JXmf9Rb49fvUZbJg99uorLt6nQwlM7FMtCzqVLf8qaszszbqb+ygIvEg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796327601;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=k9ZDdbz3RJlXEweisfqbfhBBIWmkq+eDOwn0jPis9xM=;
-	b=BeFBYs8VNVP4WizNPouuEEznMeSAMgztA018jDmiHoog95ps746MDIAxTEXDdqDhN8Yp
-	 YUPwaOJvaf27qPGt/9kZBHtu4n9x6aIs/geQcw61JzS/Q2bXYh7fu6urj3/SsmOs60b+k
-	 +fj+Md7VKht0liIVagRKsX6ZIHOJZEc1PF09mGpC8Vy3GvGmooNXnp7cHAPXogg+xh9sY
-	 +EEz8uw6UvaH2FZt+L8F64y4brxyZDD/kYuSoayXRtJUMPSKwp6dyjK0s5kJQBxfyyHmO
-	 SG8E8aqOB95y/Er0Iq84iZdVnKICB0PdZxOyAY+XjsKLKWawCGCss3CODEzP469bWnw==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=okd7b1KuEDst0DuNMbQNUviZzEY1rZRqZh++Dq8Ld1Q=;
+	b=VJHWh2z/wOvzmd06zX+kReMiCGKy48aSt3toOgOy2TD587rHJUSSs/PhGpC6XzmHtZr3
+	 zJXL/tTYOJqn9e9drzt4p3qpcS9M/BBmBmhQluZA8XDQ8S+IwTaj3XTK0e0ky5NeVzG//
+	 Ui6IvKMDYa4OOXa7oCE/dHgSinDcTwJfDIc3Uiva5grxGG/FPP6hYFFqrUnujMJkt2nRi
+	 677z/GdAS78wVsEz4bVMplP6tBzCOphbVWT2z50fR1K5pQXqYwf5Ys6ybNLeTL3iXCFiG
+	 fXgYH4l5PvbsnHZLqriNLwavliVZL14SVK6C5lc9g4NTGPpZUQk2BfZoOooyLA2DXbg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 987131F000CE;
+	by smtp.kernel.org (Postfix) with ESMTPS id A136C1F0092B;
 	Thu,  3 Dec 2026 19:53:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796327601;
-	bh=k9ZDdbz3RJlXEweisfqbfhBBIWmkq+eDOwn0jPis9xM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=ltqh4etKR1MTnOUmloIDGWv9cXLjbYTO7boqzlE2GjxQFX5nLPFdlcLrkENRXVN1R
-	 hSh4CTULhHfTbVGUWIKp8+mGwmYlvYoAjgsfoHgSe7ptWOlU98uI0rtDsevSf+md0u
-	 C8DcfSheJuA/9BzlrHsjozsdjWXra4l21LW57g14ySCPKUU7O9aIT6L3cXg69G56y8
-	 CREBxdcpEonTNabRsN7wNXeeFBtn1oVUsgAm8UBRcP6AqwAtTQ5BJG/mQu0U+2ik65
-	 kuJUjMDDgHANNYypj9rMsni/4g9N8oi2vIeJPFxIhOYO8Of7RR0HbnA05kYXfQ/z3O
-	 boUjY0XbS+stQ==
+	bh=okd7b1KuEDst0DuNMbQNUviZzEY1rZRqZh++Dq8Ld1Q=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=M3GqyB/4V4w7u7ZRxUnN0i0gJeYJQZmR2GnBnijpWVRk4817PJnrzWjagyNCmXBEc
+	 qfis9NAL/6ljfMDVrcJkjJYwZYWBUrfFgBA6R9BdyRPe5Sq/5XFdSxb2GsErLKtCCA
+	 nw1VE9k95wCFkmXnwaogenZWSQxQEosNdPy4Cl55n3deyVzTx6czFndy3Q5l6tL+AE
+	 WNFCdscAxmm1CqQduSk3TsNESXZDfr2ZWsIMFY14WkoSzLTn43Btlmmk1KUPuCllMk
+	 dWVSKWrIalxndnJTvHW3+AjXL7FnTf4GzRYXsjyNIuLDSv3RqMCh4sb84Zlh5FyTzw
+	 LxgF3FEfPdSCQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E99834FAD5;
-	Thu,  3 Dec 2026 19:53:19 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 299C54FACC;
+	Thu,  3 Dec 2026 19:53:20 +0000 (UTC)
 From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Subject: [PATCH v4 0/3] Add modemsmem for Google phones
-Date: Thu, 03 Dec 2026 20:53:15 +0100
-Message-Id: <20261203-modemsmem-v4-0-49279fa61909@ixit.cz>
+Date: Thu, 03 Dec 2026 20:53:16 +0100
+Subject: [PATCH v4 1/3] dt-bindings: remoteproc: qcom,msm8996-mss-pil:
+ Document google,require-socinfo
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -84,12 +84,9 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOzQ6CMBAGX4X0bE3/KOLJ9zAeaLtITQDTYoMS3
- t0WE5VEj18yM7sT8uAseLTPJuQgWG/7Lg6xyZBuqu4M2Jq4ESNMkpJI3PYGWt9Ci8uKGk1JQep
- CochfHdR2XFrH02v7m7qAHlIgEY31Q+/uy7FAE/erGygmuOKSC5XnfCfowY522OoHStXA/nose
- t9PrT3+9iilK49HjwlQugAjQZUfb57nJyziKXsiAQAA
-X-Change-ID: 20260906-modemsmem-9a1dc1070f7b
+Message-Id: <20261203-modemsmem-v4-1-49279fa61909@ixit.cz>
+References: <20261203-modemsmem-v4-0-49279fa61909@ixit.cz>
+In-Reply-To: <20261203-modemsmem-v4-0-49279fa61909@ixit.cz>
 To: Bjorn Andersson <andersson@kernel.org>, 
  Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -103,75 +100,78 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
  linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
  David Heidelberg <david@ixit.cz>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2097; i=david@ixit.cz;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2196; i=david@ixit.cz;
  h=from:subject:message-id;
- bh=sWI8N4JqbimC93C7rZLoN+RPey6XzDsRjtxpbTZpEkc=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrEcitl8IvdPfTal75M/LGgtOq0EHAqC4w5S82n
- 92qdOWhm/OJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxHIrQAKCRBgAj/E00kg
- clcyD/9WjnJgjqECGyl5nE7En7rqSB6+ADQ2Fz8W0oFbagr+ZKx98GF+2PYL7un5Q4PdqhIxrgP
- 59VPqOBsfoZIEZZPgEyjwApZX9siLn6NargFLk+PCku/RiaY0dD8jCFpKqM7f2OgLJR83sOV1qS
- WO8qpxjxCpt+dQnuD0ehqYqePdEk+cO9GIt0/pgQWVdan0vX/FGl+etR8urtTSO2p8A7cUW9xAH
- Z1IDXwnezyqTYUy5dYo54pIBhn3TUoaLW+HR73KNZo9eXV3aomPg+iRF3qCQijNwqN4kOFF9hVV
- hUGQof1meVuJ8qMhMprygxKRakMMFbX/L+87YiDyENe6uRDq1AC3RKX1d+04ha6EsRj0zhe5NNX
- GVwL/RTgyBKWASj8bwuvs/qeLA6pLCbZo17XDlFsx0o65VmmFSEHeM8Pg9Qe6iVouzReN9nw0dZ
- jHoWMJZxzRbrBTvgA+07pz5Ngeps4hHt0SacYbDLShyXoXC8qBpCf5Y0/s1XuaytXKNJMx7D7gs
- 7FZlPjsbHz7jqF9Gef5Ts7TkxwQ4+F1S6lifAnm+8+OzRD9dPwIZr1uTbrtl6t/nPKR/QWHDc2c
- tP7PNjXZA+RuT0rUzrSGwyAgX67Z6Vh6XDdE6PdJpVFVZxGQ+OArJU5lSmTbkHUH4QpRuC2yRso
- 7O/g8hUTtAKl3yg==
+ bh=Gd+wxZvE1Gh6I3FQ3Pt+X8/t0pHNjk57uj+ERPriJRs=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrEcitjI6c/wziR/W/1Qrc51VP1p5QJ/xsG+zOI
+ lD7xJgcM56JAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxHIrQAKCRBgAj/E00kg
+ cmbhD/9wMZ7ttyrZTLvRd2Anhsk7QxJsE/NKQIZnijbtRIEFqyzXff2G/95Hcvuqbl3dnOVNZSC
+ BGzzKQzOywdt4lFrBB0uAFJ/jaigRypJsyKF91ZkSJ+g0YpIPON3vMCnnMbtwjs8ClBn9QMO1td
+ MEvnMztFpNm6rHGsrtPAhfHPU+Q0jDApOMqI2y12JlwNOOG+pDWU/DGcU99tA5E51YLupJq3ot3
+ 5wCLrPsAe+iyXX9KDu3/7yfCrCUlSTcrEdEr0vcRmNpm11q+URNxbgsA7GsJ8lqkruxrfgKOLAn
+ 64FwpRe05bEBJqqhaZauEhbVqih7dydn5Tu6YFsILEZgFXrO2rPHm+IggfBXs2i77WRQXz3jrqg
+ cL9UBZ+V2hy+GQtNmCRH0nnj+kSK7jmbEiSEKI1shb+dSCC0O5aGJ4YMs4pyDpGpw+29fgypD09
+ NpD5HPk2EevgSa5dZr/mP+zQDjAB1FYcGw2f2SkyndmGQgJiiw1Q41PojEyF3YfNAiXTi+NXPTf
+ m8xa8cYSGvS8CUNC8102pQVoEwcGuv4EBc8cXPCormEwl07CBZe/jwpsdhYJjHgWDndqYRwPRm/
+ LuErjMKTISkCUSFNeYjKrk6uPbC5RQJ+/dlBjm6XAEWR29EwEBMejeAdXUVudNRL+5dHWv2Ecqu
+ issVmk+7LS5a0xQ==
 X-Developer-Key: i=david@ixit.cz; a=openpgp;
  fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
 X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
 X-Original-From: David Heidelberg <david@ixit.cz>
 Reply-To: david@ixit.cz
+Content-Transfer-Encoding: 7bit
 
-The modem on the Pixel 3 family will not come up without the SoC
-information Google's downstream kernel publishes in SMEM item 134.
-This is the upstream version, modelled per review feedback as a
-property of the modem remoteproc node rather than a standalone node
-and driver.
+From: David Heidelberg <david@ixit.cz>
 
-This replaces the standalone drivers/soc/qcom/modemsmem driver from
-the previous revision: per review feedback the requirement is better
-modelled as a property of the modem remoteproc node, with the
-conditional snippet in the remoteproc driver.
+The modem firmware on Google Pixel boards (Pixel 3 through Pixel 5a)
+expects the application processor to publish the SoC platform type,
+subtype and revision in the first vendor-reserved SMEM item before the
+modem is started. Represent that requirement as a boolean property on
+the MSS remoteproc node so the MSS driver can publish the data before
+booting the modem, instead of carrying a separate node and driver for
+it.
 
-Changes in v4:
-- Replace dev_err_probe() with dev_err() in q6v5_socinfo_publish(), as
-  it runs from q6v5_start() rather than probe. (Konrad)
-- Validate SMEM item sizes returned by qcom_smem_get() for both socinfo
-  and SMEM_ID_VENDOR0. (Konrad)
-- Drop alignment padding around '=' in struct modem_smem_info
-  initializer. (Konrad)
-- Pick up Reviewed-by tags.
-- Link to v3: https://patch.msgid.link/20261116-modemsmem-v3-0-24ebc7ed6eb9@ixit.cz
+This patch was written with assistance from a large language model.
 
-Changes in v3:
-- Represent the requirement as a "google,require-socinfo" property on
-  the MSS remoteproc node instead of a standalone node and driver.
-  (Bjorn)
-- Move the SMEM publish code into the qcom_q6v5_mss remoteproc driver,
-  gated by the property. (Bjorn)
-- Hard-code SMEM item id 134, no qcom,smem-id property. (Bjorn, Konrad)
-- Drop the RFC prefix.
-- Link to v1: https://patch.msgid.link/20260906-modemsmem-v1-0-a3634b553841@ixit.cz
-    
-
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
-David Heidelberg (3):
-      dt-bindings: remoteproc: qcom,msm8996-mss-pil: Document google,require-socinfo
-      remoteproc: qcom_q6v5_mss: Publish socinfo for Pixel modems
-      arm64: dts: qcom: sdm845-google: Require modem socinfo
+ .../devicetree/bindings/remoteproc/qcom,msm8996-mss-pil.yaml     | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
- .../bindings/remoteproc/qcom,msm8996-mss-pil.yaml  |  9 +++
- arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi |  2 +
- drivers/remoteproc/qcom_q6v5_mss.c                 | 93 ++++++++++++++++++++++
- 3 files changed, 104 insertions(+)
----
-base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
-change-id: 20260906-modemsmem-9a1dc1070f7b
+diff --git a/Documentation/devicetree/bindings/remoteproc/qcom,msm8996-mss-pil.yaml b/Documentation/devicetree/bindings/remoteproc/qcom,msm8996-mss-pil.yaml
+index 4a1b439f985e3..ecc6782a92245 100644
+--- a/Documentation/devicetree/bindings/remoteproc/qcom,msm8996-mss-pil.yaml
++++ b/Documentation/devicetree/bindings/remoteproc/qcom,msm8996-mss-pil.yaml
+@@ -91,16 +91,25 @@ properties:
+       - const: mss_restart
+       - const: pdc_reset # only valid for qcom,sdm845-mss-pil
+     minItems: 1
+ 
+   qcom,qmp:
+     $ref: /schemas/types.yaml#/definitions/phandle
+     description: Reference to the AOSS side-channel message RAM.
+ 
++  google,require-socinfo:
++    type: boolean
++    description:
++      The modem firmware on Google Pixel boards (Pixel 3 through Pixel 5a)
++      expects the application processor to publish the SoC platform type,
++      subtype and revision in the first vendor-reserved SMEM item (item 134)
++      before the modem is started. When present, the MSS driver fills that
++      item from the socinfo SMEM data before booting the modem.
++
+   qcom,smem-states:
+     $ref: /schemas/types.yaml#/definitions/phandle-array
+     description: States used by the AP to signal the Hexagon core
+     items:
+       - description: Stop modem
+         items:
+           - description: Phandle to the Shared Memory Point 2 Point or Shared
+               Memory Manager device handling the communication with a remote
 
-Best regards,
---  
-David Heidelberg <david@ixit.cz>
+-- 
+2.55.0
 
 
