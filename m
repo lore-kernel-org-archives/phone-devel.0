@@ -1,72 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420595;
-	b=artgcdkvgdUlJ7nuG4M/SYuazqh0Ap6FffpIWjHf94dv5q5/p1l/39nFT/yAv5vJkLiY
-	 CPVn3M4LTlVh0RSbyhDYDkxVdk+Sr8XcULNfoc8btWEWgshPWR6kJVip5TEXemELcOIJ5
-	 jy/V3cbCHRFSsw2+KsO0fROoaNrQdJcEjyWfkWgIb41VLLIU/aQgaSH3vgxxyFJkD+60i
-	 HvyLpvdY6AFKMdUdh7R3YrhXtEaAA6BPz1fpURiBO1G1ONUGJ9ntV/7paq4CkMAjVhrjP
-	 aFOna65/P0cp4JieG3h/G9Hb8X4Up9d+QoD/IcTiGWUasic2ZAKvaTVIgoonmh+RWNw==
+	t=1796420784;
+	b=ZTuTgRyj7PYS+4K2NuLajgfFzD5Cl7MDTN/TuUbRSSbcVZ/Pp/gtTtaiYaGVN4Sq4Dej
+	 G+S+yq+uTOXfaExU6dBaiq5taeaxgf5lIiZRcpnQM5PWTkPxw0q8YJnaRMT0MQQalqBze
+	 NoXKkXEB1WaCHyeQ0QC+XGn66bIqUHUl1OYTDQEw4uWiSB60sFcIQWf07QMvb+aLgkwe0
+	 bmyVSkSj/PxWiLMEFFvRyh7R1DoudhV1vUqWs8z3MO+Wkf/pmy6W0Up281345ZSLDjc98
+	 19JT4eJBU2QihDCMFXblXYFX9581FKjm0T3SXZMsUvM/qgZwslT8sqL/YxWOsixJKRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420784;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iUNhUGgIsGkVczsJPgMAp4uvY30Ys+si9NAE5dJEJoQ=;
-	b=uW4l8TFg7hgwDYlAEIhzqG0ncGaE19emOoo1lz7vB9KBLSZCr9yMIN9MVJTQlgkV+F/5
-	 XJ7SEIPzSUnytzROOf/s60Cvw8rd8FvHv0u0ye8KGtyEYod9nzbBb8smuw50WO/mVDcFL
-	 td53hf5INcYQnjRNkoZC8OPFYS0/zAqh1bi0XIHqVZjccTqZnsLOckr2LPZkHbwGfGIkr
-	 jHbPQuftrw4wiNtsRYQzHF+yAH92kPg4rWyO4Ar7WEG84PV1zQWXV25r39fTQjoY0TXNp
-	 G3O3DO48KPwc1+rIbIMnQPAIwwNiS0CAV9Zm2AJr6ciNRh+aavTq/5d9qx1xar5Gzkw==
+	bh=WfjB6L12iPOrJchxvv2ever0au2aO1YsXUic+5RtXxo=;
+	b=tzeKKKiK62PPqCfl3xclFqa7xIDbj5iEBBt7M4DLSX2h8rBAJnTdRadY9Qlv/YnnI7BK
+	 MO0Jv+XmHgBJ1ju4be213g4DjKS80YwfFmj5C55zJbh0APMF9E5Q06fWgTwO0Bn5CzP5+
+	 thUIIxDd76tx8xpH2kUC3gPh35fXErgVmUReG5cZIH+6+YToKNcLR1lSoyb+b/iLpglPl
+	 rKDsgxVrWxgnj58zvcIDqh0NrmHQEsFR8/IZWwh0twPAtGj6QUeQAv7FlYdAd9du4sITL
+	 2mAUvc3WTgmtfMgPcEyAsL/2m81xIOXQ6b5Rf42LTOkcj+Nr8fRpF8q4rAHQy88pwkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLSeTWDU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=evTS1Ut9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3FA606A322;
-	Fri,  4 Dec 2026 21:43:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EB13606A332;
+	Fri,  4 Dec 2026 21:46:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLSeTWDU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD9571F0093B;
-	Fri,  4 Dec 2026 21:43:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=evTS1Ut9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F84D1F00A12;
+	Fri,  4 Dec 2026 21:46:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420595;
-	bh=iUNhUGgIsGkVczsJPgMAp4uvY30Ys+si9NAE5dJEJoQ=;
+	s=k20260515; t=1796420784;
+	bh=WfjB6L12iPOrJchxvv2ever0au2aO1YsXUic+5RtXxo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OLSeTWDUq3mOLWpWOGzbs5/qNGdzXEsRQKQ8A4pzjmOQAEqeDkRptp42AV0H4MJEU
-	 CjN+oF/VYO1+4XmvNVGs6KFsZocLT+vrVbmaNXcD6UXEnAeLqKv36y0396UBukGhNl
-	 9p/AMp9MpFP9nEAt/KAd9hCHQukjnhM/mS1lgm4kF5fiALmWK+dJziKhe53vycYMC3
-	 zxA63KVHGtJJYQz4Mxinu0RKPje068yWQdSPTOX4RwblNBRDf4LRabRQreu6A3UXhv
-	 7/fhSaJMnSHeknv5LbB/LkbDvnAj59touZHlu5K4IBtVaUSdAB/KNuy8CW8T3bSrD+
-	 jee9DBVyIP0ig==
-Date: Fri, 4 Dec 2026 15:43:13 -0600
-From: Rob Herring <robh@kernel.org>
-To: Luca Weiss <luca.weiss@fairphone.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Laxman Dewangan <ldewangan@nvidia.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Hans de Goede <hansg@kernel.org>,
-	Jens Reidel <adrian@mainlining.org>,
-	Casey Connolly <casey.connolly@linaro.org>,
-	Val Packett <val@packett.cool>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v4 2/5] dt-bindings: thermal: generic-adc: Document
- #io-channel-cells
-Message-ID: <20261204214313.GA1323955-robh@kernel.org>
-References: <20261117-bat-temp-adc-v4-0-14d5d309ebfa@fairphone.com>
- <20261117-bat-temp-adc-v4-2-14d5d309ebfa@fairphone.com>
+	b=evTS1Ut9XGdMxWP87NlOuj5hB8khwmmKhfX1lGKeI3UQG07HKInC3+T7aOguLiqHI
+	 KFbC36W5HDFzxReqCcyQZC/IA17PpPzOfuC4RxmMyLwVyugy0lxmkFcYvLwpCCcNEF
+	 4Nr+CK3to58D5rLH/H2W1+0LGafJaHhhGH2txKm0NyNHdzwu5iuPNXjjteYeiCjY/9
+	 AWCFfbAv0CuxYE/WhP23ogPz0g76D44CH000jdRgcchN8bZZD6Hfc07XwbxK7yrD5Q
+	 mTqeSVaOP1HS1sftlRnnGRD6793khXB7ahu1B9nfz7o4IKgoelc48Sv+BrU9AhpqTQ
+	 bBeILwbRMqz0Q==
+Date: Fri, 4 Dec 2026 15:46:20 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: erebion <erebion@erebion.eu>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+	phone-devel@vger.kernel.org, Luca Weiss <luca.weiss@fairphone.com>
+Subject: Re: [PATCH v5 01/12] arm64: dts: qcom: sm6350-lena: Add flash LED
+Message-ID: <axM0l9pKpBmsjAGD@zenbook>
+References: <20261116-pdx213-upstream-3-v5-0-7318a19806eb@erebion.eu>
+ <20261116-pdx213-upstream-3-v5-1-7318a19806eb@erebion.eu>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -78,21 +65,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261117-bat-temp-adc-v4-2-14d5d309ebfa@fairphone.com>
+In-Reply-To: <20261116-pdx213-upstream-3-v5-1-7318a19806eb@erebion.eu>
 
-On Tue, Nov 17, 2026 at 09:23:12AM +0100, Luca Weiss wrote:
-> Document the property to allow using this sensor with io-channels.
+On Mon, Nov 16, 2026 at 11:50:31PM +0100, erebion wrote:
+> Add a node for the camera flash LED found on the Xperia 10 III
 > 
-> This means that the output of generic-adc-thermal can be used as an
-> input into a different node.
-> 
-> As a specific example, generic-adc-thermal takes in an ADC io-channel in
-> Volt, outputs temperature in degC, which can then be consumed by a fuel
-> gauge driver to provide the battery temperature readings to user space.
-> 
-> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+> Reviewed-by: Luca Weiss <luca.weiss@fairphone.com>
+> Signed-off-by: erebion <erebion@erebion.eu>
+
+Please use your real/full name.
+
+Regards,
+Bjorn
+
 > ---
->  Documentation/devicetree/bindings/thermal/generic-adc-thermal.yaml | 4 ++++
->  1 file changed, 4 insertions(+)
-
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+>  .../boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts      | 15 +++++++++++++++
+>  1 file changed, 15 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts b/arch/arm64/boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts
+> index 6e2bbf4f060ac..4d78c500d00d3 100644
+> --- a/arch/arm64/boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts
+> +++ b/arch/arm64/boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts
+> @@ -4,9 +4,11 @@
+>   */
+>  /dts-v1/;
+>  
+> +#include <dt-bindings/leds/common.h>
+>  #include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
+>  #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+>  #include "sm6350.dtsi"
+> +#include "pm6150l.dtsi"
+>  #include "pm6350.dtsi"
+>  
+>  / {
+> @@ -302,6 +304,19 @@ touchscreen@48 {
+>  	};
+>  };
+>  
+> +&pm6150l_flash {
+> +	status = "okay";
+> +
+> +	led-0 {
+> +		function = LED_FUNCTION_FLASH;
+> +		color = <LED_COLOR_ID_WHITE>;
+> +		led-sources = <1>;
+> +		led-max-microamp = <150000>;
+> +		flash-max-microamp = <1000000>;
+> +		flash-max-timeout-us = <1280000>;
+> +	};
+> +};
+> +
+>  &pm6350_gpios {
+>  	vol_down_n: vol-down-n-state {
+>  		pins = "gpio2";
+> 
+> -- 
+> 2.53.0
+> 
