@@ -1,67 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420423;
-	b=lSCz0t0ycOMA05dWc+iOWucgP5CURId3l8RTHaXBC7Y+YCqo/D55C4N37JfOy/tqgOU+
-	 4seGzSa1AWxwMkcLbbjDUy/SXVSbdR5mGq8rAXjtFFVIH2ptWWmkRuUTJfJjyQEfyMYHo
-	 ZBc5z84J5t3lSbt31TlblBm4AiJ4K7k/j2ScLyE0anWCmDdcbIwLlN7k/bLPBqmZDO+VN
-	 PKmuYoNnhBatCM4OPdcjLkwNzzOLH+7sWJ6pcviFspzPZJUsP+B9sFTYVqtThmNUezAfZ
-	 4ANyeD45BVY61alTXKg3CE0LDcZTSEzfwpKJiuhGR8cfmZR4aZbauUsDUMj9wXv6d1Q==
+	t=1796420595;
+	b=artgcdkvgdUlJ7nuG4M/SYuazqh0Ap6FffpIWjHf94dv5q5/p1l/39nFT/yAv5vJkLiY
+	 CPVn3M4LTlVh0RSbyhDYDkxVdk+Sr8XcULNfoc8btWEWgshPWR6kJVip5TEXemELcOIJ5
+	 jy/V3cbCHRFSsw2+KsO0fROoaNrQdJcEjyWfkWgIb41VLLIU/aQgaSH3vgxxyFJkD+60i
+	 HvyLpvdY6AFKMdUdh7R3YrhXtEaAA6BPz1fpURiBO1G1ONUGJ9ntV/7paq4CkMAjVhrjP
+	 aFOna65/P0cp4JieG3h/G9Hb8X4Up9d+QoD/IcTiGWUasic2ZAKvaTVIgoonmh+RWNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420423;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=iJCmlebWPwVyIzVljmLGirAgqK/C2odYFMpVrkyvvJk=;
-	b=fCACP4xlWHcQ7H9KZ0ziCDPYurfntGjLHHEhhRBFWwyrWJY5UYk+QjD1m3Poo6142RGq
-	 UKqRZ4fA3e/8qxBgub6odQK7qUHkwfCGIbMdq/sS9qJtr+ARA5/pJYQOonmADKvTq1aDJ
-	 NlG14XCARP8jSEiF10dzdrn3aT8tl+EV5Nkv1HaIvnX1LR1He4g3cP7Ei9kcb5kGyoBvM
-	 vq/AFYHcXg71z6SHsp//2YaHArAq2Nf3/fXc6SWe9nPxfyzylk31PpQluPUCl9IkYRqzU
-	 W4mCCEzoZJHgg7kkwFT0dM6q5WtNVs3nZkJmf5R2sSZkyuZp6ZDzbGIJKTDbr6qk+3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420595;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iUNhUGgIsGkVczsJPgMAp4uvY30Ys+si9NAE5dJEJoQ=;
+	b=uW4l8TFg7hgwDYlAEIhzqG0ncGaE19emOoo1lz7vB9KBLSZCr9yMIN9MVJTQlgkV+F/5
+	 XJ7SEIPzSUnytzROOf/s60Cvw8rd8FvHv0u0ye8KGtyEYod9nzbBb8smuw50WO/mVDcFL
+	 td53hf5INcYQnjRNkoZC8OPFYS0/zAqh1bi0XIHqVZjccTqZnsLOckr2LPZkHbwGfGIkr
+	 jHbPQuftrw4wiNtsRYQzHF+yAH92kPg4rWyO4Ar7WEG84PV1zQWXV25r39fTQjoY0TXNp
+	 G3O3DO48KPwc1+rIbIMnQPAIwwNiS0CAV9Zm2AJr6ciNRh+aavTq/5d9qx1xar5Gzkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fA4UpeBA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLSeTWDU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4E0606A6B3;
-	Fri,  4 Dec 2026 21:40:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3FA606A322;
+	Fri,  4 Dec 2026 21:43:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fA4UpeBA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F96D1F00A1C;
-	Fri,  4 Dec 2026 21:40:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLSeTWDU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD9571F0093B;
+	Fri,  4 Dec 2026 21:43:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420422;
-	bh=iJCmlebWPwVyIzVljmLGirAgqK/C2odYFMpVrkyvvJk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fA4UpeBAEXg5eexKgWlPGn6MP/hUscoHsQS/fMveHrbzCCgHv+kYbMNAhCWlIslOe
-	 g7XhMfFucXwfrx5tS5ukb/K9UX0oAc+1hPY6HGCSKwVS81XhnyasBGwh/eXwODeIIx
-	 MjI5D9QtS7KS9jkXDtECMo5/RkMas7gvMA3JscmCZ1voZY0LA+K6I5avvogM/M2Aaz
-	 5xB6cZYkgYu6doDtCvBAh48lSxNnGqQneFOVV30sUJkVOrdprDpavpxQN7NoUY1H5Y
-	 BK2AKCctCONWl+r01gVGv+wrcS4mHwkhg0TEREvhlIPsfvULulacg5aMWxlO2+rw0P
-	 V8mD63af3iueA==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
+	s=k20260515; t=1796420595;
+	bh=iUNhUGgIsGkVczsJPgMAp4uvY30Ys+si9NAE5dJEJoQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OLSeTWDUq3mOLWpWOGzbs5/qNGdzXEsRQKQ8A4pzjmOQAEqeDkRptp42AV0H4MJEU
+	 CjN+oF/VYO1+4XmvNVGs6KFsZocLT+vrVbmaNXcD6UXEnAeLqKv36y0396UBukGhNl
+	 9p/AMp9MpFP9nEAt/KAd9hCHQukjnhM/mS1lgm4kF5fiALmWK+dJziKhe53vycYMC3
+	 zxA63KVHGtJJYQz4Mxinu0RKPje068yWQdSPTOX4RwblNBRDf4LRabRQreu6A3UXhv
+	 7/fhSaJMnSHeknv5LbB/LkbDvnAj59touZHlu5K4IBtVaUSdAB/KNuy8CW8T3bSrD+
+	 jee9DBVyIP0ig==
+Date: Fri, 4 Dec 2026 15:43:13 -0600
+From: Rob Herring <robh@kernel.org>
+To: Luca Weiss <luca.weiss@fairphone.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	cros-qcom-dts-watchers@chromium.org,
-	Luca Weiss <luca.weiss@fairphone.com>
-Cc: ~postmarketos/upstreaming@lists.sr.ht,
-	phone-devel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jasper Korten <jja2000@gmail.com>,
-	Federico Amedeo Izzo <federico@izzo.pro>,
-	Luca Weiss <luca@lucaweiss.eu>
-Subject: Re: [PATCH v2] arm64: dts: qcom: Add Samsung Galaxy Book2 Go
-Date: Fri,  4 Dec 2026 15:39:46 -0600
-Message-ID: <179642032043.1328189.4499186619039698980.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261112-book2go-v2-1-12691134e34e@fairphone.com>
-References: <20261112-book2go-v2-1-12691134e34e@fairphone.com>
+	Laxman Dewangan <ldewangan@nvidia.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Hans de Goede <hansg@kernel.org>,
+	Jens Reidel <adrian@mainlining.org>,
+	Casey Connolly <casey.connolly@linaro.org>,
+	Val Packett <val@packett.cool>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v4 2/5] dt-bindings: thermal: generic-adc: Document
+ #io-channel-cells
+Message-ID: <20261204214313.GA1323955-robh@kernel.org>
+References: <20261117-bat-temp-adc-v4-0-14d5d309ebfa@fairphone.com>
+ <20261117-bat-temp-adc-v4-2-14d5d309ebfa@fairphone.com>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -71,36 +76,23 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261117-bat-temp-adc-v4-2-14d5d309ebfa@fairphone.com>
 
-
-On Thu, 12 Nov 2026 21:24:55 +0100, Luca Weiss wrote:
-> The Samsung Galaxy Book2 Go is a laptop with a Snapdragon 7c+ Gen 3 SoC
-> (SC7280).
+On Tue, Nov 17, 2026 at 09:23:12AM +0100, Luca Weiss wrote:
+> Document the property to allow using this sensor with io-channels.
 > 
-> Add initial functionality:
-> * Display (with backlight, GPU)
-> * Touchpad & keyboard (without Fn key mapping support)
-> * UFS storage
-> * SD card
-> * USB Type-A port
-> * Modem and mobile data
-> * WiFi & Bluetooth
-> * ADSP & CDSP bootup
-> * Battery fuel gauge
-> * Venus/Iris
-> * Lid switch
-> * RGB LED (Operating status LED)
-> * Webcam (USB UVC)
+> This means that the output of generic-adc-thermal can be used as an
+> input into a different node.
 > 
-> [...]
+> As a specific example, generic-adc-thermal takes in an ADC io-channel in
+> Volt, outputs temperature in degC, which can then be consumed by a fuel
+> gauge driver to provide the battery temperature readings to user space.
+> 
+> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+> ---
+>  Documentation/devicetree/bindings/thermal/generic-adc-thermal.yaml | 4 ++++
+>  1 file changed, 4 insertions(+)
 
-Applied, thanks!
-
-[1/1] arm64: dts: qcom: Add Samsung Galaxy Book2 Go
-      commit: dbb48cd5fa5b0884269da8e1b42b9377c6a11580
-
-Best regards,
--- 
-Bjorn Andersson <andersson@kernel.org>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
