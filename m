@@ -1,86 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387309;
-	b=JmCTkSGx0DyOVUAsgBMgdL3Zac1yBRW4gBv4akngH3HcKfKY35WEf5I1agRVeFMD5OJz
-	 bNBp1cvKKBJDuYY2dIzGsUNmduGHeKrIaQqB/FR7uSBJA1NrM650NxeZR/mMosnWrHUpa
-	 1HuwsXv7X4Lhpd6fFfaY/avba9Be1pW1rXQ93doTUGrZx5cbqvLBu4OPwVYXKMk3G0j0l
-	 Vpr1la/CdOdJces2gJMpJ07CUZR9vuFI8IAFU9rVf+GseAwp/7w98f/b8T8csNAiTRCa6
-	 5uxZOZbbilKE0ei9MJE+XJqU2IFwldLdLSAlpvDDs3anZB7oi1C6AAAlPhCezTPgrjA==
+	t=1796413353;
+	b=ILNhhx3j4tAdrktoUyUOZQPSkW+8JCD3ftAhztY1DrgPFG/9EXC3OJuXuenSsupzKPwy
+	 9cDF09M32gLiXRC3GnQBwIywkhMmPL77Kzz37w6bfdM5DJ9QuSaPqhPQLZcp215rLNS5S
+	 dTD0uYljtAOspZ6+/ZauFV8o1qu4gost3r4hi82vJ9WZWkP7C7y5L96WjS1cBRB4tGkeX
+	 nYKhv0Liir1l5jcDyQ6rCtef0D+VVnLL9e29Cx0/m0imoNeIZEtUVVu3izyJIIQXNbfAG
+	 CauNl2og7aRu7gT+7jDnjjJpgkOVxgG2Bb+UVq5tqbiZaNiA/pRGGQAuUqQhyBqgfvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387309;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=3z77cflC75tH3V0GGBjQ3GBzAqM5ObkLfSeM5fyzF7E=;
-	b=FWjsYMEG7qVdsf9cyASBaZSaZPVhhJ/vgeu8H3L1APdN3EQvQ1oM3B6SMd3x765KHcuZ
-	 HirBLrfVjOzEcpL2pN/acOoTj2t8kQvo/U8yqFosHc1FdUOGfgfzmyPSc4scXtV0c9E7K
-	 uoZGTr01iYI3oOFOVQvxVWozhJR/MuET/14DygxP0C1NpX5OKG8aJRixKLlGVQXPlmUKY
-	 oD2QcCb8XvnSafwRexRZa4N9Ay+pG5R0oSthT/b8Pj6Ep9VQfKkaJ2U43DrfttYVwtzt3
-	 038B105WVnbh6fWYKxw3a7f8/vuWY0LG1Pvd1YMjTK1NPPNfb0r84m+VP/UvIRFEPAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413353;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=j7xxAgadY6gixn+K2N8nlZxdkBVZUuU5xTGsXDEPy5o=;
+	b=VIVAajRuarSFnHpm4qThi9cQNk9rtmjWioobWs0DP5I9Uu2iIOy2pBOHTHj/EMo/utn/
+	 c51QDJ0BOWeAKid2XWFTb5a/XOtQ/sl23OYT0ui0PRwvjhsDkfHxiOlUM9hkMRIp5RMke
+	 bAP12L9rzsq+lJuuhnkEm2qoBctLLcXQDc+XWhvelXbTzLp7XYCC3L6etdC+7uah6GW0w
+	 GnPRrGiL1M+J2vm+Ya3QOWlwN83CrMnFFv0gp38WypH2zOKokQPhD2DSChMTc4dF6uuzP
+	 uAOn37lZOeNiqBBo7bXoTGRzXTBuypwHlTYDbWkAh2kOMfLadVtblZlDKc+96PGvQfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t9k1nXqG;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8gP3jtA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C5F606A336
-	for <phone-devel@vger.kernel.org>; Fri,  4 Dec 2026 12:28:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2C5F606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31C5606A6B6;
+	Fri,  4 Dec 2026 19:42:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t9k1nXqG
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c50933bdf4bso178796066b.1
-        for <phone-devel@vger.kernel.org>; Fri, 04 Dec 2026 04:28:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796387307; x=1796992107; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3z77cflC75tH3V0GGBjQ3GBzAqM5ObkLfSeM5fyzF7E=;
-        b=t9k1nXqGo/D9qoWIeHDagdZtBwGKZVvZlIn+nVAxP6D0k3D3TmVgLpPPsyfdOSKqR+
-         eYcofkWNCPYb0FfJ53ptRca2YIpQRdGCRFwdilPEJDIKIZKSsWyx0Sdg7eWMpnYgAzz8
-         liFATSn6FAldxcmovm7ndq0rl1oTA+3IVwq5sarBLkdlVrkO4C0F+nZfl2mtxPJf6AU4
-         jzI5++PyONviqPtbP3aOwYf5WBjVXHrLBPY4djk80da3gM2unLeDIgsjClHnlQ0uKoYI
-         HjZyLt0qbCnmT7/fJ2KxENDglN7RCGYsh5+dLaIg2+tYJQOetHwq6KQvW1kPgBxijQ7V
-         qfxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796387307; x=1796992107;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=3z77cflC75tH3V0GGBjQ3GBzAqM5ObkLfSeM5fyzF7E=;
-        b=LrnKOZO+yfItxSOyLDjugZ+RBElPt/HmrDWWo4piMboEKiLStvlLG1WHSXJKbyUOzU
-         Z5gQW1TW6pFIP5hCNJMnwP1pbY/J74FZAB2obZPGajPEvnXpe/6T7VH6gsO0YmU57xP1
-         5VQL494mqSalwNy+CYgnd6WuGURwtZ8Ih/2r96QmA81yrYBoXG62Qs7ilwT+s8/YqQif
-         3nJe+HrF9x2I7gecEXMbTrEbfyRJNzSJOiF2VnHBvbPfYBsWB4fCzlC4phZMuKcrR7bS
-         OpbqIHP3+tRAwkWRDmwHTzstxhSWjm6Q1A+J9LVf5hzsFBZdl0fA29HIEA5jfGp+IRvp
-         BQjQ==
-X-Forwarded-Encrypted: i=1; AL+hErGdtp2gxu6fUqazczUAUE41rW776xaItKavoYJbKg38sWJTuW5i2T06bTGugvv1dGXsu6RlSw2lWOR7ZA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+vDHbjtdRi9jO5ujCCMG89yOAwBfaAspSHXudqZgqgWEiiRgkX
-	Jp25VAlbGsMV3Hu2HmTt32bZweyqY1X1cwGZ2EOWg0UKSlU07DY4Gvoz
-X-Gm-Gg: AZFdTZeApVO7CzL7PIbSmIFRNNc3YpSYlf5wXE2V4s0H8kUbh+bx0hWYDYy6JSReCoW
-	sg7StezC6bXzoCx5JJJRsRiPzS8a9YCx+QJP8xRuC8rjOlKH9ZaLf1wAJDDwJ/UjHAQnBjRrNN6
-	UEX+W6TFWUzhYhlD59EjPc0sSNrVPnxv2pQHcCR5QQhzm6/NpP+A/1woTTqRNuLoekqlo4GNmJu
-	as6bY+Un5cMCvPoNevUQHF6JTPWeWZFbhyAJd3W3TquESOykNgRChYupVTPJajszJfji3OH2v9R
-	VkqF9+deEJk42Xbnlf8vTX94XIq+/1p8QJeM77NGq/qLxz39Nj+0rGQ3WH7G4cQLPiZVyUyTgb/
-	FnlCLbhg766nvals5D+dqYRxc3/UFt2JnDR2+yfgKuXzphv0GMxh2lswWl+c5V4B9k1/G5UvIc6
-	oK2enXfAiB7mq80sthHJlEYhJh3VsuhgDNtkdl2EEPaia5e23H1+ZfZzPFsKHULuT6lKJxgBo9Z
-	gSzm3MFmOvIh2w2VBjU1v2BXJhGJO59YRJivJXIpGcbqy+caXkJBtFNPXUy5snTGuWFJ/Jpwau7
-	k5eHNLijAfKF7ajN/YwQ6pECahYO8bjNqhPTfvysUsA=
-X-Received: by 2002:a17:907:553:b0:c52:75aa:9bc0 with SMTP id a640c23a62f3a-c5275aa9d43mr7648566b.11.1796387307125;
-        Fri, 04 Dec 2026 04:28:27 -0800 (PST)
-Received: from crispy-cucumber.local ([79.133.247.80])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b42be89sm110905666b.59.2026.12.04.04.28.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 04:28:26 -0800 (PST)
-From: Erikas Bitovtas <erikas99876@gmail.com>
-Date: Fri, 04 Dec 2026 14:28:25 +0200
-Subject: [PATCH] arm64: dts: qcom: sm7125-samsung: add thermistors
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8gP3jtA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61C711F00A17;
+	Fri,  4 Dec 2026 19:42:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796413353;
+	bh=j7xxAgadY6gixn+K2N8nlZxdkBVZUuU5xTGsXDEPy5o=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=N8gP3jtAHTR5pYE3krJVh/CNMjrOfpvYpP9dzqqK3VZ4Tk3NTzdK2DT+wL+/FW2fN
+	 Zvcg0bgWZHn+3E3PpDkqIisNk6roI5yBDCS6PA2DKvKlXnxgQzdT2Wpq6NjiztpQPz
+	 OOwYln6DUiCF3nocJs9R9gZnSEZnYPdFmXshwoAogGg7s2+MUkUBnGDK1xqx3YrjND
+	 bWXkh+vec1uRlKncOBH4/rIkUiQjm1kEDKSTTo++qEhihw0q4EZH7LYXYH9y9zJJYM
+	 ycBZewmiA4cwfRtHJW9ZY4RfeCeN1UvEmwQoj0rdNW0S2bN8bjOhwP+NUyPnB4fLFf
+	 +w063NO2pxsCA==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Casey Connolly <casey.connolly@linaro.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Fabricio Akio <fabricioakio@gmail.com>
+Cc: Robin Snyders <robin@snyders.xyz>,
+	David Heidelberg <david@ixit.cz>,
+	phone-devel@vger.kernel.org,
+	Richard Acayan <mailingradian@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Sebastian Reichel <sebastian.reichel@collabora.com>
+Subject: Re: (subset) [PATCH 0/4] power: supply: qcom_smbx: report charger state changes
+Date: Fri,  4 Dec 2026 13:42:08 -0600
+Message-ID: <179641334329.1124094.1272201683424242276.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261003-qcom-smbx-chg-state-change-v1-0-fffaef446932@gmail.com>
+References: <20261003-qcom-smbx-chg-state-change-v1-0-fffaef446932@gmail.com>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -91,181 +74,28 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-sm7125-samsung-thermistors-v1-1-df7032c1aed2@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwqDMBAA0KvIrDuQxE/FqxQX0U51CokyE0UQ7
- 960Xb7NO0FJmBS64gShnZWXmGFvBYyzjxMhP7PBGddYZyrUcLeuRvVBtzhhmkkCa1pEsayrlpq
- hLcl4yMEq9OLjlz/6v3Ub3jSm7wjX9QGAawhVfgAAAA==
-X-Change-ID: 20261204-sm7125-samsung-thermistors-3548e6b83e0a
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
- Erikas Bitovtas <erikas99876@gmail.com>
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-Add board thermistors from pm6150 and their respective thermal zones to
-Samsung Galaxy A52 and A72.
 
-Signed-off-by: Erikas Bitovtas <erikas99876@gmail.com>
----
-Add PM6150 ADC thermistors used in Samsung Galaxy A52 and A72. The
-conn_therm and chg_skin_therm labeled thermistors are used by the fuel
-gauge to determine the temperature of the battery.
----
- .../arm64/boot/dts/qcom/sm7125-samsung-common.dtsi | 124 +++++++++++++++++++++
- 1 file changed, 124 insertions(+)
+On Sat, 03 Oct 2026 16:45:20 -0300, Fabricio Akio wrote:
+> qcom_smbx does not handle the charger's chg-state-change interrupt, so
+> a charge completing is not notified and consumers can keep a stale
+> status. Allow the interrupt in the binding, handle it in the driver,
+> and describe it for PM660 and PMI8998.
+> 
+> Tested on a Motorola Moto X4 (PM660) with the sdm660-mainline 7.2.3
+> tree: each charging-state change is notified and the battery status
+> follows. The PMI8998 patch is untested on hardware.
+> 
+> [...]
 
-diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-index 59ef4921f31e..be8ab2fd8602 100644
---- a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-@@ -149,6 +149,64 @@ rmtfs_mem: memory {
- 		};
- 	};
- 
-+	thermal-zones {
-+		xo-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pm6150_adc_tm 0>;
-+
-+			trips {
-+				trip-point0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+
-+		chg-skin-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pm6150_adc_tm 1>;
-+
-+			trips {
-+				trip-point0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+
-+		conn-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pm6150_adc_tm 2>;
-+
-+			trips {
-+				trip-point0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+
-+		sdm-skin-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pm6150_adc_tm 3>;
-+
-+			trips {
-+				trip-point0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+	};
-+
- 	vibrator {
- 		compatible = "gpio-vibrator";
- 		enable-gpios = <&tlmm 57 GPIO_ACTIVE_HIGH>;
-@@ -379,6 +437,72 @@ &dispcc {
- 	status = "disabled";
- };
- 
-+&pm6150_adc {
-+	channel@4c {
-+		reg = <ADC5_XO_THERM_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "xo_therm";
-+	};
-+
-+	channel@4d {
-+		reg = <ADC5_AMUX_THM1_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "chg_skin_therm";
-+	};
-+
-+	channel@4f {
-+		reg = <ADC5_AMUX_THM3_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "conn_therm";
-+	};
-+
-+	channel@53 {
-+		reg = <ADC5_GPIO2_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "sdm_skin_therm";
-+	};
-+};
-+
-+&pm6150_adc_tm {
-+	status = "okay";
-+
-+	xo-therm@0 {
-+		reg = <0>;
-+		io-channels = <&pm6150_adc ADC5_XO_THERM_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+
-+	chg-skin-therm@1 {
-+		reg = <1>;
-+		io-channels = <&pm6150_adc ADC5_AMUX_THM1_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+
-+	conn-therm@2 {
-+		reg = <2>;
-+		io-channels = <&pm6150_adc ADC5_AMUX_THM3_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+
-+	sdm-skin-therm@3 {
-+		reg = <3>;
-+		io-channels = <&pm6150_adc ADC5_GPIO2_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+};
-+
- &pm6150l_gpios {
- 	key_vol_up_default: key-vol-up-default-state {
- 		pins = "gpio8";
+Applied, thanks!
 
----
-base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
-change-id: 20261204-sm7125-samsung-thermistors-3548e6b83e0a
+[3/4] arm64: dts: qcom: pm660: Add the charger state change interrupt
+      commit: a44322df1f9a40d42f9f9bd8a5c27e11b76838c8
+[4/4] arm64: dts: qcom: pmi8998: Add the charger state change interrupt
+      commit: 3e4becd5b74f3078803179a0f14a9296a07a70e6
 
 Best regards,
---  
-Erikas Bitovtas <erikas99876@gmail.com>
-
+-- 
+Bjorn Andersson <andersson@kernel.org>
