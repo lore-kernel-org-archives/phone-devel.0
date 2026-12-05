@@ -1,47 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796481448;
-	b=ky3qtT9PyP+thumKdbjEuGOis7kzGRSCWNbZ7TGdJFmTfQE5lZq7roE4vqDmgd31Mptc
-	 Kc/49RumvFrSarBNBKnLhqtST++f4GuRQYEDUeQe2MSlNoLsA6DBW1AtttvRN2m98QpjU
-	 NjLNs0b+n11ojFM94JJWKObgSvKsXzNAuEL8MhxoUqX3PEFMCua+rtOmG+0q1RU8IO5HN
-	 54pysjYvhbFtyDFdEqZVjPUzzEm9v54OrKxIybYv3somxn1YQgJA5XP93nUy4E8IprXUH
-	 6+EBXniWNmds7PmIIAMRWVpXeZ7sWO0rF39EqG/bY5YGGTrbljHDJkp21yawbT8el0w==
+	t=1796493851;
+	b=DH/TDs/8BzYir9kTXXWIZZdoAYfKLlgF+cMvU8N/0AR9nZDeaRV+CtlxhuVXHA0eKhRi
+	 AyeJqOgfmDhAj0Qc5UvsBdbYkm8lRfy1UGOnML3uIAOF7vqmbvtrBHNTpZQi7Mda4PPHX
+	 Ba4RlEWUfcaa08yN09Sgfegr19F5+yImFjdYC+3s1sMjKm8IUKsnAyIEDYU0LVibQHqbI
+	 kav/hGLkpmA0mWoEWPMBoCZYieTgsbEDyCTrJCvamjMVpjoOc1qPl8R4IG0DYE1R6WXyF
+	 Xk8c6vlSt6nLwiqQWoKJ8JxK+W4LR+GhFwup7RbOdn23ar2Rk7YbZCGO8BwCk2VqNrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796481448;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=g8JRpMxGGgFQsIizEuUm20R2dzi+cMtLBWR6BUzahm0=;
-	b=29/5ny+0+nvasYsa2eIp1KY5oEsrg0+7K3pZRHuKtcX+EmuoBa1g3nsW2X8zRpr5EEZi
-	 cghXQGiItvhW9BNScar0UXs239YdycPwCZBc38vXZrBvxlqymDw3d8SRi6H5GdLJniVAQ
-	 fmQm35skcNtHdLOBkJATWrxIqSFXnMGgg6/amH8jDY7V3kdPIynuhwV8WrCVei5Ou6TDW
-	 dwjmwV7vkNL87zmp8HPX+0WD43aNQgB53s56jhJXZKYtxgl6l6Y01R1b0zFgv8uNtJsk2
-	 z8OkihDHgJZAkehxyNKO+vwhfk8LsqMCXZ2pn/6ybGKdh/y6xjOgg9wj4LXl6fO5Muw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796493851;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=8TXEb2/hZCKrTzilMTdLTSR+kQFsxpzoiBs7+uzXpak=;
+	b=zPlrcZgTE02fePqFBaeJP/psOByP1NBzjHfYuraNn8VIdIKpRafMdqnbReRQM7vuYs+M
+	 +UZhpbLcK55ZavaeypHsMj5BP7BsdACF5OBUyOhjq/VXRNYffgjAA9nDzfdUo4CNpi99c
+	 V0Rt71tt8ruQBACwgD4s4lhGHCO8xB4C1+44UVNE6O7Zy3hsJXWeRASBd7863tyKa/rvX
+	 EVaB9WJSjqoC2Jdd6kbZBdQsvAvSUIU17mNOkxATFlA4fWfvd++ZzMifYeqtBpEGz7FHq
+	 G/7HonM2WQw6hTgrmg6FUKzFDCmFyZEN1oIORMJS4pJEZm90+UhWltteLTCmnIoMaTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdaSfXKN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hM7xj2NY;
+	arc=none smtp.remote-ip=209.85.167.42
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5DF606A322;
-	Sat,  5 Dec 2026 14:37:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2226E606A33D
+	for <phone-devel@vger.kernel.org>; Sat,  5 Dec 2026 18:04:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2226E606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdaSfXKN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBC961F00936;
-	Sat,  5 Dec 2026 14:37:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796481448;
-	bh=g8JRpMxGGgFQsIizEuUm20R2dzi+cMtLBWR6BUzahm0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=XdaSfXKNi7+eTazpSzGBhAaGsnSnQyLkDjhKp9xkiJacCDaZmexLSlwsw0KUxZ/tJ
-	 lOU8luak5IRUA6d4JYYl3OaIIAlXHrKV0W3Gik1jpxYZSuwKf6NS128UorTACUhdNu
-	 3a/xhr9rD5J2mHbT7dtg0dhz4BNJrjH7tGF1VdL8ekbP3/+L0sdCpAcfh43j1nlc3s
-	 IUmyaOrtmuyZ/WyWyJREJQypkEK+TYi7k45lc7j01SNVRt47cdGIkCDraP4m2yNMni
-	 L5Tj1WIph12k7D5p1TXhnHum9C9okjlCnKQECDQImAiolNfHB/T8xncS55zXi3TbVm
-	 1/iX3xCg3Wxkg==
-Message-ID: <893d8141-69ec-4225-9a0e-50180f379138@kernel.org>
-Date: Sat, 5 Dec 2026 15:37:07 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hM7xj2NY
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c126f80426so1924532e87.1
+        for <phone-devel@vger.kernel.org>; Sat, 05 Dec 2026 10:04:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796493849; x=1797098649; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8TXEb2/hZCKrTzilMTdLTSR+kQFsxpzoiBs7+uzXpak=;
+        b=hM7xj2NYsYasNLmQAn0id1bcNUg+UjtEw4knJCVJfG+HgQXOdTayEDssN/V9TwcLvs
+         liC9/OoIG8+RIPXdQl0LpALNmV+nVrYY3ksetP44F+5iQb3IFTBxjsBZJhelTImh22K9
+         ++Z2a9DgJF8yQM9+qwCRk5E/2zAbwHG7BpHcqs0g8epQy00HMOBm3vIjpZxlc262enev
+         2c4YpRwgDXsuxUHwXv3tyk8TAxYvXWTSnK8zGhAMexPpGG+DpoktU8Zdxj1j5+hlDNZM
+         IFSzDTTKhykrr4FeAmHi9KfKjgqAZyQZn/e2rL/VKBFjR9046oZLQKLIgFh3PgtL6CE5
+         VGdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796493849; x=1797098649;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8TXEb2/hZCKrTzilMTdLTSR+kQFsxpzoiBs7+uzXpak=;
+        b=Uv0YpEAgcnHlSA4DOAxpvQyRo1x6Q6zZvuS+AK8AlTFJSf8ChN2Vm1A7iVhI3QIF49
+         Gk6A07RtlEFGyiVtCOnGOQuGHEH0IVAyioZ1x+TsLNBLLMJR6mi15/6OB9Ta8z3k2h+5
+         U1kVpDXQmvGR8ECnymptThSFQG0UHmCERsLoZd5gv9HvvZqZLIkLDZ80W1OaszN0jNuZ
+         auUNRxpwzx5/ADlOwuVprPh8BVIe74ND5QaA6TYj83BcEDBs97x8dmi2nPU41pyhAdrt
+         +1/8oPfdV97jZlhz2x1y/uv5AilkQRebFGPTPmmnaqbpvsUWJfY/st4EYZiuH2EiZRx3
+         JNXQ==
+X-Forwarded-Encrypted: i=1; AL+hErFmwSTFYG91u00CDobXkI2aQRznqwP6U1cNanwkztODPcDSKIN7uxZx8tr7eVycdpge8Pog/C8CpSgkXg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJM04meGuLWwimS7l5LuOCg+tV3kQh2Sdc3gVrNWMYuEc8BF7/
+	C/5aC8HLvjQ0yVO0HmGlcpxteUu3kxU1fHKEybYIx+lyhHaEVOtKm5ym
+X-Gm-Gg: AZFdTZeeVNsHLrNKNlZP8LEcImuM6l698+r3MLCxW4s/8jzG62Ak6jFkGoRuP/luoxK
+	xh+4c7A6JaSzOAoQPsk9N+J/FCe0JFkoFa6vy5GHryNgo2oc9DbMdDdQ4KzRej/iGA34IvOb5zA
+	fqjdaxwRXXUC61BO3JFOiQglfbcApVp1dzFhKhj8CBWwcgToSUEjm+z68f0o3KckMl+jHEkk5Kt
+	FC7YD24pwax9Uv/CJ9KQITr37LA3HmGHIs74tjUKxUxUaRjXtMxGrjN+TSNDCbi2kbpNlnJsWMc
+	FfYMdsXi6C+/mcPmNr4shKMUrLO9UgSzAn59rWi7YKf7U17cRrjzzWymW6hRIX96rRTCpAs/zcv
+	1QQDlCkA4LPM4qSpf3IuqpRqOCvRWb2Gvkq9g5SFPL7Grv/5cEQRzlleTU6o4ROQQL1hMcQS2vp
+	XFps81cPpo5zJo5w0d4rxTY2TeeWYQtVQlVvP1wUiSYOWKifGTB2FmCfSlid63VX7Z6jR/fCbgy
+	zx3GTYfkyS0P1zJHXz8yhSnRY6kqwNoBBC+KWthqeY1foo7b+U7PyfCGqUtz8w+woPeCG10tTsK
+	SyjGlOTlBrQ9cGgPkBpaCyBIPyfcMzTIVDFnwEWDy8zjRhp5KHoauPr3cGFH5qE5xr7kyo71jBE
+	eTrPa3dRa68pHO1f4f5VRqBI4Tm/peCAfIG0mw2bUxyFH/V4b/fh0+7krOaiL/UgvYBUZ1wjuNs
+	h0d89f/YrrL5DfSpPCbEj4fl8DLJKWOhc=
+X-Received: by 2002:a05:6512:252a:b0:5c3:5fb0:8519 with SMTP id 2adb3069b0e04-5c386165aaamr1416475e87.27.1796493849162;
+        Sat, 05 Dec 2026 10:04:09 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0036cb9f9sm20906591fa.5.2026.12.05.10.04.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 10:04:08 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Stanimir Varbanov <stanimir.k.varbanov@gmail.com>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Dan Carpenter <error27@gmail.com>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH] media: venus: core: look up static codec nodes among children only
+Date: Sat,  5 Dec 2026 20:03:53 +0200
+Message-ID: <20261205180353.1404720-2-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20260928-venus-of-node-ref-v1-1-7579fb84445a@ixit.cz>
+References: <20260928-venus-of-node-ref-v1-1-7579fb84445a@ixit.cz>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -51,75 +111,18 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] dt-bindings: iio: proximity: add Imagis ISG5320A
-To: =?UTF-8?Q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org,
- Joshua Crofts <crofts@kernel.org>
-References: <20261205-isg5320a-v4-0-a9bb8573c064@gmail.com>
- <20261205-isg5320a-v4-1-a9bb8573c064@gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261205-isg5320a-v4-1-a9bb8573c064@gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 05/12/2026 04:35, Adil Hüsrev Tepe wrote:
-> Add a binding for the Imagis ISG5320A capacitive SAR/grip proximity
-> sensor (I2C), as fitted on the Samsung Galaxy XCover5.
-> 
-> Signed-off-by: Adil Hüsrev Tepe <tadilhusrev@gmail.com>
+On Mon, Sep 28, 2026 at 11:42:39PM +0200, David Heidelberg wrote:
+> Use of_get_child_by_name(), which only looks at the direct children,
+> where static codec nodes live, and leaves the parent's refcount alone.
 
+Tested on a Xiaomi Mi 9 SE (SDM712, sdm845-venus-v2), on the
+sdm670-mainline 7.3.7 tree. Without this patch, a few unload and reload
+cycles of venus_core ended in "of_node_release() detected bad
+of_node_put() on /soc@0/video-codec@aa00000" and refcount_t warnings.
+With it, 15 cycles of unloading and reloading venus_core, venus_dec and
+venus_enc, each followed by a hardware H.264 decode, log nothing, and
+every decode works.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
+Tested-by: Andrey Derkach <gabin278@gmail.com> # Xiaomi Mi 9 SE (SDM712)
