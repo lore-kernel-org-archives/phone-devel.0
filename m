@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796440856;
-	b=Q1cLxuK9pJptn+fXMKx4zgFus4AItvVWGUGzfKzX3PExsFREtoYyEpyVuRnxG/byihMZ
-	 J6Ab96c2cJlPMl+sqm8z7Gj6tVUsnZlVZaf9brwgD5uKDeY/obJl7X3v5ItXn7s0ufW56
-	 zOUE73vrf5aV4Y8X0OGfDNnZXxoN28GkqezrjmXBtcOifGbn0p2gIhP62JfI3EJGP2nLo
-	 gYezD/5eGNpZ/efjIVakPOAKAGWiWuBrjF5fZZ4dboO55y+AqaFwSxfmwxbxuqANXm4FZ
-	 pTq97jfX2sE/ZfpcwCi1rVCQwkZFsBgVbgZPU2VJHn1yR2sY6S62YEsYthHFlNqLhow==
+	t=1796441746;
+	b=e3/AYE0WPQ2nqGLHIr89LW9gHCIZBeL4oK/YXjhp8MW70ZfxxxXiyAyf6S17zICPW7Jr
+	 UTS0GSoUulrFZ8qJ+RkS9gal+7bfzPpkpZ9FpR5hI5wsjWWV566iDdLPj6YkpiPt9mdfv
+	 kI8slP+RBbqfWiffmKgGqJP+TlTQMqI27oA9tIz8DRx3JFU0qzMElOjC2Mu5fZotU0dUF
+	 HQhKPZQhMlqFTU+gXDnynkiyr31AtqB4lYdiKwLUdD8eIIOv/j70UwxDD56RBNwl14OB/
+	 lWDR2qMTTjzZ+2HiD6m2+2XAGWWLMS/gqhvaO1DPhnc4F63DgP33QniA3CtnXxmPCvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796440856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441746;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=81+X1Vs+draWx7VlE0TwobDi4kE6Fl2hjq1WjaKhg8M=;
-	b=T5esvvabY8FXJRaV9LaFkDQitMOGwZLWtnrR5vhGjV/T1/K5JgDaOGdUt0mL+CPg8S1N
-	 Y4kJVh7GlZtxIXtln8nIRGuOWXrPxNBDJJRTE8KTVB2+EvMGMqkXeY/vnfqNi1eeO1GC2
-	 ulHTcY5YKE/FTlY0r7s3Tlftkf0474gSEQbBxBpU7HkmGn4KlkOfxchpOsBMcOzE5ZzeF
-	 T/qpX54qDMx0ixAT4YzZBJK0LzA3P1BzhdKvUJY/itOb8rE5ffjYMiJw5WV6TltzbBSSN
-	 epNYHCD46Ch0Lpwk3liIX4xGDnMgbgtZvex+bJLLpEFplRBSjeMUkucPTVXVO02jZyg==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=CAOL3+VhYtY0CYBXNSqdccsFg10H2Fna4VJ0NmYXa04=;
+	b=TCOQVCDo0gjZSauHRJNUeU/Fv27JpdVyuK4nNCf8UmrpHexpfzuOxHOp4IlH4ckEV3P2
+	 g0ncPbz9UAVUhbHQlf/j5ixVMmHZXzos/Q0dPrx4+jXzchPY+XEIiV4bRH6Zv75Zuuj3Q
+	 U0F05Cqgp5CAnoG+IRrglQtlhSpb1DqnKWuIKVj+3TVQtIVP2UsWmGw1ZK8kK7EM+9Com
+	 j8b5N7AXkc/swczG/EQ3kGBcuhi0ZlwgqGtjLe2RT6GNosWmTfO1wUcbAzvN1JOK0jJ2d
+	 PIE6gjHsFIkylj1v0f5gFrkSqO7c0O77FD4edyTAv8OifZXNZAtILms2TijU8Il+ktQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gRlFCcJD;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FVKkP3mz;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A455606A335
-	for <phone-devel@vger.kernel.org>; Sat,  5 Dec 2026 03:20:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A455606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86060606A330
+	for <phone-devel@vger.kernel.org>; Sat,  5 Dec 2026 03:35:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86060606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gRlFCcJD
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c52760864dbso120562066b.3
-        for <phone-devel@vger.kernel.org>; Fri, 04 Dec 2026 19:20:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FVKkP3mz
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c54840de9ddso28832666b.1
+        for <phone-devel@vger.kernel.org>; Fri, 04 Dec 2026 19:35:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796440854; x=1797045654; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=81+X1Vs+draWx7VlE0TwobDi4kE6Fl2hjq1WjaKhg8M=;
-        b=gRlFCcJD0eoEMTjn+hggi9VfSEIaUgHPTCQBZ95LlS931L/Oittmm8jxsDEzLP2OrX
-         l5egUQevsxwTeWqotqGOgT9T9HXV9eUqe9WCiFsUTL4f6UxNgostmJWTwR5GS54Jn3Em
-         pwNcrosr+yJbXRc56tTqoqWsDdSzGLkinj2ucvT8jptwmS4IlFuzJNFTM/Bo5bBGFGf7
-         T1W/mL+0l7YEOFBRvx5USO0GK2FV5H3TOlBbudkcble0wLPkbnNQdaitCXrbde3fV4g9
-         yTEWYoKmrwILCmVqpabe2f3ooEROhoLpQ36IbRabdwt7xw8Dst64n0/FYISHbA5Iesy6
-         TDQg==
+        d=gmail.com; s=20260707; t=1796441745; x=1797046545; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=CAOL3+VhYtY0CYBXNSqdccsFg10H2Fna4VJ0NmYXa04=;
+        b=FVKkP3mzZOuZjXk+8oyJeFUgFBWsS/IreYzeFhkioXNVEH4vi8uSZBY890GJdnvfa1
+         jR/JrEw0kEAnoP3D9fddVEq4CzeCwbVoCtwyvQTHFb45xMv9qqzyMKLBU9FoUHnK1IMH
+         CEEIP5hUUfCINx4e99UYQ0bNFma2+gcfpIQexPoySNwCsymekCNl/6edLhvUmtxrSeRT
+         TqgQRJ6+Na6sseJ8TFwCyVeisDT09zyrn73erP9c7Vthzs4RaRG+8sudNhGfe8aYgVrS
+         mQMPYPqmMicC8a9hfRGKaOYUSvODSoMdlztcbLDahbE66fyweeThdX7M+7oIZheFgrf3
+         r/Jg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796440854; x=1797045654;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=81+X1Vs+draWx7VlE0TwobDi4kE6Fl2hjq1WjaKhg8M=;
-        b=wCPvR9ikYQcJ2Z5leOvYiTAVyXAMo1xfO3n0hhhDhLin9UoWyS2IDHJ8D9phMwIvmL
-         h398r1TwsMw3bZW2fzAZ1QEgyAPgR+XOCF448GzETXVrEy+o7WcVrFSz2UuT2iAF2aDY
-         WbqpfRSLpJhCEQIyZAzdBQlO2Tr/NkXsFUIBKgzz3i4SXujHXSBKy4wkz6XDD0adyS78
-         Z6Y1pTMOwTFIrhvkQmbRaz6IQhuBMEuIescgeFaF+ZuJCbA+cdcL6fw8SELykPl/r/FO
-         IgztTXkLRdX1pUJuzje2ktSH4g9trUQzQI1N4vSiCTJYTJ8Iw+T/SMCF9xq308w0WOC9
-         dadQ==
-X-Forwarded-Encrypted: i=1; AL+hErFH6XbimcehLN97z8tasBmSfr9RCn86NA9UXU/KZZgnVSd8YNc2/QUh8509Lpg9D0+ApIxrtrzFCOGXiA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/uA4OQmZCYK3FkWdVxfID+pFLQ8MyRiPxkaXcLxtI2a2eHySpG
-	or1pwKA7MTbTwjBQibRcy6RY0g+CA27iez5WOe02vZq0uSYRaBBZDb29
-X-Gm-Gg: AZFdTZctKBqx6mr1Tj3JUI5tmc2uLc4lAoKpq+rP1AEH17/fWTZDFtJeBc8iB40wKpe
-	gQ0mammW4IgfaCmRDfvotqmHnt5n9f60fmI4+rRKWIZ/wk4E6yNKxsZMKM8j9Ukzu2EftD3z4//
-	0MBa2fKRYb2GfBjMTKDbcO7aAeV4KHCWxeZKd7upQvO5HsBIQi516kwhX3r5PVeoWk285iVeehp
-	4YHuKr20L21yyaJIv8gTrjDnZ89eMA5I/mckupvsF/7v5ygUNdquSMBHPQ83vGYJHOBvZCHSKUF
-	6on2sJ8ug7ODXaY1Q1aY5FW47kPgaSTfnyfGgm5qoGGKUoiI0HmXv+7u1VBO9z9hsOW1xE0Sjgc
-	08oyLy0y73zimtdLrwRD7avqINTnJzhW9/9YU7BT6SGrkGnXYQCxJIMuJSwJ5hyhNTu115l/bFY
-	tSymLzbmSK0Yanp1kwtPABSAFlpoc++YxEZvuA1srZDl6Y4MZOvk7uRkQ1Pg9ZIdHN6UefAWaSo
-	43PyD2+46p1qf9XhcxtKuG38igB5C4yAIfjKHbkx+d3hGOlumxEht7Axo/h0PoGApsimMbjP3ii
-	3LdzqA0imPGHgJbUg6Uo8kxF7dMTZmg2Ow==
-X-Received: by 2002:a17:907:9410:b0:c50:79a1:2a9f with SMTP id a640c23a62f3a-c52624a982fmr292539666b.38.1796440853703;
-        Fri, 04 Dec 2026 19:20:53 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796441745; x=1797046545;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=CAOL3+VhYtY0CYBXNSqdccsFg10H2Fna4VJ0NmYXa04=;
+        b=0ktbAK6XynTfil3IeHnTACKBGtQQ48HWNYtLPIr1pvl7HWLYoQOw91YFaG7gwqcVAj
+         NKVRqAgG3RFA5IbNQa8Q0Axx/TmCboyqZUfu7RxnYhyv14bS3tP3nRfZtW4qJ1i6jBZE
+         rWwpTLk3lhvmXqpa18BAjlLyYgmq6HE6biGpMmElAsfxEMrDindDHHMAcm66thFS6qZw
+         ZR+uKGhZZJyYArMGEScPKDGS4o46Efw66oAkOnu2KcEvmBQuWxpuD1NrdW5VcmruKP0d
+         Sl5nhihtrzykk2Y3Y3ndgiY3kuQBKOyiPkzFCT+JDH23fNsPEVLG2hK9CLASCF+aEesI
+         eMsA==
+X-Forwarded-Encrypted: i=1; AL+hErF97GNKKeA46ts7RpWxWadv1ktgCW9A2iynn52Go1DrnOLwY0MTtwRvKLCachqdNNA+gVnuZYOlj+Wqgg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+p12bs6XM2GXVWTxjZPGrBVQya3fRQZyWORjq4zNX/cg/efSyL
+	wnpszXTbmsrALR/6m9GsKKDDGgk/FCMoc5cjcJC9G5RkoAuN/wAFlJTC
+X-Gm-Gg: AZFdTZfVvxVsF6/vAlOE8odZP/cWDim2VmTUKJ4kVd6JNsMTG4DANtAE2DUzakVKu5H
+	9diahCXPNUSDZcFNvYcdjRmKop+mJBPc2DKxXQK9cOAstNCJjdexPJpEh/pPI388uWHIR8hGDq2
+	GpUmPpxtQZ8fpy8lCdJFJobzByPIJFpX+UmKY1AMgxXYXLo3WLlf/BuKxqXBSlte4RDtP5su70A
+	fEu7NPLIWcZpyQXMGp+3BVS9BpJ++Px6bkHN+K0zbAoO//1eL959QdXK6sihNJARPv5lkkxghzI
+	PSVMDwvgVsXYVAy3fTFKLILvBBW9WGWRs8m3PL+K+J/bQ1KD1lO+oi29/Gkc4YWujOKNC7fwu80
+	fOnbKYcQ7Uk+ZlpVcLvtB44tZM1T2POty9MxP+G9zunZOK4t5djRDs3ZXGMBzH8kTR6Yw3Ks+En
+	qJF3NwRScBp3F3RmwlTzK2F4LxSOsCp7Gi+g4K0kUQk6y52pr9ttUz6vNSBexkEypp+Xxh3P0O3
+	3OPGvhbup2suchd5+/mbfJW6BJNGt6yBLO7x6X1AEZic3ouqgsDoaFkpLe4I8xPKSLxyG+5xB88
+	kjDLbCpLjchSPtNZjuVRCBtJs+VBisYqzQ==
+X-Received: by 2002:a17:906:e290:b0:c52:7255:54b5 with SMTP id a640c23a62f3a-c5272555b0fmr134702266b.9.1796441744848;
+        Fri, 04 Dec 2026 19:35:44 -0800 (PST)
 Received: from [127.0.1.1] ([195.155.168.196])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b71c2sm201581466b.41.2026.12.04.19.20.50
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b7568sm199708566b.2.2026.12.04.19.35.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 19:20:51 -0800 (PST)
+        Fri, 04 Dec 2026 19:35:43 -0800 (PST)
 From: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
-Date: Sat, 05 Dec 2026 06:20:44 +0300
-Subject: [PATCH v5 2/2] drm/panel: Add Novatek NT36525 panel driver
+Subject: [PATCH v4 0/2] iio: proximity: add Imagis ISG5320A (Samsung Galaxy
+ XCover5)
+Date: Sat, 05 Dec 2026 06:35:39 +0300
+Message-Id: <20261205-isg5320a-v4-0-a9bb8573c064@gmail.com>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -93,633 +94,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261205-nt36525-v5-2-8c3f07ee3311@gmail.com>
-References: <20261205-nt36525-v5-0-8c3f07ee3311@gmail.com>
-In-Reply-To: <20261205-nt36525-v5-0-8c3f07ee3311@gmail.com>
-To: Sumit Semwal <sumit.semwal@linaro.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02Oyw6CMBBFf4XM2pJOkfJY+R/GxUgHGMPDtGBMC
+ P9u0Y13d5J7T+4Ggb1wgDrZwPNLgsxThPMpgaanqWMlLjIYbSyiMUpCl2dGk7LMWJEjslpDrD8
+ 9t/L+qq63H4f1/uBmOfZHo/XzqJbeM/0pscAii0mxzLOqtArVQk6Gfg3xz6UbSYa0mUfY9w+wH
+ gAFrQAAAA==
+X-Change-ID: 20261122-isg5320a-6ee19adaa600
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- Michael McAllister <me@michaelmcallister.org>, phone-devel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Joshua Crofts <crofts@kernel.org>, 
  =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
 X-Mailer: b4 0.16.0
 
-Add a driver for DSI video mode panels built around the Novatek NT36525
-display controller. The first supported panel is the 720x1480 CSOT panel
-of the Samsung Galaxy XCover5 (SM-G525F): three data lanes, RGB888, an
-active low reset line and three supplies (I/O, positive and negative
-bias) that are switched on one after the other. Its mode and init
-sequence are taken from the Samsung GPL kernel release for this phone.
+This series adds an IIO driver and its DT binding for the Imagis
+ISG5320A capacitive SAR/grip proximity sensor (I2C), as fitted on the
+Samsung Galaxy XCover5 (SM-G525F, Exynos850).
 
-The driver is built around per-panel data (mode, lane count, pixel
-format, mode flags and init sequence) selected by the compatible, so
-other NT36525 panels can be added as further entries. The backlight of
-this panel has its own driver IC and is taken from the "backlight"
-property.
+Andy asked on v1 why this is a brand new driver: mainline has no driver
+for this chip or its register map. The two Imagis drivers in the tree,
+drivers/input/touchscreen/imagis.c (IST30xx touchscreen controllers)
+and drivers/input/misc/isa1200.c (a haptic driver), are for unrelated
+devices, and the SAR drivers in drivers/iio/proximity are for chips
+from other vendors (Semtech, Awinic, TYHX).
 
-Signed-off-by: Adil Hüsrev Tepe <tadilhusrev@gmail.com>
+v4 reworks the driver along the v3 reviews from Jonathan Cameron and
+Joshua Crofts and the v2 review from Andy Shevchenko, which v3 had not
+addressed, and fixes the two Sashiko AI findings on v3:
+
+- Reads much less like a vendor driver: the per-line vendor references,
+  the init-table read-back check, the CHIPID read and the dev_info()
+  noise are gone, constant write sequences use regmap_multi_reg_write(),
+  and the 16-bit registers use get_unaligned_be16().
+- The init table was checked against the values read back after a soft
+  reset (one unit): 29 of the 150 entries repeat them. Two are dropped.
+  The other 27 are next to a register that the table changes and stay,
+  because the register layout is not documented.
+- The binding now requires vdd-supply, so Krzysztof's Reviewed-by on
+  v3 1/2 is dropped. The driver uses devm_regulator_get_enable()
+  instead of the _optional variant and always applies the power-on
+  delay.
+- Power management is simpler: no disable_irq(), no wakeup support for
+  now (DEFINE_RUNTIME_DEV_PM_OPS), devm_pm_runtime_set_active_enabled(),
+  no shutdown(), and the chip is put back to sleep if probe fails after
+  starting it.
+
+Per-patch details are below each patch's "---" line.
+
+v3: https://lore.kernel.org/r/20261117173333.1853986-1-tadilhusrev@gmail.com
+
+Tested on one Samsung Galaxy XCover5 (SM-G525F, Exynos850) as a module
+on a v7.4-rc3 based tree (7.4.0-rc3-00023-gdcb8b91fb779+), this exact
+code: probe/bind, runtime suspend/resume, raw reads, and threshold
+events on a hand grip. With the thresholds at 300 (rising) / 150
+(falling), gripping the lower-left of the back swung in_proximity0_raw
+from a ~4 baseline to ~13000 and back, and iio_event_monitor reported
+the matching proximity threshold rising-on-grip and falling-on-release
+events, the chip's GPIO interrupt count tracking them one for one. The
+chip can occasionally need a calibration retry at resume, which the
+driver now handles; it stayed calibrated through the grip run. System
+suspend was not tested.
+
+Build-tested on arm64 with W=1 (no warnings); dt_binding_check passes
+for the binding. checkpatch.pl --strict reports one warning on each
+patch, the reminder to check MAINTAINERS for the new file.
+
+Based on v7.4-rc1.
+
+Tool usage
+----------
+This series was developed during XCover5 mainline bring-up with the
+help of an AI coding assistant (Claude Code, Anthropic), which drafted
+the IIO driver from the Samsung vendor driver's register map, reworked
+it for v4 along the reviews, and drafted these changelogs. I reviewed
+every line and take full responsibility for the contribution. Review
+comments are welcome and I will answer them myself.
+
 ---
-Changes in v5:
-- per-panel descriptor selected with of_device_get_match_data(), with the
-  XCover5 CSOT panel as the only entry; the bytes and delays of the init
-  sequence are unchanged
-- match samsung,xcover5-csot-nt36525 (was novatek,nt36525-xcover5)
-- supplies renamed to vddio, vddpos, vddneg to follow the binding
-- use devm_drm_panel_add() and devm_mipi_dsi_attach(), drop remove()
-- include <linux/of.h>, drop the unused <video/mipi_display.h>
-- generic Kconfig text, drop "depends on GPIOLIB"
-- shorter comments
-- add a MAINTAINERS entry
-- commit message without the test log
+Adil Hüsrev Tepe (2):
+      dt-bindings: iio: proximity: add Imagis ISG5320A
+      iio: proximity: add Imagis ISG5320A SAR sensor driver
+
+ .../bindings/iio/proximity/imagis,isg5320a.yaml    |  54 ++
+ drivers/iio/proximity/Kconfig                      |  11 +
+ drivers/iio/proximity/Makefile                     |   1 +
+ drivers/iio/proximity/isg5320a.c                   | 745 +++++++++++++++++++++
+ 4 files changed, 811 insertions(+)
 ---
- MAINTAINERS                                   |   7 +
- drivers/gpu/drm/panel/Kconfig                 |  13 +
- drivers/gpu/drm/panel/Makefile                |   1 +
- drivers/gpu/drm/panel/panel-novatek-nt36525.c | 513 ++++++++++++++++++++++++++
- 4 files changed, 534 insertions(+)
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261122-isg5320a-6ee19adaa600
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ccbcdc0799b..3dfe91e41c0 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -8534,6 +8534,13 @@ T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
- F:	Documentation/devicetree/bindings/display/panel/novatek,nt36523.yaml
- F:	drivers/gpu/drm/panel/panel-novatek-nt36523.c
- 
-+DRM DRIVER FOR NOVATEK NT36525 PANELS
-+M:	Adil Hüsrev Tepe <tadilhusrev@gmail.com>
-+S:	Maintained
-+T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
-+F:	Documentation/devicetree/bindings/display/panel/novatek,nt36672a.yaml
-+F:	drivers/gpu/drm/panel/panel-novatek-nt36525.c
-+
- DRM DRIVER FOR NOVATEK NT36532 PANELS
- M:	Junjie Cao <junjie.cao@linux.dev>
- S:	Maintained
-diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
-index 7a520b4d60f..b61284bd513 100644
---- a/drivers/gpu/drm/panel/Kconfig
-+++ b/drivers/gpu/drm/panel/Kconfig
-@@ -676,6 +676,19 @@ config DRM_PANEL_NOVATEK_NT36523
- 	  around the Novatek NT36523 display controller, such as some
- 	  Boe panels used in Xiaomi Mi Pad 5 and 5 Pro tablets.
- 
-+config DRM_PANEL_NOVATEK_NT36525
-+	tristate "Novatek NT36525-based MIPI-DSI panels"
-+	depends on OF
-+	depends on DRM_MIPI_DSI
-+	depends on BACKLIGHT_CLASS_DEVICE
-+	help
-+	  Say Y here if you want to enable support for the panels built
-+	  around the Novatek NT36525 display controller, such as the CSOT
-+	  panel used in the Samsung Galaxy XCover5 phone.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called panel-novatek-nt36525.
-+
- config DRM_PANEL_NOVATEK_NT36532
- 	tristate "Novatek NT36532-based MIPI-DSI panels"
- 	depends on OF
-diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
-index da5175909d5..46de72db71d 100644
---- a/drivers/gpu/drm/panel/Makefile
-+++ b/drivers/gpu/drm/panel/Makefile
-@@ -65,6 +65,7 @@ obj-$(CONFIG_DRM_PANEL_NOVATEK_NT35532) += panel-novatek-nt35532.o
- obj-$(CONFIG_DRM_PANEL_NOVATEK_NT35560) += panel-novatek-nt35560.o
- obj-$(CONFIG_DRM_PANEL_NOVATEK_NT35950) += panel-novatek-nt35950.o
- obj-$(CONFIG_DRM_PANEL_NOVATEK_NT36523) += panel-novatek-nt36523.o
-+obj-$(CONFIG_DRM_PANEL_NOVATEK_NT36525) += panel-novatek-nt36525.o
- obj-$(CONFIG_DRM_PANEL_NOVATEK_NT36532) += panel-novatek-nt36532.o
- obj-$(CONFIG_DRM_PANEL_NOVATEK_NT36536) += panel-novatek-nt36536.o
- obj-$(CONFIG_DRM_PANEL_NOVATEK_NT36672A) += panel-novatek-nt36672a.o
-diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36525.c b/drivers/gpu/drm/panel/panel-novatek-nt36525.c
-new file mode 100644
-index 00000000000..91ce09cf91d
---- /dev/null
-+++ b/drivers/gpu/drm/panel/panel-novatek-nt36525.c
-@@ -0,0 +1,513 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Novatek NT36525 DriverIC panels driver
-+ *
-+ * The mode and the init sequence of the Samsung Galaxy XCover5 panel are
-+ * taken from the Samsung GPL kernel release for the SM-G525F
-+ * (drivers/video/fbdev/exynos/panel/nt36525/nt36525_xcover5_panel.h).
-+ */
-+
-+#include <linux/delay.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/regulator/consumer.h>
-+
-+#include <drm/drm_mipi_dsi.h>
-+#include <drm/drm_modes.h>
-+#include <drm/drm_panel.h>
-+#include <drm/drm_probe_helper.h>
-+
-+struct nt36525_panel_desc {
-+	struct drm_display_mode mode;
-+	unsigned int lanes;
-+	enum mipi_dsi_pixel_format format;
-+	unsigned long mode_flags;
-+
-+	int (*init_sequence)(struct mipi_dsi_multi_context *dsi_ctx);
-+};
-+
-+struct nt36525 {
-+	struct drm_panel panel;
-+	struct mipi_dsi_device *dsi;
-+	const struct nt36525_panel_desc *desc;
-+	struct regulator *vddio;
-+	struct regulator *vddpos;
-+	struct regulator *vddneg;
-+	struct gpio_desc *reset_gpio;
-+};
-+
-+static inline struct nt36525 *to_nt36525(struct drm_panel *panel)
-+{
-+	return container_of(panel, struct nt36525, panel);
-+}
-+
-+static int samsung_xcover5_csot_init_seq(struct mipi_dsi_multi_context *dsi_ctx)
-+{
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xff, 0x20);
-+	mipi_dsi_msleep(dsi_ctx, 1);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xfb, 0x01);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x00, 0x01);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x01, 0x55);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x03, 0x55);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x05, 0xa9);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x07, 0x73);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x08, 0xc1);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0e, 0x91);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0f, 0x5f);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x1f, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x69, 0xa9);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x94, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x95, 0xeb);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x96, 0xeb);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xff, 0x24);
-+	mipi_dsi_msleep(dsi_ctx, 1);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xfb, 0x01);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x00, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x04, 0x21);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x06, 0x22);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x07, 0x20);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x08, 0x1d);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0a, 0x0c);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0b, 0x0d);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0c, 0x0e);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0d, 0x0f);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0f, 0x04);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x10, 0x05);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x12, 0x1e);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x13, 0x1e);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x14, 0x1e);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x16, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x1a, 0x21);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x1c, 0x22);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x1d, 0x20);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x1e, 0x1d);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x20, 0x0c);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x21, 0x0d);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x22, 0x0e);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x23, 0x0f);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x25, 0x04);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x26, 0x05);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x28, 0x1e);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x29, 0x1e);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x2a, 0x1e);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x2f, 0x09);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x30, 0x07);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x33, 0x07);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x34, 0x09);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x37, 0x33);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x39, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x3a, 0x05);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x3b, 0x94);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x3d, 0x92);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x4d, 0x12);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x4e, 0x34);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x51, 0x43);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x52, 0x21);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x55, 0x86);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x56, 0x34);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x5a, 0x05);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x5b, 0x94);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x5c, 0xc0);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x5d, 0x06);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x5e, 0x0c);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x5f, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x60, 0x80);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x61, 0x72);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x64, 0x11);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x82, 0x0a);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x83, 0x0c);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x85, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x86, 0x51);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x92, 0xba);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x93, 0x12);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x94, 0x0a);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xab, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xac, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xad, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xaf, 0x04);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb0, 0x05);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb1, 0xb5);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xff, 0x25);
-+	mipi_dsi_msleep(dsi_ctx, 1);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xfb, 0x01);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0a, 0x82);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0b, 0x50);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0c, 0x01);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x17, 0x82);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x18, 0x06);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x19, 0x0f);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x58, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x59, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x5a, 0x40);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x5b, 0x80);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x5c, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x5d, 0x05);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x5e, 0x94);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x5f, 0x05);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x60, 0x94);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x61, 0x05);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x62, 0x94);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x65, 0x05);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x66, 0xb5);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc0, 0x03);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xca, 0x1c);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xcc, 0x1c);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd3, 0x11);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd4, 0xc8);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd5, 0x11);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd6, 0x1c);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xd7, 0x11);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xff, 0x26);
-+	mipi_dsi_msleep(dsi_ctx, 1);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xfb, 0x01);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x00, 0xa0);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xff, 0x27);
-+	mipi_dsi_msleep(dsi_ctx, 1);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xfb, 0x01);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x13, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x15, 0xb4);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x1f, 0x55);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x26, 0x0f);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc0, 0x18);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc1, 0xe0);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc2, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc3, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc4, 0xe0);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc5, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc6, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc7, 0x03);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xff, 0x23);
-+	mipi_dsi_msleep(dsi_ctx, 1);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xfb, 0x01);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x07, 0x20);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x08, 0x10);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x12, 0xa6);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x15, 0xfc);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x16, 0x0b);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x04, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x19, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x1a, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x1b, 0x08);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x1c, 0x0a);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x1d, 0x0c);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x1e, 0x12);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x1f, 0x16);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x20, 0x1a);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x21, 0x1c);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x22, 0x20);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x23, 0x24);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x24, 0x28);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x25, 0x2c);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x26, 0x30);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x27, 0x38);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x28, 0x3c);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x29, 0x10);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x30, 0xff);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x31, 0xff);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x32, 0xfe);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x33, 0xfd);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x34, 0xfd);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x35, 0xfc);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x36, 0xfb);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x37, 0xf9);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x38, 0xf7);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x39, 0xf3);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x3a, 0xea);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x3b, 0xe6);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x3d, 0xe0);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x3f, 0xdd);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x40, 0xdb);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x41, 0xd9);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xff, 0x20);
-+	mipi_dsi_msleep(dsi_ctx, 1);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xfb, 0x01);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb0,
-+				     0x00, 0x08, 0x00, 0x18, 0x00, 0x34, 0x00, 0x4c,
-+				     0x00, 0x61, 0x00, 0x74, 0x00, 0x86, 0x00, 0x96);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb1,
-+				     0x00, 0xa5, 0x00, 0xdb, 0x01, 0x02, 0x01, 0x43,
-+				     0x01, 0x71, 0x01, 0xbd, 0x01, 0xf7, 0x01, 0xfa);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb2,
-+				     0x02, 0x34, 0x02, 0x6f, 0x02, 0x98, 0x02, 0xcc,
-+				     0x02, 0xf1, 0x03, 0x1d, 0x03, 0x2d, 0x03, 0x3b);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb3,
-+				     0x03, 0x4d, 0x03, 0x60, 0x03, 0x7a, 0x03, 0x94,
-+				     0x03, 0xa6, 0x03, 0xa7);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb4,
-+				     0x00, 0x08, 0x00, 0x18, 0x00, 0x34, 0x00, 0x4c,
-+				     0x00, 0x61, 0x00, 0x74, 0x00, 0x86, 0x00, 0x96);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb5,
-+				     0x00, 0xa5, 0x00, 0xdb, 0x01, 0x02, 0x01, 0x43,
-+				     0x01, 0x71, 0x01, 0xbd, 0x01, 0xf7, 0x01, 0xfa);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb6,
-+				     0x02, 0x34, 0x02, 0x6f, 0x02, 0x98, 0x02, 0xcc,
-+				     0x02, 0xf1, 0x03, 0x1d, 0x03, 0x2d, 0x03, 0x3b);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb7,
-+				     0x03, 0x4d, 0x03, 0x60, 0x03, 0x7a, 0x03, 0x94,
-+				     0x03, 0xa6, 0x03, 0xa7);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb8,
-+				     0x00, 0x08, 0x00, 0x18, 0x00, 0x34, 0x00, 0x4c,
-+				     0x00, 0x61, 0x00, 0x74, 0x00, 0x86, 0x00, 0x96);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb9,
-+				     0x00, 0xa5, 0x00, 0xdb, 0x01, 0x02, 0x01, 0x43,
-+				     0x01, 0x71, 0x01, 0xbd, 0x01, 0xf7, 0x01, 0xfa);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xba,
-+				     0x02, 0x34, 0x02, 0x6f, 0x02, 0x98, 0x02, 0xcc,
-+				     0x02, 0xf1, 0x03, 0x1d, 0x03, 0x2d, 0x03, 0x3b);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbb,
-+				     0x03, 0x4d, 0x03, 0x60, 0x03, 0x7a, 0x03, 0x94,
-+				     0x03, 0xa6, 0x03, 0xa7);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xff, 0x21);
-+	mipi_dsi_msleep(dsi_ctx, 1);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xfb, 0x01);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb0,
-+				     0x00, 0x00, 0x00, 0x10, 0x00, 0x2c, 0x00, 0x44,
-+				     0x00, 0x59, 0x00, 0x6c, 0x00, 0x7e, 0x00, 0x8e);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb1,
-+				     0x00, 0x9d, 0x00, 0xd3, 0x00, 0xfa, 0x01, 0x3b,
-+				     0x01, 0x69, 0x01, 0xb5, 0x01, 0xef, 0x01, 0xf2);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb2,
-+				     0x02, 0x2c, 0x02, 0x79, 0x02, 0xaa, 0x02, 0xe6,
-+				     0x03, 0x0f, 0x03, 0x3f, 0x03, 0x4f, 0x03, 0x5f);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb3,
-+				     0x03, 0x71, 0x03, 0x86, 0x03, 0xa0, 0x03, 0xbc,
-+				     0x03, 0xce, 0x03, 0xd9);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb4,
-+				     0x00, 0x00, 0x00, 0x10, 0x00, 0x2c, 0x00, 0x44,
-+				     0x00, 0x59, 0x00, 0x6c, 0x00, 0x7e, 0x00, 0x8e);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb5,
-+				     0x00, 0x9d, 0x00, 0xd3, 0x00, 0xfa, 0x01, 0x3b,
-+				     0x01, 0x69, 0x01, 0xb5, 0x01, 0xef, 0x01, 0xf2);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb6,
-+				     0x02, 0x2c, 0x02, 0x79, 0x02, 0xaa, 0x02, 0xe6,
-+				     0x03, 0x0f, 0x03, 0x3f, 0x03, 0x4f, 0x03, 0x5f);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb7,
-+				     0x03, 0x71, 0x03, 0x86, 0x03, 0xa0, 0x03, 0xbc,
-+				     0x03, 0xce, 0x03, 0xd9);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb8,
-+				     0x00, 0x00, 0x00, 0x10, 0x00, 0x2c, 0x00, 0x44,
-+				     0x00, 0x59, 0x00, 0x6c, 0x00, 0x7e, 0x00, 0x8e);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb9,
-+				     0x00, 0x9d, 0x00, 0xd3, 0x00, 0xfa, 0x01, 0x3b,
-+				     0x01, 0x69, 0x01, 0xb5, 0x01, 0xef, 0x01, 0xf2);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xba,
-+				     0x02, 0x2c, 0x02, 0x79, 0x02, 0xaa, 0x02, 0xe6,
-+				     0x03, 0x0f, 0x03, 0x3f, 0x03, 0x4f, 0x03, 0x5f);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbb,
-+				     0x03, 0x71, 0x03, 0x86, 0x03, 0xa0, 0x03, 0xbc,
-+				     0x03, 0xce, 0x03, 0xd9);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xff, 0xd0);
-+	mipi_dsi_msleep(dsi_ctx, 1);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xfb, 0x01);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x25, 0xa9);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xff, 0x10);
-+	mipi_dsi_msleep(dsi_ctx, 1);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xfb, 0x01);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xba, 0x02);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x55, 0x01);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x53, 0x2c);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x51, 0x0f, 0xff);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x68, 0x00, 0x01);
-+	mipi_dsi_dcs_exit_sleep_mode_multi(dsi_ctx);
-+	mipi_dsi_msleep(dsi_ctx, 100);
-+	mipi_dsi_dcs_set_display_on_multi(dsi_ctx);
-+
-+	return dsi_ctx->accum_err;
-+}
-+
-+static int nt36525_prepare(struct drm_panel *panel)
-+{
-+	struct nt36525 *ctx = to_nt36525(panel);
-+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
-+	int ret;
-+
-+	/* Enable the rails one by one, in the order the vendor kernel uses */
-+	ret = regulator_enable(ctx->vddio);
-+	if (ret)
-+		return ret;
-+	usleep_range(1000, 1500);
-+	ret = regulator_enable(ctx->vddpos);
-+	if (ret)
-+		goto disable_vddio;
-+	usleep_range(1000, 1500);
-+	ret = regulator_enable(ctx->vddneg);
-+	if (ret)
-+		goto disable_vddpos;
-+	usleep_range(1000, 1500);
-+
-+	/* Reset pulse: RESX released, asserted, released */
-+	usleep_range(10000, 11000);
-+	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
-+	usleep_range(1000, 1500);
-+	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-+	usleep_range(3500, 4000);
-+	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
-+	usleep_range(10000, 11000);
-+
-+	ret = ctx->desc->init_sequence(&dsi_ctx);
-+	if (ret)
-+		goto assert_reset;
-+
-+	return 0;
-+
-+assert_reset:
-+	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-+	regulator_disable(ctx->vddneg);
-+	usleep_range(1000, 1500);
-+disable_vddpos:
-+	regulator_disable(ctx->vddpos);
-+	usleep_range(5000, 5500);
-+disable_vddio:
-+	regulator_disable(ctx->vddio);
-+	return ret;
-+}
-+
-+static int nt36525_unprepare(struct drm_panel *panel)
-+{
-+	struct nt36525 *ctx = to_nt36525(panel);
-+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
-+
-+	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
-+	mipi_dsi_msleep(&dsi_ctx, 20);
-+	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
-+	mipi_dsi_msleep(&dsi_ctx, 60);
-+
-+	usleep_range(3000, 3500);
-+	regulator_disable(ctx->vddneg);
-+	usleep_range(1000, 1500);
-+	regulator_disable(ctx->vddpos);
-+	usleep_range(5000, 5500);
-+	regulator_disable(ctx->vddio);
-+	msleep(30);
-+	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-+
-+	return 0;
-+}
-+
-+static int nt36525_get_modes(struct drm_panel *panel,
-+			     struct drm_connector *connector)
-+{
-+	struct nt36525 *ctx = to_nt36525(panel);
-+
-+	return drm_connector_helper_get_modes_fixed(connector,
-+						    &ctx->desc->mode);
-+}
-+
-+static const struct drm_panel_funcs nt36525_panel_funcs = {
-+	.prepare = nt36525_prepare,
-+	.unprepare = nt36525_unprepare,
-+	.get_modes = nt36525_get_modes,
-+};
-+
-+static int nt36525_probe(struct mipi_dsi_device *dsi)
-+{
-+	struct device *dev = &dsi->dev;
-+	const struct nt36525_panel_desc *desc;
-+	struct nt36525 *ctx;
-+	int ret;
-+
-+	desc = of_device_get_match_data(dev);
-+	if (!desc)
-+		return -ENODEV;
-+
-+	ctx = devm_drm_panel_alloc(dev, struct nt36525, panel,
-+				   &nt36525_panel_funcs,
-+				   DRM_MODE_CONNECTOR_DSI);
-+	if (IS_ERR(ctx))
-+		return PTR_ERR(ctx);
-+
-+	ctx->dsi = dsi;
-+	ctx->desc = desc;
-+
-+	ret = drm_panel_of_backlight(&ctx->panel);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to get backlight\n");
-+
-+	ctx->vddio = devm_regulator_get(dev, "vddio");
-+	if (IS_ERR(ctx->vddio))
-+		return dev_err_probe(dev, PTR_ERR(ctx->vddio),
-+				     "Failed to get vddio supply\n");
-+
-+	ctx->vddpos = devm_regulator_get(dev, "vddpos");
-+	if (IS_ERR(ctx->vddpos))
-+		return dev_err_probe(dev, PTR_ERR(ctx->vddpos),
-+				     "Failed to get vddpos supply\n");
-+
-+	ctx->vddneg = devm_regulator_get(dev, "vddneg");
-+	if (IS_ERR(ctx->vddneg))
-+		return dev_err_probe(dev, PTR_ERR(ctx->vddneg),
-+				     "Failed to get vddneg supply\n");
-+
-+	/*
-+	 * Keep RESX released here, the bootloader may have left the panel
-+	 * running. prepare() does the full reset pulse.
-+	 */
-+	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
-+	if (IS_ERR(ctx->reset_gpio))
-+		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio),
-+				     "Failed to get reset-gpios\n");
-+
-+	dsi->lanes = desc->lanes;
-+	dsi->format = desc->format;
-+	dsi->mode_flags = desc->mode_flags;
-+
-+	ctx->panel.prepare_prev_first = true;
-+
-+	ret = devm_drm_panel_add(dev, &ctx->panel);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to add panel\n");
-+
-+	ret = devm_mipi_dsi_attach(dev, dsi);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Failed to attach to DSI host\n");
-+
-+	return 0;
-+}
-+
-+/* CSOT 5.3 inch panel of the Samsung Galaxy XCover5 (SM-G525F) */
-+static const struct nt36525_panel_desc samsung_xcover5_csot_desc = {
-+	.mode = {
-+		.clock = (720 + 128 + 20 + 130) *
-+			 (1480 + 18 + 2 + 232) * 60 / 1000,
-+		.hdisplay = 720,
-+		.hsync_start = 720 + 128,
-+		.hsync_end = 720 + 128 + 20,
-+		.htotal = 720 + 128 + 20 + 130,
-+		.vdisplay = 1480,
-+		.vsync_start = 1480 + 18,
-+		.vsync_end = 1480 + 18 + 2,
-+		.vtotal = 1480 + 18 + 2 + 232,
-+		.width_mm = 59,
-+		.height_mm = 121,
-+		.type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED,
-+	},
-+	.lanes = 3,
-+	.format = MIPI_DSI_FMT_RGB888,
-+	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
-+		      MIPI_DSI_MODE_LPM | MIPI_DSI_CLOCK_NON_CONTINUOUS,
-+	.init_sequence = samsung_xcover5_csot_init_seq,
-+};
-+
-+static const struct of_device_id nt36525_of_match[] = {
-+	{
-+		.compatible = "samsung,xcover5-csot-nt36525",
-+		.data = &samsung_xcover5_csot_desc,
-+	},
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, nt36525_of_match);
-+
-+static struct mipi_dsi_driver nt36525_driver = {
-+	.probe = nt36525_probe,
-+	.driver = {
-+		.name = "panel-novatek-nt36525",
-+		.of_match_table = nt36525_of_match,
-+	},
-+};
-+module_mipi_dsi_driver(nt36525_driver);
-+
-+MODULE_AUTHOR("Adil Hüsrev Tepe <tadilhusrev@gmail.com>");
-+MODULE_DESCRIPTION("DRM driver for Novatek NT36525 based MIPI DSI panels");
-+MODULE_LICENSE("GPL");
-
--- 
-2.53.0
+Best regards,
+--  
+Adil Hüsrev Tepe <tadilhusrev@gmail.com>
 
