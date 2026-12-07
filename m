@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796627410;
-	b=GQENmxYqcmSXDflwwu9ACys9Ds4qY/cls4r35IqpKqXWusG53R+F/+DiOrsUjOqd+b5N
-	 W/Pdu/H7xSBzvvkXKXCe8K2GohAtthsZgX85hR53pvjIF7K/Mt5J4SNmX5koStrMss6UH
-	 In6ymI9XtbqvYwUmUcbCojx2GZ8vDIcqIqTMCBZbcDlusK+WuMYI9cnWkESoTEyFC7Ek1
-	 pr+6qBenmHYKrDLNuWzCx+1Oc6SHXe1bmikKqBwD7rSz7Omg1E8Gn+vXDN6CufMnoKh/5
-	 MVouuaiGV0M9B1rcw+WfYXM2Z5TE0C9QeVRqcaVnBVi8bqQz+4Vfz4FVax/mSpx6haQ==
+	b=wScx7nWl0OS7K0ion9soeO4t6kKHMTVzOq3DVnRefVAL03C4DUW/qLa0k7n145xJRbvl
+	 jFQutlOex1S/4/3D4Id3HU6Wasff8vqBm9qYUgf0GsXE4y8HTEqmlkq29hnQoXCgqzhpn
+	 ECteOzH6a384SsTP1XcUwqOYEgQPO5MOsCaSpDPuuhJlRdZffhGGhOfht2LF5jGpCXS5b
+	 VW95wFFn2lp8k350yXCGIqd/s/qKbDUW8qXprrG7inftUMM+36ghfg6mwaBD+uZO8A/bw
+	 aQ2ym8d7N/zlFwD85/mLeDivujtNiVartlu9ZKztRm8hA2MEhtHJfawdseKgx5S6uaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796627410;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=wxd0/xs0RMML3j/0Uq6DfkrtV3pxX1HRICYBgofG3WU=;
-	b=HrNtzimqhnOk8wYGb0spVecn2DqqiSe38tgutisk9vDBxvQrwk4mqYJ51qyY6zJ7wBja
-	 nCaPsUx8uEEmPHRtZq82+BLF+WQY/NZYD4EpS1A7Wz0NZl+A4qdsQRlfsKDVFm6tKQzqA
-	 D9zbdbFDjs8DJzgd1oReiq/X1EDjlie1Dz/aeBGXvjs5c1+cfhinvgVBL2Et5qfwI0dX1
-	 KwoD9nTI6KaoSY1uEqnvoGs1l1Y1jBuZFPd5BDj4PwK7rLzQbcC4nOKOGHdvbfew9cQMB
-	 cXi9OU3w3yVWqupFR4IFLCo/D0QgWJkZpHz2uo13uCiub8xM2LvopTUYWulLIQkg41A==
+	bh=hinU/ss0647lsSnNFqxIxZ1mCW9IkJLbai/nHjqpVoU=;
+	b=p1ebagw6Q8ftm3h4zypePgEPGwuEeCwcL9VZBllmUEhClkze9r1f5jyd2YcygWcalNTJ
+	 d9FTWfx1hTjp+wrOE561/dqdwJYmks3+OrABw0iq5yTSk63ecfLbLkhmTKIQ2YjwM34XW
+	 TTLwVxS7h+lTMblT8c7EXOFefajOCND5e+iIoY+WYV19uL4LC0XrYsGprFzczN5V8X0QS
+	 /pjATt/0QsYkecThzw80Dk1KooJudltV5EnDkNaRXtCech1255N850rq61nKQPQfIpcYQ
+	 rciDs7ogXA/idaRowz8ugcH9iajcgwMfJOLjXdSH9b4tZaDj+wWqmQX4cssa49n0ncA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=minlexx.ru;
 	spf=none smtp.mailfrom=minlexx.ru;
-	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b="FwKvxpC/";
+	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=isoov3bo;
 	arc=none smtp.remote-ip=31.31.198.150
 Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B50A0606A33A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4FDD606A339;
 	Mon,  7 Dec 2026 07:10:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B50A0606A33A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4FDD606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=FwKvxpC/
+	dkim=pass (1024-bit key) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=isoov3bo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
 	s=dkim; h=Cc:To:In-Reply-To:References:Message-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Subject:Date:From:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
 	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=wxd0/xs0RMML3j/0Uq6DfkrtV3pxX1HRICYBgofG3WU=; b=FwKvxpC/OywkbMD4/4DCRDce89
-	l8Zu44RBvt74aYFfGLQSpjCiUttMV0SxMNmzBjRpqcGdJXAD+EV0KXQVSsoLZbfa0Ng2FbjkVJc/f
-	tqwYavNvGkz2ntA3ZJ0jIcPLpGqmPzBr/rM3asvq8X0As4BcOOkEGoeGIDA612NGFFS0=;
+	bh=hinU/ss0647lsSnNFqxIxZ1mCW9IkJLbai/nHjqpVoU=; b=isoov3bo2QmzQDeDxblsSSIONi
+	nihXf8B4RKiYrayIyiKqXokzDreQVL1iwkgDFb0Js50OBe3v2Ee8eKgjU4t72hIPKg0zvgdCMk6Cu
+	GN+qiSlsUobjv4Y3cwpNEn/hC2htvHkR6OxT0bKNcPDlB1DJmAGtolj1c3zcssS7t9W4=;
 Received: 
 	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(envelope-from <alexeymin@minlexx.ru>)
-	id 1xaSrH-0000000GkMm-1lrg;
+	id 1xaSrF-0000000GkMm-3rXN;
 	Mon, 07 Dec 2026 10:09:59 +0300
 From: Alexey Minnekhanov <alexeymin@minlexx.ru>
-Date: Mon, 07 Dec 2026 10:08:25 +0300
-Subject: [PATCH 3/3] arm64: dts: qcom: sdm630-sony-nile: Add missing SD
- card detect GPIO
+Date: Mon, 07 Dec 2026 10:08:24 +0300
+Subject: [PATCH 2/3] arm64: dts: qcom: sdm630-sony-nile: Fix touchscreen
+ interrupt flags
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-sdm630-sony-nile-some-fixes-v1-3-14a00d0dba79@minlexx.ru>
+Message-Id: <20261207-sdm630-sony-nile-some-fixes-v1-2-14a00d0dba79@minlexx.ru>
 References: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
 In-Reply-To: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -73,33 +73,29 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  phone-devel@vger.kernel.org, Alexey Minnekhanov <alexeymin@minlexx.ru>
 X-Mailer: b4 0.16.0
 
-Similarly to other SDM630/660 based board designs, and also according
-to schematics, TLMM GPIO 54 is used as card detect GPIO. Missing
-cd-gpios does not cause problems for linux (driver falls back to
-polling), but is needed to fix SD card detection in e.g U-Boot.
-
-Another note for Nile boards, due to combined slot with SIM card,
-this also can be used to detect SIM card presence (schematics call
-this GPIO line "SD_SIM_CARD_DET_N2").
+Interrupt flags 0x2008 looks like some downstream copy-paste, because
+generic GPIOLIB code, used by Qualcomm pin controller drivers, ignores
+flags outside of IRQ_TYPE_SENSE_MASK.  Probably the intention was to
+pass just 0x8, so IRQ_TYPE_LEVEL_LOW.
 
 Signed-off-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
 ---
- arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi | 2 ++
- 1 file changed, 2 insertions(+)
+ arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi b/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
-index 2461ee6475b8..14b7f369febb 100644
+index c54f6ceb350f..2461ee6475b8 100644
 --- a/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
 +++ b/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
-@@ -637,6 +637,8 @@ &sdhc_1 {
- &sdhc_2 {
- 	status = "okay";
+@@ -169,7 +169,7 @@ touchscreen: synaptics-rmi4-i2c@70 {
+ 		reg = <0x70>;
+ 		#address-cells = <1>;
+ 		#size-cells = <0>;
+-		interrupts-extended = <&tlmm 45 0x2008>;
++		interrupts-extended = <&tlmm 45 IRQ_TYPE_LEVEL_LOW>;
  
-+	cd-gpios = <&tlmm 54 GPIO_ACTIVE_LOW>;
-+
- 	vmmc-supply = <&vreg_l5b_2p95>;
- 	vqmmc-supply = <&vreg_l2b_2p95>;
- };
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&ts_int_active &ts_lcd_id_active>;
 
 -- 
 2.56.1
