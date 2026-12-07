@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796614884;
-	b=yEhwah94okXNYIpICB57qVTiETlZ0Egtp951lEVOLt+FAYMZEjhcISokKsMCLO+9Ex9P
-	 9Xp6+d528746uG0CHFqYdJgiuGb++xQ69bRXiztqFx/noDvpH4bA54mkSu1pLjtdXxVYk
-	 9DAHRZOZO/z3iQoKuQjkGCPwPczFM5dQjVXlycwRXVQAvc7wsacLfFH5TdhhjEmb92o4i
-	 Px+JHd8VDEepADrscdKdAoLmSbfrLI3Y6HgdE1nS/Aon3d80u5AlXR3op68P1V9z9kOuI
-	 kHxomu088XU55JbaOotgZo8VrKH2grlt2wMRC/FZ/cU3XtaGAGIJNXTYk65wRsO2nMw==
+	t=1796616939;
+	b=3KPr/XbOJnodRHvGYEnfnmJpBWm19g6HmaISZgV2eGnnmMBrUZLJMQIU05DDXKeY8fSs
+	 s3CMRJyeQbDScRoRlshanIVBGHTGkM1rwC69pyg3BY7VTjMttWBGaNqy1o6wmabL8dD7F
+	 0Fn7w8SCZWvOJujXRfcp5/afDaxhfJl+JuZ2EDP2/fk3jmvS+/Dr5n1dgZiwq8AcoWoYG
+	 E4cRwO4HDJu8dWraQy7S2JTztk0mFoB7+qu8hWqoqbmuL+3ghXdTrQvfwN7ApAdE5B+bb
+	 x4STonWTjE7Rfhb2FXVBfXe3FBgBPKt7AT8njHN/evOTWdwXHJS4l+mxrBQ52krSUKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796616939;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=z21B7AjLdK4YCctb3rq4xzbWJUytEr9uxOxRXtMai2k=;
-	b=UR05P50qeSjt2oPAyPJDibhFndKp6vx4evAYHNVbaMRpjC60Z0RPG+hIDmPWXXC+V3yg
-	 9OeS3sKvZB9TRpggxMndfj/PXEGbNzKneahDV//Qj2qTVCOT2OicxGsajUX6MxR8rnsc5
-	 t5nG0oqU1LQ0tD9pRTR/g2Qo3OY31zC0JNv3la8nVCcM+DwAGDQIhN48E769IiIzcfsuA
-	 Fj4IBrOpPo//OGIc5VBETk06dY/zJ7FTFHnxxcI9vhQJzqyzzmb1QWTGor0P3oIcovrmD
-	 tJV5P8XSFO0pdB2bxtgJe/BzHobds+NeDvFY+/cZ3TFXHMAt1/C+PTKFOZPWNH3KsAg==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=ZNYtCLrXKC8vbOAMtBT/Wj0WiN7JMIh1XXG4z1TyvCc=;
+	b=EzTzOm2UiWKhDucm0vU65IpmlIsUpEnZuZ7Lg8uWNAcQ0w8Hgi9Vv+a8MO/trEliaWLl
+	 0B47bl9sQjMt4hqRHPSxF00R8LVScXWfX0PUzMTp4DVD5B0qNmnNA1GMC6jltEU/97gxI
+	 ICqpje5v7gg5JFNQm0pg3Mhdu/HCe1cRQYZoJ1l9EEqZtfaE3hxtjyFLaT+3H+FrL//6U
+	 94x8aO9b1697LmXsMqiJ6GEL+VhweId5LXeEzu5mTGGpkaML63HSaOiqAGtYJixas6xIM
+	 isYI1jMNFmAoNSCqqwLd7Z79PhbIJ3hLQlJqWXK/764VQ9qV+1TOZ68iM29p/vy2T0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZA5dfy2j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZVVoyWo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE96606A31D;
-	Mon,  7 Dec 2026 03:41:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF5DC606A326;
+	Mon,  7 Dec 2026 04:15:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZA5dfy2j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8191E1F00936;
-	Mon,  7 Dec 2026 03:41:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZVVoyWo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A882E1F00A07;
+	Mon,  7 Dec 2026 04:15:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796614884;
-	bh=z21B7AjLdK4YCctb3rq4xzbWJUytEr9uxOxRXtMai2k=;
+	s=k20260515; t=1796616939;
+	bh=ZNYtCLrXKC8vbOAMtBT/Wj0WiN7JMIh1XXG4z1TyvCc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZA5dfy2jJy5YskQdkHZP3hejpNmiMmTwdL8QKVtLW56cMz7JYHg27qaNkBki06pNI
-	 4ZD2Kd0FHicVbh/t0dcAsTfbkmTjDZMe4Fy7E3TXgXuQhiUMskoNUZkNCkqkLuvs3F
-	 0pAxmB84/Vzh95QGqurqSivwMUlnSc7yIq6IkU/tFw9nu9HkiII1CDDTnBQwxgY53g
-	 6v6dicoRnZhIVy6n1da/w/6CsKeDoqZ5/cmkGwu+U5bCVNgge3JMzZ59Y7SmsZUrsr
-	 GCKVX4o8Dg4eKlL8HJTyZQKs8UKe/ChQ1uuVpOSikyzrVSdaanEBtDeEjMs5HFTuIm
-	 jgc5zK5KQQU8Q==
-Date: Mon, 7 Dec 2026 04:41:20 +0100
+	b=DZVVoyWoIdaI1pNVGBUIUplh4ovb8VSUhF/IWo28wr3QY8YYB0Kx/AKone2swf3En
+	 iqiTTb+7Kfmur864h+ZY0PYH3HxarfUzNeMLIwptw4NC/b76qshsQed8X5KEZaHt4o
+	 swhbAT7/9wqPsO2Bbw5CIFBmZJ+7CFC3rbA8wVDq/DhS0NBoKJxQwyE1uulYJJ6jjz
+	 WHc/ULO2NlKUdv650q1fSWXFYkEaC3TIS5M1kau/C5dzdZLnfCOrmoawxyKftGHYVd
+	 IGM6kigfoUw6lgH+P0lgWnmrxNVTYYOWuWC/CkPRqMhw3PR+x2tyU7YfuWx/cpG6Qh
+	 BICYd1evV721Q==
+Date: Mon, 7 Dec 2026 05:15:35 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: David Heidelberg <david@ixit.cz>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, 
-	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>, Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, 
-	Fenglin Wu <fenglin.wu@oss.qualcomm.com>, Casey Connolly <casey@connolly.tech>, 
-	linux-arm-msm@vger.kernel.org, linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev, phone-devel@vger.kernel.org, 
-	Andrey Derkach <gabin278@gmail.com>, Alexey Minnekhanov <alexeymin@minlexx.ru>
-Subject: Re: [PATCH v9 02/10] dt-bindings: mfd: qcom,spmi-pmic: Allow the
- PMI8998 haptics child node
-Message-ID: <20261207-proud-valiant-mamba-12ef61@quoll>
-References: <20261207-qcom-pmi8998-haptics-v9-0-96f5d7ab4ee9@ixit.cz>
- <20261207-qcom-pmi8998-haptics-v9-2-96f5d7ab4ee9@ixit.cz>
+To: Adil =?utf-8?Q?H=C3=BCsrev?= Tepe <tadilhusrev@gmail.com>
+Cc: Sumit Semwal <sumit.semwal@linaro.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, Michael McAllister <me@michaelmcallister.org>, 
+	phone-devel@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 1/2] dt-bindings: display: panel: novatek,nt36672a:
+ Add NT36525 CSOT panel
+Message-ID: <20261207-purring-inscrutable-guillemot-ffdcfa@quoll>
+References: <20261205-nt36525-v5-0-8c3f07ee3311@gmail.com>
+ <20261205-nt36525-v5-1-8c3f07ee3311@gmail.com>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -68,40 +68,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261207-qcom-pmi8998-haptics-v9-2-96f5d7ab4ee9@ixit.cz>
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261205-nt36525-v5-1-8c3f07ee3311@gmail.com>
 
-On Mon, Dec 07, 2026 at 12:12:53AM +0100, David Heidelberg wrote:
-> The haptics child node currently validates only against the
-> qcom,spmi-haptics schema. Let it also match qcom,pmi8998-haptics.yaml,
-> which describes the older haptics module in PMI8998 with a different
-> register layout.
-> 
-> Signed-off-by: David Heidelberg <david@ixit.cz>
-
-Probably the Same comment as before - this depends on the previous patch
-so your cover letter, or better this changelog, must clearly state that.
-
+On Sat, Dec 05, 2026 at 06:20:43AM +0300, Adil H=C3=BCsrev Tepe wrote:
+> The Samsung Galaxy XCover5 (SM-G525F) has a 720x1480 video mode DSI panel
+> made by CSOT that is built around the Novatek NT36525. It is a single
+> link panel with the same three supplies as the NT36672A panel described
+> here, so add it to this binding. Its reset line is active low.
+>=20
+> The panel has no OF graph connection: it is only a child node of the DSI
+> host, whose binding does not require an output port. So "port" is not
+> required for this panel. The requirement is kept for the existing
+> NT36672A panel so that its schema does not change.
+>=20
+> Signed-off-by: Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com>
 > ---
->  Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
-> index 7a889d8883835..3ed0e69e43ad2 100644
-> --- a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
-> +++ b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
-> @@ -166,17 +166,19 @@ patternProperties:
->        - $ref: /schemas/power/supply/qcom,pmi8998-charger.yaml#
->  
->    "gpio@[0-9a-f]+$":
->      type: object
->      $ref: /schemas/pinctrl/qcom,pmic-gpio.yaml#
->  
->    "^haptics@[0-9a-f]+$":
->      type: object
-> -    $ref: /schemas/input/qcom,spmi-haptics.yaml#
-> +    oneOf:
-> +      - $ref: /schemas/input/qcom,pmi8998-haptics.yaml#
-> +      - $ref: /schemas/input/qcom,spmi-haptics.yaml#
+> Changes in v5:
+> - drop the new file novatek,nt36525.yaml and add the panel to
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
