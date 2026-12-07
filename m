@@ -1,88 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633288;
-	b=WEkYKn13kbpfbLFqHXhTScH7vU3+EVb2JYV0dYFRw9qfKIePHhp2OeYRKx5m8P/1Byxk
-	 jn8o+Ql+Aok0iF1O5/OKrDQTNHpq1aG/f7Wy+l/kCDVHxWVBFXqUcqWw+SbmeoKm8Ij1q
-	 6bMBD7Hii9fGeOCOWN9QGOHevHskaATeURFXp7bYvGqCmFk1OD+jHCpft9QHYCvDXKWvm
-	 9YsAGgyxweAVrnNr7q7CI0fnvJnztl0QX2cPFu/9quuXlS3Sh96moDM5jf9q4A3i/Iyth
-	 vfuZ57HGaSOqrwhw2PxODB5rTUff4nQUn2//Br/UsiE5BO0Zq02pWhRMebqH/SMWvpQ==
+	t=1796636004;
+	b=UjoTnu7oIHSnvaDtZHaP67KBP4mbwJqqXSe0AgTYHuMYnBfbkXwRtnN9tUfqY0bj2D4Q
+	 A49QorPi+VJaX06PayHYLRzhyp/TXGpnEJCJTUg0STEmVHQ5/0NY79dN8Rp65LbMYPj1L
+	 a88RSsdfnr7JUIDXgb6g1CMbXePKt0p5yAbCmQULngpcbZahcXp5EO4Ekb/B5mJWwxa73
+	 oiF1YEjE6CS+8nffMRYJVf9seFIdXzqCYB3XZut1O/siyTMAgW6MUIwK7YmkWsa1Vuyqn
+	 CD1BSf+ljqewQaGA3rcI7bgxUigUfMVgKQBf4KIxzTXgLbhmcUjXFwG/RHvjyTbzzLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633288;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=hoiMpkpAdrWzxwHrTboi/HenTwVwZGF2Y/iCGTrZZ9g=;
-	b=x3kXMx+nLja185SjYb8TEd7ubtolAFPd1zL9uWsERlvrhPo//Fl83nYvN0Ll15R33ZDI
-	 yo7+cy5JoWNiGO/KoH6FWHCdNpTA4R6FyeTmC/eZgKyuBBNC3IQV/V0Aqu/wN4Qdm9dL4
-	 3iDuRwuRaKxd/IWlHvVlS9aJlRjfLqY3pp2CxCNWuKcPAjkEudxT7TBASFaeu/+1E2GdQ
-	 Zfa4KdhAw5BCVSFi/0Z+o0tQ8XWDecb4U9fNiHTNi6QmiRgEkvc8s+c2fKWMYkNfHux4d
-	 HCGoIQ8sMbUL5YCLZrTH0qoBHlK4ZALd/YElb3pAc+XfAUViUb0u2hWMTgKTVo70CUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636004;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version:X-MTK;
+	bh=vDs6WQkNMeXmZoPqthuhkJU9Qr2sUNugqgmJ+OTP9EU=;
+	b=WsUzBcGrVGARmk0N5jAlmQKxrxhfm3D494RgO6Z5fOT0ovnUILKqP034G1Mk/iCOvNXl
+	 2CWOFNgpOQ6r5l95ZTzNi/z9wm2b3DhFsUDMWR6styVXUMXlBONr8B1bRkn28NR7sIJj5
+	 tY1YYXaNs9qq961TTd2/tCr2YmcLO+HbKCKy6k0FpbXK/CAXwWU1Yx7dyJmADs3d8a8iC
+	 ocxD+CH8aDlK6zaU9kUKCWOVHJhmPK79l34MYBTlao2oWtG6TEvJ0VMrQl/kosvF0ahB9
+	 qZrtjfUs06cLAJBWGnOWL8vMJ0BWO0xou/+FThWTaqSORSQghV2EdX6ruSxWQCY17mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fairphone.com;
-	spf=pass smtp.mailfrom=fairphone.com;
-	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=af3EDdSc;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=HEKWArf4;
+	arc=none smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABB54606A32D
-	for <phone-devel@vger.kernel.org>; Mon,  7 Dec 2026 08:48:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABB54606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFAB8606A33D;
+	Mon,  7 Dec 2026 09:33:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFAB8606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=af3EDdSc
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5545be03dcso166855366b.2
-        for <phone-devel@vger.kernel.org>; Mon, 07 Dec 2026 00:48:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fairphone.com; s=fair; t=1796633286; x=1797238086; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=hoiMpkpAdrWzxwHrTboi/HenTwVwZGF2Y/iCGTrZZ9g=;
-        b=af3EDdScy171PJA+AX7z4xbDR/wK521VqTFxlHBUD9BKTXJ+XaKUGPzERX8fzkkFWv
-         ci6Y5oM8kmEVMl7TJnowsGRl3RydILUJ5RGRG9kRzKRgN39Z1qEyz+wM50LAF1sdlDjN
-         K0/ZFJoDe/Mqh+gkCPRMkAUb9/EfA0/wPzpI1nzWBcZcV1bTwioBb2qp1FoKyVVA549I
-         zxyL09/hVwJWBIvT8t6WSTOdkwC2E+DMhKf5gW0E0Lj5ETCKyFtuZlsnbIexxValUPSR
-         C0E6/pD55HpPV0SDa3B91RSTPcMDDHp+MgTzVBEjU8MUQEoVJ/ZHv8al76/F23mI/Ys1
-         R+kA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796633286; x=1797238086;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=hoiMpkpAdrWzxwHrTboi/HenTwVwZGF2Y/iCGTrZZ9g=;
-        b=VeO7pHbbzEaB/tWZpBT9oBXNUopJFVSDjSJU47yfpc7g+GGJkGs4M0ZYK1kZlExtaL
-         FPK0DHQ+8BH+ZlcrnC/h4ZW2PmG18QpXlCHHGuSiiz7qrPV1dGfMhqfX/zIUkAOzBXxr
-         pZd2c7paVHt/QaRsOZj8H2Y9/1ZF8hYMcB32gaoMs0tFFYwSxBgoG33g5of55ms9FL7o
-         paBAq4IOL49qt9lF0NAUmdatAJYFiZFFQuY5kNYnnZt5yNjN0otG6w1X76hbECN8ZsXI
-         I9nigqoaq/1+WKI1/n81Ewu4+sO1N3T+fL5Hee7wpG2sZZbM5q8fjzB3udKbVTyXcWqV
-         +NVg==
-X-Forwarded-Encrypted: i=1; AL+hErGIg2yTEzbjKt8C+qcGUPhgtqDHaunb7I3QXVgPZVvoVKoy3Nb05hLhk24YR34G7c0Sq3/+jjz2oNPfBg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/NakG9t3svfstqFCupgDjXUYLthcLHsfSD7WQaS67U9XgOQ8/G
-	zBZyRys5N3NGn3Ci58ZcOYY/ydE41mJCZZgQy1eAJikd6a2765Izfl5Mu07eOBTrVHo=
-X-Gm-Gg: AZFdTZddLcVO+QjCPoPRINIpSjt1fYN27yVnfKMSMdDkDQTuRpdNW7ahxmCxtdRzkG2
-	lkVwnZkbI/MVTpfNt8k1yopLQuOF75lMYeT1GyChP/c0gxLdSTqvxVLAQ+zVJ1TiCGh1d8RPbcI
-	0+CQE09ThVWNlQ16k9mT0q0Vu+g4XHJbR6n16OT5XpOKUU2Qx/MOlA2ISF68PJdpH8If7f+p8sY
-	FqCa6h6X/VEfTcd3Q9bCPgJTT0Lc50ujrculqqeYn5kcSgeVFhY+/zHM6vvHobQzj+R4i3vfaTT
-	8G/5GgMrJeogFBorflUW9P6Dhdnl8Ao0YQiC3Tuh4eol5FN6zkaLWtuhggSNHfWA/ddVz+AMHmx
-	gBugRTCcZB4KowVeXodsWzkcUheG15PiNs4tcx1SfvA0rh1nnCreragGbToiHBDdlEiKLvMzS7n
-	HMJgpiSDZ/t5SK7zKOiDG1dq1L21W4DkS9guVKHlKldIQ0kM6ZkcsekDdbHBygMUvcOqVVI5KJm
-	8jef426xHQYdWIcs7rA+uuo9mhvzyVndshqDa7QKCENtH5SgUbp0ztbOFdFdcNyRoKiq1rcGr53
-	GGqsgVu9trAMtCZZeLmwao+gbEu6zbZENWx7r1zTg3Zk1lK3tcoHQTxupPtce6ni8KSyEoOdYMR
-	ObeaTp4c=
-X-Received: by 2002:a17:906:9f87:b0:c49:cdc8:10cf with SMTP id a640c23a62f3a-c52624bf94bmr556351066b.40.1796633286148;
-        Mon, 07 Dec 2026 00:48:06 -0800 (PST)
-Received: from [172.16.220.101] (144-178-202-138.static.ef-service.nl. [144.178.202.138])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b42fe31sm402940666b.60.2026.12.07.00.48.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 00:48:05 -0800 (PST)
-From: Luca Weiss <luca.weiss@fairphone.com>
-Date: Mon, 07 Dec 2026 09:48:02 +0100
-Subject: [PATCH v2] arm64: dts: qcom: kodiak: Elite-ify LPASS macros
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=HEKWArf4
+X-UUID: 3bae67b6f22111f1b9cf3d4034dccee2-20261207
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=vDs6WQkNMeXmZoPqthuhkJU9Qr2sUNugqgmJ+OTP9EU=;
+	b=HEKWArf4bMMVxZtxy98FeaS56t1X1hRc85dp+uqEuclGIaPP+qyxPc3hWSB3AcIIF0gu+rxLx2dvO31SX/frcMyXQMROpZw9jNJcolPBrRPnhgLA8hwZL8WFWo9qyi1Dm1CmVUc+EIe5YVt3TJ4cmjiuGYB+iWZ8AlQmm80mTbQ=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:8aa08472-d508-4d8d-9fc5-d32dbccff141,IP:0,U
+	RL:0,TC:0,Content:7,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:7
+X-CID-META: VersionHash:d36851b,CLOUDID:ad92d931-f289-4656-bb36-27baf4489f11,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|836|865|888|898,TC:-5,Content:
+	4|15|50|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
+	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 3bae67b6f22111f1b9cf3d4034dccee2-20261207
+Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw01.mediatek.com
+	(envelope-from <peter.wang@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1859076018; Mon, 07 Dec 2026 17:33:17 +0800
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ MTKMBS09N1.mediatek.inc (172.21.101.35) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 7 Dec 2026 17:33:16 +0800
+Received: from [10.233.130.16] (10.233.130.16) by mtkmbs13n1.mediatek.inc
+ (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Mon, 7 Dec 2026 17:33:16 +0800
+Message-ID: <9a68ec38cc12590eab7cc6fda82f907bc6180cba.camel@mediatek.com>
+Subject: Re: [PATCH v4 3/3] scsi: ufs: mediatek: round scalable clock bounds
+ to clk_round_rate()
+From: Peter Wang <peter.wang@mediatek.com>
+To: <iasnezhkov@gmail.com>, <martin.petersen@oracle.com>,
+	<James.Bottomley@HansenPartnership.com>
+CC: <chu.stanley@gmail.com>, <matthias.bgg@gmail.com>,
+	<angelogioacchino.delregno@collabora.com>,
+	<louisalexis.eyraud@collabora.com>, <linux-scsi@vger.kernel.org>,
+	<linux-mediatek@lists.infradead.org>, <phone-devel@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>
+Date: Mon, 7 Dec 2026 17:33:16 +0800
+In-Reply-To: <20261207060537.91526-4-iasnezhkov@gmail.com>
+References: <20261207060537.91526-1-iasnezhkov@gmail.com>
+	 <20261207060537.91526-4-iasnezhkov@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -92,235 +90,44 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-kodiak-elite-macros-v2-1-88f61106b11c@fairphone.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32OwQ6CMBBEf4Xs2TVtBTSe/A/joZStrArFthIM4
- d8t6NnjJDPvzQSBPFOAYzaBp4EDuy4FtcnANLq7EnKdMiihSlEohXdXs74jPTgSttp4F9DmVBh
- 5KGy505CWvSfL40o9X745vKobmbigfg1Pz1fSxW8NKh0IjWtbjsesozHiopRK5LAgGg7R+ff6c
- 5Dr4u+lQaLE/LAvS6mNVHtxspp937iOtskCl3meP3/H8nX9AAAA
-X-Change-ID: 20260522-kodiak-elite-macros-f4e5c185f63a
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, cros-qcom-dts-watchers@chromium.org
-Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- Luca Weiss <luca.weiss@fairphone.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796633285; l=8020;
- i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
- bh=kU01QVW722+eql2W8FKUUW4qomu7YpkS3WCrsC3+pOA=;
- b=GyMJbB0BwDuy+Xf31NJNq5GjnqYK64QX+yJjhMLkzEuMyqX+ARP/OisG1FrKunDPe3ZFTwLY+
- ipwii+ju7uWD6zxE6Y4yDhDOQnIuJle6mcMf0ejKF0i+jXl2fCE1qwv
-X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
- pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
+X-MTK: N
 
-Due to initial kodiak/sc7280 bringup being done for Chrome platforms,
-some Chrome-specific bits still remain in kodiak.dtsi, like the clocks
-and power-domains for the LPASS RX/TX/WSA/VA macros.
+On Mon, 2026-12-07 at 06:05 +0000, Ilia Snezhkov via B4 Relay wrote:
+> From: Ilia Snezhkov <iasnezhkov@gmail.com>
+>=20
+> ufshcd_devfreq_target() determines scale_up via an exact equality
+> check
+> against clki->max_freq after rounding the target frequency. When a DT
+> freq-table-hz lists a nominal value that a PLL-derived clock cannot
+> hit
+> exactly (for example, msdcpll_d2 on MT6789 delivers 191999939 Hz for
+> a
+> 192000000 Hz DT maximum), clk_round_rate() produces a rate that never
+> equals clki->max_freq, so devfreq scales down once and can never
+> scale
+> back up.
+>=20
+> Round clki->max_freq and clki->min_freq to a fixed point of
+> clk_round_rate() in ufs_mtk_init_clocks() for ufs_sel (and ufs_fde
+> when
+> present) before ufshcd_devfreq_init() builds the OPP table from those
+> bounds. Iterating up to four times verifies that the subsequent
+> clk_round_rate() call in ufshcd_devfreq_target() reproduces the
+> stored
+> bound rather than rounding down again. Skip the adjustment when
+> hba->use_pm_opp is set (where devfreq uses the OPP table directly and
+> ufshcd_clkscale_enable_store() passes clki->max_freq to
+> ufshcd_opp_set_rate()), or when rounding fails, does not converge,
+> overflows u32, or collapses min >=3D max. Update clki->curr_freq once
+> from
+> the pre-rounding bounds so max_rounded =3D=3D orig_min cannot overwrite
+> it
+> with min_rounded.
+>=20
+> Fixes: b7dbc686f60b ("scsi: ufs: ufs-mediatek: Support clk-scaling to
+> optimize power consumption")
+> Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
+> ---
 
-Move them to sc7280-chrome-common.dtsi and put Elite (q6afecc)
-equivalents in its place. The qcs6490-audioreach.dtsi file can also drop
-deletion of power-domains properties then.
-
-This follows previous commits moving Chrome-specific configuration to
-the correct file, leaving kodiak.dtsi for Elite and
-qcs6490-audioreach.dtsi for AudioReach.
-
-No functional change intended. The clock-output-names property will now
-exist for both Chrome and AudioReach devices but this shouldn't have any
-relevant effect. And WSA macro clocks weren't added to Chrome because I
-don't believe this would've ever worked given it already referenced
-q6afecc and the nodes were originally added during AudioReach bringup.
-
-Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
----
-Changes in v2:
-- Rebase on linux-next
-- Link to v1: https://patch.msgid.link/20260522-kodiak-elite-macros-v1-1-487661ac1270@fairphone.com
----
- arch/arm64/boot/dts/qcom/kodiak.dtsi               | 48 +++++++++++++---------
- arch/arm64/boot/dts/qcom/qcs6490-audioreach.dtsi   |  6 ---
- arch/arm64/boot/dts/qcom/sc7280-chrome-common.dtsi | 38 +++++++++++++++++
- 3 files changed, 67 insertions(+), 25 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/qcom/kodiak.dtsi b/arch/arm64/boot/dts/qcom/kodiak.dtsi
-index 10e9a5279ed6..0372e65d3481 100644
---- a/arch/arm64/boot/dts/qcom/kodiak.dtsi
-+++ b/arch/arm64/boot/dts/qcom/kodiak.dtsi
-@@ -2712,14 +2712,18 @@ lpass_rx_macro: codec@3200000 {
- 			pinctrl-names = "default";
- 			pinctrl-0 = <&lpass_rx_swr_clk>, <&lpass_rx_swr_data>;
- 
--			clocks = <&lpass_aon LPASS_AON_CC_TX_MCLK_CLK>,
--				 <&lpass_aon LPASS_AON_CC_TX_MCLK_2X_CLK>,
-+			clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+				 <&q6afecc LPASS_CLK_ID_TX_CORE_NPL_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+				 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+				 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
- 				 <&lpass_va_macro>;
--			clock-names = "mclk", "npl", "fsgen";
-+			clock-names = "mclk",
-+				      "npl",
-+				      "macro",
-+				      "dcodec",
-+				      "fsgen";
- 
--			power-domains = <&lpass_hm LPASS_CORE_CC_LPASS_CORE_HM_GDSC>,
--					<&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
--			power-domain-names = "macro", "dcodec";
-+			clock-output-names = "mclk";
- 
- 			#clock-cells = <0>;
- 			#sound-dai-cells = <1>;
-@@ -2765,14 +2769,18 @@ lpass_tx_macro: codec@3220000 {
- 			pinctrl-names = "default";
- 			pinctrl-0 = <&lpass_tx_swr_clk>, <&lpass_tx_swr_data>;
- 
--			clocks = <&lpass_aon LPASS_AON_CC_TX_MCLK_CLK>,
--				 <&lpass_aon LPASS_AON_CC_TX_MCLK_2X_CLK>,
-+			clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+				 <&q6afecc LPASS_CLK_ID_TX_CORE_NPL_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+				 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+				 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
- 				 <&lpass_va_macro>;
--			clock-names = "mclk", "npl", "fsgen";
-+			clock-names = "mclk",
-+				      "npl",
-+				      "macro",
-+				      "dcodec",
-+				      "fsgen";
- 
--			power-domains = <&lpass_hm LPASS_CORE_CC_LPASS_CORE_HM_GDSC>,
--					<&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
--			power-domain-names = "macro", "dcodec";
-+			clock-output-names = "mclk";
- 
- 			#clock-cells = <0>;
- 			#sound-dai-cells = <1>;
-@@ -2816,8 +2824,8 @@ lpass_wsa_macro: codec@3240000 {
- 			compatible = "qcom,sc7280-lpass-wsa-macro";
- 			reg = <0x0 0x03240000 0x0 0x1000>;
- 
--			clocks = <&lpass_aon LPASS_AON_CC_TX_MCLK_CLK>,
--				 <&lpass_aon LPASS_AON_CC_TX_MCLK_2X_CLK>,
-+			clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+				 <&q6afecc LPASS_CLK_ID_TX_CORE_NPL_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
- 				 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
- 				 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
- 				 <&lpass_va_macro>;
-@@ -2889,12 +2897,14 @@ lpass_va_macro: codec@3370000 {
- 			compatible = "qcom,sc7280-lpass-va-macro";
- 			reg = <0 0x03370000 0 0x1000>;
- 
--			clocks = <&lpass_aon LPASS_AON_CC_TX_MCLK_CLK>;
--			clock-names = "mclk";
-+			clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+				 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+				 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>;
-+			clock-names = "mclk",
-+				      "macro",
-+				      "dcodec";
- 
--			power-domains = <&lpass_hm LPASS_CORE_CC_LPASS_CORE_HM_GDSC>,
--					<&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
--			power-domain-names = "macro", "dcodec";
-+			clock-output-names = "fsgen";
- 
- 			#clock-cells = <0>;
- 			#sound-dai-cells = <1>;
-diff --git a/arch/arm64/boot/dts/qcom/qcs6490-audioreach.dtsi b/arch/arm64/boot/dts/qcom/qcs6490-audioreach.dtsi
-index c1867711298b..037a5f6c030a 100644
---- a/arch/arm64/boot/dts/qcom/qcs6490-audioreach.dtsi
-+++ b/arch/arm64/boot/dts/qcom/qcs6490-audioreach.dtsi
-@@ -11,8 +11,6 @@
- #include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
- 
- &lpass_rx_macro {
--	/delete-property/ power-domains;
--	/delete-property/ power-domain-names;
- 	clocks = <&q6prmcc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
- 		 <&q6prmcc LPASS_CLK_ID_TX_CORE_NPL_MCLK  LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
- 		 <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-@@ -33,8 +31,6 @@ &lpass_tlmm {
- };
- 
- &lpass_tx_macro {
--	/delete-property/ power-domains;
--	/delete-property/ power-domain-names;
- 	clocks = <&q6prmcc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
- 		 <&q6prmcc LPASS_CLK_ID_TX_CORE_NPL_MCLK  LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
- 		 <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-@@ -48,8 +44,6 @@ &lpass_tx_macro {
- };
- 
- &lpass_va_macro {
--	/delete-property/ power-domains;
--	/delete-property/ power-domain-names;
- 	clocks = <&q6prmcc LPASS_CLK_ID_VA_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
- 		 <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
- 		 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>;
-diff --git a/arch/arm64/boot/dts/qcom/sc7280-chrome-common.dtsi b/arch/arm64/boot/dts/qcom/sc7280-chrome-common.dtsi
-index debf62baec9b..5b25501484fa 100644
---- a/arch/arm64/boot/dts/qcom/sc7280-chrome-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sc7280-chrome-common.dtsi
-@@ -67,11 +67,49 @@ &lpass_hm {
- 	status = "okay";
- };
- 
-+&lpass_rx_macro {
-+	power-domains = <&lpass_hm LPASS_CORE_CC_LPASS_CORE_HM_GDSC>,
-+			<&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
-+	power-domain-names = "macro",
-+			     "dcodec";
-+
-+	clocks = <&lpass_aon LPASS_AON_CC_TX_MCLK_CLK>,
-+		 <&lpass_aon LPASS_AON_CC_TX_MCLK_2X_CLK>,
-+		 <&lpass_va_macro>;
-+	clock-names = "mclk",
-+		      "npl",
-+		      "fsgen";
-+};
-+
- &lpass_tlmm {
- 	/delete-property/ clocks;
- 	/delete-property/ clock-names;
- };
- 
-+&lpass_tx_macro {
-+	clocks = <&lpass_aon LPASS_AON_CC_TX_MCLK_CLK>,
-+		 <&lpass_aon LPASS_AON_CC_TX_MCLK_2X_CLK>,
-+		 <&lpass_va_macro>;
-+	clock-names = "mclk",
-+		      "npl",
-+		      "fsgen";
-+
-+	power-domains = <&lpass_hm LPASS_CORE_CC_LPASS_CORE_HM_GDSC>,
-+			<&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
-+	power-domain-names = "macro",
-+			     "dcodec";
-+};
-+
-+&lpass_va_macro {
-+	clocks = <&lpass_aon LPASS_AON_CC_TX_MCLK_CLK>;
-+	clock-names = "mclk";
-+
-+	power-domains = <&lpass_hm LPASS_CORE_CC_LPASS_CORE_HM_GDSC>,
-+			<&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
-+	power-domain-names = "macro",
-+			     "dcodec";
-+};
-+
- &lpasscc {
- 	status = "okay";
- };
-
----
-base-commit: 43e43ba26bd6085bf63c91fb6ea07fb4195b43ce
-change-id: 20260522-kodiak-elite-macros-f4e5c185f63a
-
-Best regards,
---  
-Luca Weiss <luca.weiss@fairphone.com>
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
 
