@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738888;
-	b=3kjX22hsbbQ/vKMZRPBc1mj7Kl07dPUPtg/8SlAb2O/81vD7OBZYfpn0Tzddiwmf50J/
-	 1DkOpSKdwJVHhB1jDfPGLq1DtC2d6UGZFp5dWVgZL3chWpAGjz7SBnpPxLvjNk1Mpfhp5
-	 Vz+tS2ZQ/zSDPI1M5HhSSCvkgTUkXIzc9T9ZnVfAxLGur1HJKgFgp0eGvwmw+SXsHKrl9
-	 CUJh5slfM0EzdajiS2nvP1+6cj6ObVKSB15NYMTgwFG1OJ5Fw3EDE4S9ZHMnwBMwyUHGw
-	 vbyHRNADC1Iyknr2KzvnlZc2JDT3+/YBIvc/kRDqKtLhiKWhh+EE2x8vOGVK2mRBjRA==
+	t=1796743470;
+	b=30C4+LROfOr4ndXpEMuR4s71M5zq4erk2EN57if0+3Kfo60fcOA3xOjU09+rQzKkePx8
+	 gXifqMRVEOjUlCti+ZQiCFJoMKUva09UIS/tkAJeBMbvgl6bxepSnVc+6+p1qTaPV/yLf
+	 bXUFMYQlXd962BNFw9yomYG9w7fKi3xQkJqaupTWW8Z638i4djdJwnp8RRThPVKQHK6JD
+	 ++7z1DvmGyDQDAq7l9BMtXwPcJJw/SUKdK3Ci35hVzw1JmBoL43OXZkt3atIIfjPTJOJs
+	 SoGK3qraDImCzNEivW/D+ay9b6ATXyCdnMAM6hxv10uoqXF5AXLgDad2trjq2RXK31A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743470;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jurecaVaIxBdLN5WqYTRcK1ETv/CMElEH1TxvHHG/R0=;
-	b=l+4YOM5OqlRfiwfPQX7xDGCgx5ej59HDNaDfTP5SPIhoqyMkgpDzey8jeT8qhbgsztgN
-	 olE7HaYHEECm8PnlvInn1I/ALXPM7Az+cOmLyLcJlRu8JboTigKWvToaaA9uXZobpglyQ
-	 G1Y2DQpAf5KhZfYu8J+RmAqZPapKkXKZNQilBzMKC1fB4HgMEKUtLGwrKdMgxWzcGndyt
-	 P/JKAesR7F6C53p5Eg+y2bhdCfYb2OlZR7vzhXh6KTrp2fa6tDbJn3N0t26YIBusglw6k
-	 Pig7QpKNc8mwhdnxw13aBZRu0x49fZFE0jH0WK3WmP8gV3dzsm5S898vI8QeJ98OJCg==
+	bh=mtas3SJD+q/snEz7cRmnl0PCC2ztTKKwdKEg7o1GrL4=;
+	b=Q5U5ojGgLyDL5tQdcw2DycjguUNjWxrkg0qn8HlyTqBR8Fv65T1gxva/kMpPZQunTlLg
+	 QYhghfjdQOSlauKC0un0SSg7AruTv9NfYPALLOZqV2bjBs3o10T+HU+iFaW+qvuhM+OVl
+	 Ydr+9K5f/2URjChgBymPUa6n6aq0iaj6w59RvxiZZwkVCB0/tczR6rj6xMbzAtTsiemKc
+	 aiY+s2H1qC7kKG1n4NjJUnbsulgEMg5H5DwXipXtf6590hQZzS32UckWki7/HhQ8JhiIU
+	 LsHOpHkJdtVWXsTeHYnxn7LbjHL8MR4h1sVq0aXQlnZD13IKNq29W58jx3NYrzUjOaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9YAb3jx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvtrO+ar;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B96A060A382B;
-	Tue,  8 Dec 2026 14:08:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7C355606A31D;
+	Tue,  8 Dec 2026 15:24:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9YAb3jx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20D861F0092B;
-	Tue,  8 Dec 2026 14:08:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvtrO+ar
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4AC861F0092B;
+	Tue,  8 Dec 2026 15:24:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796738888;
-	bh=jurecaVaIxBdLN5WqYTRcK1ETv/CMElEH1TxvHHG/R0=;
+	s=k20260515; t=1796743470;
+	bh=mtas3SJD+q/snEz7cRmnl0PCC2ztTKKwdKEg7o1GrL4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=P9YAb3jxUdvHY3daf6vjJv8ZbjHD/czYn50dPeHfymbDIF3hAr/93E4qbmDfrZRQy
-	 WdMIQ8bpHBdlkBVYic8yS+oQo9ObeQE/F5utosdoqqF1KP1nIpvKDtYDdI1iQGvvY7
-	 HHoOlwPbrxog5MlX6iq7HgrZKXr9BdH8TyAyXPesBGK3xBN+PyUXbfRC3BoAj0Hfb0
-	 ptM7xSj9uVucOqahS5qGMxr4Nkn4OXnhcdgLPruQwCNlPxsRPERHp1abqu0vyDvo0i
-	 Z74VfVkopwoLcrhKELHUnpwTDzpdo1QgA57VGRSgIoWd/JaP9aGcWqACFl6u/OimO4
-	 ieqJXOAqViRSw==
-Date: Tue, 8 Dec 2026 08:08:06 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>, linux-pm@vger.kernel.org,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: interconnect: qcom: Add Molokai RPMh
- NoC
-Message-ID: <179673888562.3785027.13112859490414263241.robh@kernel.org>
-References: <20261128-molokai-icc-v2-0-7806842d166b@yahoo.com>
- <20261128-molokai-icc-v2-1-7806842d166b@yahoo.com>
+	b=hvtrO+arS0kt+6vAqMDszJAp6AwKkKXKMTFKxo6A+iLvwIJTe1sU3RXd910hiiRod
+	 HBIAZ1sPRsFHB/LiDK97Uv0+lU+OwT6JwhyIkHVY3K34gRxXb8nPEWN1p9reoZsHwz
+	 kUuSeQiABp0x6FU5xe9VBKnaU7cHd41MxcPFjjQBkRi9oLX7LfAtqA+aU5rdRkSdRQ
+	 pxHtPQ17ePzjxxWAicMSDvYWOOw+CvNW0B5c33NbH9gNfWwWYxWEr8ovK7PdSjK69a
+	 laAWmpHVt+tWe+vrB7RMs6AZjHRbpHTvZducwSZNbjEMszO9yeVHN5rdEeG8eKcaRI
+	 OvN2LJtM2TuLA==
+Date: Tue, 8 Dec 2026 16:24:26 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Michael McAllister <me@michaelmcallister.org>
+Cc: marcel@holtmann.org, luiz.dentz@gmail.com, enderaoelyther@gmail.com, 
+	linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	lumag@kernel.org, markus.probst@posteo.de, mka@chromium.org, 
+	phone-devel@vger.kernel.org, quic_bgodavar@quicinc.com, shuai.zhang@oss.qualcomm.com, 
+	zhaojinming@uniontech.com
+Subject: Re: [PATCH v4 0/4] Bluetooth: qca: Power off WCN3950 safely
+Message-ID: <rmj4fkw5vfcm2zjuy2xaqhakapuazt76fikdjwtcmarrf32rzc@2dcqqxp5ffvx>
+References: <179484638195.54009.1916641645532262287.wcn3950-poweroff-v3-0@michaelmcallister.org>
+ <hvwqozj3r7n7igxw5qogu7xxya4fkhqanb334sroj37ufzdizu@qarvtlkkulmj>
+ <179571958163.81221.3368253997777320112.wcn3950-poweroff-v4-0@michaelmcallister.org>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -68,29 +63,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261128-molokai-icc-v2-1-7806842d166b@yahoo.com>
+In-Reply-To: <179571958163.81221.3368253997777320112.wcn3950-poweroff-v4-0@michaelmcallister.org>
 
+On Thu, Nov 26, 2026 at 06:59:41PM +0000, Michael McAllister wrote:
+> Hi,
+> 
+> On my Moto G10, turning Bluetooth off leaves its four regulator votes
+> enabled. This series adds the missing WCN3950 power-off handling and fixes
+> the UART teardown ordering needed to send the pulse safely.
+> 
+> I've split the unregister/TX fix out as requested and rebased these four
+> patches onto the current Bluetooth tree, including Zhao's flush and close
+> changes. This series depends on that standalone fix.
+> 
+> Tested as a module backport on my Moto G10 running 7.2.9: six Bluetooth
+> off/on cycles and driver unbind/rebind with Bluetooth both off and on.
+> The four regulator votes dropped to zero on every power-off, and Bluetooth
+> came back on each time. One firmware download needed a retry and recovered;
+> the original driver also needed retries in the same six-cycle test.
 
-On Sat, 28 Nov 2026 00:35:53 +0530, Venkat Yadlapati wrote:
-> Document the RPMh Network-On-Chip interconnect providers of the Qualcomm
-> Molokai (SM8845) SoC.
-> 
-> Molokai is close to Kaanapali, but its NoCs differ: the aggregate NoC is
-> split into aggre1 (0x16e0000) and aggre2 (0x1700000), the MMSS NoC config
-> and service ports are split into HF and SF halves, and some masters and
-> slaves are missing. aggre1 needs the UFS and USB3 AXI clocks for QoS
-> programming, aggre2 the IPA clock.
-> 
-> The header keeps the Kaanapali IDs for every node the two SoCs share and
-> adds only the new MMSS config nodes, so molokai.dtsi can keep the
-> interconnect paths it inherits from kaanapali.dtsi.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
->  .../bindings/interconnect/qcom,molokai-rpmh.yaml   | 144 +++++++++++++++++++++
->  .../dt-bindings/interconnect/qcom,molokai-rpmh.h   |  26 ++++
->  2 files changed, 170 insertions(+)
-> 
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Please send new iterations as separate threads, not replies to previous
+ones.
 
+Bart
