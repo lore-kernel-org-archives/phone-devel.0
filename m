@@ -1,54 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.242.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744688;
-	b=5rTq+uB+BT0DkfUYe/7m4vkHf9uHDmdGHfz878LmL8+9kur85iH9Uov4KOU0c6UoFLM2
-	 F90PWKsPmqZ4QrJaNErqrCzPBsOjhdzc5EHr8m82OO0BvsrVJhQTs+mVn9uQQwyU9zY05
-	 g/1bB/D7VuiNXo6e/WSU//BkLBBj1GzI0+OgZF9BnuOvnbo6WuLAu7+HP/YbZPt8dv4F4
-	 LhOGwm7PFTShJdWBShs1MlSxp2gC2jDQIBpbLf+djJZck5Y+6mCZSlh65HxQDdUHP74W7
-	 CFHaMvkl+khm/u8B+wsgcx8JJzn1i32N4O2mkWtAYB97NECqRcmlFaz4Mz6FsijVE1g==
+	t=1796746309;
+	b=hqbjoiZBjYrfOEZcBx3tSt6ATxrZy9H0N02U65u1eHxeihiekhNIunkTtA7YmGbA9oGs
+	 PAKcuSvVg3Nx8e4/QZQXFs3RMOsnAlcQClcHSEW07M6HFM5SUOwZNAFykt3p1VyXMD68S
+	 CXodHKlw/+K6V3bIFeyDBKzY3X8GjwTM1UGTTaGkxeCVyVYHUC9KZIF4T17C2JWfZF+6Y
+	 h1zd9SUDXlw6IXh+DUz9OPHlqguxKv9ZYVi6Mut/wuki0B1HAizeFW0I0/7bQTRne/tox
+	 pc0pCWgeTBVm9jLrN0FmXLaX5mCH9OM8EsnOyVGjCWWMzaMFJ9+DkFPBStr5SddKL5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744688;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=VdMHXxBogqed0wyB1z0UN/saW7OawX07avNNXa4INLY=;
-	b=DjOle/frKOq2VUu6aPNExGIeJ8H8hd5b5hdyVWXiZbRgDOIyfoIeq0JiAhfUZNqbRqpN
-	 mAoxCGF5HAMqN6SegDynpPc5RWeRhPq1PpCalqsgN8hCk5MMe7rKynvwTM36R7r+8ZC8T
-	 fZN6neFaNIYlOPbw8aVVL8BLgJOHvKbdFN2kg68RDIEjDTImBlUFc0xgcDerLKWycrleG
-	 3zMzsVpqu8d6dUHb9OsK8LiGH1tylB6Ga7wCxmwoAzLuTj0LvKo3lvNUK13/y73Wfl60D
-	 CMjrWUGmPiji37bywm2DxklDhvHq9MlyMoqOIhQ+tYoswAkfL0QbC1Ka8Ozahf1Jhnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746309;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kKcgvTb/KQhqc3V4TbAi9OOY4O6Alr0Xip+fDZBY1Yk=;
+	b=2f+mHYxMT5oOHWsH07Ut7MwoaKAQSavC93BxHYTn4onpfbrhiWIOvn+MQtr3Cmid59z7
+	 VKuSY0XtWzsGry2GaTcjbVtk4JFR4z5t5CXHFbnIVYTUAvfTkwGoyJn7uXpdxtkv6Futy
+	 Qv0oA5Qjn/GrBusSzVjUFmVePvjVxwVKzjHm5XFlm2q1kzw5NegcUYbWvAmRXtmOZxFMe
+	 /SwJBjkJLpp+U7L4CDOZsFjw9S0Jt8lLo5rfhPFnLjNieJd8gxQLMW8ToCCusdzBUYO0O
+	 0/0vC6i7XqkLvDW4zw5+G+v3/44yrFpzvxW7HDElyBF/41OrNodDaWjZvZMKsNbc5Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=minlexx.ru;
-	spf=none smtp.mailfrom=minlexx.ru;
-	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=qprrzv14;
-	arc=none smtp.remote-ip=31.31.198.150
-Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=eOJcu898;
+	arc=none smtp.remote-ip=106.10.242.210
+Received: from sonic304-20.consmr.mail.sg3.yahoo.com (sonic304-20.consmr.mail.sg3.yahoo.com [106.10.242.210])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37307606A333;
-	Tue,  8 Dec 2026 15:44:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37307606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC695606A31D
+	for <phone-devel@vger.kernel.org>; Tue,  8 Dec 2026 16:11:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC695606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=qprrzv14
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
-	s=dkim; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:
-	Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=VdMHXxBogqed0wyB1z0UN/saW7OawX07avNNXa4INLY=; b=qprrzv14ku30tlsMTvq0Wqf4e3
-	QwrZO8ykx4VCA0Ve+RcGuh6iCVGRRawEjg/NqBu86xYogUl80Jwk7sajsJ/dgBsFtr64RVSZvc/nv
-	4KgC2IB1FUAZQjIoygY6NL6THzAmtST7Akr8HTr11biyan15eCxn6ZyPtK7bghR/02ek=;
-Received: 
-	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(envelope-from <alexeymin@minlexx.ru>)
-	id 1xaxMo-0000000Es5Q-0ZWs;
-	Tue, 08 Dec 2026 18:44:34 +0300
-Message-ID: <c614b508-07e5-44dd-8cbb-67cd21aa53a8@minlexx.ru>
-Date: Tue, 8 Dec 2026 18:44:33 +0300
+	dkim=pass (2048-bit key, unprotected) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=eOJcu898
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1796746307; bh=kKcgvTb/KQhqc3V4TbAi9OOY4O6Alr0Xip+fDZBY1Yk=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=eOJcu898CoV+b7A2XIkyxpGbPcM+yi/dOXXwrZqITy7jdFt+reLPEZ4FZzRcyXHmNVsNxocqHTV
+ kojCDH+ftcSJhCTWnMH7Ft2fOq4CzubGOL/mvV7pRrzKfm/xgTrIDg15TzOcuFCaOskmZ1wF8oD7Q
+ y78CLcSl47vxNsKVczflqbJxiCGiALatT5VD8/43s4hTscwHmXJDA8rxAqhOd7XmgQIt567UkS1bw
+ s5wj2nzKOTdW2rhCGpedhNnYxqp7Pyjgvi92oKm4TlKSEC2Dk+Xe5//erOCJmcgeZffGS8LGnVOHe
+ 5XSCFgkowyxMMNCGOKJKUWwJb/KnFFIaWvbw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1796746307; bh=KF66zumzZCueg0o1Acejg1ywyqx1S4T/Ay9T/mHJfkp=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=CHVUdZ+ffn9bkxe2UT/cCudh2xF
+ NRjBeFh0SaDjh2YqOP+vuQVXeZ5dCxxzFqSJ+R3hM+2cqOoq3RWru8trO/IphZ3jJbZXnMqs7gMOh
+ yLOp/jxB/68zQ8Ncf240g8O7JfT70Sw/M0Ygzc7dmj0IqgrXFkLmoRszXI/u/G5YVmKAeS/DnwTbv
+ qNIyh3dFKulg7jhfFMQvfy0DUd5AihDeVfIikHFDiEVfT0rezxPQuKybglPPWnfoHluBwB03sJq54
+ xyhLn0CRFfP1g6kUFR5AALqQCwFTSZfbSHOD8yMZUraEWSGBoejIaCBqKMdh7lWE9z3sTQ0ni7sAN
+ IJ/kmmA==
+X-YMail-OSG: 0vshkucVM1nys0MaEKHjEct2tNTp2AxPKSMapEtZLYyvsTWkE7m4VIAcjj89ZN_
+ cIuQx.1SDE9b75KvvGnwPbuJh2kwcItPJeEykC6pCsVmhpX7LF_rU_hu4OqaUdTHanMe3POukR7q
+ vTGxzWY7IcTndoX6JhUHz70aeG9Nu7Q84HnvNUYUGjIOYpBd2boAGIFFad2D0hxvEXprzoopfmCe
+ zIbsm8nrBNTx5c2iiIuFrQvFd5qG0MoWMJKzJh7LxchN137eVGxce5lC0YGGXioe7LI_YfXLsnOe
+ fARm52Uv_PiPaCeOQlVq.nMHK8vRHWY5prw0cyRXAlWp3j72ACrT3O0D9V6fHx0I79dgW6j3QXRw
+ AVqRngvKjldljeu7B96GJrVHAge6G1UOAK8_N.qt2VbhOHOmVvOf1NaraVljKZxpkre8Hm8BoxBM
+ LN3TpqRXEiaRvuZLm8.M17nh_KLkH.3kZl0oFLythKX8DnSbOpPX3Sqq1528NwBdrgc9qW_utyGW
+ lRabeL8bzHqRAboJBsre6ci0HaRxt8KZaeXUr9U_Vbiz9hZjLPKKs5KcWZZa.FVm_w1gMcWzxina
+ aHalPQtvn1JXnUgvMJYG1eHlykO3DadUMwUNQaTO8WRsdo4jEmP2SW0y4MauN5dbNHythNHz.S6W
+ vjwL4YwSR8tc10x8pOAjaj61iiBjByLp.9eARmmR44UHBgmzeoKQnIyY4rwNcKHX95YtGxv3XSTm
+ lLsxoh3eykpg4c3UXTACPCXglheQe7Zk4Cd_GaMP4y9.jMWo8JE0GvBVnDBc.XwgxhK6t0qhLtGa
+ Ob0ze3IpXiZTZRx8i44GGGw27nkipNgccWYa7KzPH65ZOISSxfIK7oKrBaaKz960rcVj9vNe6BjP
+ hZbFVfomy2BgCpTsaAmZ_cgz2mFZdwX6_Ga5jYyiHxjortUZ.20TqccJkZN69bjVUyu4dP6NKFJ3
+ 8KGX8bg3UzyHd5eOyyZ9V8IK_cM_nVs_Hanx4305VSsBEsvWDhIM7aPjDvH4m8FZTz0tz9rzO5yZ
+ e_Yi88_bcA9BlQYTeN22WogPXHMm7V1YVNovwlQJ1T42tZoulmfQxy3rCLC.h5jkuL.ekJwnDuz0
+ B20zEGrjIf0iVKXKh4xaOaPKdYA.bYCLSMSNpgqckhi8yc0nt6cfE.on45FC2roP..5JQlfFr2zY
+ wHgd2eTG_DgjZClLBMVrGQI69KiBuoiIyO.82QRamvHgDcDbbtY8NngM_zUU8GmKmvPqGZnoLt_E
+ JhrU8G3VDjFTdipLHA7tG7fJNmT2WRJlfybQ.6RNj1nBTBPjN0IVmK4SA.LKKaZyRM6aR4tKtl7R
+ r2rzD0DxZTe7mq88dGorMWnEWNeHlsBBqTA8RwmsL38Cmo9.KufpEghONxSeTQkTslAKzruNr46y
+ xQK1Ek9h9DeizEyr0912aynNgbqbp3rVioRr7rusPfvSiPGbrNda.WrPa.1_UVTqel.zESKvBsrg
+ Gf1B1YA69wrrumdbfrRwkemwM6vtg1zZpryXlhkZhcKFVTd7BmBpacP9JnkCt5ONKT4h0Jgw.VSh
+ UD1DS083RYS1CrncE6WnpQDuF5f_BKYvcZ.g..ywlqOkBQK4m9MQUyaxDou7_qGRVksXPzCnaT8U
+ vOYFBygk7YtTwVDI3.0wdMrS8NKAfC5zHutGXCTThtAK7vodnIvEzz8gZSnRM8OnxXqZxEvtTLmf
+ HCCBxKBekh820jmToNG1N45mjaBj9jJ0LoO29n1QaMExcP056D9p5oyE3.H32R2CGwfOgOaToRfc
+ pKNl_NATEXjU8145SkBOp1KEhD0_iGeqQExeqofiM9lsp54gbAXapte6lW2U9z_ff6pb3MO_Tpg3
+ j0IblMRZBxhLkUWAuEc7yMQEbstdnWQl9AqEW_YGjqFA5dNX43cI17suZvdWDDDAjh4_Vg5Xkue.
+ v1Xuy_xlCQskTAOb8csOLQRuCovrABQNNeksYUQ1c5hkWrkCM.VHvZk7TvPQP8XjTfhBXTZKMX09
+ aR08Mjlrkolr_lOR9Dojey.UGGf3Ri5xiIMi5FLqeTK6hj0_rdRKX3lyeO8ey5_b3NJ7osKL3n73
+ lnqrVF.2TZh.aJOzuZ7IGn_SWcfLXicizGagr3vluNrQaDsi9Nxc.xr4udq3FHz3W0DnbC_PrAGX
+ s6jhYVr7FhGn0XCXPls8hobhwY.poamR4O9K4wXXcD.mD.9Af8ROO8QSfZkaOojc7.x85HZm4lw6
+ 6QPgffOJjX0WiieYDSNPcxDG4tKk3Ckkgy4MVNDqOR.aj
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: d0d5ccbd-3c01-4674-9b94-5c608c829aa9
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic304.consmr.mail.sg3.yahoo.com with HTTP; Tue, 8 Dec 2026 16:11:47 +0000
+Received: by hermes--production-sg3-5ff9d6888d-8v9g8 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 43e7064fcf62a2645ed02b15eaf1dd9b;
+          Tue, 08 Dec 2026 16:11:44 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Joonhoe Kim <26rote@gmail.com>,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] power: supply: qcom_battmgr: Apply a USB input current limit set early
+Date: Tue,  8 Dec 2026 21:41:28 +0530
+Message-ID: <20261208161141.1393169-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <axJAJouH51Rymx_f@venus>
+References: <20261123-vantage-battmgr-v2-0-03a419078d0a@yahoo.com> <20261123-vantage-battmgr-v2-1-03a419078d0a@yahoo.com> <axJAJouH51Rymx_f@venus>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -58,50 +109,67 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] arm64: dts: qcom: sdm630-sony-nile: Fix touchscreen
- interrupt flags
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- phone-devel@vger.kernel.org
-References: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
- <20261207-sdm630-sony-nile-some-fixes-v1-2-14a00d0dba79@minlexx.ru>
- <4100c849-7533-4885-a9e1-12360e132dab@oss.qualcomm.com>
-Content-Language: en-US
-From: Alexey Minnekhanov <alexeymin@minlexx.ru>
-In-Reply-To: <4100c849-7533-4885-a9e1-12360e132dab@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 07.12.2026 15:18, Konrad Dybcio wrote:
-> On 12/7/26 8:08 AM, Alexey Minnekhanov wrote:
->> Interrupt flags 0x2008 looks like some downstream copy-paste, because
->> generic GPIOLIB code, used by Qualcomm pin controller drivers, ignores
->> flags outside of IRQ_TYPE_SENSE_MASK.  Probably the intention was to
->> pass just 0x8, so IRQ_TYPE_LEVEL_LOW.
->>
->> Signed-off-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
->> ---
-> 
-> Hm, other DTs generally set EDGE_FALLING
-> 
-> Konrad
+Hi Sebastian,
 
-Hmm, I was getting inspiration from 05d84f973d84d ("arm64: dts: qcom:
-sm8450-sony-xperia: correct touchscreen interrupt flags") [1] which used
-IRQ_TYPE_LEVEL_LOW, and it made sense, because its value is 8, so you
-can see how 0x2008 becomes 0x8. If you trust downstream, that is..
+On Fri, Dec 04, 2026 at 05:39:35AM +0100, Sebastian Reichel wrote:
+>> +	/* USB input current limit set before the service was up, in uA */
+>> +	bool usb_icl_pending;
+>
+> usb_icl_pending can be implied by usb_icl != 0.
 
-Never the less, I've tested IRQ_TYPE_EDGE_FALLING and it works as well.
-Which of the two do you prefer?
+Agreed, I will drop it.
 
-[1] 
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=05d84f973d84d23e0a249ae5b3f6d7572fdc5e1e
+>> +	mutex_lock(&battmgr->lock);
+>> +	ret = qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
+>> +					    USB_INPUT_CURR_LIMIT, icl);
+>> +	mutex_unlock(&battmgr->lock);
+>
+> This function should just use:
+>
+> guard(mutex)(battmgr->lock);
 
---
-Regards,
-Alexey Minnekhanov
+Will do. Konrad asked for the same on v1.
+
+> battmgr->usb_icl = pval->intval;
+>
+> /* cached value is written when service is brought up */
+> if (!battmgr->service_up)
+>     return 0;
+>
+> return qcom_battmgr_usb_set_icl(battmgr, battmgr->usb_icl);
+
+[...]
+
+> if (battmgr->usb_icl) {
+>     ret = qcom_battmgr_usb_set_icl(battmgr, battmgr->usb_icl);
+>     if (ret)
+>         ...
+> }
+
+Thanks, that is simpler. Since the value is no longer cleared once it
+has been sent, the enable work also sends it again after the firmware
+restarts, which covers the replay I asked Konrad about on v1 [2] without
+any extra code. I will store and read usb_icl under battmgr->lock so a
+limit set while the service is coming up is not lost.
+
+On v1 Konrad suggested a different approach: register the power
+supplies only once the service first comes up, instead of keeping the
+value [1]. As far as I can tell, your version keeps the probe flow as
+it is and gives the replay after a firmware restart for free, so I
+would go with yours in v3 unless Konrad objects. Konrad, would that
+work for you?
+
+v3 will also make sure the charger type is known before 2/2 checks it
+when the stored limit is sent at service up, as noted in my reply to
+Konrad [2].
+
+v3 will take a while, as the phone is in repair and I don't want to
+send it untested.
+
+[1] https://lore.kernel.org/all/f86abf69-8e3c-47d1-ab73-b6847963142a@oss.qualcomm.com/
+[2] https://lore.kernel.org/all/20261201160910.169252-1-venkat.yadlapati@yahoo.com/
+
+Thanks,
+Venkat
