@@ -1,85 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804820;
-	b=QRge1BwF0AvkyecohM7xQYjWh1c82r8TP0NsqyhPRwBudsWmizXxoSlR9bIljvrHfzuP
-	 E/oq02xOTSYLJMIdzucoAqSRdmJ9xF8G3Dji3HsL1uFnPFS5iQRM/xkByznKOFioBr2zc
-	 RABj0hb19sN1b09jX2qzrL3FEb/wS1Z/Iw+fQiI3rbwFb1jsxjcL8KU8/zFiYoSFeN7U4
-	 tn61SHoB54q44eG3ZZZWzrzA7U1xErz8hfm0YVXyMzbWRps0hZHh/5EC/18IL2KFWxjrt
-	 nmW/WGaoLFCTvOcZwsvHxnjlLZoNTYwBqR0TTfvJf5XTwsjDiYbfKsKcgTUyuptpQiw==
+	t=1796815746;
+	b=wTu4Wmo+yqa+H1JFrTvfODXS8wopp11tnxMWF/znAX53zLFBAZKpo3aNwCVuFshojMzc
+	 dPrumLJ0gwJu3Jv5yBEB74zaBDB2Ev/jZbk8yosSgc5cwF50cd5QIBaoOXF9brHVp+q/E
+	 n3sIzxcT3EisRCucO5V60p+BRw2yPf6ex8qWLmWXHPkHY+1P6qoTWvyA6OAs3LyhV0+71
+	 Ye2+RsAZZhMrAJgLv6WW5v2nmk/5nKNwU7QQ301hQEwIgKVDF26vInLFFiA10vJz8+12h
+	 fdm9tg9EoYO/rb9g4ZN4UQUr7S/5TQa67CWJItshXNnS9Fn3Y/XXTcYcMFf/Yi4lzjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815746;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
-	bh=7x0l2YudK5pRyKvXHLX/IZs2O55ff/PcWaDt+d/z8Dc=;
-	b=Tb49R6zKngmRRS5zsnqUwwfkhIyCbdAPpAeK658ve0ouv/nWS4IXkfjB+yQxdotYAX8Q
-	 7FAk4gaNOBjBo0zfGmFGw1NcePiafZ3pAcdyRGZ2OYHWBMVkeiKAeIv4Y93OI304OhC0Q
-	 aIbteQup3y3Q1CSFtiD3PE7ozgbI0Fg6fLLkpsT9275vGl1yCGxynO28LFoYWYLVp17FK
-	 tjSHQmxWzO5zZ6znBrFeuc6nMuKJ7A3s3nADUUVBNN4EyI8qnnxnlsLOY6cEa+ihXyDpM
-	 KzqbMiRdoxN+rPGgGx78A/+M7n+yUaTcSqWo8w/nk97/8BbEmBaYoBnf0Jn9X8hyMrA==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=WG/aMCcWqT+T1EHEeQRCGz6X3diMTJLEqrAqX+4l0/E=;
+	b=pfXgdXKzOlbxXKbZyAoZgYM2BL3oRLFKquYeXaCB54in0TS+2vqkpATBwCZYlGk9coRF
+	 PvN511bgU0bi5XqiFdz7y9BxFLFDMBk5IZQMtUC0RtmTnviLx11yAd2Tw3D5DCQH3nR4y
+	 7/vI6hBBe14MSpfK/oSUJn+/PPqSacTJ35csVQDc4gqxxIKFWQ+Tp28xWwjn+VgMYAS5c
+	 BsTf8fBTXoKMcvfcU2v3T06iQPHR8swKfEtyC/X8Po+i6MZm3kTCgC1IZF4HiXFH4QCa3
+	 rDZin0r/bK0CHT+jbxLvY9VrUJncws2Ghy1Ctod3cnv4KSA01SoNTYOEANaz0HrGXpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fairphone.com;
-	spf=pass smtp.mailfrom=fairphone.com;
-	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=N7ZdPxPM;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=w6abY2YM;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F191C606A330
-	for <phone-devel@vger.kernel.org>; Wed,  9 Dec 2026 08:26:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F191C606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70763606A33C
+	for <phone-devel@vger.kernel.org>; Wed,  9 Dec 2026 11:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70763606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=N7ZdPxPM
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c554563b826so137140966b.1
-        for <phone-devel@vger.kernel.org>; Wed, 09 Dec 2026 00:26:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=w6abY2YM
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c553fbacdfbso75942366b.3
+        for <phone-devel@vger.kernel.org>; Wed, 09 Dec 2026 03:29:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fairphone.com; s=fair; t=1796804817; x=1797409617; darn=vger.kernel.org;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7x0l2YudK5pRyKvXHLX/IZs2O55ff/PcWaDt+d/z8Dc=;
-        b=N7ZdPxPMtynlYCDoY/h1z2pm50si6WQEpiXpRJ0Qj1crJWzlzsfq2y26UNhR+uhQBk
-         Gt1+Wnn2eo/SEvMVbtrGTz5PGpFMrxmZlYhOO3UpDUAYPhzaOsuOXBJE1AlDdhwKsXJT
-         C61kwx2miqshDUcbbPTEitzLSoxpMIW32vmaWGsTbKjKB90vGwyJFGTdBBFy52jw1te7
-         27nA8kRx9+VFdom7XMj0iismgC95ZX8fl1u6R4OCFpS52ecCEUuhImo4+gudzt5dFrF3
-         /Fn3I2EGZg+jOwpoUktCf7lH20E19FWsdbqL7NdddU3Teb35HFfWOeN/J7ZzGsGwB/qx
-         t4PA==
+        d=linaro.org; s=google; t=1796815745; x=1797420545; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=WG/aMCcWqT+T1EHEeQRCGz6X3diMTJLEqrAqX+4l0/E=;
+        b=w6abY2YM7pk4JONv6f7wHjGamEr8E4s2kkwuu3R1NLt17Jz4SQZWTDAwOX5nBBTX6K
+         eN6g/esA0bFiSXp6Iq/+uyVshu0i80zcr04tGtwrjo2jTFrm/afF94GM6iu2EqNE2Hf8
+         GrAkAT/jyJutzwQsjADd9RtSeW6LqACdUB3TnRE3hbz2kwYLCLmVGCl9wjO7harod1Lj
+         mJJnwqMUYzwVOKtpFQpMuOTyvQ7LC48AGJ/+8S9k3pjQ6mzQEvXhUS7Q01KQ15mLoeK/
+         3ctohVTayOvy5uqkjnziKM+i6m0jFQ0pdcAaQ03RYe8bXhRj0Ji6VYC905S4/l5I+8OT
+         wnDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796804817; x=1797409617;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7x0l2YudK5pRyKvXHLX/IZs2O55ff/PcWaDt+d/z8Dc=;
-        b=FLmm5t4WISy7rCDRk7ePRZ9Gu0l9u2LNtGrBCVKRKzWd8Ux22lU1xWMIpxvKk2OVDN
-         Ovun9jsypfVMqAUjNfB+LzZRFrJAD9JMu/HY6R6QoPQLLEB1wtmRFpkkqVw8v4cWDeaF
-         6I8FpeL5F4p6lM+Dr0FEoW1WX2ZH1+r3VdfLgRcGuKxmYDvzRAw6XOFBq3apco69xAmc
-         aPG+5xjpColhbzSuMiFr8bfmyOBSrB8gNt0fBkt8VmBeQb1Lhn7vtIV5YLepV8vcmh3A
-         qyHWiP93houvGRAZ/mucKPcvbvvaAO/qN8GrGCeSlN9u4lszu5jzTbLC4Ozg+P7ZizX6
-         A0Tw==
-X-Forwarded-Encrypted: i=1; AL+hErHlsrAtiD+0vYiZIJQKw4k/myNIL45XK6pyk+40vSfoYIOkBAs6XIzEfHx+SK23DHSl8XAQcTZvL6FnBA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvF2pGizdAMGvpkr0D4fTjJm6urP6jdXBwKlfOSvZAKvc35Hjg
-	HAqynirUiZNhWzqjB6fH/j8xINhOnvoNx5KQ0N+GZBqzDYfVVroaBTP0TNCVqLAX9/4=
-X-Gm-Gg: AZFdTZfdS/F49xkSPu6UYXXvswjkqhm86K1P/ITAcE4Kmj1/wSV1BcE55LBVZLD5A0F
-	DnvUMMm5A88stdA9R+ENcCMnz5yzllnUQcTzPBxQVgpFJWKE3PmiIIpKUvk0bW5u5399cOm2SRK
-	nyqZmB6lBxaKVBmUitmfG0VORYPZQSuLT7lfFnjEI+h/ak/gYJqz30O/rwLQ+MjQZ5qaze4i0qA
-	H572RSAnfOnaz9L9Q0LNukiSUy+6BAXO1PH2NGA7DpTYJdz9xrWiSyjakCqd0i7qPJjrqT73u8R
-	wOKQUQHq/2LVAYskykNr1YE0BnHtUtgXViQxZi1VTWnkel31oUFa3h7P+0TQTK/T/ZGR2yvw+iK
-	C0i6/w/Tk0U9mKF3tpE/wt4rFh6IO+DP1nGOJlJ+cBEslvxyoMQAmVGbCWpjcjFgkq0vqqrcKNi
-	wJpXIu2FQY73A5rCGepyilVFfnqGL2RVnTa+y0b9ItMbrMeVb50g0PISFeaLJ/PNcDdBy0ewVUD
-	8lTrJza+qhdNkTO+y2OC9u3yNo38MFd+wX0oeo5Ocsk/TuwM7DEEIP4GPEgJybhlgBxsLv41Ha8
-	/YHXCLrOaF95m12IbJMAKSTsBtLeXlVYNlSSS48dAOlIA+rqamqfPbMJ2E2ufFFLM0HhKQgGrA=
-	=
-X-Received: by 2002:a17:906:d54f:b0:c55:88ad:b4 with SMTP id a640c23a62f3a-c5595995b34mr163739866b.1.1796804817422;
-        Wed, 09 Dec 2026 00:26:57 -0800 (PST)
-Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bf7c19sm59087566b.34.2026.12.09.00.26.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 00:26:57 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796815745; x=1797420545;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=WG/aMCcWqT+T1EHEeQRCGz6X3diMTJLEqrAqX+4l0/E=;
+        b=1VPmU7YrbH9cGTfSyzKGQJs3Rxw0KxfEGIjR7ipD75/iLOSjCKqmTUWsyjFFZlmJ0a
+         wIQR14+f/8pkxuvnrvJKvkOVhYbMu19EEGrDDcsfEhzg+X6Wp7RRUti0snqFTipXHurG
+         YPUe1NSeH+ZsduRYyngQvuMKb+wzoWOJb0avy4o9ewXZkCJ/NjA+936S39zxLhRnonFI
+         ejR7A9R+lKwOcK+Wtc5KE8/zna+2AWtVQT1qLFQOv+5PtBESBkyfd8LgcyIA6gShrjER
+         +wxoKaMk8ezpzkhqzNvgnOkNaZoOVau0xMd5+04Mc5VNk5O3DxL0N4RrRDteoygttMwX
+         wtnQ==
+X-Forwarded-Encrypted: i=1; AL+hErF15mlPqRXkSslYr9ijFhadEd9V9M4LUkCR1k1t7zUjjkOy+uTT39i/+6FEnailLIY8DNYMBN9zQj8Etg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGcIqQNB0mN6tCZH5gQbGyOQv8VQGsxRHM5xNIHw6vvNrSyKAZW
+	hdrZPCU1L772G1ajSXVSsUKBbedApeDoWT2TQ0X1Wx+1ZtDa7RG/cTyEu0iHkSbjaEY=
+X-Gm-Gg: AZFdTZdLanSPpgsvFyfkyJYwyYvTVXSrCVZLHsVmutln3fzR8ZQPfUvW8ju2L5bt+sR
+	qTDEy2eXlThjROdBk3mNx9XEaP7TBtlRkqWoijScpqFBjrKAjt5I+HMtQv0tnPiDUOGLbm6GbO7
+	bf8gSG1vPTn6mybc4X/3N4P9WwR415MfG+h72k6MAxMrpSRkmp5l9DcS2P2YlQAT+1h6IyKaW+R
+	cUxV4LT4xU1ebLgc9hBamWmaENuuqIKXpckhnDRh5AOYNtJFeO8SiYbIDEw6W+i3G70qwbgJMVl
+	33KenrHoLrJZ0MirI4E6Ye2At8sqOg6KmzMAu1VWzuGXmJqaC50JRZbpZhzFsmZ/PYek0j9fEuc
+	eqCYR4kyAkleF2kmbQdSyNVLZc+Zdsd+SzgmZEzEPWo1z4vCGyPGRXmaUd3nvyBtJnPhXrZzSk5
+	o9QgJU+IOdTZ04CEAp1FhL3hHln1c3JZN3O80vEaC9KQTtPhcFaRK7/p4dw7CaxQEcXk/U/DYKB
+	quORaHaCR2h7Hwzs2W85Wc2ghthyo87RB8bv91Wl0Bh1QviPOJjl8wurpUBC+dCtmwfkPH+aLYp
+	EwxAzWPzZ6iQdVnIP4QjvlNUt/vvc/LmeDqHU4uMHGAptE4JPWZ+HIJJ4180NRt4detEfePF7/F
+	5Qltz9I2TI67Wlm8z+A==
+X-Received: by 2002:a17:907:9304:b0:c50:c04d:cbb3 with SMTP id a640c23a62f3a-c55956a928cmr205278166b.0.1796815744839;
+        Wed, 09 Dec 2026 03:29:04 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bc7c13sm70635066b.20.2026.12.09.03.29.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 03:29:04 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Subject: [PATCH v3 0/2] phy: exynos5-usbdrd: gs101 PIPE3 init fixes
+Date: Wed, 09 Dec 2026 11:29:02 +0000
+Message-Id: <20261209-gs101-usb-phy-orientation-v3-0-8ab2712ba449@linaro.org>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -88,103 +91,74 @@ List-Subscribe: <mailto:phone-devel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 09:26:56 +0100
-Message-Id: <DNG25D9Z31SU.NWOOC9E85025@fairphone.com>
-From: "Luca Weiss" <luca.weiss@fairphone.com>
-To: "Bjorn Andersson" <andersson@kernel.org>, "erebion" <erebion@erebion.eu>
-Cc: "Neil Armstrong" <neil.armstrong@linaro.org>, "Jessica Zhang"
- <jesszhan0024@gmail.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Konrad Dybcio"
- <konradybcio@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
- <linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <linux-arm-msm@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <phone-devel@vger.kernel.org>, "Luca Weiss" <luca.weiss@fairphone.com>
-Subject: Re: [PATCH v5 01/12] arm64: dts: qcom: sm6350-lena: Add flash LED
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
-References: <20261116-pdx213-upstream-3-v5-0-7318a19806eb@erebion.eu>
- <20261116-pdx213-upstream-3-v5-1-7318a19806eb@erebion.eu>
- <axM0l9pKpBmsjAGD@zenbook>
-In-Reply-To: <axM0l9pKpBmsjAGD@zenbook>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAH47GWsC/42NQQrCMBBFr1KydiSTxFpdeQ9xkcakDUhSkhosp
+ Xd32pVuxM3A+/DezCzb5G1m52pmyRaffQwEclcx0+vQWfB3Yia4qBHxBF1GjvDMLQz9BJHkMOq
+ RLFDKmMahclxwRv6QrPOvrX29Efc+jzFN26uC6/pPtSAgtE4a1dIVjb08fNAp7mPq2Jot4iMl5
+ K+UAA5S1uj0wR0PSn6llmV5AzHW3NcOAQAA
+X-Change-ID: 20261119-gs101-usb-phy-orientation-44cc8f14f020
+To: Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>
+Cc: Tudor Ambarus <tudor.ambarus@linaro.org>, 
+ RD Babiera <rdbabiera@google.com>, Juan Yescas <jyescas@google.com>, 
+ kernel-team@android.com, phone-devel@vger.kernel.org, 
+ linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linux-samsung-soc@vger.kernel.org, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ stable@vger.kernel.org, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
 
-Hi Bjorn,
+Hi,
 
-On Fri Dec 4, 2026 at 10:46 PM CET, Bjorn Andersson wrote:
-> On Mon, Nov 16, 2026 at 11:50:31PM +0100, erebion wrote:
->> Add a node for the camera flash LED found on the Xperia 10 III
->>=20
->> Reviewed-by: Luca Weiss <luca.weiss@fairphone.com>
->> Signed-off-by: erebion <erebion@erebion.eu>
->
-> Please use your real/full name.
+This series contains two fixes for the USB 3.1 PIPE3 PHY initialization
+on Google Tensor gs101:
 
+1. Re-initialize the PIPE3 PHY from the Type-C orientation switch
+   callback when the orientation changes while the PHY is already
+   initialized. When a cable is connected during boot, the PHY can be
+   initialized before the TCPC reports the orientation, and DWC3 runtime
+   PM is forbidden by default. Without re-initializing, the SuperSpeed
+   lanes stay programmed for the wrong orientation and the link comes up
+   in high-speed only.
 
-As per latest versions of the docs
-https://www.kernel.org/doc/html/latest/process/submitting-patches.html#sign=
--your-work-the-developer-s-certificate-of-origin
-it says "using a known identity".
+2. Apply the existing gs101_tunes_pipe3_postlock[] table once the PLL
+   and CDR have locked. It disables the high-speed RX squelch detector
+   in P3 / U3 to save power while the link is suspended. The table was
+   added in commit 32267c29bc7d ("phy: exynos5-usbdrd: support Exynos
+   USBDRD 3.1 combo phy (HS & SS)") but never applied.
 
-I have met erebion multiple times at different events, so I can vouch
-for them, in case that's what's needed here. And they have their website
-and everything under this identity.
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
+---
+Changes in v3:
+- rebase onto next-20261208
+- collect tags
+- Link to v2: https://lore.kernel.org/r/20261123-gs101-usb-phy-orientation-v2-0-3361fa5f7543@linaro.org
 
-Regards
-Luca
+Changes in v2:
+- Add patch 2 to apply the existing gs101 postlock tuning table
+  (PTS_PIPE3_POSTLOCK).
+- Patch 1 is unchanged from v1.
+- Link to v1: https://lore.kernel.org/r/20261119-gs101-usb-phy-orientation-v1-1-bf3c4bbf328e@linaro.org
 
->
-> Regards,
-> Bjorn
->
->> ---
->>  .../boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts      | 15 ++++++++=
-+++++++
->>  1 file changed, 15 insertions(+)
->>=20
->> diff --git a/arch/arm64/boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts=
- b/arch/arm64/boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts
->> index 6e2bbf4f060ac..4d78c500d00d3 100644
->> --- a/arch/arm64/boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts
->> +++ b/arch/arm64/boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts
->> @@ -4,9 +4,11 @@
->>   */
->>  /dts-v1/;
->> =20
->> +#include <dt-bindings/leds/common.h>
->>  #include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
->>  #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
->>  #include "sm6350.dtsi"
->> +#include "pm6150l.dtsi"
->>  #include "pm6350.dtsi"
->> =20
->>  / {
->> @@ -302,6 +304,19 @@ touchscreen@48 {
->>  	};
->>  };
->> =20
->> +&pm6150l_flash {
->> +	status =3D "okay";
->> +
->> +	led-0 {
->> +		function =3D LED_FUNCTION_FLASH;
->> +		color =3D <LED_COLOR_ID_WHITE>;
->> +		led-sources =3D <1>;
->> +		led-max-microamp =3D <150000>;
->> +		flash-max-microamp =3D <1000000>;
->> +		flash-max-timeout-us =3D <1280000>;
->> +	};
->> +};
->> +
->>  &pm6350_gpios {
->>  	vol_down_n: vol-down-n-state {
->>  		pins =3D "gpio2";
->>=20
->> --=20
->> 2.53.0
->>=20
+---
+André Draszik (2):
+      phy: exynos5-usbdrd: gs101: re-init PIPE3 on orientation change
+      phy: exynos5-usbdrd: apply gs101 postlock tuning
 
+ drivers/phy/samsung/phy-exynos5-usbdrd.c | 63 ++++++++++++++++++++++++++++++--
+ 1 file changed, 60 insertions(+), 3 deletions(-)
+---
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+change-id: 20261119-gs101-usb-phy-orientation-44cc8f14f020
+
+Best regards,
+-- 
+André Draszik <andre.draszik@linaro.org>
 
