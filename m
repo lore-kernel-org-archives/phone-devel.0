@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796854076;
-	b=WBRA1lqlbp0dRIQNwxeISyLTit2OjiSqSwG0k652yRXv+KhWTx2r/1Unp+avkyR+xQiz
-	 Py6TBYrcpP2g2JcabdB2GXg7Ahc15ky/Vxaj4eQzi7mSCtbbqb3b717GNHDWzAbrBi5pa
-	 fkgRCmzs4cN9S3IMvH8pLkvnUT2ArvY3Y9z41pcDcHq7qZNBpGEEferCqTuQWuygmNOwn
-	 eDUkZiFS9H9oTGjw0CIPNEKQaTU1Eno2bNjhs8fo2gpodF3FBkCGvPMmkLqfMHY++HA2r
-	 4XT+qlxxg5XDFZLVtZbFIw6H2pBAIX7H220kUAgqkGIvxYcZnxF+EZ3fl67K0rSqvJw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796854076;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=wPynsdymzCB2zkTjTwGShJ/E1SsjcvhKXhrs/6eFDBQ=;
-	b=CMmWwO4fcFylD8kZjrXs2SL0bgJLibhJG8JtOhZN62npIhMdKOsUwO9QwijgQniAjFwa
-	 S57TSAEtB5ggoHWlFcyspT68/tgwTWnOa3YXEVIkQ5wjbsBTfhDinq0Ykh9url0aJcOWA
-	 qsaO7WU6oOt1y3ZxaNPhkMJjiSAIH037ULZpubNga/CchDUrXSaonWkMu+6rkx4PSWMZa
-	 J/pVeL2kM5Hb/7x1DqQOy592hoi967u0fJPaXG1y1Wm+N8bR2ZjVvgPQzWOYhCI+LI5k6
-	 SFpVyGmcfbfSwlLAyEIhxPqhZwTj9DqjVAb2FwJ5UFPupfTTF/vQ3tBmxK+206e5pWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mez3NPkP;
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796857647;
+	b=v571coygrHxTzZBe2pNU+U9hmgVuh/xHXcOH90oGw6EPiiHKIrZzb2/JkXM8BNSiIUT9
+	 eWPeYI79HJPgGp9ErCsnMcMmCIi9rrpCfbOXcs0uMgG8A4KjixlmCkI+Cs8dKUXTjBjft
+	 gxO2JcoejTBan3rfKtQU9/zmiu7Ymb+d09Q16PAANPsMXKDAdd8KnMBYBTwINUf/5EDLv
+	 tyibG2kqnZNeBaz3V/mDu8TInVPRFtyUOx814r6Q+XtMBKJCynoh5qger/R8UN4SWeJRz
+	 6+cag+6xwk0fRICpKk80QQUS+18wPSd4CbUqCzGjLQTefYff+vS/gwJE133EmYfstIA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796857647;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=Q+NEe8ckGIdPdVD1iYxjnlSj6Y2GXDFzFx5UNz/Cy3A=;
+	b=0PaLuwsxI0UByJAX4zSgPPQ1XkCNVqLjAkGaBp33XzFknSKe0yhpMrvZ9rbTqH1Qn4g1
+	 BtQ3448MYrSRGCV34GklwiLBqIdzwbVBTWhAP4i9jrn/+ZC8EQSqKzZvZ1jZjtc7tAbd6
+	 rsdkshxPcho4Jxgyug0zVZsRcSg607eWCJkGoxUrn0ZqChZp0H9NALptcsExDzzs8KGh0
+	 f4P9rfmDckHU2ZY7ZH3KGjdPB224+h6V2zxvTCcJ5jFqLS48RZgIFWV/fCZoOW8cpuo44
+	 MVZuP19yWmRp+kHjFKMXB7VhLRFRQ6icJP6fhmjJAlDUkZ5IJ9yN2Nu99hrHzyPCqfQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fjsb8glw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC78606A31A;
+	Wed,  9 Dec 2026 23:07:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fjsb8glw
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796857646;
+	b=HycR3OQ5NwwNrBuPOzM3UV2EJkb+hvCQknkGfXxIqAcRThxy0Ra0wIB+4gK3PGoowQVh
+	 sWJ86qk5l/hVKkvF2DjSG0Q+7Zy9T8oSiBDgj+o6LjDNdWWNvOUtbgQM8tV4ozz45m0/k
+	 4QKk43YI2x/IVzTDctYclp2phQtw1JoYgKU8ILgVgXcITaoTWrvkTcGr0u3C03a82SstM
+	 qz8MJ3LdGsdxz3gPNJDfR7akGkTScBdu4llcyKbNtSZMlWqQsffJ1lCi647g4NphhfOYy
+	 wNutu04cTPr+CtVYNpDFG2APmRHcBovxZbRrXn/ma8rKzJEKnrbem3joBL3F0ViRRPg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796857646;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Q+NEe8ckGIdPdVD1iYxjnlSj6Y2GXDFzFx5UNz/Cy3A=;
+	b=Bkl7fUrCTIQK4skouMzx7tELW3vFKMLIpYK4zVwbcnV70UBv/VMgx2vc3be3GMXeUCZx
+	 eCvsz0o+1bXlX5CVKn/Qvsl/OZi3ZRnRx0pJ8ZUprs4fodBPZGs6uLcnl12PnGXTihuIp
+	 AurS2POHU3HD1itAzc/JOR3SQe0Erkx8rfeXbOjYlINbuJytUtR8WQQ0JGmyD7ENmBwK0
+	 PLN/2AhUKQrvNkrl/ryjqKJODYBja+b2loo1tyqnf7urmezcd4+ybjQYxUi0N1AI4ADjJ
+	 u5yepLJPUd1gcuqVET6UjtQWcsRkFbYdVpp/0897MKuImOJ2khIi4HAGEU4P6hw4cLw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DE6F606A32F
-	for <phone-devel@vger.kernel.org>; Wed,  9 Dec 2026 22:07:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DE6F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mez3NPkP
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c55725f83eeso181601266b.0
-        for <phone-devel@vger.kernel.org>; Wed, 09 Dec 2026 14:07:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796854074; x=1797458874; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wPynsdymzCB2zkTjTwGShJ/E1SsjcvhKXhrs/6eFDBQ=;
-        b=Mez3NPkPXHx55391F+nXW5CMf5nDW0CQiSYmvKhxPQdWcgslTACbcpCOgOqiBr1R3h
-         FFF4pdoST+/xD63PmjwSwYb2ZeV65SwScDGqUKmsS9oj5tAnYk9uQ487AjCjKWwQdo/D
-         Ld8i3Gg7aHTcYL2Lk2vSU86u2vBQqhNFGnL16QLE+rENyS5+e+eG/xiNBd8RhegkE/S/
-         0URebHNRF62wVXWaKHCxppOz2to0xteKXvkRHL0WjXUBakpDzJ9JF2GAryhTBvUc3EKr
-         ldbZ4zE5rBoBki3sT6fVaNjmPaCjm1gSvUhtevFR7gUakpcHdLLuLWoGCIztIeUEecmY
-         QnBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796854074; x=1797458874;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wPynsdymzCB2zkTjTwGShJ/E1SsjcvhKXhrs/6eFDBQ=;
-        b=fSR4bLqWUA1c+LYa4XhQedByLMURuIjFU49lcaBZKNYXMhpc+xzRVSbiSVqccL00jS
-         XlARqajIt2QEgiideV0Cgx2AStd0G3sVB9RgJtsTw9v+6mG6dG3XGbIcv4I1RkqztEHm
-         eDO6aTKs9vzBUg9w/M7klPJqYKFOv23CIfVu7P9J6Wmiw6naq3OjIHsE0l60yyjUT4Go
-         pTC9Fljwv+UmpDXeAF3C40blzM8zMRRD8++ti1vlLMudJnZ2xD/aZ3Ub2E18aborx8ky
-         O8ABwebHGPYvUv/eBdm+3pLNMYGLvIhTcQgfXVs8DSQDu71QAh00aosZG0pWq0ZVYu7r
-         bBTQ==
-X-Forwarded-Encrypted: i=1; AL+hErH4V7A3eKU3HxuCOQOxWJl6ft6EAOfj+3uxkt3CIK3DPiHhykMwrdH8Q3G5aCvnhGWFWM7sQ+ZsnrLzYg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgffgEcluFXXNNc+ageko7ilK8HGaBjnTFz6j9d+K6BK3ipvst
-	IkiaNpSjYNqJCLyVS/vQsz5ZDyVX2HGWooZ9WVW9Q13C5AYRc2XNZH78
-X-Gm-Gg: AZFdTZcyuCODlVX1tjPb0GUuBKNKsZaCpOvgqHw9EU4LQebbitMGHqE5tMUsfUFK15L
-	V7VEIR6aQmR4Is4gsgFt/McnGzrODfBbQGujaQ9tQ8Zioar1rQOIMX1mLxLEGPCJxkDBGJvMU3m
-	BCDNroLXX9WDTNJ1ltIjZv1IOBKXt70hyaOyrK8UpBWE4/c4GMTBQSZF4a8d6jedAjzZKrQBc0C
-	1bqmSeYHSFZgjrz2rD27wMAuNiWg3svT9S9+vAk5gov9AYyqlQGYT+B0rtTznTUW/66XSjxsirY
-	KmGoT4v+ouCHBDfnGflw5S1O4T6/HKrR4Mgraspg6999hxF08LMGEOafnhfxGlxbW/AGWSUzSXn
-	BmqcJlciyAaNyC40KmSfM8axttjcotGxUX8hvFTjTVDjZFeqTxf5fWbSApQKmdbWJmnSHt3kCUB
-	ui1Jnuvf4mYeAy4MTeII+pxLAz5PLOEsbQ5AOnz+LZzj+3pGKG6CYBvtpYobFrGpacxoMN3uoYF
-	V8gD9BXKPuLUP89Dtz2wOzEM7i6KSzfMCoua34hJBKbnbk26P5ue8dDBV1yYLetTF/kijx6yJo5
-	FVgVq4V9r2H82o02cr49Pjo+hlSXsvU7gGt6o0rJAF82jRfUY+UxiOYOnMfHrcB8
-X-Received: by 2002:a17:906:ae03:b0:c51:24ea:2bd with SMTP id a640c23a62f3a-c55961dfeaamr235395166b.39.1796854074129;
-        Wed, 09 Dec 2026 14:07:54 -0800 (PST)
-Received: from crispy-cucumber.local ([79.133.247.80])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bc7c13sm116321966b.20.2026.12.09.14.07.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:07:53 -0800 (PST)
-From: Erikas Bitovtas <erikas99876@gmail.com>
-Date: Thu, 10 Dec 2026 00:07:42 +0200
-Subject: [PATCH v3 7/7] arm64: dts: qcom: sm7125-samsung: enable
- remoteprocs
+	by smtp.kernel.org (Postfix) with ESMTPS id 35A8C1F00A04;
+	Wed,  9 Dec 2026 23:07:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796857646;
+	bh=Q+NEe8ckGIdPdVD1iYxjnlSj6Y2GXDFzFx5UNz/Cy3A=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Fjsb8glwslAysC5mA2jQB9J0901H//Z1qFgEO59wbWgPydckvwhEoiXB8mnl1t43d
+	 v3RJOFI1gSeeaqVPtjAhecVwAi3Q1hbpePY/VCRxUH1PBfeQ0Fw6oTlEJNUtgLzVz/
+	 wYjOTIPM5mKUZ/mMjriwkk6J+A3Y/Rzd1lzbUOLxcpqlY/jFycv8eoti1XV15BK1dO
+	 A43NlspFMWL3uMOdgyNgmci40BiD8h67S22PsG14cTvOhLjv5pnPti/QINaIoOh4x8
+	 5HpdM//IyqGSvQIM/XCxrq3qlBhwHPQlsIBT7M+lIGouMhDJPc/eZVWY6a/id3L9JI
+	 soDqM3AleVp3g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B902751C4E;
+	Wed,  9 Dec 2026 23:07:25 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Date: Thu, 10 Dec 2026 00:07:23 +0100
+Subject: [PATCH v10 1/2] arm64: dts: qcom: sdm845-google: Group touchscreen
+ pins, add mode-switch pin
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -94,145 +85,115 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-sm7125-samsung-remoteprocs-v3-7-1362e367ffa3@gmail.com>
-References: <20261210-sm7125-samsung-remoteprocs-v3-0-1362e367ffa3@gmail.com>
-In-Reply-To: <20261210-sm7125-samsung-remoteprocs-v3-0-1362e367ffa3@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, cros-qcom-dts-watchers@chromium.org, 
- Mathieu Poirier <mathieu.poirier@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
- Erikas Bitovtas <erikas99876@gmail.com>, linux-remoteproc@vger.kernel.org
-X-Mailer: b4 0.15.2
+Message-Id: <20261210-stmfts5-v10-1-e3b112c55617@ixit.cz>
+References: <20261210-stmfts5-v10-0-e3b112c55617@ixit.cz>
+In-Reply-To: <20261210-stmfts5-v10-0-e3b112c55617@ixit.cz>
+To: Abel Vesa <abelvesa@kernel.org>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Bjorn Andersson <andersson@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Henrik Rydberg <rydberg@bitmath.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, Rob Herring <robh@kernel.org>
+Cc: Petr Hodina <petr.hodina@protonmail.com>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org, 
+ linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-stm32@st-md-mailman.stormreply.com, phone-devel@vger.kernel.org, 
+ David Heidelberg <david@ixit.cz>, 
+ Marco Mattiolo <marco.mattiolo@hotmail.it>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1905; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=CHmiKsc3WT1MP3L8hh4ewze42NWey31LhaccXhjGdTg=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGd8s3AABz/pIjD/ITUK99aZ+0ZbHc5IhYxVYW
+ SGQfLOt6ImJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxnfLAAKCRBgAj/E00kg
+ ctHkEACQvWFtQmDzkTudeo+SB6lLtlfJOJOhXIgb0el6qPenMnK1PPrgiZb2G2weMn0pLvBSEvD
+ 3OCR+ETg1cngdoKBuyUPrNzjhKSzj7Zq0jKKShAkWXl2yg/KoYQbNuFpKkZkxdZalpEfBwjzRVk
+ fEV9XcB3jRdEcrF5ivt23iOmFwha/STkOowo3sHQ3ipw7fz4r+4gV3+zY4yFeoliqFcvOBnugY9
+ CUZ8Kp+D3n4N1wJv6uZhgYxa5n0tEgEwGmH0XB2UHRMXWcI6OqkKGFn19FwtLOmwZGG5vmnLUQB
+ J7mn3/164E3ebXaa8AX6n6Nw14jztP4OgQO9mBM/L9+bsHK83vN+xzhnoVgSdJoslmwn1nc9gXJ
+ +DcWkW4o0tB6fodY5GmQ00+9ijK6pK0ge6c2kbfopTfhXjPRugbqTDf20TNTzoMcvJW1OSYAiQ1
+ PsPt5Icfiag62LZfa78KdgAtg1XV6eQMb8genH746cmanMcSYQjeVhAqnRFTsRJgBVCXCWMqx5c
+ gUJ1enQvAOoYJnj7QMhjFm3NhzqIr6rvL9T9HOf9A3Ebao8x751h8WBXO9olIcOvnxJzgd0lAOn
+ 00CI1lO3WGLhzYyjk0iOw9w3CDsVfzDluz2L12GtL9GP9x869RMgLbau9+Tt1AbE6XJn5a1Uwto
+ 4bawCePEnRP94FQ==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
 
-Enable ADSP, CDSP, IPA, MPSS remoteproc and Venus video codec nodes
-for Samsung Galaxy A52 and A72, and list firmwares needed for them.
+From: Marco Mattiolo <marco.mattiolo@hotmail.it>
 
-Signed-off-by: Erikas Bitovtas <erikas99876@gmail.com>
+Pixel 3 and Pixel 3 XL use different touchscreen controllers on the same
+pins: reset on gpio99, interrupt on gpio125, and the AP/SLPI I2C bus
+switch on gpio136. Move the reset and interrupt pin configuration into a
+single touchscreen-default-state, add the switch pin to it, and use the
+grouped state on blueline.
+
+Suggested-by: David Heidelberg <david@ixit.cz>
+Signed-off-by: Marco Mattiolo <marco.mattiolo@hotmail.it>
+Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
- arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts   | 28 ++++++++++++++++++++++
- arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts   | 28 ++++++++++++++++++++++
- .../arm64/boot/dts/qcom/sm7125-samsung-common.dtsi |  5 ++++
- arch/arm64/boot/dts/qcom/sm7125-xiaomi-common.dtsi |  1 +
- 4 files changed, 62 insertions(+)
+ arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi | 31 ++++++++++++++--------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
-index ecba5be8164e..5348c328b70c 100644
---- a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
-+++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
-@@ -15,6 +15,34 @@ / {
- 	qcom,board-id = <0x22 0x6>;
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi b/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
+index d811f7cf35e48..9a5ff3babc6e4 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
+@@ -722,28 +722,37 @@ cam_front_aux_avdd_default: cam-avdd-aux-default-state {
+ 
+ 	cam_front_reset_default: cam-front-reset-default-state {
+ 		pins = "gpio21";
+ 		function = "gpio";
+ 		drive-strength = <2>;
+ 		bias-disable;
+ 	};
+ 
+-	touchscreen_reset: ts-reset-state {
+-		pins = "gpio99";
+-		function = "gpio";
+-		drive-strength = <8>;
+-		bias-pull-up;
+-	};
++	touchscreen_default: touchscreen-default-state {
++		reset-pins {
++			pins = "gpio99";
++			function = "gpio";
++			drive-strength = <8>;
++			bias-pull-up;
++		};
+ 
+-	touchscreen_pins: ts-pins-gpio-state {
+-		pins = "gpio125";
+-		function = "gpio";
+-		drive-strength = <2>;
+-		bias-disable;
++		irq-pins {
++			pins = "gpio125";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-disable;
++		};
++
++		switch-pins {
++			pins = "gpio136";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-disable;
++		};
+ 	};
  };
  
-+&ipa {
-+	firmware-name = "qcom/sm7125/samsung/a52q/ipa_fws.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_adsp {
-+	firmware-name = "qcom/sm7125/samsung/a52q/adsp.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_cdsp {
-+	firmware-name = "qcom/sm7125/samsung/a52q/cdsp.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_mpss {
-+	firmware-name = "qcom/sm7125/samsung/a52q/modem.mbn";
-+
-+	status = "okay";
-+};
-+
- &rmtfs_mem {
- 	reg = <0x0 0xf4f00000 0x0 0x202000>;
- };
-+
-+&venus {
-+	firmware-name = "qcom/sm7125/samsung/a52q/venus.mbn";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts b/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
-index f18d03de1585..65aad0f4de4c 100644
---- a/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
-+++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
-@@ -15,6 +15,34 @@ / {
- 	qcom,board-id = <0x22 0x5>;
- };
+ &uart6 {
+ 	pinctrl-0 = <&qup_uart6_4pin>;
  
-+&ipa {
-+	firmware-name = "qcom/sm7125/samsung/a72q/ipa_fws.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_adsp {
-+	firmware-name = "qcom/sm7125/samsung/a72q/adsp.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_cdsp {
-+	firmware-name = "qcom/sm7125/samsung/a72q/cdsp.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_mpss {
-+	firmware-name = "qcom/sm7125/samsung/a72q/modem.mbn";
-+
-+	status = "okay";
-+};
-+
- &rmtfs_mem {
- 	reg = <0x0 0xf3700000 0x0 0x202000>;
- };
-+
-+&venus {
-+	firmware-name = "qcom/sm7125/samsung/a72q/venus.mbn";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-index 8ad5d3947f59..4b7c31db0c4c 100644
---- a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-@@ -13,6 +13,7 @@
- #include "pm6150.dtsi"
- #include "pm6150l.dtsi"
- 
-+/delete-node/ &cdsp_mem;
- /delete-node/ &rmtfs_mem;
- /delete-node/ &ipa_fw_mem;
- /delete-node/ &tz_mem;
-@@ -585,6 +586,10 @@ &qfprom {
- 	vcc-supply = <&vreg_l11a_1p8>;
- };
- 
-+&remoteproc_adsp {
-+	memory-region = <&adsp_mem>;
-+};
-+
- &sdhc_2 {
- 	vmmc-supply = <&vreg_l9c_2p95>;
- 	vqmmc-supply = <&vreg_l6c_3p0>;
-diff --git a/arch/arm64/boot/dts/qcom/sm7125-xiaomi-common.dtsi b/arch/arm64/boot/dts/qcom/sm7125-xiaomi-common.dtsi
-index b9cff60efe6f..8703dcd0021a 100644
---- a/arch/arm64/boot/dts/qcom/sm7125-xiaomi-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm7125-xiaomi-common.dtsi
-@@ -13,6 +13,7 @@
- #include "pm6150.dtsi"
- #include "pm6150l.dtsi"
- 
-+/delete-node/ &cdsp_mem;
- /delete-node/ &ipa_fw_mem;
- /delete-node/ &rmtfs_mem;
+ 	status = "okay";
  
 
 -- 
-2.56.1
+2.55.0
+
 
