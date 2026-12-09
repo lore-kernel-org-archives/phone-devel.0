@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796852472;
-	b=ODeCyG5FCW6JxtSx/MGBOYk+O1pL+wTnI9xtQj92lv6V6O9ScWbOZaSjVSoq1E2uiSc3
-	 RuglmhxjWDQeRqG9m9WJtO25CZEKY6//FGBvGpu6hlve9ZLPEQjrYlO5GQEN5DR9HsgYl
-	 OED2jZe6SAZDUsDliwLGbeL07RZxt152OGdj+DihYpCsc1QzPLCWAbzVH1/yvlLGLMsD6
-	 avSKmHPz1heQziQk420d18O11k6UPSJ38t9LuSp+fnkg76Nj7BK/ED+RustztAl+P67wZ
-	 4udF1FISkoZTynKuGeV7Eg+FGzz4i0CZoODeRu2HPyR80Ik/pB7G5iaLVf6HSO0zQVA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796852472;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zi5Wx9BnTxnOTmGZWmmpZjVhc/Xj/O4ids6xxwXD5Lo=;
-	b=f4GL9owrbyQ1EkjWoR796nKTDCZPBDKogNJhmUtz1bOeZjysqkT3jPhjsrVrt+fsTrPc
-	 6VBaJolb24ACyu9G3Tf3cxDwNY4tbu91rs9uhRP7kbW3b7eo915Pl9EXLyECSMCcnPSd+
-	 H9iZhDEDHqquZg1WLPEfANkNIy/6pKaaDtm1CNA1flBsXA1u4YLnRwl0BPvplDPWLtuJO
-	 xzce9nNDW/M7mrSDRu1Q+BgPgHkwARoedCafOopRib3rKD8uigRwtxC+8ApPzjeTXsAmd
-	 ncbh+/OBpx3LGeF+0fXvQLrj8JeWOitf7A0ewnzgGkI8xrenf6gwO6N7+oJBCIz60Tw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNurPjMQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD82606A31D;
-	Wed,  9 Dec 2026 21:41:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNurPjMQ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796852472;
-	b=WTD6bfhbE8E0Z7Iw1U3K6JHj9/RRU3vqMMNWDzCoNp0CM6Ln8JxtnjzO3rKQE8P8qosg
-	 Bf/gDOLy5QuTl3LFbaEiYdsZ4kjVlArirFtYoA7HZYe0Vjt5Yt/iym7qgcBOO1vR1Urot
-	 sFFwCjsf2A2DaGfzg/EWUcWPhkge9PgUD2fo661sjGBBOBu6VUxd+/wkQWf0XcHfVbc+E
-	 0gTRUSLwVbExTnscnbtLAovRx0A13ZT7af80QWZT1Vb+kJjrU+ro807QFN5h/h5KLgY6P
-	 ov4ryEI8o82OMwDMgyEqvsyPajL9PBh1MqsbsdHUcGkW7wimrAyOBtVik8W6lNvE8rg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796852472;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zi5Wx9BnTxnOTmGZWmmpZjVhc/Xj/O4ids6xxwXD5Lo=;
-	b=FiEEm/uIwNd1BKZptc8jT6N6H9vNw9Gwu9lIstlUUftoXnKCWknQ6JJnpXXztkCFJMUY
-	 SuOPYnA/z1pyuM/pRVaz+Uz+HDbsk/QBimKVHU30KyhRg12n0dKs+i3fsvAd62zX5A8Ef
-	 lCFwWYukkOjViXCuS2bzJwozohPCjW2zU/vaWiEzEp64QyY/GFQrG1e0FsReDEkVfEwCi
-	 lqKbee3Ii3eGwjaDPwfg5P/Fo3nXy3KxoeKSu9MeiOr8QTcqfoptgOsXMPY9QlqsJZhPU
-	 sokUVTmfjrS0PgbzTX6kk5zsKk2mIwtflL/vP0vPHpRtoYc7h4ia5P3H+FCD5crCNmg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796853226;
+	b=xAgcwjQk2qMPux1FFfPEIihG/ceAP0oCgDlzRbYbPCOu6uYOIpy4xuB0z+IG+AfNDZuu
+	 2rY4b6esRgY99TIrClAetW6wZyB17svEknFSDRHovgzNP6MN4cZw6aFCyMVlpamMV7DyR
+	 9EQSo1m30Q2s03+efbggxuLJgc7NUMgy+kQ13vpDOB+gxFNxUKykZNlnA3nmdgqs8m/3S
+	 lc/NssB9+ZkFFvqfsCwy0xYtsL+K7r1ETAtDo12BOklhEN2srlBaBf1gWh5K5vn58Y2SN
+	 jyXFPKG375QERaq3QxaS22s/biXPtvy5p6jTLmnA7wfS1J6VMItlrSB29JwRlr8/BIA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796853226;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=jugtmhbmnp33YmJ7sYntrSBO0H0YxU/x8oeUJ3r5eXU=;
+	b=48YRgy6BiiM2G3K66ggzxbAxjyenkCaSVNRnmJ+Wxol3N8BBPjpkYUoiks6HfHJ3p1i0
+	 E3vhBxR7ipde+zy/y3szouVSGXHu1r/SfIysJ6lLTAa083GfYFWFh6UdfjQ58swtq44JQ
+	 0sr2Csz2Yt8Qr0sjHfCAIo0BxprYPTgwkQAmWsndI5GQek5rKYAT8KP78T9oxj7hgjNT/
+	 FoF4irmbTOjwtiKCTZz2H1AnLWhMd2BeSabR2aanMKJ3uJ5px502wP0efEfRE6fUknF8R
+	 wYEqXzX8870tywuOsbdnyKLFMyGlFervQne9V9kpC6QVzn9jBgrwYRo3D6tqh1fwcWA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b="A/rB9xbP";
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E5A3F1F0092B;
-	Wed,  9 Dec 2026 21:41:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796852472;
-	bh=zi5Wx9BnTxnOTmGZWmmpZjVhc/Xj/O4ids6xxwXD5Lo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=KNurPjMQNO0I2f+XrtSBqmQjHzxl+BV/8FjWWNpTXkF9HGe9RHEuPHXXeUj/sLPJ1
-	 F+1WKDO4/ZH232rDt3gZf5vxoYZXtUYQT58V6KV0Tlt95kviWYZpRK2zylw3CiQ1dh
-	 6hGGcFVuO7jiJxQJZrQDQZLJfvo8fjHKHHaoRFQgPUdFyMSMY/nEabpULZ0Fgx74l9
-	 TchFyOUah+zyriy5DMihm6vZWrgEEn8JFjOgS5iMZwwtlg1KWM5Mm9Iq2MA+5UApFv
-	 PjRqwHq5fAG0LziSfMvZWGqmRo34Np+gpaAS1R0oGdcU6Gefu0CGkkL/vhDQUY2x4a
-	 Mi3t3WlJ1sN4g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 41BDB51BFB;
-	Wed,  9 Dec 2026 21:41:11 +0000 (UTC)
-From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Wed, 09 Dec 2026 22:40:53 +0100
-Subject: [PATCH] arm64: dts: qcom: sdm845: DP output must have
- sound-dai-cells property
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A17A3606A31A;
+	Wed,  9 Dec 2026 21:53:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A17A3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=A/rB9xbP
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id BA91853403F2;
+	Wed, 09 Dec 2026 22:53:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1796853217;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=jugtmhbmnp33YmJ7sYntrSBO0H0YxU/x8oeUJ3r5eXU=;
+	b=A/rB9xbPVtweqDspTuKZRcyUTyfXk7UFZhQc1zdS87Xv6rgrfgRicAk/+s9KMEsYRFemyf
+	dQMr3crOo6mfPNL6MzjWEIT1IyXR4EA2e3yMWwPKNui2EiCBFXLH/6GjaX4WQBbXc8PSXP
+	TSeU44GHxGJ+hbXrUndsBR/xYd/43TE=
+Message-ID: <e5349413-8d9e-4675-8932-d874937c1e53@ixit.cz>
+Date: Wed, 9 Dec 2026 22:53:37 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -83,84 +60,133 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-sdm845-sound-dai-cells-v1-1-10b05e531979@ixit.cz>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CQAxA4auQrm0yUwR/rmJYjNOqNTiYKRATw
- t0ddPkt3lvAJKsYnKsFssxqOqQCv6sgPkK6CyoXAzlqPbkTGr+O+wZtmBIjB8UofW/Y1uzFUZR
- AByjxO8tNP7/xpfvbputT4rjdYF2/Ncy9x3oAAAA=
-X-Change-ID: 20261209-sdm845-sound-dai-cells-63d1e02cea27
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- phone-devel@vger.kernel.org, stable@vger.kernel.org, 
- David Heidelberg <david@ixit.cz>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1317; i=david@ixit.cz;
- h=from:subject:message-id;
- bh=W/DMymWmErmJ2FFImVbZjX1Q5Whh4Wf9doT6Msw3Mrw=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGcr24pw7eHtK/RarfIRRUUF/94YPrcwoMwkn0
- N9vNbEX5TuJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxnK9gAKCRBgAj/E00kg
- cldSD/9xmfJhhBMmgtTN8mv7TDOX7dSALF6xtpJqPYAIZJCYlnnRoaHF3OulFzlSxP4virsjdt1
- dCDvSKF0ahdqTqHgvmx8eRaQX6lLgnHQ2WoEBZ0Mgy6wApT/GXFEmAI5I7RBjDTnl2dZToXfNv9
- iCD1JYhDB9hj5A3NYy+nCdnRqAyOub+3wPONxeBa9jMgAcMSd2uoMXGFQwKmUgx2/oPf9f01+7m
- M0nsGIjX3g52IL7GfFhw6c5OIJ2px64ODCInpL9IqgLdPLAgtVuHwtVUypOOjWufAV3KHp1B7iN
- 3/2VGO7e0Wau8hMFqMx8ofjYn4/+1UiLOB5QVldAezmw7eguGqtKs5jmpNIdKQas3n3RSrHNB0C
- Io1m4gpjTH2lCecAEGdzSmSJk0Nq0N5MTzwfuVawVTxHyUeGOXWOxOeVozAeNRWdqIRbfnqxQIJ
- 1517Bic2Uyrwol6sazQzlmIh41R2yo2QGFJj4s18g0g4e3wZTqFsI4cxxH0tl7Rs7wOQxg7ZSJm
- 0ml7rg3z908sd/R/DrBCpDZyAFCeXvrYm4u9w8glLc8tqKFVb8Xa6TDhoD54se1+Bl8JIOqs2eF
- tOw5B+h0rmxl3SCJABiXYn3rt4haXCVEPlP3TvEuulCwz7+loXzipU6AP0r/yCAhVHvwUjY1q0l
- 3ljtPDfD9l9isjg==
-X-Developer-Key: i=david@ixit.cz; a=openpgp;
- fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
-X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
-X-Original-From: David Heidelberg <david@ixit.cz>
-Reply-To: david@ixit.cz
-Content-Transfer-Encoding: 7bit
-
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] dt-bindings: arm: qcom: Add Xiaomi Mi 8 family
+ compatibles
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Kees Cook <kees@kernel.org>,
+ Tony Luck <tony.luck@intel.com>, "Guilherme G. Piccoli"
+ <gpiccoli@igalia.com>, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ phone-devel@vger.kernel.org
+References: <20260915-dipper-v2-0-cbade54919ee@ixit.cz>
+ <20260915-dipper-v2-1-cbade54919ee@ixit.cz>
+ <20260917-heavenly-weasel-of-criticism-1add6b@quoll>
+ <b324f0b8-0875-457f-936c-89b858d082fa@ixit.cz>
+ <0fd3e0a5-33f7-4bc6-9146-dcaf035c3ef5@kernel.org>
+ <222ff97d-2c06-4c84-8234-8495602abbcf@ixit.cz>
+ <59ee0ea9-64ce-4cd5-8fc6-83557aaeaba2@oss.qualcomm.com>
+Content-Language: en-US, cs-CZ
 From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <59ee0ea9-64ce-4cd5-8fc6-83557aaeaba2@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-As documentation says, every DP output (excluding eDP) has audio output,
-thus must have #sound-dai-cells property
+On 09/12/2026 15:13, Konrad Dybcio wrote:
+> On 11/25/26 8:38 PM, David Heidelberg wrote:
+>> On 18/09/2026 10:40, Krzysztof Kozlowski wrote:
+>>> On 17/09/2026 12:25, David Heidelberg wrote:
+> 
+> [...]
+> 
+>> The change would be such as:
+>>
+>>         - description: Xiaomi Mi 8 family
+>>           items:
+>>             - enum:
+>>                 - xiaomi,dipper
+>>                 - xiaomi,equuleus
+>>                 - xiaomi,ursa
+>> -          - const: xiaomi,dipper-common
+>> +          - const: xiaomi,mi8-family
+>>             - const: qcom,sdm845
+>>
+>>
+>> The files like (because the dipper doesn't imply shared base):
+>>
+>> -#include "sdm845-xiaomi-dipper-common.dtsi"
+>> +#include "sdm845-xiaomi-mi8-common.dtsi"
+>>
+>> firmwares would be:
+>>
+>> -       firmware-name = "qcom/sdm845/Xiaomi/dipper/ipa_fws.mbn";
+>> +       firmware-name = "qcom/sdm845/Xiaomi/mi8/ipa_fws.mbn";
+>>
+>> but for specific devices inside dipper/equuleus/ursa.
+>>
+>> Would be that reasonable from your POV?
+> 
+> Why do you need to show this lineage in the compatible string in
+> the first place?
 
-Cc: stable@vger.kernel.org
-Fixes: eaac4e55a6f4 ("arm64: dts: qcom: sdm845: add displayport node")
-Signed-off-by: David Heidelberg <david@ixit.cz>
----
- arch/arm64/boot/dts/qcom/sdm845.dtsi | 2 ++
- 1 file changed, 2 insertions(+)
+Heya,
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm845.dtsi b/arch/arm64/boot/dts/qcom/sdm845.dtsi
-index 97897dd1ecf8b..c69fe753fabe2 100644
---- a/arch/arm64/boot/dts/qcom/sdm845.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sdm845.dtsi
-@@ -4744,16 +4744,18 @@ mdss_dp: displayport-controller@ae90000 {
- 							 <&usb_1_qmpphy QMP_USB43DP_DP_VCO_DIV_CLK>,
- 							 <&usb_1_qmpphy QMP_USB43DP_DP_VCO_DIV_CLK>;
- 				phys = <&usb_1_qmpphy QMP_USB43DP_DP_PHY>;
- 				phy-names = "dp";
- 
- 				operating-points-v2 = <&dp_opp_table>;
- 				power-domains = <&rpmhpd SDM845_CX>;
- 
-+				#sound-dai-cells = <0>;
-+
- 				ports {
- 					#address-cells = <1>;
- 					#size-cells = <0>;
- 					port@0 {
- 						reg = <0>;
- 						mdss_dp_in: endpoint {
- 							remote-endpoint = <&dpu_intf0_out>;
- 						};
+I would say for userspace, e.g. mostly the middle name (e.g. xiaomi,mi8-family) 
+is here to relief userspace from listing 3 codenames for almost identical phones 
+(maybe some fancy fine-tuning of haptics, firmwares interaction etc.)
 
----
-base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
-change-id: 20261209-sdm845-sound-dai-cells-63d1e02cea27
 
-Best regards,
---  
-David Heidelberg <david@ixit.cz>
+The facts:
+1. all sdm845 using Android codenames (thus introduce one or two different 
+doesn't make that much sense IMHO)
+2. I would prefer product market names (thou maybe for new generations of 
+devices? but only when it will be enforced for the majority of devices)
 
+For me what I proposed is ok, but honestly I don't care about naming (at least 
+here) that much. So whatever we can agree, I'll update it.
+
+I would just prefer to do it earlier, because omamobile went full LLM on Mi 8, 
+so later I'll start breaking their compatibles/paths whatever.
+
+David
+
+> 
+> Konrad
 
