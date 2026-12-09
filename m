@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796854066;
-	b=LFczQQoIsvQbeoatvQygtS1UMPnghp3OfYX7D4ZjI/bQH7ruFF75rm6T3dQHCOaoxza4
-	 CzALgjZaKSXX58cMno5Qd7hKJkS/YYmDbdSigfUbsA9nOPKGud3jhy9matNT8IpXVlaZ+
-	 5f75SVyim4irEAjErzzCRkBv0ylp6mkAQz/YsEYZzVxdJEzAmnH9LKmLkgkcr6alK2Qgd
-	 K7uFEf0IqsSTFXHmapKwlKV3YfTjWag3fmdxV9034QpUlpe6s7QUeLPrIHbPM0dzJr9Ci
-	 UbaK/lvhjbd8n1Oy+zrFqA9oAsHMvxsrUE+IarTySMP3Kk31C/d1V8k5sVRae4ogOFA==
+	t=1796854067;
+	b=nvyZgfaDFpTiHTimeU75nSXGi19/Bor1vltKUvOJWlz8oU0FkmMhZ/Jh84SMtfeDybsM
+	 1Y395Yt71S1R6qsTtulrXpAxeX4ThoNfeD2KTg2kZrQupmzOfmHvaQwS9NgsWt30jRBTE
+	 RtDySo8PJa183Ikla40Toc+H9cYJLgXIRkPy+OJIrNiFM2CZtoOes8tOgjhnrsmtHsV5c
+	 NqdfhtHkUSuK/YbnT3TUH3skElpO+n273QyY0KG4HlvUDAf2GfMO5g+PqEXOdGkCYJER3
+	 xwfq9sXar71/SBf9ebLoquQUkaRNlSBorH4gWg51g0ewASJjEqsk/P1J/nrAmUGbgww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796854066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796854067;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=mmpHNlVdfAb7TAHvYwOXl1g+nVaVcswOUmgCcHT6onE=;
-	b=ZG16zL1H6t3EAbcH+8MPhARMKwTq20ZCqTE8BZosv4DWfpqnej+P3e3GtF1eY2HgHJQy
-	 9m1rPbHf1QUPtMEHCT1PXgcR4IC+fDcf1WvzZwXYYRf4d9m3nqRw4K60E9kNg8v+9dtsF
-	 vUhtsdjX05e3iFmuC7h0uykdyI7lqNc2NrFJZQKcltPjQMlR3URHVVXahP0wY7hGJX6JV
-	 LOH0xqmTv0YJ8rh80PLCPwvaXCiq86dfxgqZ7u5VSIQHXzy+LrsMVnIjOl0+nCeeiydRo
-	 Ueq3VKYL2d1Cimm3NfOmK5Z3NYkpBGgdXcXBA8Ob6K69Z4ye4XoXKs8tA2cWMH/tQYA==
+	bh=kEHs053YBGLFR37f3TL6K1zD8A8gvZQsoYNKsaN+bbM=;
+	b=Q9CW5/AmJHOtoURrtBY+J7Sa8cAPV55xGb8Fiu9wd6BhVTUJuHSsyigdznYZ8LnDR7nL
+	 q8SPAO/+fsHysjz/pxCn1/VeyUhaSu1X2QU6Yiv4TtAlGzv15SteoSsflq15KUgIsC3t6
+	 E99eBCWHrLfVz8nHnfxZ7n7TxWKst7sG61SW/sOv3EzTYi6/jSeqQf6Ft11rTon3xSKxx
+	 yvPJYqSHy7xGm6/+a5ikJhKRyBK5u/VwDWT+zcVpDxpKA3SpajfhfFAm4PZcGp4E9z83g
+	 by4aGdukrzYnKO9aV8obw6F9sRIc0rI2P99jacj0H1IJolPGcm4u19U2QuuFQmNBTVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LD7YM+Xh;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eF36rYME;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AF7C606A336
-	for <phone-devel@vger.kernel.org>; Wed,  9 Dec 2026 22:07:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AF7C606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79DAC606A330
+	for <phone-devel@vger.kernel.org>; Wed,  9 Dec 2026 22:07:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79DAC606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LD7YM+Xh
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c525b413cceso230678766b.1
-        for <phone-devel@vger.kernel.org>; Wed, 09 Dec 2026 14:07:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eF36rYME
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c55ae474103so3368066b.3
+        for <phone-devel@vger.kernel.org>; Wed, 09 Dec 2026 14:07:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796854065; x=1797458865; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796854066; x=1797458866; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mmpHNlVdfAb7TAHvYwOXl1g+nVaVcswOUmgCcHT6onE=;
-        b=LD7YM+XhMASA3HiTp64rLtsqbeGBmMczYieXzJkbyxao1q6jqagrypqitjgkQHm5p0
-         NpQ8K7qeC4Uoneg48TBc4kpp4z2FvhovoYn4omg0nVSJ9XKDQwqLqeMnAFcCxB0TtvKx
-         c2LO/saGGrVX+6dV6wHnDS75jfQJ6fqtjg0C+oUrhhfO10fMvvXD/jrO8BTWYArl+BYc
-         foXL8zrWdB+myjcDxxDABRoSEqQ2ErmHqi3lDXgPmZJS5eFDB1jSQfLLg/gq2HX+X16c
-         LVjTq3StobzxiXMbmMa4SM4q7zL9u58WcUEQY5TWxyRJtkO4cM9cn57w9cAPaI3rM93e
-         IULA==
+        bh=kEHs053YBGLFR37f3TL6K1zD8A8gvZQsoYNKsaN+bbM=;
+        b=eF36rYMEoO0GeXJyGSA+3RyGEJrW2WdFBZR4xk47/VzUq6BCgTy5grL8Ipp0+4IbDM
+         QVlAFGtivSB26aRlTTVNEC64dfg+TSvd0BeDLFui+E3wVKZ3PR4i4Ty+DHRh5iUq/MAv
+         ZAKJQNFitAPwNQD8T7YLtPZDeq2m3huOG5z1Xkha95zMRxG2Y0iVDNl/ladTk3Z8vGfZ
+         lWqn9qbNCb71tP1NaSJzX7VBC7HL+36lq51+7TJDl0pO472YV6EZatVa3Kl0BAX7eXKN
+         2CVS6R7w+LiwZnLnxObzOh77Hm8xWCY5Mp0XPzpT4j/bs/jP4eH0UIBvF9U9wJuPAXhX
+         lkzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796854065; x=1797458865;
+        d=1e100.net; s=20260707; t=1796854066; x=1797458866;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mmpHNlVdfAb7TAHvYwOXl1g+nVaVcswOUmgCcHT6onE=;
-        b=uziAYHsU9UcH1ZmygWy9Zv+cuORWz2V5eWm7bZG75Id5mwRm8+ZtnFRtXIN+I86qpc
-         7qV/OQGyNrGEcjgACmWjvcHIL4hs0Fb9klX+XwW0CrfPHwg0+nOqGOKI7rvIQZmTXAaQ
-         eKvSYMtiMb6nJj575Q2O268fQz2lUOfm5zJ5p313Z0jCc+3aC6+/nLsqd+NkUhMwxlrP
-         +Z6L5GRxH1bmDCLB97Pt0D0W1h3EuYeDofdQ9q13Vp2c6RwoSz0svHm+q2fPy1dyI518
-         7hNPRe2WxgnwrL4Dd2NlifMssGBKKdVHiClHiqBtt5mgUpUL9GaZmeYAHr3pVKzYeQDh
-         Ynow==
-X-Forwarded-Encrypted: i=1; AL+hErEutW35Vzg/BAxfKhlx5RFi0S/DPOc+ZIRAjqKFSHEoKvddm0+00RYVRhU3MfsuoEpOM0zBsKbtGwtFiw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxladUzs53HeAfaiqFKI9VoV168xv7gk1mq1z6QaNcEOKnnf8M
-	shrrbcpKlusyfVs3ezROYepSAo+lNxa/jfhzq+lSjbvTx2a7dlJ9m0bY
-X-Gm-Gg: AZFdTZcSvbhZQuo/2BuebpOrFY4wCNigCGDNGbA0rdwldfBzuX5gg3C/hkyKbtX/9PJ
-	tOLY96S/j9rthTZOzk0KCWIGHR/jsCiXWzlIQM9eXUgQ5vQg6T1EMe52yrTJHsqskNxNVB3h+5T
-	0H3+ewFHALljBRhbUNl0hV+MQ/CGXlQ+Pgs4AOj3MISO2yCjKFhsRzU9ycrxz+yO/fGx9n+oo6/
-	5dYq11P07UCRTIQT/dbxYMGjyU/A6fnCLdgaF7FvjeuK2jCy5b28jWVGXWtghoK97590DB2QSmo
-	d8fBI+QWgvgC49wRRwtbSs4woiTak6JJ0htNbnMKSC23erlcfEza9///Wu6P9thCQWDWTSww7mh
-	njTLTvTNJWwHrsL0GBz1m9hc5GxlO3xJh+0VbWf+/HGYDPWm781zXGMxTAVrASICtBox5U27BBV
-	KktCR9K0eVzPrhVSKwK0iabRTRVWodqgM+z5gqHFl//vPlnJcFB4v8JS8zOa3Zta9F6OBridCYj
-	QjMqDY7TJcOSXCMsdB66jqiQMP1N6hEXweAx4lhbpnj8rIgugRosse0Z/pLIAjDySC3qOe5IdPx
-	db5E/pCezwoSlS91cnZ7wtXdeZMWcind41BCQsi5NkeG
-X-Received: by 2002:a17:907:6091:b0:c55:8a36:5c38 with SMTP id a640c23a62f3a-c559644b54bmr373966266b.11.1796854064734;
-        Wed, 09 Dec 2026 14:07:44 -0800 (PST)
+        bh=kEHs053YBGLFR37f3TL6K1zD8A8gvZQsoYNKsaN+bbM=;
+        b=H/c07OgcXh/b6be5FK/n38cyN/DewC/EWIUiJqt2ILIGJuKM7wDhh9KqKqG54JZraF
+         JIMKfnFp7CBR1glH75dQq7OQwyoc8mxA7pekt02ki0g1JJamcZDnvEI2S8SKfomyGZhH
+         Rgtjdq+rt2+GbvZ2Fe0eELzziJhkRTrUSTidOL8MKQIzYLd8PgQHFe1CVbZy8Vo3qOnr
+         /pQuSj5h1855J17vwqFreHZ7UrblsVJFP82vovNwFPj//EujMDX49sifhkb2bjtSeLSF
+         sJPohrFoF8Z2/yGDMQ35pfx8/8NROtpjFsfKuSDLfIQ2WgSC48PAEj8GxfV4/b6NlBxv
+         wD8Q==
+X-Forwarded-Encrypted: i=1; AL+hErFpJoOoK+/WADywcyeRxRuwVnTG3CY7oHCoYj2j+Y8l+HsH/NQf1YnVBC49T78HiAA42AuTqBsCR7pbDw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFV0bfXEIGeCV/FZuv26QZatQntAykfu9cfNLfy1D+B53YjI/Lc
+	dJaS+CLBzrXgLwltMZx4ajdV36n6h2fj5TVsnjYivMJAMlXfnnKMuxR3
+X-Gm-Gg: AZFdTZcrp8TBa5v+3PEN7WvIovQqfbAknGtplF4YKv3TbjbrzOO8T3kwZEggUyLqRxm
+	aQZXYMZ/JR9IdxGgNSyLBoHJ4ox6dIW9SewEbmL2j0Veydcp1KaLgZ9Z2UjmyXGHQN83Xtq+NXl
+	Z6I+c3P9xEPHWQqIF32vNt3i33F5xa1Xda1E1LGMC0F8+khmDacSBggrw+Gz8PaYIEbbe5qCkhz
+	NzYSxBKvZOkpzx4FAIUldoLzjy5vE4BYbUPWltQ05Yw6nSaVqMItj7W2g+elHPOq7U816lYjAlT
+	6isxU8nz0sksYnWjCZs69IYQ6PkwqSW0mfiG6WFxX93FGv9HacHemue3SzWwwxIGNFP4vQ2DJ1o
+	RucocEGvmEdo12U77HMJ5zpJsCPAwXfxV4wEiwUvmSC9bhRcp3xcyA4q+MtUMBWxe/b4yARbDEw
+	MJF4XJcFEFMCD2aRAd3w57Dur4umNFW0XWey9gvkh/yYgERnzoUAFJWEtqNEbRy91FxAlsOvxZc
+	7qSk1OVclj4ywv6M9Lb8FrImlUA/0OKa5rvlanr6tQmSfa5KdAE7v5KtXjYr7Ote5GHqr0MDRpc
+	NAanoPpbZim6ACQZfPb9uT7RIHLUpP7bnpGVtrdTDSs=
+X-Received: by 2002:a17:906:55d1:b0:c55:8c17:3781 with SMTP id a640c23a62f3a-c5595a976d3mr248543666b.2.1796854065774;
+        Wed, 09 Dec 2026 14:07:45 -0800 (PST)
 Received: from crispy-cucumber.local ([79.133.247.80])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bc7c13sm116321966b.20.2026.12.09.14.07.43
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bc7c13sm116321966b.20.2026.12.09.14.07.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:07:44 -0800 (PST)
+        Wed, 09 Dec 2026 14:07:45 -0800 (PST)
 From: Erikas Bitovtas <erikas99876@gmail.com>
-Date: Thu, 10 Dec 2026 00:07:36 +0200
-Subject: [PATCH v3 1/7] arm64: dts: qcom: sc7180: set GSI loader explicitly
+Date: Thu, 10 Dec 2026 00:07:37 +0200
+Subject: [PATCH v3 2/7] arm64: dts: qcom: sc7180: Mark ADSP as non-secure
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -93,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-sm7125-samsung-remoteprocs-v3-1-1362e367ffa3@gmail.com>
+Message-Id: <20261210-sm7125-samsung-remoteprocs-v3-2-1362e367ffa3@gmail.com>
 References: <20261210-sm7125-samsung-remoteprocs-v3-0-1362e367ffa3@gmail.com>
 In-Reply-To: <20261210-sm7125-samsung-remoteprocs-v3-0-1362e367ffa3@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -104,80 +104,33 @@ To: Bjorn Andersson <andersson@kernel.org>,
  Manivannan Sadhasivam <mani@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
  ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
- Erikas Bitovtas <erikas99876@gmail.com>, linux-remoteproc@vger.kernel.org
+ Erikas Bitovtas <erikas99876@gmail.com>, linux-remoteproc@vger.kernel.org, 
+ Vitalii Skorkin <nikroksm@mail.ru>
 X-Mailer: b4 0.15.2
 
-Set GSI loading method explicitly in SC7180 as per the modern binding
-and set the memory region for IPA. Unset the memory region in SKUs where
-IPA is not used.
+From: Vitalii Skorkin <nikroksm@mail.ru>
 
+Mark SC7180 as non-secure so user can run arbitrary programs in
+non-secure contexts on it.
+
+Signed-off-by: Vitalii Skorkin <nikroksm@mail.ru>
 Signed-off-by: Erikas Bitovtas <erikas99876@gmail.com>
 ---
- arch/arm64/boot/dts/qcom/sc7180-acer-aspire1.dts   | 4 ++++
- arch/arm64/boot/dts/qcom/sc7180-ecs-liva-qc710.dts | 4 ++++
- arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi       | 4 ++++
- arch/arm64/boot/dts/qcom/sc7180.dtsi               | 3 +++
- 4 files changed, 15 insertions(+)
+ arch/arm64/boot/dts/qcom/sc7180.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/sc7180-acer-aspire1.dts b/arch/arm64/boot/dts/qcom/sc7180-acer-aspire1.dts
-index fccd0931a969..304117068a55 100644
---- a/arch/arm64/boot/dts/qcom/sc7180-acer-aspire1.dts
-+++ b/arch/arm64/boot/dts/qcom/sc7180-acer-aspire1.dts
-@@ -431,6 +431,10 @@ &gpu_zap_shader {
- 	firmware-name = "qcom/sc7180/acer/aspire1/qcdxkmsuc7180.mbn";
- };
- 
-+&ipa {
-+	/delete-property/ memory-region;
-+};
-+
- &mdss {
- 	status = "okay";
- };
-diff --git a/arch/arm64/boot/dts/qcom/sc7180-ecs-liva-qc710.dts b/arch/arm64/boot/dts/qcom/sc7180-ecs-liva-qc710.dts
-index 58b93c49ccf1..d58ba3f02d43 100644
---- a/arch/arm64/boot/dts/qcom/sc7180-ecs-liva-qc710.dts
-+++ b/arch/arm64/boot/dts/qcom/sc7180-ecs-liva-qc710.dts
-@@ -275,6 +275,10 @@ &gpu_zap_shader {
- 	firmware-name = "qcom/sc7180/ecs/liva-qc710/qcdxkmsuc7180.mbn";
- };
- 
-+&ipa {
-+	/delete-property/ memory-region;
-+};
-+
- &mdss {
- 	status = "okay";
- };
-diff --git a/arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi b/arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi
-index 560a650b0966..1896b4ef1c57 100644
---- a/arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi
-@@ -421,6 +421,10 @@ codec {
- 	};
- };
- 
-+&ipa {
-+	/delete-property/ memory-region;
-+};
-+
- &qfprom {
- 	vcc-supply = <&pp1800_l11a>;
- };
 diff --git a/arch/arm64/boot/dts/qcom/sc7180.dtsi b/arch/arm64/boot/dts/qcom/sc7180.dtsi
-index 29e345a6a13f..edb5575976c6 100644
+index edb5575976c6..81aa0edf9dd2 100644
 --- a/arch/arm64/boot/dts/qcom/sc7180.dtsi
 +++ b/arch/arm64/boot/dts/qcom/sc7180.dtsi
-@@ -1659,6 +1659,9 @@ ipa: ipa@1e40000 {
- 			qcom,smem-state-names = "ipa-clock-enabled-valid",
- 						"ipa-clock-enabled";
+@@ -4026,6 +4026,7 @@ fastrpc {
+ 					compatible = "qcom,fastrpc";
+ 					qcom,glink-channels = "fastrpcglink-apps-dsp";
+ 					label = "adsp";
++					qcom,non-secure-domain;
+ 					#address-cells = <1>;
+ 					#size-cells = <0>;
  
-+			memory-region = <&ipa_fw_mem>;
-+			qcom,gsi-loader = "self";
-+
- 			sram = <&ipa_modem_tables>;
- 
- 			status = "disabled";
 
 -- 
 2.56.1
