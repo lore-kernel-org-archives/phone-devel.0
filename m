@@ -1,80 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796778965;
-	b=3iy2i5prpALzF62dC/2dkDYKOqv878J/Vl7U78vASeuYNAXi8Xybu9S1MxKaYwWG9Sib
-	 FxLJQz7K97OoGG9sEDT1ChlcHNjNSXcR7Ke2OSddntBAyexfVI8gnO+nZqJIa27pp8zhW
-	 gGVFVCzrMgOx9fUvi/DOrZVpTwGN35/tNlPBjZPr4PbkOiW9ioFIdbTDXXHFTjFMPosEm
-	 3ecamu4y9Pgs5dKMUKvZzDqO+3dfEkI/rP+4HrJ9nHKj5tDeSnWsl9Il8lE1h13lPukLa
-	 6HtkjvlHifY7ZnYoD7jFvTlClvuGh+eXHgwNUp1ufO1N8g1eGMUXNOZRUUK4RNsky/Q==
+	b=4ugl1lCpRoML96L02iT2USUxNJ/LhiGydDAHS3lkt7FnoVYIpKe+cI0S6z0xqCxeF128
+	 8yMak7tmTI+oeecvkGqViJkKsKA4p9JYk4imAXkvMzgeOjmtrW/Wge/ULpmxPOh2tViiJ
+	 W7t6Og2XxAMUd9RJ3NxzxiW4Aw6/wrN71W9rhCr0oRaa3nRsQetpZSIb1og6anMVms6EJ
+	 fK1qK9+fwNptJg4N9yEbPDuqK4x9xrzYsZ0WE9gk5adzb+4G02g9mB0pBfQuxQrPapWwt
+	 Duma/vrfPp22y/oTCJZnDNQGdCdQHuLRVOP3KqgQ1PALs0SCW1Al+fTB+lzIb9abQjA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796778965;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=KVy4QTV2RPr6EJWJmT+XHfZ0oO1g0MiYcD2ikJswFio=;
-	b=5isFNb5JOprbRpq1fFURY8QFNpSA/GA6kWcVZ7qwUV3f6UWFX79FtqkJIsWFSCKp8Yd8
-	 5wcTBCeb3wb7KMyD7agROrGRZe1k0+52o0ilS+1c32Z+3dYsv4eI1nu8GOXxrKp9/zRRi
-	 h7lQgSwjhFpL5e2qkYjLCZ91cUBoKcz2HcXE1ImUraDwyv9BVkamyj/CuMrkOpeuXtdCh
-	 5FN2fx0hB8kf2mpUFmRqgqXqP2h84a7W2Nt8vwifvCT9x4B3izI3Ni4nkYzmxkvru0LHB
-	 JXU51P/nCto8H5Tgi3WQPx8SNXdkyMs8o98m5kfYaIw6rbyLRehnw0KhxyrPPpHEN1w==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=y3xpqTFnkEz5x990OE7scNtENw1faEQ4KghGpXYLebc=;
+	b=02GZa3Cxy3KFYylYRCQT38T4+JYkfBtELL9xKpkRMyj7rr/wuOENDDH+3OzGhkjIEhR3
+	 bJ9TS+d1e+Htls1p/KfO9AM3E/2MdkJCOm4YLQnsrXKTvPtJ7dwDZ6Qroaj5LJZ4MIryh
+	 vxmpM0P3ttEsbSnd2qAWO8OE4mJEOhHE2UTgLVqeTuhfXpw7VjXoOeAEv3HBCFC2k43yP
+	 0fZDFziVF2J3qrucEsu64HhcDTFuV9G6MR3WeEiOIb6oVpeJaFe0S0JVSG51zLHcODYn3
+	 f2532Tx5a56PxCmHaJoVzKAE7R2utjbz7LpnvFfVCM0lr9Vy+XpvStXmn0pp1OJWf6Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="luvTg/Ru";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0K6I+YY;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6225D606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C55D5606A339;
 	Wed,  9 Dec 2026 01:16:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luvTg/Ru
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0K6I+YY
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796778965;
-	b=A/yqd975prqJIwabQrrf8RhWCvV+2HlqWEShDgQFgtIM8a6pYDXaIZf9zeafsYDOth8u
-	 4VL94lZehcYyFBwmwO/MT5GOnKjKLZmq7nFKcHzsen81zCajxYDEzJ4h2KYxyzn6+Puvb
-	 NJD4jdTV9RnyMQv49vovDPNCbzDyhdravb27mA5afypAWc2YPotMtPY3bUmOW/v/CuDKL
-	 mLt6skQ8Z14Vs8l7OMM5XXiHEdQIFvqlW3QRTQ0zGWbsuL0QE1jq/p8yrf+9tSU+fBp4i
-	 uVN/KbPPatTXZZm+a+eI81HuBzNc7fH/nn5RdegbHzb8/ZCLDnfjQE7qU771j6b8Oag==
+	b=lqcs79BSqk5qWoNQDKiC4jKAXQ0nfxcWYaalXaFQrwfa7GeYUM1u9vvvNsC+GKrWgHP/
+	 bKUxcNWYwUIzZePrZvi/w8Zn12O8nG7Kf2jq9Bo87LExXLkoNqTys8ebxeyUNwu0iq5v9
+	 0n+GDIKrf4G/XuANOq4d/Uk01J3lt+bDela6WCSJm4AHIzw/Z1njELcGfXuFj3IooXltR
+	 IVWRnFsbR0ZvrQoobV/hBRUqaf+ozv8rWd0crrgR36y01u9E3Jg1X4+b2MGjfSHY2X5X/
+	 DMK1JxTdHD/DBHp8GfbGNuDhSBUihOPvvX2XreV/8PG+Bp2Uhp4uHqZGZ3ujEpiCn9Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796778965;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=KVy4QTV2RPr6EJWJmT+XHfZ0oO1g0MiYcD2ikJswFio=;
-	b=O6bKmJ6Rh2zOmRPedq7Pk405FyzJi2xoOisb39Ry7OAI5dcGgAaLT+NoTTkcrUyq1yfJ
-	 h0a29COYSuYfaMLBaPfAXWa0+FT2Tmmrzvt7Iv6Gyjh98WKBQgxgE0o9hcEjsvjrETnjo
-	 wK1zN13toRh0PZBYt90+9/YA/6nwl71K0eVLKJOI6l8xaI3T5+rHZzOPRAZw7LMGXy3wF
-	 vmg5skbmUznHmxCuZGeFcpwSbZfUGmaDumCLW+ngDAyanrKhHzNQmp4++v72PztyOLyN7
-	 JGpgQtXNDaMj2heGlhY+rywaqdKvtCz3DKqc6y3YtESJq5Ghs0tYwp5v6B8vmp6MXtQ==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=y3xpqTFnkEz5x990OE7scNtENw1faEQ4KghGpXYLebc=;
+	b=PioY0z7VMYmMz3SdSA7PUzEb1sBY80jDmOIdGt6q6wCvTS7ODC+HpuOAZP68xeMKP7/M
+	 F+tVQlmkarZSHdToSNKwyCAAx+9yMwgRA30r983I7ONAkJgfKaZqeyDEYFAUahuLHroTf
+	 MtsfgX6VRzWX0ebjtD8oT/0v4BCD3tO6rH34qDrWgqbILJqg3nSOeCNj+oyKMRnKOTONU
+	 jbCS+4eqldwIozKmJY8bxYGXyqx5veHnteXRGyv3TwNgeh2zSTlMkPPN/+brT6GsorK66
+	 4h9YrhVmMne7Qr5dSAeHXDwrEpOAEZ5nfXTWW7/XYEZkh4uJ4UOEjgfFPG9HIu13/Pw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 232C91F00A04;
+	by smtp.kernel.org (Postfix) with ESMTPS id D75C51F00A11;
 	Wed,  9 Dec 2026 01:16:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796778965;
-	bh=KVy4QTV2RPr6EJWJmT+XHfZ0oO1g0MiYcD2ikJswFio=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=luvTg/Ru8T/hBsmGTH97IHUrvI4jVSCREFpiQ6NuWBE1fTpwvDEk07OkJRR1Sa19S
-	 tp6suWIZMzUjSrHsX0TBlP8VM6dc0y9MlT3uQDeIWDW/VEEH6OgYelWjWfYtRxo8pB
-	 O0p8qbh1OJkk0yjKuzB5Ukin22XTeixdFcH26uruilLoY8AjFBxD1yQpdkIC/TyNdX
-	 S/r6PNyl6Unc+q4lVSkczPNmoUq3N0NK2eP7dFV+CI+RRiA/5p4xW8AXmoStmLiQT6
-	 OIV/oFwGPDBeiIDm4Y1C8LjB0nYKTHPyDyWeLoXgA8q5jryRy6r8+L8qheGtyJoAA0
-	 6pOYT6zQxPOig==
+	bh=y3xpqTFnkEz5x990OE7scNtENw1faEQ4KghGpXYLebc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=F0K6I+YY/pD6lq704cBA+fIRfQnkly/yEMMFFg+etCM357iBu7baGLR3n0cgu0SEk
+	 tGir4quqnORatdgQFoaTrN4q4K7dCGXsB+D8uPV2tR7Kafao9gNIWudBk4FWF2F7/c
+	 fC3Da0DhDDGu9SRuTlwuV8RFbL9Ab+hGlRIoJdjL6G9sfFwGzMSSxyWjYEb2OdJ9xV
+	 F2Olgza51nPk19D8CJd9z6o3HYaEIi2sJdURLxemMuXBwvCe8slFTI3GLPjc93O7ok
+	 sr+buYJO/2RUGmgNThdr6ftvXgOQg/7JcBL7N+Yy81Qil/Qyc4tVvDFHNqKiz0Q1nV
+	 hdAHePdUmH2Iw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A9D9E51672;
-	Wed,  9 Dec 2026 01:16:03 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6644251684;
+	Wed,  9 Dec 2026 01:16:04 +0000 (UTC)
 From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Subject: [PATCH 00/10] Add Qualcomm Gen3 (PMI8998/PM660) SPMI PMIC fuel
- gauge support
-Date: Wed, 09 Dec 2026 02:15:49 +0100
-Message-Id: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
+Date: Wed, 09 Dec 2026 02:15:53 +0100
+Subject: [PATCH 04/10] arm64: dts: qcom: pmi8998: Add fuel gauge node
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -85,11 +83,9 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrB2IoVrsVYqLMU50ijU2MUUQ7
- 27U5Qfv/RsE9sIBXtkGnv8SxE0JRZ6BGWjqGaVLBq10VWhV4s+4L87OL9yhjTxiTzGtHoqoqnX
- 5tKQgnWfPVtYr/G5uh9h+2CxnDfb9AFmmOG96AAAA
-X-Change-ID: 20261205-qcom-ported-fuel-gauge-40aa69257fa0
+Message-Id: <20261209-qcom-ported-fuel-gauge-v1-4-44e9c345ec53@ixit.cz>
+References: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
+In-Reply-To: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
 To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
@@ -101,89 +97,100 @@ Cc: Richard Acayan <mailingradian@gmail.com>,
  linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
  phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3107; i=david@ixit.cz;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2490; i=david@ixit.cz;
  h=from:subject:message-id;
- bh=oTiXS7WDH5GFR5W2GT7xlKl/42giN02AOE2ZdHkNu7M=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGKvRYavQtz8uPz5rhrk84UWGkSfYrYFpIoyYL
- gpVCdct5OiJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxir0QAKCRBgAj/E00kg
- cttKEADDY8dqI0s2wMno2xuuJVzMzN6WU0v/lfOC8EXRmwkPXZHAA10Fz4Np0gJ59Ksn+hJkehF
- Hsf/2w15EJSI7wPE08a2hufOmHFbhNvc/c2uvMSSBQkOI0KZyH2g2FyRj3pSLJPeyJ1xeGHdUPH
- IV/Eg5VG///bwbjasr3oHC8l/Vc5FDhwc/WX1z8PhZbQ67lMW/qQ9cvN3IWIysUt8jYB+iMBPic
- UOar6NojybFLnjnQdyuzQqfFf3+BUOLOxbD76SinjETFSgZApX0KpLsp3YVdVi51VwvWzYG4+jl
- wc/Jxz+hNl2fZy4A8CXcKbQqs7xDxz1sp56H082ZGc9vmAIGJVWOR+m1I8LI0fWhoLbxTV6Htxa
- G7pBD1CJhsoFDW0quw+lOQWyfKHmp767dtV7DXLWhXKYxbvLjQr5mQBzfqWgzsnwsxNL4lQB3KD
- qb6o6NNOdxufV7dBel5EDG2b41cHjFz9geOXQXhG6g9uvSDlTcoV7C4STM1B+nPfOAyM1ZllBz3
- CO8RLTWS5baJcS2qLQX1EnUJkBzPW3zpDvi6II5Fob/CzWaihpTRBJuaXhppRsZNqBKL1t8LSDJ
- 1l7PGl7eEWvFoYIfTGAi/BtqEuwGB1z4smJY4soe2Vp8y4ifAQxLDmfJoAUDN9tTi1ZXbDcfja6
- YF9PbWYJl3Vrqbw==
+ bh=Ib7F8xYIw3ADEri8a/lOSSMkZokuGlW2JJeGSzUMSA8=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGKvS3+9s+diui06v2iSXi7NwKUsgGX9Hs3L93
+ v1sb0t+XN+JAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxir0gAKCRBgAj/E00kg
+ csVkD/0X9OnadhDy6cLrzTYy1ZjNo+EoGv2/g2cJ0ku3M7iNAkU0E9UYzZHsWEgOtoc9cwslpix
+ wjG5FNCjOd/k6Kbq8kPqcQrI9WM7+wFLd5nFDM8NizD7ha3AJlcXLIm+0UCyvRsvla2h5DUl8y3
+ XHve37I4qaZ5rQWuIew7JC63e1P5M0j0pTpYR/HktJO2yGC/1cNTTDLDUVLeLRio1g4B58O1FKR
+ p2HARCHatd1Dq5LiMKmlpw7j1Kh7HhQrE5+O0tLPACzOZ2xocpY1vF/TceztP9PDClfp5SqLZIs
+ ADK4lwGxf50pnoJHyR8uXU1nPPfOUwVdgKncoxcVzJ3HuEUjqhF3To2Ho0UX45vOko4WMjoSzoo
+ o0gIeiNCvp5nBKUFWFyirG6XBl/tIuEAAytccm3aU/u5OUu1xqr9TNIF+voI4IBEqm7Fm/DSQI5
+ J/6Z+EMDMXnorutMjZ52PvRJEEbkdfzs1mn1DBmVJktjFgrpqAcZkRpLwHWroet6ZgW3xH8pral
+ j3u1wG30lGC7y8pipjSYnMRtkn7nAQ3wnrX9wFaqf5vA1FIdy95UUC8tdxa4rNG2/lvEB33Tpi+
+ BmQLYUv2BuSWFN4MDJvGTZDP/9KYg49SAERG8YI2XqO+z6RC60TwMeipbFw4Uk/bU0QruA3PiNh
+ PKpVdBb+qh8M2Ng==
 X-Developer-Key: i=david@ixit.cz; a=openpgp;
  fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
 X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
 X-Original-From: David Heidelberg <david@ixit.cz>
 Reply-To: david@ixit.cz
+Content-Transfer-Encoding: 7bit
 
-This series introduces a mainline port of the Qualcomm 3rd generation
-SPMI PMIC fuel gauge driver (qpnp-fg-gen3 -> qcom_fg_gen3) for PMI8998
-and PM660 PMICs, along with complete DT bindings, PMIC nodes,
-and board enablement for SDM845 and SDM670.
+From: David Heidelberg <david@ixit.cz>
 
-It's mostly port of existing Android driver, tested and cleaned up for
-mainline submission.
-
-The kernel review-prompts found various issues after port, so these has
-been fixed in initial submission.
-
-Highlights:
-- Full DT binding describing BATT_SOC, BATT_INFO, MEM_IF, PMI8998
-  DMA0-DMA2 partitions, all 16 interrupts, RRADC IIO channels, and
-  optional NTC thermistor/current-sensing hardware properties.
-- Clean MEMIF SRAM transport supporting both DMA (PMI8998) and IMA
-  single-word mode (PM660), fixing downstream DMA SEC_ACCESS and
-  partition-offset bugs.
-- Revision detection via qcom_pmic_get() covering PMI8998 v1/v2 and
-  PM660 (including PM660_TSMC_OSC_WA die-temperature calibration).
-- Safe hardware init from monitored-battery, hold-soc-while-full,
-  ESR clamping, PM suspend/resume/shutdown hooks, and read-only
-  debugfs SRAM diagnostics.
+Add the full Gen3 fuel gauge node (fuel-gauge@4000) to PMI8998 including
+BATT_SOC, BATT_INFO, MEM_IF, and DMA0-DMA2 register regions, all 16
+hardware interrupts, and the RRADC batt-id IIO channel.
 
 Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
-David Heidelberg (10):
-      dt-bindings: power: supply: Add Qualcomm Gen3 fuel gauge
-      dt-bindings: mfd: qcom,spmi-pmic: Add fuel-gauge child node
-      power: supply: Add Qualcomm Gen3 fuel gauge driver
-      arm64: dts: qcom: pmi8998: Add fuel gauge node
-      arm64: dts: qcom: pm660: Add fuel gauge node
-      arm64: dts: qcom: sdm845-xiaomi-beryllium: Enable fuel gauge
-      arm64: dts: qcom: sdm845-shift-axolotl: Enable fuel gauge
-      arm64: dts: qcom: sdm845-lg-judyln: Enable fuel gauge
-      arm64: dts: qcom: sdm845-google: Enable 2nd fuel gauge
-      arm64: dts: qcom: sdm670-google: Enable fuel gauge
+ arch/arm64/boot/dts/qcom/pmi8998.dtsi | 38 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
 
- .../devicetree/bindings/mfd/qcom,spmi-pmic.yaml    |    5 +
- .../bindings/power/supply/qcom,pmi8998-fg.yaml     |  219 ++
- MAINTAINERS                                        |    8 +
- arch/arm64/boot/dts/qcom/pm660.dtsi                |   37 +
- arch/arm64/boot/dts/qcom/pmi8998.dtsi              |   38 +
- .../boot/dts/qcom/sdm670-google-bonito-tianma.dts  |    1 +
- arch/arm64/boot/dts/qcom/sdm670-google-common.dtsi |   11 +
- arch/arm64/boot/dts/qcom/sdm670-google-sargo.dts   |    1 +
- .../arm64/boot/dts/qcom/sdm845-google-blueline.dts |    1 +
- arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi |   12 +
- .../boot/dts/qcom/sdm845-google-crosshatch.dts     |    1 +
- arch/arm64/boot/dts/qcom/sdm845-lg-judyln.dts      |    8 +
- arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts  |   12 +
- .../dts/qcom/sdm845-xiaomi-beryllium-common.dtsi   |   11 +
- drivers/power/supply/Kconfig                       |   14 +
- drivers/power/supply/Makefile                      |    1 +
- drivers/power/supply/qcom_fg_gen3.c                | 3773 ++++++++++++++++++++
- 17 files changed, 4153 insertions(+)
----
-base-commit: 4270fb2ceda67bee93550a31235250223d39708f
-change-id: 20261205-qcom-ported-fuel-gauge-40aa69257fa0
+diff --git a/arch/arm64/boot/dts/qcom/pmi8998.dtsi b/arch/arm64/boot/dts/qcom/pmi8998.dtsi
+index c2e09179b1770..08002e18e4685 100644
+--- a/arch/arm64/boot/dts/qcom/pmi8998.dtsi
++++ b/arch/arm64/boot/dts/qcom/pmi8998.dtsi
+@@ -33,16 +33,54 @@ pmi8998_charger: charger@1000 {
+ 
+ 		pmi8998_vbus: usb-vbus-regulator@1100 {
+ 			compatible = "qcom,pmi8998-vbus-reg";
+ 			reg = <0x1100>;
+ 
+ 			status = "disabled";
+ 		};
+ 
++		pmi8998_fg: fuel-gauge@4000 {
++			compatible = "qcom,pmi8998-fg";
++			reg = <0x4000>, <0x4100>, <0x4400>,
++			      <0x4800>, <0x4900>, <0x4a00>;
++			reg-names = "batt-soc", "batt-info", "mem-if",
++				    "dma0", "dma1", "dma2";
++
++			interrupts = <0x2 0x40 0x0 IRQ_TYPE_EDGE_BOTH>,
++				     <0x2 0x40 0x1 IRQ_TYPE_EDGE_BOTH>,
++				     <0x2 0x40 0x2 IRQ_TYPE_EDGE_RISING>,
++				     <0x2 0x40 0x3 IRQ_TYPE_EDGE_RISING>,
++				     <0x2 0x40 0x4 IRQ_TYPE_EDGE_BOTH>,
++				     <0x2 0x40 0x5 IRQ_TYPE_EDGE_RISING>,
++				     <0x2 0x40 0x6 IRQ_TYPE_EDGE_BOTH>,
++				     <0x2 0x40 0x7 IRQ_TYPE_EDGE_BOTH>,
++				     <0x2 0x41 0x0 IRQ_TYPE_EDGE_BOTH>,
++				     <0x2 0x41 0x1 IRQ_TYPE_EDGE_BOTH>,
++				     <0x2 0x41 0x2 IRQ_TYPE_EDGE_BOTH>,
++				     <0x2 0x41 0x3 IRQ_TYPE_EDGE_BOTH>,
++				     <0x2 0x41 0x6 IRQ_TYPE_EDGE_BOTH>,
++				     <0x2 0x44 0x0 IRQ_TYPE_EDGE_BOTH>,
++				     <0x2 0x44 0x1 IRQ_TYPE_EDGE_BOTH>,
++				     <0x2 0x44 0x2 IRQ_TYPE_EDGE_RISING>;
++			interrupt-names = "soc-update", "soc-ready",
++					  "bsoc-delta", "msoc-delta",
++					  "msoc-low", "msoc-empty",
++					  "msoc-high", "msoc-full",
++					  "vbatt-pred-delta", "vbatt-low",
++					  "esr-delta", "batt-missing",
++					  "batt-temp-delta",
++					  "ima-rdy", "mem-xcp", "dma-grant";
++
++			io-channels = <&pmi8998_rradc 0>;
++			io-channel-names = "batt-id";
++
++			status = "disabled";
++		};
++
+ 		pmi8998_gpios: gpio@c000 {
+ 			compatible = "qcom,pmi8998-gpio", "qcom,spmi-gpio";
+ 			reg = <0xc000>;
+ 			gpio-controller;
+ 			gpio-ranges = <&pmi8998_gpios 0 0 14>;
+ 			#gpio-cells = <2>;
+ 			interrupt-controller;
+ 			#interrupt-cells = <2>;
 
-Best regards,
---  
-David Heidelberg <david@ixit.cz>
+-- 
+2.55.0
 
 
