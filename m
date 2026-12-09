@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796778967;
-	b=IQPJSV92xCfDrd/4UunnG/luGs/HSJhGLBhOx5JvbIfmWoz+oivCJJSrkD2BznpJDrlZ
-	 3Js5kp6uxusHggyb8Pd21PjoC50Ws3PWMmrY2YfgROKslKfTZ6t9MQKbYGOmm+IBbxfZD
-	 +XSlUeWUEdtyJL7CcWRofeSiU8IaC1Lz7ojCWfsIcJLSE6IWeL2TahQIZjkHQR4VDHdI6
-	 I2Wtybrt2WPwH/8n1WbuEom3EfyeeiX8IrL30gs433j2bht6IhVzIKr0QgSQOQ2JlzWgh
-	 4cbHl3A179NZhdkhPJa2Lc3Sow0qyPyNVd/6koeC4vS2Ad2Rxui8u+9UX0C/GNzb1Zw==
+	b=K3OMsVR2JExzjUAOXH+PVcU363vfbU2qlbo+xxfxUCBknNNzPlRVS/b3DPhDdHX1a1HU
+	 cr57ebDeYO8LH8m4AxrIlLlQGiIP8KzJxa07xRJf77U+3Eye7Xd7GZ3CmHU7Bj+dt5Kyk
+	 kxRdgRe9tY75F1IbHP5vjzI9Zwka4OFxlhlBHUHUhZxO/65JDAOXHFQJeT6g5cjq2UTBc
+	 X0Da1x5NovyLab2acMqN2Phh6UU2WJPmTnDETPvpv65GLrdr/SZEk96CZyGgd3W7IEnDH
+	 hHul08gKXjCiJ8ANwwOgDBLkI2FFL5IiHrOnB6WlHOkXiixJRhsZ6ePA1AvC9CFyMYA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796778967;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EXNO4SuEI5DkDKqqi8UI63I2WIKWshDxa6NNKl29hgg=;
-	b=pgEcoMAmDFAJlQ75qTxZkg9+WlKodsaQg5CjUABXHxlzTqmoo9lzubczujK+eZw4G1/o
-	 6/dyuKh+K5TsD6OCT1jYEH6IFey0DGU/sGgclpmQp/wlJLggOxQbgQCr+Bqrj47JyqJWL
-	 j8WA70g+QKZVCqIFjGL2bLgBn7RKC5UKpdZ4CUruPEhGbBc0XPx+lGX7S/1xYioRxzWXF
-	 tfoPM6qIxUF586xlkVrLWPUEugVCTohgmaTaAMsE4DRHk8B674juHSfmchgxoIAt8OC1A
-	 O4XbXg8kfNjImrepCKRIinohFEf+bEkXctVnv8O6a1dvNzSlLE8N70D2disZ97PrFkw==
+	bh=ITwqwWtupJoIwVGUku4YEBdQX2JbRcZSCpvjIJByn+A=;
+	b=1fhHaHNILLC+u1OSHTssexFrpevaVie9GKcAmct7cqcVf6wgS9cKWQgsA5gPvH9defPm
+	 Qo5CE9MUBE3co7MU2CfFwtFCbQz1G3G46q+cdEQ95uzFNe4zeSUp8xNBrqT0dwXfgp5gL
+	 At1NUfNP99i1H5S77mU+jV5KVS0EyFDRxj3rxOtT5PyDqIEPOgbxRHWk9FrabwfhgBxy3
+	 R2v4asE2LCOSlyEk4xOSCxYWBYAnkE5zOLel8GkOHnW7t4UZzxkODk+cpE2fS0eXSeI4H
+	 S+QskMYIun4/cZeFjLV4ssJkllExWrz0AEV5ULDjbemXmJqf1hg39II1nMaQ/dQmHfQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJ0g2RGJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LQUJjGo6;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD89606A6A1;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFEDD606A686;
 	Wed,  9 Dec 2026 01:16:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJ0g2RGJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LQUJjGo6
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796778966;
-	b=WbzKGMsXB1s8SoMHGwQlIRUxPeDT+6/DU4Jhk8Xd2vkoIMzS/84KiSGBRf9UpMKaSqgo
-	 TeqWXE8kaVzag634mEnHFzmjDg/3yZsYWTiQXGmisGJZ0l/FC95BO2q0xQc+TGsuxUPhq
-	 suZdhKE05eEYvJc3Nns+smJHG5ZG3OK7/tbiu2CGxEmKqIhuHRmwz2CWyam+2GmUWMiqh
-	 kBq9ps8yNeWMJBgGYoi0wqWk9EgfPfkgSsQ/PApQsTcQNgWgGb6F32ffF2U40aJlfbOja
-	 E0MRgdKUcvz1hdSmcGuRyGJVefL3cUlfFxyzQwmPYqPTXoDVn/gGBLop38+YeCMDqqA==
+	t=1796778967;
+	b=yCTvDh6ErrMm9pQnLhrzpDraia6Ntb1TOL0YuElJ1985CLSotP9bL1r9t9hC5+aNHYMU
+	 d6elfh3606hKUTCKgpHh2s1CUCWe8ZCitWl4p/5F0E/6gFXu3IGxlxucPuKnQJsoZnGqG
+	 MEn2rIFAVx6luvrACA7mJWwK3nIzvp/bbZPzQPA8pTAwpBGJBJfbi/n5llBWyVEvUL5iI
+	 d+xZIKV/jGrwG1JBS+4Zte4lub6HnelWm3jTqMeYf3J9i7njWAy/ly3L4LCWiUVz/PxiI
+	 w5Y+YRWph9HID1Is/DPVCrgiV1OprUWRzZXEtuMwNhAs440Q+4OJjni5tY6g97Y6rkQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796778966;
+	c=relaxed/relaxed; t=1796778967;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EXNO4SuEI5DkDKqqi8UI63I2WIKWshDxa6NNKl29hgg=;
-	b=Y/qQYs96zY98AqqJ1ffqQEzn9tAyApwdW+sAVejv4DYY94ED+9aGBp4kk09VXEHhw8WS
-	 3ysafTL+8BhlMXXX1G7EA7K2f/ihujieYgjY2T/mvRX9tB58Wl+C7KTCEuGhExqbuGeOp
-	 EDmXV4y4PX3DicXKIIsMrUriSmWkSfw9YwAd9PK/wbzW/Fz7+Pspz4vqdMWXQ6oawIbfk
-	 efcQtGt/XnGkVt9QPKoq/bZM1uJqFGQ1Cxs9p1lgp7bB4D5g3pSXOj9mFJvrhYKFupPuv
-	 Asvt4hV80bwlrxOrgp+aVLOh7vybv5WoASBKNQ+BzsPQ8jp4e/rd+SldDw2szTZgLgg==
+	bh=ITwqwWtupJoIwVGUku4YEBdQX2JbRcZSCpvjIJByn+A=;
+	b=Ghhe0XQQYBd0WaPjnlvvSuXijxBhqSglYPtKTWe4/iHgKb8jcaN0lY6YIT8j6Pz1CJfE
+	 RLO8HzB+jSxgJddq+mNM7enmG+BSidvYIF3tea6EcyzlG3aaMqT+SCsM4bxivg6GmqE0e
+	 AEfU8pJiR6n6icEcFrykw/ptbKf+cLzgaiBQP7aAsrG6rvPSjlOblk8gGzepXmXr2Wm/c
+	 Rreh8f4H1a7akcqNaW+cRIznft6WrhCRs+PSDwJ8J4k4qwkfiyrNLUwXb8HFFn+203JYz
+	 7aNVq8jKAMzPnFARSXO93YhftLVJYQibLL2FkHHYyA7B2Ziml0N9wXn3y8HVbXtJp3w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 90D021F00A04;
-	Wed,  9 Dec 2026 01:16:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 42B4D1F00A11;
+	Wed,  9 Dec 2026 01:16:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796778966;
-	bh=EXNO4SuEI5DkDKqqi8UI63I2WIKWshDxa6NNKl29hgg=;
+	s=k20260515; t=1796778967;
+	bh=ITwqwWtupJoIwVGUku4YEBdQX2JbRcZSCpvjIJByn+A=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=TJ0g2RGJTkHEwtpkIKqclW0d1GXWptXwJqhyjLywr97lBnwaH5f3mm6yUYxzN1Xjv
-	 4aH7/rwm/ZU7E1oEasaMMZoy1nqUSfDyefc4FRlNqgV8F2cariLt9Qr3RylYUqxLyw
-	 xbbrEoPe9EEu/NXzfzpJKXCfcMfTYlE/fMuUJ8ngGGI7obFkGd63yMEUyzhR7noB/5
-	 7VJo7eBuEc1up3isvDN9AdBVZxjjeOx9iYdN8pjMi3GIwn2q51agcJpflbs0YoBa6u
-	 SyY3Mq7P1a63RzhmNzHeo6UFi2HepmwI8e/L8Lco83R9N83GXCSLgviT4w/BI4sJve
-	 tZAVeAxEqFelA==
+	b=LQUJjGo6QeF3WVU8Cjsn7egsZ40Shgb92HzNYFbjtE0thwxgey3+w3u5RCOzk44BD
+	 BYgmeae8z16/Bpu3dGq3G49gLyVBsMqocEQEAzwpSsBd0FXQZi5Fk5tgOxwxQxCjwM
+	 +5OD90OEqn+YjYfVkARSi4I9fLmzwcjUDcGK6YwPiVeVMiqseDnuLgrJD7WnZMY+AH
+	 A30iRC/yO59idEDomODzz2+q5RwMki3TxwmZDTZCCa26IPnHAlGPcBaLlpn1U1lE0i
+	 6LjZ6c2xTb55Zu38cgvflwLUkrcNdULY4/t86OjBOLkPBLYt3dyRGQGmP2DdmOAfOQ
+	 i3IG7a1foGJBw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8F06851688;
-	Wed,  9 Dec 2026 01:16:04 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2141651694;
+	Wed,  9 Dec 2026 01:16:05 +0000 (UTC)
 From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Wed, 09 Dec 2026 02:15:54 +0100
-Subject: [PATCH 05/10] arm64: dts: qcom: pm660: Add fuel gauge node
+Date: Wed, 09 Dec 2026 02:15:57 +0100
+Subject: [PATCH 08/10] arm64: dts: qcom: sdm845-lg-judyln: Enable fuel
+ gauge
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-qcom-ported-fuel-gauge-v1-5-44e9c345ec53@ixit.cz>
+Message-Id: <20261209-qcom-ported-fuel-gauge-v1-8-44e9c345ec53@ixit.cz>
 References: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
 In-Reply-To: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
 To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -97,21 +98,21 @@ Cc: Richard Acayan <mailingradian@gmail.com>,
  linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
  phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2325; i=david@ixit.cz;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1010; i=david@ixit.cz;
  h=from:subject:message-id;
- bh=Gjdf/ahJltQSh9Rvf3VCITOToa9h8agUCfPQlfIAQzc=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGKvSuzC+ibbt+c6sc9LbNty08TuidRyo5brGx
- TaLTOgHDV6JAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxir0gAKCRBgAj/E00kg
- chtREACHUFRVYuZ85dWWEVSEauaqAzagdXycrIpvTGswnSn/LpVIABm5Kg7MBt2JPgJZJrgNHGz
- N4JBZu3OnXPi8SYyydL/HFR9HVkGjwTtphA4TB8vMt8vXqUmVgRbDsE64Mn21RTkUVOVRUymPSp
- Y+Mukn61TI9mSp8DFgoyaXqVTLDr0TImw/ho+C12rfz6RpKtHY/g+TBZDUeQZxufUEVGE+7Bblj
- DbXEAzfwAAatO022eB7U4WcXG+2TFBa8oakB+96exZVacB2MfVCDJc2b4Mqanbn0UA8pCCQLsza
- rgTtWAh0toK6zCJMlKbYWk4WwdWRk8XUbgFfitSBWAb1efwWvPyjAX6fvlSrUobs9L/xaILRB3X
- IfX8JgK1c1dqjVV6BfMRI5eCrUoV2uWSScK32xbLWMgLJsQ+ArD54EJIjR8BcH78kn6Q8KFfR8Q
- inYqUfrNyk9FkdRTD/BgFx9rhF8jC7/MzWH1m0rwFQhA+btvEfzUsIEWloOMW4EoD+omH6pt0mr
- BUhU5NTI1l1U/irN73CJvfj+erpsmhqU8x9QfTL3gwREjO4WxvEhl8YRrp5K0c/d0VFY1oa5FWZ
- lcm90JUwXuy5OLt/2FgYv89diXgEqrTygnoKTWa9/4NGy16HAaCf3IXf9G6V51lY72hZ0NE11y9
- oqVRX35sCM6N7zQ==
+ bh=sk1pvZSrODHxprju8UfRzrGX4xamKQlIH3JaDYGrbwM=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGKvSgBUNST8bNQq8GW793rjuEhgk7r6A0OTaw
+ NIQk97jjCmJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxir0gAKCRBgAj/E00kg
+ cgNJD/sGy9X2irdzgIxGSmKBMK0uM/VWruCnRlByBSgH7CfZ5Gb0yRiTP3icK0pTGFgdv3Ef30v
+ 6M6xhWlXpHP2RfuU3o53y0gkNqOZjldD1Ul+7+f2XQB/Xbj2k6LGoyUz+csVoGwLdPqb/1sSXPf
+ hyXHgF0VjK8vX874mgcZ2GiBMBh7qcI4ICN010YTxQZRfSog0v1DiU3pPHe/0ha7lzaIiHQfPo2
+ RUfol5P5n5kOMdR/31njNuM8Nwb0fhht29oncf9IogyNzyiqjI7LfBPEpJrbCpVvmk3cRDiYJI5
+ Bj6bA3iHIexcrsRqe0xDCY5qi8cJrqOOtlQuedcm7SozkaCHytY3f5+zuRxYZUVf6r7T7Ac1uqa
+ dWyDoEnR99DDMy46ZirzxH0xKpvgd01dtuyot5VJohTyMO90Oy66MJMkSUhZ53O5IX3EKRC4GQX
+ Cwit3FNE2e/MDG+h9k9x0kWdUjas/e811MbfZyEJNcBSQuzEXQ+4vNjLs6+gT37w710NB3wDBI3
+ 0XLo6LpdsufE4vwIfo1nOdytRgEcOYYA2JtkKAiK+Fuu3tP6aTk/N8hCu8FlxZrhMO6OVmwkWTY
+ EZhzNiZcNUNpQ6B+fGBMJLx/4ydNTOq3x18B9k8c0/LlyLEK54bnq8zMshlGhkEkhhJswLilygA
+ pd2GwB/rTwB25YA==
 X-Developer-Key: i=david@ixit.cz; a=openpgp;
  fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
 X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
@@ -121,73 +122,43 @@ Content-Transfer-Encoding: 7bit
 
 From: David Heidelberg <david@ixit.cz>
 
-Add the full Gen3 fuel gauge node (fuel-gauge@4000) to PM660 including
-BATT_SOC, BATT_INFO, and MEM_IF register regions, all 16 hardware
-interrupts, and the RRADC batt-id and die-temp IIO channels.
+Enable the PMI8998 fuel gauge on LG G7 ThinQ (judyln) and configure
+single-charger BATFET current sensing matching the board hardware.
 
 Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
- arch/arm64/boot/dts/qcom/pm660.dtsi | 37 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
+ arch/arm64/boot/dts/qcom/sdm845-lg-judyln.dts | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/pm660.dtsi b/arch/arm64/boot/dts/qcom/pm660.dtsi
-index ef448a87fb26b..e132c2be367da 100644
---- a/arch/arm64/boot/dts/qcom/pm660.dtsi
-+++ b/arch/arm64/boot/dts/qcom/pm660.dtsi
-@@ -204,16 +204,53 @@ channel@83 {
- 			channel@85 {
- 				reg = <ADC5_VCOIN>;
- 				qcom,decimation = <1024>;
- 				qcom,pre-scaling = <1 3>;
- 				label = "vcoin";
- 			};
- 		};
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-lg-judyln.dts b/arch/arm64/boot/dts/qcom/sdm845-lg-judyln.dts
+index c1c389578f4f8..a774e69c14aa5 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-lg-judyln.dts
++++ b/arch/arm64/boot/dts/qcom/sdm845-lg-judyln.dts
+@@ -136,16 +136,24 @@ &mss_pil {
+ };
  
-+		pm660_fg: fuel-gauge@4000 {
-+			compatible = "qcom,pm660-fg";
-+			reg = <0x4000>, <0x4100>, <0x4400>;
-+			reg-names = "batt-soc", "batt-info", "mem-if";
-+
-+			interrupts = <0x0 0x40 0x0 IRQ_TYPE_EDGE_BOTH>,
-+				     <0x0 0x40 0x1 IRQ_TYPE_EDGE_BOTH>,
-+				     <0x0 0x40 0x2 IRQ_TYPE_EDGE_RISING>,
-+				     <0x0 0x40 0x3 IRQ_TYPE_EDGE_RISING>,
-+				     <0x0 0x40 0x4 IRQ_TYPE_EDGE_BOTH>,
-+				     <0x0 0x40 0x5 IRQ_TYPE_EDGE_RISING>,
-+				     <0x0 0x40 0x6 IRQ_TYPE_EDGE_BOTH>,
-+				     <0x0 0x40 0x7 IRQ_TYPE_EDGE_BOTH>,
-+				     <0x0 0x41 0x0 IRQ_TYPE_EDGE_BOTH>,
-+				     <0x0 0x41 0x1 IRQ_TYPE_EDGE_BOTH>,
-+				     <0x0 0x41 0x2 IRQ_TYPE_EDGE_BOTH>,
-+				     <0x0 0x41 0x3 IRQ_TYPE_EDGE_BOTH>,
-+				     <0x0 0x41 0x6 IRQ_TYPE_EDGE_BOTH>,
-+				     <0x0 0x44 0x0 IRQ_TYPE_EDGE_BOTH>,
-+				     <0x0 0x44 0x1 IRQ_TYPE_EDGE_BOTH>,
-+				     <0x0 0x44 0x2 IRQ_TYPE_EDGE_BOTH>;
-+			interrupt-names = "soc-update", "soc-ready",
-+					  "bsoc-delta", "msoc-delta",
-+					  "msoc-low", "msoc-empty",
-+					  "msoc-high", "msoc-full",
-+					  "vbatt-pred-delta", "vbatt-low",
-+					  "esr-delta", "batt-missing",
-+					  "batt-temp-delta",
-+					  "ima-rdy", "mem-xcp", "dma-grant";
-+
-+			io-channels = <&pm660_rradc 0>,
-+				      <&pm660_rradc 7>;
-+			io-channel-names = "batt-id", "die-temp";
-+
-+			status = "disabled";
-+		};
-+
- 		pm660_rradc: adc@4500 {
- 			compatible = "qcom,pm660-rradc";
- 			reg = <0x4500>;
- 			#io-channel-cells = <1>;
+ &pmi8998_charger {
+ 	monitored-battery = <&battery>;
  
- 			status = "disabled";
- 		};
+ 	status = "okay";
+ };
  
++&pmi8998_fg {
++	monitored-battery = <&battery>;
++	power-supplies = <&pmi8998_charger>;
++	qcom,ibatt-sensing-source = "batfet";
++
++	status = "okay";
++};
++
+ &slpi_pas {
+ 	firmware-name = "qcom/sdm845/LG/judyln/slpi.mbn";
+ 
+ 	status = "okay";
+ };
+ 
+ &tlmm {
+ 	thinq_key_default: thinq-key-default-state {
 
 -- 
 2.55.0
