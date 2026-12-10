@@ -1,56 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918862;
-	b=iJS/pw/E40LapHB3RO1WedslHZUp+1+GxZmPi/vADRR5arpCfwSAgGrfhMc8U+rYhQjN
-	 YauoVmJqfbNR+kkotv/U0Hunggs/islU3wwi+lGdbf/wLlpFKMsCxWnFNfej55/0oezMi
-	 QGViH5VCeugAgBftdBSasaoQ6KFe/EhqxctcZ9xLAe7MblYPhjfqZYhHmfnw8CvSQWkLE
-	 NQR2ZJeKJXP2nNf1+sa98ZG/6p2luawDd9wH1PTMrVBwjiDkC6ii5oBhuLTwluVcjRGUK
-	 NS1Ju8WWV7fBnZxPR8CLy+K6OudLTRylwHjFENvK3OAb9VM28omyUR4C1VSbC2Ztk4g==
+	t=1796920384;
+	b=ehMLzQJQCBQFcjYJMRZVZXBodO8I/yv8tgi0+g1Qk5elZiOYUNJcb+zCDI3LTmgxdsGB
+	 G3psEhnbx835ag84ohZAXTH3jmzw3SBDfwqmrl8EujLxdJWvdgdKUYoCqjVZD8BIs4e8H
+	 Dw1KM4wr6DGLk2QqVW0xRfWVr+8UkTMgqwhzf+6jFCnttklNHCMvsY7+jW1E0CrOHW8hM
+	 fWqyg6LCNyxEu07cYDxQsz+KWCVBZSnSPMt82g9UI37AYKalGWFsk+1A3HmqX+HLSrs82
+	 LiYOj2dQmAsp4sL09UFK0yD2x0vHfAEeCqtajEtWofkisaNCBeOp7RBQ6tISGiwTjYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918862;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=9rc0ME9cDFqbL3sRww4Fk7YppNEN2igrjoA6Z1Vzlvk=;
-	b=seR9UoVscaBQ5beMpbif5rPlRtw7UJqqhepERSJQb3xbj1KwxX8dsFbhWGW/rARv6wRI
-	 3gExqD88ZmVVivrFNrf6hfQK8KHo5bixiOZNjAEqB62D+AKFlPucZZWLGLwIt2lHOWJsi
-	 Ozw7qp5u0Ls/abazZpIlJOqBfycOwmAurAhGUZ9YTiQsmdEAtFST+YgvFaqDAKSgCfLND
-	 501YrSq3l3EtBSrQiyQOBSIUV0bBpCX2loB/KqoA+31MXYMIqYn9eRAYLhAltzsT3TWh1
-	 rh6CBpvJdapXnj7o/EUD429z/a9h5cxH/NUgwHPRrSuH0kIIAg0rOb67bd3wu/DUuew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920384;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=42Len/g4EPvy/AATwF5XKW/OuRQHby/+JeVysenXiJY=;
+	b=5nro4Ek0V1dTgoN9GzWD0Q652HeUYlZQXGf2O1PPx2W+MzBM0HDCvfFJ4sdfhVexb38+
+	 KuHnK6mapFgiAF6u0kIOg38Umdz06yV8yB98whT33MqxrD9908mzTYnhN4taZHsSZI9bf
+	 OZSXvIRTmcCfnun+3Ql4cNKp6/E/057p1OI+xudkk3tDetP5k8U9A4QET6PchYJQegKU4
+	 bzbctvJ35/6VZpmAteFLim2SXNjs5Ub72j8KL5X0hu8P0bOe2Fn5ybb3EwLhzdRsmdB/R
+	 iyE3o9hxmAVaNov7NC1z8gNV4LG2kn9l7JdXqW+aE4EARRlYGJlRPyvRFxUimTCEq4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=XgGunPTR;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dxCHCpS5;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=I22rPNPy;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2F59606A325;
-	Thu, 10 Dec 2026 16:07:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2F59606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F67606A327
+	for <phone-devel@vger.kernel.org>; Thu, 10 Dec 2026 16:33:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45F67606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=XgGunPTR
-Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 2A18B53403FF;
-	Thu, 10 Dec 2026 17:07:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1796918859;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=9rc0ME9cDFqbL3sRww4Fk7YppNEN2igrjoA6Z1Vzlvk=;
-	b=XgGunPTRzwDZbW0CbwbFkWSEwqmkqf7GpUNy+VB5bs2m1plsiEH/Z3DNMqISZONCWKCcp5
-	0+KtcfilzEI2ufvIUyiLlRslM6jqpxKrJOdSO24o/gpBocao2vvuf6GwMT9PG6JhLujhyO
-	DQZMKmMhPtyTmDynWZoMDxeH6rPGEhc=
-Message-ID: <f6207128-6cfe-464d-a2d5-5af42ad24e3f@ixit.cz>
-Date: Thu, 10 Dec 2026 17:07:38 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dxCHCpS5;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=I22rPNPy
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAD5GXh3749867
+	for <phone-devel@vger.kernel.org>; Thu, 10 Dec 2026 16:33:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	42Len/g4EPvy/AATwF5XKW/OuRQHby/+JeVysenXiJY=; b=dxCHCpS5D1MjeV5y
+	Y6hOS1xJ+jkiqSRYCNY+OA9b2ZhyxROygXpctW0JZ8F185i8ApANXjJE2oiVTZF+
+	wAfa7lrAKGnr25/xe0/UnAH8QWxSrQcY0Tzy7gIOpyrfNQN5JW/FI9XqKasb2nA/
+	091bvDYZqWsxHIlX9Am4uZhm5z0t7j1+FFNBP8411tgggWdaEOYqVQoFbJbR3pOf
+	JeMa3vVY6fr/YEBVGqhA3gCGYGwb83hdJa2nwdCd4gT7S9NF7DL3AUl/lDmtjfF/
+	chPUjqz9k8azqvlz2/JzUxG/KJ/xXofhY6tNabdFDmLfqsjcCjE4wxX7T81jG6Qx
+	NSMJyg==
+Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqnpjavc-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <phone-devel@vger.kernel.org>; Thu, 10 Dec 2026 16:33:02 +0000 (GMT)
+Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f0120adf7bso154753e0c.1
+        for <phone-devel@vger.kernel.org>; Thu, 10 Dec 2026 08:33:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796920382; x=1797525182; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=42Len/g4EPvy/AATwF5XKW/OuRQHby/+JeVysenXiJY=;
+        b=I22rPNPybQgamJh2mKXNXujGGnPXpThuSAo1WrGio4FT7dQcCGPQOix9NfxTAljYIa
+         luqqPpkvbOf5JvGb8b+CuwrYripdkrvVJ6C7X3iJf0k1ZIr2c9tgKqffc6NvvH8+P6lV
+         JleZsi17IPBJPMNhlUkc/fa3CCOP5aRhh9+qThgKOTvtpFnqRe29TpFAvNmL2HBTqg6R
+         bRSdaXJeHwj3YvmWPkhT0kr0LGApVXg8sSe7KP5Kupqo5FnBJ5wePiBSp4dlHcUidT3s
+         U7K+cyEzNLWCkwL14S6cowLBHgV16y2yaPGIqwIS6C7v9YqMIa3OdiQZegsqtn4OYNnE
+         U13Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796920382; x=1797525182;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=42Len/g4EPvy/AATwF5XKW/OuRQHby/+JeVysenXiJY=;
+        b=tzzpQ6rOY6SFJh/ZYUkYSWbWjjgl3RixQACuxbIgobguuCFfgUBO08N03jIk1BoaUP
+         K+ojKHxJvr5mxRZzasXUaMgV8d+dVn03YO4ATg8f6uDOMhwCcpPXaqaIQIkTa8us3QdC
+         dni9yvItjAVrNmbWPTGsdId3MANb/k3wAryHRsmyC3Etgy1VVcle2eRoUrTNWN1ADCSs
+         KxjKSVcHSyI0jFAt5g6ZI02ncljrPwg2u9DM9YT5yoaiK6XEkeeaD8lN0BAOraR2eC8F
+         4UqX5fShn2TFb8S7PAYHENoCcty9MGp5PHiV5blYY11szM935HognL8eQJEmJ4w+SUPa
+         04Pg==
+X-Forwarded-Encrypted: i=1; AL+hErEmeJl8ePlHDWftS09VqXgkOU+djaZM7XPZBLRsOhIO2P2MKMYRQv2saEMWmdQDcc2wTt/tX6CgTxuzJQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uENhvZ4d/CCgETwtUERVLT3FczKQMhHt+QkBJrJsyZQsMnAne4j
+	zyjHhj241exyQPCZ4VXtu86xA5DG17YXky7LUWD27XlL05HS4W/XrVexaZT4pfqasSeoQxhu/3/
+	idtvUGFTZie630CVIHmdix00XLVkr+szCO/1windkfMbLcxJme+T6z5Adg11IOPINtg==
+X-Gm-Gg: AZFdTZdkQaZZE2ml6kZkwZYwJ2kivLNvlbmBiXoY/UOrSbaIlgn1/cP8XzaBC1D+y7Q
+	24jDHPDyv1I7koaZc3b+wUXg24ATRxfnuvCakOR6jDDQ9mdNtmHKfQsULI5VnTo1v4boT7d+0zQ
+	VdTSoJ/B2yzYucL6DjbdO7rkNzJm8T18bLZtJr6nOCkBSgsCGDOLMCVeC6MwrqrhQMWJores9Q0
+	G4xBQ1cfOXgcsbqU+s6MRZHU5UHqZPdFoHX+VhDWT0JZgszn6cPnQEntI3hzMPjMdztBZnFNO4L
+	riGYihpwxlgScK176y0BTI+Ml/Gpge3V25vBBU4aewc0yUvBza4vt+fs+DLfuLZswALH1fhVJCA
+	hvvrNuViLSVBtT4aqs4LeeH62WVNLNrdUsyFB03aqXLn2U4Lw/uojrbNgjoK3OEI4TCdeDAU=
+X-Received: by 2002:a67:f5c5:0:b0:7d8:b9aa:c850 with SMTP id ada2fe7eead31-7db4fd14f8emr3770128137.0.1796920381980;
+        Thu, 10 Dec 2026 08:33:01 -0800 (PST)
+X-Received: by 2002:a67:f5c5:0:b0:7d8:b9aa:c850 with SMTP id ada2fe7eead31-7db4fd14f8emr3770041137.0.1796920381038;
+        Thu, 10 Dec 2026 08:33:01 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c16046a9d3sm5674a12.15.2026.12.10.08.32.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 08:32:59 -0800 (PST)
+Message-ID: <5c997b78-d50a-4452-856c-ec232f2a9d92@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 17:32:56 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -63,16 +118,17 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v2 1/2] dt-bindings: arm: qcom: Add Xiaomi Mi 8 family
  compatibles
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Krzysztof Kozlowski <krzk@kernel.org>
+To: David Heidelberg <david@ixit.cz>, Krzysztof Kozlowski <krzk@kernel.org>
 Cc: Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
  <conor+dt@kernel.org>, Kees Cook <kees@kernel.org>,
- Tony Luck <tony.luck@intel.com>, "Guilherme G. Piccoli"
- <gpiccoli@igalia.com>, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- phone-devel@vger.kernel.org
+        Tony Luck <tony.luck@intel.com>,
+        "Guilherme G. Piccoli"
+ <gpiccoli@igalia.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org
 References: <20260915-dipper-v2-0-cbade54919ee@ixit.cz>
  <20260915-dipper-v2-1-cbade54919ee@ixit.cz>
  <20260917-heavenly-weasel-of-criticism-1add6b@quoll>
@@ -82,130 +138,116 @@ References: <20260915-dipper-v2-0-cbade54919ee@ixit.cz>
  <59ee0ea9-64ce-4cd5-8fc6-83557aaeaba2@oss.qualcomm.com>
  <e5349413-8d9e-4675-8932-d874937c1e53@ixit.cz>
  <cddfdf41-0590-48d6-b424-6e978b03e6da@oss.qualcomm.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <cddfdf41-0590-48d6-b424-6e978b03e6da@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+ <f6207128-6cfe-464d-a2d5-5af42ad24e3f@ixit.cz>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <f6207128-6cfe-464d-a2d5-5af42ad24e3f@ixit.cz>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX/ItNmIDfat6E
+ s06REWEB4ixctUdS3zcbbqiO7XK+e1hI0KZfBqE9WvXpu1Ie4YA31jO5k5vaKsi6aw+YCgh8R+R
+ R63TODzDRvB5qtR1qtJEJhL/hmVne+A1jPS9iq89+cp4pEafUvUDF1V5lTWRNPoD/xSxkB48oLz
+ 6GllgIIP2QUDmAf0MqUPNAHec/BZEWP+MS0LNtNuzBbs1KE4rsC59gR0p3OHoBSRgKzuyaMhnEl
+ wAAAm9jUx+sMzO93/H7qg0mvNfAcUnbBUdlclfiR6ju1BEqP+VWHxpwMDUxyD1xwpH+bdjy0Pwl
+ fxm1ZdCAtGANJJiZCK+a3fejcbgxBSrvg/JVO4lnX1Xyufx97YLFc3aB/oV6tcXgGR5ypmEISxc
+ nwPW2HG618CcPsYICDffl8L4Q1YzryRPxgFdBkhFsmRJEPH058EFX6WMzHq7pXqh14RfiNgZRXA
+ 24rcMhqtXR26zfxNbdw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX6NhU7QreoN+c
+ i+GgGGIcu1lbICJloU9gCrvLuuefh19+YeFs0wTuxYWWFfHuMrbaZV9bUsprYE4IuogwSQ4gpSK
+ 5HJTHqQIc3HchGQolCghkCNCXyRMMss=
+X-Proofpoint-ORIG-GUID: dpPP92EUjlBas6i98ZoWLBEuT7J2rstO
+X-Authority-Analysis: v=2.4 cv=QtbLTlyd c=1 sm=1 tr=0 ts=6b1ad43f cx=c_pps
+ a=wuOIiItHwq1biOnFUQQHKA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=A79u8XSGfmBFf3qZagAA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=XD7yVLdPMpWraOa8Un9W:22
+X-Proofpoint-GUID: dpPP92EUjlBas6i98ZoWLBEuT7J2rstO
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 clxscore=1015 impostorscore=0 bulkscore=0 adultscore=0
+ lowpriorityscore=0 spamscore=0 phishscore=0 suspectscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100065
 
-On 10/12/2026 16:37, Konrad Dybcio wrote:
-> On 12/9/26 10:53 PM, David Heidelberg wrote:
->> On 09/12/2026 15:13, Konrad Dybcio wrote:
->>> On 11/25/26 8:38 PM, David Heidelberg wrote:
->>>> On 18/09/2026 10:40, Krzysztof Kozlowski wrote:
->>>>> On 17/09/2026 12:25, David Heidelberg wrote:
+On 12/10/26 5:07 PM, David Heidelberg wrote:
+> On 10/12/2026 16:37, Konrad Dybcio wrote:
+>> On 12/9/26 10:53 PM, David Heidelberg wrote:
+>>> On 09/12/2026 15:13, Konrad Dybcio wrote:
+>>>> On 11/25/26 8:38 PM, David Heidelberg wrote:
+>>>>> On 18/09/2026 10:40, Krzysztof Kozlowski wrote:
+>>>>>> On 17/09/2026 12:25, David Heidelberg wrote:
+>>>>
+>>>> [...]
+>>>>
+>>>>> The change would be such as:
+>>>>>
+>>>>>          - description: Xiaomi Mi 8 family
+>>>>>            items:
+>>>>>              - enum:
+>>>>>                  - xiaomi,dipper
+>>>>>                  - xiaomi,equuleus
+>>>>>                  - xiaomi,ursa
+>>>>> -          - const: xiaomi,dipper-common
+>>>>> +          - const: xiaomi,mi8-family
+>>>>>              - const: qcom,sdm845
+>>>>>
+>>>>>
+>>>>> The files like (because the dipper doesn't imply shared base):
+>>>>>
+>>>>> -#include "sdm845-xiaomi-dipper-common.dtsi"
+>>>>> +#include "sdm845-xiaomi-mi8-common.dtsi"
+>>>>>
+>>>>> firmwares would be:
+>>>>>
+>>>>> -       firmware-name = "qcom/sdm845/Xiaomi/dipper/ipa_fws.mbn";
+>>>>> +       firmware-name = "qcom/sdm845/Xiaomi/mi8/ipa_fws.mbn";
+>>>>>
+>>>>> but for specific devices inside dipper/equuleus/ursa.
+>>>>>
+>>>>> Would be that reasonable from your POV?
+>>>>
+>>>> Why do you need to show this lineage in the compatible string in
+>>>> the first place?
 >>>
->>> [...]
+>>> Heya,
 >>>
->>>> The change would be such as:
->>>>
->>>>          - description: Xiaomi Mi 8 family
->>>>            items:
->>>>              - enum:
->>>>                  - xiaomi,dipper
->>>>                  - xiaomi,equuleus
->>>>                  - xiaomi,ursa
->>>> -          - const: xiaomi,dipper-common
->>>> +          - const: xiaomi,mi8-family
->>>>              - const: qcom,sdm845
->>>>
->>>>
->>>> The files like (because the dipper doesn't imply shared base):
->>>>
->>>> -#include "sdm845-xiaomi-dipper-common.dtsi"
->>>> +#include "sdm845-xiaomi-mi8-common.dtsi"
->>>>
->>>> firmwares would be:
->>>>
->>>> -       firmware-name = "qcom/sdm845/Xiaomi/dipper/ipa_fws.mbn";
->>>> +       firmware-name = "qcom/sdm845/Xiaomi/mi8/ipa_fws.mbn";
->>>>
->>>> but for specific devices inside dipper/equuleus/ursa.
->>>>
->>>> Would be that reasonable from your POV?
->>>
->>> Why do you need to show this lineage in the compatible string in
->>> the first place?
+>>> I would say for userspace, e.g. mostly the middle name (e.g. xiaomi,mi8-family) is here to relief userspace from listing 3 codenames for almost identical phones (maybe some fancy fine-tuning of haptics, firmwares interaction etc.)
 >>
->> Heya,
+>> But one of them has a 3D IR camera, and others don't
 >>
->> I would say for userspace, e.g. mostly the middle name (e.g. xiaomi,mi8-family) is here to relief userspace from listing 3 codenames for almost identical phones (maybe some fancy fine-tuning of haptics, firmwares interaction etc.)
+>> What if one of them has a different fancy-tune of haptics, firmware
+>> interaction etc.?
 > 
-> But one of them has a 3D IR camera, and others don't
+> Not saying impossible, it depends I guess. I'm fine with adding the middle compatible only when explicitly needed for something.
 > 
-> What if one of them has a different fancy-tune of haptics, firmware
-> interaction etc.?
+>>
+>> I think it's a pointless exercise to be frank
+>>
+>>> The facts:
+>>> 1. all sdm845 using Android codenames (thus introduce one or two different doesn't make that much sense IMHO)
+>>> 2. I would prefer product market names (thou maybe for new generations of devices? but only when it will be enforced for the majority of devices)
+>>
+>> I think codenames make more sense for the individual devices. As
+>> stated above, I also think that the family codename is an
+>> attractively-looking tech debt
+>>
+>> i.e. I would just expect:
+>>
+>> - enum:
+>>      - xiaomi,dipper
+>>      - xiaomi,equuleus
+>>      - xiaomi,ursa
+>> - const: qcom,sdm845
+> 
+> I'm fine with that.
+> 
+> So I would propose the main (shared) firmware folder would be Xiaomi/dipper in that case as usual? I guess people would expect it's going to be.
 
-Not saying impossible, it depends I guess. I'm fine with adding the middle 
-compatible only when explicitly needed for something.
+Might be. But do check if the MBNs are actually identical. If
+some but not all match, you can create unique subdirs and add
+symlinks to the binaries themselves
 
-> 
-> I think it's a pointless exercise to be frank
-> 
->> The facts:
->> 1. all sdm845 using Android codenames (thus introduce one or two different doesn't make that much sense IMHO)
->> 2. I would prefer product market names (thou maybe for new generations of devices? but only when it will be enforced for the majority of devices)
-> 
-> I think codenames make more sense for the individual devices. As
-> stated above, I also think that the family codename is an
-> attractively-looking tech debt
-> 
-> i.e. I would just expect:
-> 
-> - enum:
->      - xiaomi,dipper
->      - xiaomi,equuleus
->      - xiaomi,ursa
-> - const: qcom,sdm845
-
-I'm fine with that.
-
-So I would propose the main (shared) firmware folder would be Xiaomi/dipper in 
-that case as usual? I guess people would expect it's going to be.
-
-David>
-> Konrad
-
+Konrad
