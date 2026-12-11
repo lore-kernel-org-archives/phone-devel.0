@@ -1,88 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007704;
-	b=AgqCsz+oQMOXB4B/NuDkqf96Fb8W5i2CY0I3rw4HBtToOaHFgt/uQQBYzjBFb0buo5fy
-	 Xs2I2Ro4gYUtwSSkdbBfMg3zS+Je8sT5VVWsKWD12McsoyUD2nDYO+wrdH0A6YcBjA93o
-	 v/ry5x1Wx6ujOcIHrIk8n08BqGTgf3wfhQcVtscrALEZXqapemEXMhR4AT7j1aO8DMFZF
-	 Qz90B9mPLMxl/HdxKJ915b4uXcxwp8Rjmw8DQ8qTVsbi+7A0n2RsuL6aja8bA6vVohww5
-	 GzIg/rmC42xwHb3DWWtj3v4ORyvWmuR+zRMMz5HEnxFVFKtfo7t8boKJ4jAfNXrb3uA==
+	t=1797030770;
+	b=tlDcR2FBSVuiMmh0VSrRd5qn3S60out7HjhYA1B36BxvjHNeRnKLxuu1m9ybLFhxosZS
+	 5YwdNtky1zy6eujwMi6WzNVngYtA+QkmJePnDbIOolhrkeQmyZoyHiji/sM8QGit33Mkp
+	 12qJ0829LzCiKOjCKfEuUCEFM1cHxx1qntFmN+FbdzcWG92/ao7+djVfPAhjRP91XZkO1
+	 71zlzoAhp6fCt0BNGNW1MvsDODlrhcaLUYYpG6ARLl8t/6QLvKMH+kOi4L3ZfuU084zr7
+	 BPVLiSOj9VfK2LGCp7g/LvHJooLl4qAmv0q6ocPOJjYR7IAaVgoG9QmziNJXlIceE3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007704;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=dzvvwogwIyDzJU2ZkkS6pMwGxQuK6WUNoc2J3tEfDF4=;
-	b=2PVYY1Y20I6x1+o8PddBBpmrFPAF9EVBGd/jeLaPEWiRkL63rqOItVJ/mgZpgyB9yOHM
-	 cIvyTMjYZTyhQWnwRD47OBBGEj9zLLb7OH5NCFJG+hfuBdE0e5mnQDAcF3/MxJ1ThuIc9
-	 lqN8H3tW6itPj7s2ZTpnV9vrJUNbmAt7rWN7F/viJ0T1zmwK9HSEVr+h0JbJDGQRdRpEZ
-	 HrVMDnlZE1lH4SL7pCh0L1C0SgVHUGStcKAeyp8BskDJlQXZeeERgjQw5wCBMEWV0qnK5
-	 iKDva/+dp9iQ9HQKHXXDZ0cAg4Hb3Yba4OnMsMscsMCWWB76QMDoeNBSTEu4BZUtdmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797030770;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=a0NgP9sdDhfOOpPyYY4JX1yxixW1bkyQOrpr2M8Hs2M=;
+	b=1vzyMhsW+aBbOOLruYsHR9nyPRz2YUKoAKoFTN4cgZOXTJORcWSJRNTha94lD9utRMgi
+	 m3pa8dXkKO12e5BYL8TlMbsAFrtzkQ5IZHQgf7tN1hkCRRvucsv28/7lJPir6j7bpKNao
+	 mEQr232Y3zIful+X6ydUUWCjGHuMCNCcXP2wCllpaSgcztotjJla6Z5RdSswX7nrDTJ2/
+	 h869CBLun+FjVy15dVkL9iJ6Vx8c9G6z7JM/Njho5zIpJqBjqsaHOecp3GF8GfEIlU9nj
+	 z9EbzpbMBt06E1rl2O09foNqin3m0jPG6KPJRj/eKBPdVKz3YmMqCPGsxqXl2X+BxRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BrMooqCb;
-	arc=none smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b="MxOoiFs/";
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7BCC606A330
-	for <phone-devel@vger.kernel.org>; Fri, 11 Dec 2026 16:48:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7BCC606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9AC0606A31A;
+	Fri, 11 Dec 2026 23:12:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9AC0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BrMooqCb
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6ba380cd8dbso1231878a12.3
-        for <phone-devel@vger.kernel.org>; Fri, 11 Dec 2026 08:48:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797007702; x=1797612502; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dzvvwogwIyDzJU2ZkkS6pMwGxQuK6WUNoc2J3tEfDF4=;
-        b=BrMooqCbR7hB1k6fH/m0vX2vxG1Pkt30NUzxUNgpmZJHoz5zISoSfkRFI5xW2J7Sre
-         9phBEEsQ6eYGUoUrZ90OFVl9DUDzMpsN33p7109Ak0Usmjr5YbsEL386HT2SKOnFILrf
-         XjT+VCxEXK1QMLIW+87zxfP8+T+OXa14tOtV1vTG3kvTIVSxeSX8gH0RwWzeYAZk8CO3
-         nSnvuqIq5E2EnrkJt/Spe5AmIkJlgNa9UxRn3scJTRJk0A8Twsm4L08596ilOcJz+PWj
-         ZWQj+UcPla5kL3oiHH9DznhuUc1r0Py0KcDpaWpaAf6awu9AEchKU5Hptk4/kvcTcwkT
-         CAxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797007702; x=1797612502;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dzvvwogwIyDzJU2ZkkS6pMwGxQuK6WUNoc2J3tEfDF4=;
-        b=umtqVh06sgQ4HwytPLD+m//R+gxtBSTumlal2zjAnUjlDS+5oT0V0f8nbalpZ6yPAO
-         1LpogS4LL7JdibUw+aBU0qL0/cYa6rrZ8CrwkI67rLZHm/oFbd8iybJKcYYRFSOS6qDA
-         WvXRi+Qn7EM1V+E1cG9YL7K+zcC4WdAWLharE90Yixl5IINvo/qWEi8MYMTcTNqJmbQ0
-         U/ff9ZjvfJ19Zco0Yg8M/DClEbAHTr7OAvuVfp4KA0dzWjonjpjroS5wPIwB8jIV9hw6
-         kFwgWKnjJhjTXYnv0sf6rF+9h4MWEIpKcasC80lRzxll+lgTboj8FWiyKRhdiCMAQW/t
-         sWGQ==
-X-Forwarded-Encrypted: i=1; AL+hErHQWrVW5sO2yaLsfgxXlrnpQwSUxwt3Y4Wxs0483Ij5JzDJMBuBkMNvaK2dXrbr0HREl9Q0gnuSuQaXSw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXZSkYtim1mOUYOtX3d4GChkD8bDN28DncgebM64EANiJ/9CLH
-	537xNmv/ZDTt3mmwhYpplMadO8I4ChklG32Q6lD642dFb9pwKYnU/kJO
-X-Gm-Gg: AZFdTZcrAZtHAOCej1TmkL2/9LA2BFwv8rP6A2memt4I5SZDTf3arpcxleU4wsgVLs4
-	4bTkYelGzbaVaABStHMik1LjmFnJ3I+QzYHy6QxB981y9/90EeP3/S/D8ga+qJnv/TI/1Bhj9pV
-	wP9JXBkK82GX1sduqXhW11xK9TWF5ifkwDXs1ArSjfKFECc9s0lyjcYCwntORRdeWmikAyE7pu6
-	0r3EGKygY0jm5Rc//aPHDZvLpwLfqT0caP6FGsU6VAG9ljOi2n4ze5SNg2IUHHMGa72afWOEUga
-	GpZYhiDsXypy0dUYeDIiIv3UXqWfLz6e5u1Wp/d26c6hPxH2ARgV0/tnyt8QSsMx6afZEUhEyNl
-	3KhNRnDfWAeT1uC4bTc8/pQoumsU7jJ18O1FVf9Y3XX/tcY4u/OV8gXyunaCrUyswBE7SNjjgsY
-	j5X5OiKBPsGcY9VO5PD+R3cskCbvvxb6O2v7Fpwq7a+yVqQQOPWg3KgPA/tkLE4GgdpngdFeSaF
-	z+kAziRRXHyLGAy1mmfMSbg1da2gINRolGFmybgMts2xdbRH/TX/lngThPJ5gwIRWxJrk9cLe0z
-	jjVO5wwZWq3JihFBAQrgWvUXcb9tNFT6q7wyw5GLHZcH
-X-Received: by 2002:a05:6402:c511:10b0:6ba:92c4:2314 with SMTP id 4fb4d7f45d1cf-6c16b071b80mr1601615a12.11.1797007702141;
-        Fri, 11 Dec 2026 08:48:22 -0800 (PST)
-Received: from crispy-cucumber.local ([79.133.247.80])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15deb5568sm864335a12.1.2026.12.11.08.48.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:48:21 -0800 (PST)
-From: Erikas Bitovtas <erikas99876@gmail.com>
-Date: Fri, 11 Dec 2026 18:48:04 +0200
-Subject: [PATCH v4 7/7] arm64: dts: qcom: sm7125-samsung: enable
- remoteprocs
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=MxOoiFs/
+Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 20A1053400D5;
+	Sat, 12 Dec 2026 00:12:41 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797030761;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=a0NgP9sdDhfOOpPyYY4JX1yxixW1bkyQOrpr2M8Hs2M=;
+	b=MxOoiFs/QKf3YYqWeiPYYj2RttdiRxANjIC8MtfF+sByd2Bv2roI7CHRF55lVC5ehpOMY1
+	/lPZ4fi0tT54ptyDTsBq9c7FrXLA3KgXyEAvj8sWDCfJTEKVBKA390O43uYyW2FyP26xj9
+	LUtWMTz7yG96ICsPp85BddwLZq75qf4=
+Message-ID: <aec5ac31-fadd-49fa-bb51-7f29a71f7110@ixit.cz>
+Date: Sat, 12 Dec 2026 00:12:40 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -92,132 +60,116 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/6] ASoC: qcom: common: setup fe dais before be dais
+To: Riccardo Mereu <r.mereu.kernel@arduino.cc>,
+ Srinivas Kandagatla <srini@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
+ Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+ Takashi Iwai <tiwai@suse.com>, Arnaud Ferraris <aferraris@debian.org>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+ Riccardo Mereu <r.mereu@arduino.cc>,
+ phone-devel <phone-devel@vger.kernel.org>
+References: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
+ <20261201131212.161224-2-r.mereu.kernel@arduino.cc>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261201131212.161224-2-r.mereu.kernel@arduino.cc>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-sm7125-samsung-remoteprocs-v4-7-6373edc3cf60@gmail.com>
-References: <20261211-sm7125-samsung-remoteprocs-v4-0-6373edc3cf60@gmail.com>
-In-Reply-To: <20261211-sm7125-samsung-remoteprocs-v4-0-6373edc3cf60@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, cros-qcom-dts-watchers@chromium.org, 
- Mathieu Poirier <mathieu.poirier@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Stephen Boyd <swboyd@chromium.org>, 
- Nikita Travkin <nikita@trvn.ru>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
- stable@vger.kernel.org, Erikas Bitovtas <erikas99876@gmail.com>, 
- linux-remoteproc@vger.kernel.org
-X-Mailer: b4 0.15.2
 
-Enable ADSP, CDSP, IPA, MPSS remoteproc and Venus video codec nodes
-for Samsung Galaxy A52 and A72, and list firmwares needed for them.
+On 01/12/2026 14:12, Riccardo Mereu wrote:
+> From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+> 
+> qcom_snd_parse_of() registers DAI links in the devicetree order of
+> the sound{} child nodes. q6routing wires static routes such as
+> 
+>      "MM_DL1" -> "MultiMedia1" -> "HDMI Mixer"
+> 
+> which need the frontend (MultiMediaN) widgets to exist before the
+> backend widgets that reference them. This is a latent ordering
+> bug: any devicetree or overlay that lists a backend node before
+> its matching frontend trips it with
+> 
+>    q6routing ...routing: ASoC: Failed to add route MM_DL1(*) -> [MultiMedia1] -> HDMI Mixer
+>    q6routing ...routing: ASoC: Failed to add route MM_DL2(*) -> [MultiMedia2] -> HDMI Mixer
+>    ...
+> 
+> and today it is easily triggered just by reordering the sound{}
+> children, or by an overlay that appends a backend link.
+> 
+> Iterate the children twice, frontends (no codec child) first and
+> backends (codec child) after, so frontend PCM DAIs are always
+> registered before the backends. Per-node setup is moved into a
+> new qcom_snd_setup_dai_link() helper so both passes are identical;
+> cards where every child has a codec child (non-DPCM) hit only the
+> second pass and see no change.
+> 
+> Fixes: c25e295cd77b ("ASoC: qcom: Add support to parse common audio device nodes")
+> Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+> Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
+> ---
+>   sound/soc/qcom/common.c | 182 ++++++++++++++++++++++++----------------
+>   1 file changed, 109 insertions(+), 73 deletions(-)
+> 
+Heya!
 
-Signed-off-by: Erikas Bitovtas <erikas99876@gmail.com>
----
- arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts   | 28 ++++++++++++++++++++++
- arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts   | 28 ++++++++++++++++++++++
- .../arm64/boot/dts/qcom/sm7125-samsung-common.dtsi |  8 +++++++
- 3 files changed, 64 insertions(+)
+While there isn't anything wrong with this series in general, it'll cause some 
+unpleasantness, due to fact some tools hardcoded ALSA PCM device numbers [1], 
+which is now changed.
 
-diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
-index ecba5be8164e..5348c328b70c 100644
---- a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
-+++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
-@@ -15,6 +15,34 @@ / {
- 	qcom,board-id = <0x22 0x6>;
- };
- 
-+&ipa {
-+	firmware-name = "qcom/sm7125/samsung/a52q/ipa_fws.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_adsp {
-+	firmware-name = "qcom/sm7125/samsung/a52q/adsp.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_cdsp {
-+	firmware-name = "qcom/sm7125/samsung/a52q/cdsp.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_mpss {
-+	firmware-name = "qcom/sm7125/samsung/a52q/modem.mbn";
-+
-+	status = "okay";
-+};
-+
- &rmtfs_mem {
- 	reg = <0x0 0xf4f00000 0x0 0x202000>;
- };
-+
-+&venus {
-+	firmware-name = "qcom/sm7125/samsung/a52q/venus.mbn";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts b/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
-index f18d03de1585..65aad0f4de4c 100644
---- a/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
-+++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
-@@ -15,6 +15,34 @@ / {
- 	qcom,board-id = <0x22 0x5>;
- };
- 
-+&ipa {
-+	firmware-name = "qcom/sm7125/samsung/a72q/ipa_fws.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_adsp {
-+	firmware-name = "qcom/sm7125/samsung/a72q/adsp.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_cdsp {
-+	firmware-name = "qcom/sm7125/samsung/a72q/cdsp.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_mpss {
-+	firmware-name = "qcom/sm7125/samsung/a72q/modem.mbn";
-+
-+	status = "okay";
-+};
-+
- &rmtfs_mem {
- 	reg = <0x0 0xf3700000 0x0 0x202000>;
- };
-+
-+&venus {
-+	firmware-name = "qcom/sm7125/samsung/a72q/venus.mbn";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-index 8ad5d3947f59..0ac9e2b33c80 100644
---- a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-@@ -585,6 +585,14 @@ &qfprom {
- 	vcc-supply = <&vreg_l11a_1p8>;
- };
- 
-+&remoteproc_adsp {
-+	memory-region = <&adsp_mem>;
-+};
-+
-+&remoteproc_cdsp {
-+	memory-region = <&cdsp_mem>;
-+};
-+
- &sdhc_2 {
- 	vmmc-supply = <&vreg_l9c_2p95>;
- 	vqmmc-supply = <&vreg_l6c_3p0>;
+[2] this approach can be solution to the upcoming problem.
 
--- 
-2.56.1
+David
 
+[1] 
+https://salsa.debian.org/DebianOnMobile-team/qcom-phone-utils/-/merge_requests/28
+[2] 
+https://salsa.debian.org/DebianOnMobile-team/qcom-phone-utils/-/merge_requests/28
+
+[...]
