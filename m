@@ -1,114 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796948633;
-	b=mKZsX/6LwyqbuBjcWz/6WwaJysdtibgHNDKIKK2xTlLMWT8dRLl4PHcz0e0IoarM1Mll
-	 vtkESb2OZHdDp0GobkuWVX7tJdJBScB0w66eaLmTpHXPX0dH7yPwkq503Ci2j+ztmYdvv
-	 Z6SrlbKcWz8Q3p+wzC3NwwsSy800pYNtY7OTYQd2AS6xmJ/DyojmRcY56sAkssJGqiwYs
-	 6UvwFDB28VhQRnbxiJHeG7uks81f/d2Kr1/W9ye53FYdkLXgQ3nKcqK+WmpLAi91iDlYI
-	 RgQFnlAFoIbm+eCu7R8lnl3dVRsML15Fvidj5TBUV64gqDCf6D/7Hc2ehs/Vxud3BzQ==
+	t=1796979741;
+	b=XKmjzC41LL8oCucoqUAqHsezQk/h98qMzoookLQzFUgt+tjGxuAoMxws4t7glJ3rbz7u
+	 4hNa9KhXjnjFVV+qTRjvkdlWMA5NgHSziTDmrBIV1JeLcKKx7BoMRMgpn2hGA+PVA4rA8
+	 /x+vlfnHbuzQSwE7ww1VSVSd5RCFIV94YZzT9JF3EprCGnRtvpwIL+tpgJ9Q3SBXLrBMX
+	 Dh+Xbd1BgkNBmbMHCKXhvayMxvfLtxKL/oxjfIXOnjQ7Q10zeXBDNi3ATQtozbtR1RCHP
+	 iomGv48nNwbYs+HD/HKkKJ5gHDoiP4nzn+X6ddxI8d+snp4kDxEDw6+LrLbBI11Cs/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796948633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979741;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=70o3zHYf4fE3JGDxbJ9MBLw3mRsMrHJFDBkB9hIMBmU=;
-	b=jGB3UMVJoRbg/Kvp3QnxhWhdqxYdY5yeLB7q6t0DJDFUhVwmIVCOzkxEoub8WsloW0zn
-	 isStxhwTWAHujc3eCmkSRRL6X2UpXCIYg6QS8eua8OFGl2aHr1mhgFFtdwD7CY9g6bNiz
-	 wFzsMuRtRgD0Ye2jBfimrdjL7lKSYBEZBles1/PhzaTOFbohoD2jkR2Z9OJvve67dcFpn
-	 vccrHQhzYOnU6PvXRmwzK3u7Ozug3TpFpiO558ymZT5mA+HUhfA7iiawQFKLcJPALY2yU
-	 aekXcOgC80lFXPTCvMGnsp+oh64GjKAt83rAaTGffVLTdD+3HRZQYRbHvgjWQoTMyiQ==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=tY3nsCWRi7+ozW9bqwqIHjv5GOhK8X9XvFhV+MnG30o=;
+	b=dAQKQg4WDUbP5nPVyfYSB6hFD8sxwhKc//l/X7eUmdlYg3gjsoRK2r4QBx40rbV99tgI
+	 gsP+lx/3Vxy/t+9j3FBjrQoOhgPqOqQfalYZd9kL1CuZ+dCunpedQQM6/54xk8ytk9iRR
+	 bFkV9bfc4MAyaoYef5gGI98bi4PJnD7bPHSO7e1aPRMFfWUgu2KggHO1av2PBCKpGmxNs
+	 I4Si7hJsdYcOb11Ga5GYimUjgM4uAoe5OwyVcqeQ/LvJHfFmfY3KmVwJePsxqX8N9WeRv
+	 LmUcrVNc4+RxzZMhs06OeJ/KxQabhFhuRlGnebYECNIFWI0RkYmAbKEYptcp7uVR6TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tHN1uu/A";
-	arc=none smtp.remote-ip=209.85.208.175
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b="V/Q34P3i";
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEFB4606A32D
-	for <phone-devel@vger.kernel.org>; Fri, 11 Dec 2026 00:23:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEFB4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38F62606A680
+	for <phone-devel@vger.kernel.org>; Fri, 11 Dec 2026 09:02:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38F62606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tHN1uu/A
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b008db1662so1646441fa.1
-        for <phone-devel@vger.kernel.org>; Thu, 10 Dec 2026 16:23:52 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=V/Q34P3i
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c530a7692bcso100247866b.2
+        for <phone-devel@vger.kernel.org>; Fri, 11 Dec 2026 01:02:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796948631; x=1797553431; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=70o3zHYf4fE3JGDxbJ9MBLw3mRsMrHJFDBkB9hIMBmU=;
-        b=tHN1uu/AVjVtySHvC6LrAVXjQO6/aPQ0zFpg3zjGVPK4tITkpR8jgwfj5GtRdfPRX0
-         ulMAVH1Uh2P0zEn25xWlYLC5urDFWmmxYTXIR/qPSo4LWTaYfdDQ6gp2tqMNp0tCK2mr
-         cPQw2Yj8UgcjJL8dxN6dcP9YS1ArHK2qSBMoB6tXRA5TyqB5y9MpPEk1Ox0Uu2fn5bz7
-         BD6SG7pjn9vuqct/bdpdUxc0iutUkB1H1KfwuhFdvwJVcE27khcFtV/g0fM2c2bGGKHJ
-         gSPbJ80a3x239NLvwg0U8yBIUjJlKZ0f+MOPLXxRmbChKO9ePeLhoWa9zupmwoSAatFt
-         L10A==
+        d=fairphone.com; s=fair; t=1796979738; x=1797584538; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tY3nsCWRi7+ozW9bqwqIHjv5GOhK8X9XvFhV+MnG30o=;
+        b=V/Q34P3iXFXr9waDgf3xrFtpokZLKIpvK0JDKbegnDhCaV4VakIevNKMMEfSgOv6zE
+         pU3pl97UuhFePJojC2P5wWaiUeetCG+51aFJruPGYwd9lCCwq1G/0sUBJ4m8HlTYYiQp
+         BuAiocDwdxaAFC4vno2yex3YLOG/4zNbfPwSD13Alqcac9La7QD0FqgvK6joZGBFSR69
+         pA0ThLIuohMTmfiXccQz8EcDNdV/LNI0igfjX3Az2dnnZfZa6Z7QHQKyMRTjkEaXDnuj
+         5k45WtkOZML3T7y5PhuN0vVkxPQel528OzIlG7YwTp2AI66OaYfm5Em/2ttCbhh2Ul4l
+         DrMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796948631; x=1797553431;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=70o3zHYf4fE3JGDxbJ9MBLw3mRsMrHJFDBkB9hIMBmU=;
-        b=wkdX9+/8Qt4PmRjp3PPzWmL/M1g9DQfnZaRGGl8WPZ2sGJMf5b8vICsOBO9quk5yck
-         7Vl15OhO8Meaj+U+w/fvRXzTR744VgbkdjMaUKLbl3sy9Hw+QkISlDoBclDrTGkLqXlh
-         TgBMe0TXo4k1VWAl5SJ8b5hLigJ1XY1BTUcmQrvDJ3mK936AeILbf+KR+/vSjXklRvYh
-         LTK3l6b6VF+eJu8nyDaP2Zm0bxsebaEFp7azA0gTIYR1EFhc+a+/oF6xOH9iYYfgY66Z
-         LdzJRgXfEUAP0BSYTEtdu8nYpl4FKc49T2uVe4GNTb8ItV5qiXhRGrDa8YDbEu4m8Uww
-         6f8g==
-X-Forwarded-Encrypted: i=1; AL+hErEXy+d+QBXbMdSmCltgJvOy/mCD4PbFs/VSe6hS2Al7TYC+0fS/+pXMvOinxPHrbHNd/vHMfahrJ3SgKA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdsCGQ0wqRxA0QPCp987nD+1w6as7HVoFTcu8iCGHHZvo3l043
-	cMJXQWcXGzcO74zzo0NFFQw14tJGXRZDbyNJY9bTSzPJYb/pgz+drMib
-X-Gm-Gg: AZFdTZeP0vcI5n1lQX/eZBF1SkHxvUGvY3hgHKeJIkKl/XkGQJaDSe4Lp58AAFip6uo
-	meMPUoX4lLhj4GsBCOyHbZTgLGWka1uTg7hZEYnrdXHrMMdcyl1/rriP5Q4Mqwb9P1S+ffADq+h
-	vLKrCpvgtpDtIH+EyVH5z+scRIupCu4HDG7+pzirmWWUM9ytmGah/0s5OxDieRTlkKaGef2MNUQ
-	cN/Jb+Vz6U1ECMecrxdCAdi08QFu3XsuJKqktBW944n06ajClRFCUsEoMB1Riz91seSxW/q/Two
-	7QmFCDAm6buC73PAOUtNg6/0TuU78ofQ+l/LftjEwGOl9RIlYWjPELmM/ouR1L3pNhhYPXb9rpK
-	hIb/lYLlprJNyPRxXc6BmqzgBJBKjkj6q45AhKdFcmZD+ipsn1dEezAlz0zV7OlcNlVZdDNM3fJ
-	C3ko1xOKEg9K/HYT043l/gXXjvbGdjBW68STbk9koex2WjJYDBopTJ1nKY8mh7/hIAdxp49nZ9U
-	1eaFYH3M0FtQqEujzDmOJ6LFOsCl4ZbmcmHbq/470swJE3t9T84VyaI5LsKxEiIZY6QDTQisBAu
-	+TnMEwCYW32sJUJM9B7npW7JbPg4URMf0Ak8pf/K7oWYcGaUAivkUMJQO4QPZF7pgKfiZrilZDJ
-	5vdV3r+XNsOdamgGirIUvlIaj0S7mHQx0hGa9mbvGQ4mpni1grqjXlMklejpwcmeQlMCKWeb+Sm
-	gEcLJedseWCAgmvPHa/UptATW1S0m6m6E=
-X-Received: by 2002:a05:651c:31ce:b0:3ab:40b1:c4a4 with SMTP id 38308e7fff4ca-3b3031bc872mr97971fa.14.1796948630534;
-        Thu, 10 Dec 2026 16:23:50 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b2930e2757sm1852271fa.34.2026.12.10.16.23.48
+        d=1e100.net; s=20260707; t=1796979738; x=1797584538;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=tY3nsCWRi7+ozW9bqwqIHjv5GOhK8X9XvFhV+MnG30o=;
+        b=18qzoaKXn0aqO9oGNTVx4DWtinywvC4KsNPmBG59+uzCQYu/Oc1lLQw79GW6Nwe2C3
+         Lc5zfL83F7gHCu5Fv+zrlf9lRtZVMwmyyRxBS43xQoFoSG0CvXcrCp+V+1QjW/qzZKYv
+         VHKyitq4fqOkyE7EubXMgJgZQxSNVqs7+20yeHP8D2f3ZdFk6cWXaj049WzCkqpyWBoM
+         8P/sdgmC5cVLhvqpxyFJcURkRkJohrs+ohXx345pn1uZoRWOa2V92Xpw7WrXOCJPGsqe
+         PDQctEm1aXagXJCjywlJtlwPcbVkbALOvOLUluGpYvtKU9rbecraNnxghNNrm+osfkhx
+         2pJg==
+X-Forwarded-Encrypted: i=1; AL+hErF1vLGmG6mDGMUNFjWREj892XIpYbcwJm+Qs1IWmoCIVtBy2ztLY6w0k/GYCtW7I/6QyMU61BZunS3OnQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGa2tOJNKi3eao7FvpFZMtLUZcVWZZ3BouLzBVBYWmBnXQHfTTs
+	uWW0C/HrUNd/6Yy+wFKd+ese42f45Ek4tEg/HeekxI4tKLLDs4PNy+L5lEXbXK6yd9bPyzECK2k
+	Yyi61
+X-Gm-Gg: AZFdTZeZZNFLATqdRx+B+0OwZktDksZuT5RaqDoaIFJKzd0csC9JI+cuZgJBUsy0Cus
+	GgTVhqvqJe8q7Ql5zowq2g6wTMg5KJ5Hlc1tjXiLg2OGGAOYMIPt85Ry1Mt7wdgDBN6VKABO62p
+	KuN0DSyj7dOch8LCgyLrCfA8MR9wONsN+hKZJ40CD5LxBpcEXZKwfrdDy2SdN1Xayy20YdZSIvs
+	pK7t4Z5THvdSuFEugyCthFEE6O+dUY5Yb2s93iAK/gUaACYyFy+0kgQ+fsYRVMZSEafH/k8o0fH
+	vvkeyQI5maCwfMBE89NYwmRrbH8W/na8RcPXRIDF1dYsbcDZrbKi3h8j98o30GKRFv3W4SwIRgX
+	PlapAzhxso3r7hoBclggz5GpAARmeFPKtWeYp1RcROcIQ75xfhDvLdSoSNn2Prps5kVw665ht8o
+	dq0UZk9yHdhVLwZNYqQZeuiA2sKAaQ8PCn9I80uPL6/0eCIddNz9/HT3miCUrYlU50aEUT9CLak
+	jLg+GIWybe6eUG1gb/VGghzi13ScFzWYXDZQ3ApT365vbeh5N6GzjqbbO4DfBjH/0LVFB9FwZgW
+	Oly3XVl3twAotwbfgS9K9aAtK0aHD43sKlYHnyfTmjWMQThTgwOZ5pMin6AjqxJItcW7+gMcY0r
+	+a/5Qrh7jecrswJP7RIqg7FOcP/oxOw==
+X-Received: by 2002:a17:907:fdca:b0:c55:8852:5272 with SMTP id a640c23a62f3a-c55d151d3a1mr112790966b.47.1796979738193;
+        Fri, 11 Dec 2026 01:02:18 -0800 (PST)
+Received: from [172.16.220.101] (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d094ff44sm60362166b.26.2026.12.11.01.02.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 16:23:49 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Alexey Minnekhanov <alexeymin@minlexx.ru>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Lee Jones <lee@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	phone-devel@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: Re: [PATCH RFC 00/12] Qualcomm Type-C support for 1st generation
-Date: Fri, 11 Dec 2026 02:23:34 +0200
-Message-ID: <20261211002334.666238-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260926-typec-v1-0-31adc19f32c6@ixit.cz>
-References: <20260926-typec-v1-0-31adc19f32c6@ixit.cz>
+        Fri, 11 Dec 2026 01:02:17 -0800 (PST)
+From: Luca Weiss <luca.weiss@fairphone.com>
+Date: Fri, 11 Dec 2026 10:02:15 +0100
+Subject: [PATCH] arm64: dts: qcom: milos-fairphone-fp6: Enable GPU
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -118,52 +93,61 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-fp6-gpu-v1-1-2059105a9356@fairphone.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NywqDMBBFf0Vm3QETU4v+SnER42inYEzzKIL47
+ 02bLg+ce88BgTxTgL46wNObA282g7hUYB7aLoQ8ZQZZy1ZIIXB2LS4u4a3RoutIKHWdINvO08z
+ 77+k+FA5pfJKJ3/nf8PRKORGLBqMOhGZbV459ZWmPWDK1guE8P1LzmRScAAAA
+X-Change-ID: 20261211-fp6-gpu-73a199e1445d
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ Luca Weiss <luca.weiss@fairphone.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796979737; l=933;
+ i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
+ bh=Qad7flezcf+y6Z5G+R/aRARniaeN9wX6hO71OYnfrfc=;
+ b=diS9oWnwVZm4/XzdiVESA/nve/jOG5dbYtgLZxA6QfoloIY8M5bLF4RqAmvY9WUoEST/e8UhT
+ 2TIprlxSh3sB640IHoNNHS5k7U7sNVAFErDk7t9bkve4EIW7LYtb4gK
+X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
+ pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
 
-On Sat, Sep 26, 2026 at 02:40:19PM +0200, David Heidelberg via B4 Relay wrote:
-> This series adds basic USB Type-C support for 1st gen devices, covering
-> configurations that do not require VBUS power (e.g. devices using
-> externally powered docks).
+Configure the path for the zap shader firmware and enable the GPU.
 
-I tested patches 1-7 on the Xiaomi Mi 9 SE (SDM712, PM660), on 7.3.7,
-with a board DT of my own: sink only, data role device, sink PDOs of
-5 V and 9 V at 3 A, and the PD PHY supplied from L7B as on the stock
-firmware.
+Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+---
+ arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-- With a PD charger offering 5-20 V at 3 A and PPS, TCPM requested the
-  9 V 3 A PDO and reached SNK_READY within half a second, and the
-  Discover Identity AMS completed. Sink PDOs of 9 V 2 A and 9 V 1.2 A
-  gave contracts of 2 A and 1.2 A. Repeated plugging and unplugging
-  over several hours of charger tests caused no trouble.
-- On a PC port without PD, TCPM went through the soft and hard resets
-  to SNK_READY at 5 V, and the USB peripheral kept working.
-- On this board USBIN_ADAPTER_ALLOW_CFG already reads 5 V to 9 V
-  (qcom_smbx doesn't write it), so the 9 V PDO needed no charger change.
+diff --git a/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts b/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
+index 0799645a4380..5869fa61496c 100644
+--- a/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
++++ b/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
+@@ -662,6 +662,14 @@ &gcc {
+ 			   <GCC_PCIE_1_SLV_AXI_CLK>, <GCC_PCIE_1_SLV_Q2A_AXI_CLK>;
+ };
+ 
++&gpu {
++	status = "okay";
++};
++
++&gpu_zap_shader {
++	firmware-name = "qcom/milos/fairphone/fp6/gen80300_zap.mbn";
++};
++
+ &i2c1 {
+ 	/* Samsung NFC @ 0x27 */
+ 
 
-Tested-by: Andrey Derkach <gabin278@gmail.com> # Xiaomi Mi 9 SE (PM660), patches 1-7
+---
+base-commit: 43e43ba26bd6085bf63c91fb6ea07fb4195b43ce
+change-id: 20261211-fp6-gpu-73a199e1445d
 
-Two things I saw that may help with the qcom_smbx overlap discussed in
-this thread:
+Best regards,
+--  
+Luca Weiss <luca.weiss@fairphone.com>
 
-The qcom_smbx init sequence clears the power role command bits of
-TYPE_C_INTRPT_ENB_SOFTWARE_CTRL (0x1368), which the gen1 backend sets.
-The built-in charger normally probes long before the port, but in my
-setup it takes the port's power supply as its supplier (for the PD
-contract's current), so it probed right after the port registered. Its
-init then undid TCPM's CC open during the port reset: CC came back
-100 ms into PORT_RESET_WAIT_OFF. TCPM recovered when it started
-toggling, but it's one more reason to move that write to the Type-C
-driver, as you suggested.
-
-TCPM's port reset at registration opens CC (TYPEC_DISABLE_CMD) for about
-a second, and the PM660 starts its BC1.2 detection (APSD) over on
-re-attach: TYPE_C_CFG reads 0xc8 here, so APSD_START_ON_CC and
-WAIT_FOR_APSD are set, though not by qcom_smbx. On a PC port a
-detection then takes about 1.4 s. qcom_smbx reruns APSD every 1.3 s
-while it isn't done, so when its status work runs in that window, as it
-did when the charger probed right after the port, the detection never
-finishes: usb_type returns -EAGAIN and the input current limit stays at
-500 mA. That one is for qcom_smbx rather than this series.
-
-Thanks,
-Andrey
