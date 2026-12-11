@@ -1,89 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979741;
-	b=XKmjzC41LL8oCucoqUAqHsezQk/h98qMzoookLQzFUgt+tjGxuAoMxws4t7glJ3rbz7u
-	 4hNa9KhXjnjFVV+qTRjvkdlWMA5NgHSziTDmrBIV1JeLcKKx7BoMRMgpn2hGA+PVA4rA8
-	 /x+vlfnHbuzQSwE7ww1VSVSd5RCFIV94YZzT9JF3EprCGnRtvpwIL+tpgJ9Q3SBXLrBMX
-	 Dh+Xbd1BgkNBmbMHCKXhvayMxvfLtxKL/oxjfIXOnjQ7Q10zeXBDNi3ATQtozbtR1RCHP
-	 iomGv48nNwbYs+HD/HKkKJ5gHDoiP4nzn+X6ddxI8d+snp4kDxEDw6+LrLbBI11Cs/A==
+	t=1796980695;
+	b=DXAD4rDjaHSSuHrt/uajjWVqTWL8SSbOFdzDVwKUeS8vw5Uo0QqefwynEj6CvWf39o9p
+	 46aqI1DcAy6kF9Tx60rwGGZtFDG0d4LHETjfWkYM/KKUQ37Hw63lxvJLRChMd5uXsTcYe
+	 T8VsGzDyHoxU7INqrNTBKLt7a1R4hNrDAyL6BiV1j+Zl5KkRcfD7KwNToLXZTqNmQ+/BN
+	 fzMQ4UdNLlZqYQ/Ih0ztpXE2Mx5y9zXFOisLIWipA/TTfl7R90jDW+33fR+exPnSMqKXR
+	 vO94D2pkJDb1/EM9BryMRWWBNef+lmHa/ILSQFgjWCjPLCrBZd+nq9j6tz6NtNKc4SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979741;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=tY3nsCWRi7+ozW9bqwqIHjv5GOhK8X9XvFhV+MnG30o=;
-	b=dAQKQg4WDUbP5nPVyfYSB6hFD8sxwhKc//l/X7eUmdlYg3gjsoRK2r4QBx40rbV99tgI
-	 gsP+lx/3Vxy/t+9j3FBjrQoOhgPqOqQfalYZd9kL1CuZ+dCunpedQQM6/54xk8ytk9iRR
-	 bFkV9bfc4MAyaoYef5gGI98bi4PJnD7bPHSO7e1aPRMFfWUgu2KggHO1av2PBCKpGmxNs
-	 I4Si7hJsdYcOb11Ga5GYimUjgM4uAoe5OwyVcqeQ/LvJHfFmfY3KmVwJePsxqX8N9WeRv
-	 LmUcrVNc4+RxzZMhs06OeJ/KxQabhFhuRlGnebYECNIFWI0RkYmAbKEYptcp7uVR6TA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980695;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=TQ6ScvpC3IhsZRUTAjGTLS04gXjiBnIpiG4osFEp/qg=;
+	b=OqvkJJ1axG1kqOH+czgLIIUC9jb0+8SUvC9bDWBnPtRlZL5tywmpzpK13iUzSGUUW5Og
+	 jnyttxGAmOsBkgj1xDXSocR/t60z/L5w8b0dt0nZmCmlQ6Jurujxj1Ozp6v/JHO7WjyKo
+	 WHc7qwb9uPtTL4MdOJR1TMK9BtdF/GewR0G0+DGlxadBANhqMudxGH9daC8NzLQahYQYR
+	 h+Njqmr4CEiEY56e/REQrcn5pfxrawpZ8xmkKUlc3kArN97hTLaUCGYOirPK5cHtXZy88
+	 P6vKOB6obEvr4s7JBTf0Q6uMXHnzGtJHY32ScL7ayVXaiUzxAiRxnQAgLBXsWVZjwIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fairphone.com;
-	spf=pass smtp.mailfrom=fairphone.com;
-	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b="V/Q34P3i";
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=klB6gXUb;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QgfSHtWP;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38F62606A680
-	for <phone-devel@vger.kernel.org>; Fri, 11 Dec 2026 09:02:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38F62606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3829606A682
+	for <phone-devel@vger.kernel.org>; Fri, 11 Dec 2026 09:18:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3829606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=V/Q34P3i
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c530a7692bcso100247866b.2
-        for <phone-devel@vger.kernel.org>; Fri, 11 Dec 2026 01:02:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=klB6gXUb;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QgfSHtWP
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pRN83405953
+	for <phone-devel@vger.kernel.org>; Fri, 11 Dec 2026 09:18:13 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	TQ6ScvpC3IhsZRUTAjGTLS04gXjiBnIpiG4osFEp/qg=; b=klB6gXUbwjWNCR6P
+	vE/5cMKU1G06J3/upaoTUwEfclx5B3IstC28WgH+T9dboySTo9HYKF3PBD2fFBfu
+	P+TRrunnUL3Ayg/JrUTmp+9Hc8PkgivdG1i91dQ1suhfeUc/6Xkqea/ELlp0AzF/
+	CMQBzBURz5nx3IuxqR74xAoqbxOz03tXZOUzEu6QA1EzOMccd/sjQL6Xjs2IheEF
+	SHUn/BE3+Y7ZYBFcuhFk8MRdYYAaOQ2XzHj6usAZfoCGEwxPvjoV+hiZYZfVvUCV
+	oQ5UMMo4WEj0eJoU9lfz3Hx7iadmXC379iARyHZubW3WA/SA65wG5w/dGn9XdfQK
+	9km+9A==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg5xb9uye-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <phone-devel@vger.kernel.org>; Fri, 11 Dec 2026 09:18:13 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55dc507006bso2075131cf.1
+        for <phone-devel@vger.kernel.org>; Fri, 11 Dec 2026 01:18:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fairphone.com; s=fair; t=1796979738; x=1797584538; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=tY3nsCWRi7+ozW9bqwqIHjv5GOhK8X9XvFhV+MnG30o=;
-        b=V/Q34P3iXFXr9waDgf3xrFtpokZLKIpvK0JDKbegnDhCaV4VakIevNKMMEfSgOv6zE
-         pU3pl97UuhFePJojC2P5wWaiUeetCG+51aFJruPGYwd9lCCwq1G/0sUBJ4m8HlTYYiQp
-         BuAiocDwdxaAFC4vno2yex3YLOG/4zNbfPwSD13Alqcac9La7QD0FqgvK6joZGBFSR69
-         pA0ThLIuohMTmfiXccQz8EcDNdV/LNI0igfjX3Az2dnnZfZa6Z7QHQKyMRTjkEaXDnuj
-         5k45WtkOZML3T7y5PhuN0vVkxPQel528OzIlG7YwTp2AI66OaYfm5Em/2ttCbhh2Ul4l
-         DrMA==
+        d=oss.qualcomm.com; s=google; t=1796980692; x=1797585492; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TQ6ScvpC3IhsZRUTAjGTLS04gXjiBnIpiG4osFEp/qg=;
+        b=QgfSHtWPL90GYlwGLFIE9dQ5wkddNITIehxplOBTBjMOZaItAkqABL6zMQkkTT6ZYt
+         ELIHlZ8hqKlQ5Rp0+ZMTc1JprIJZPrLDWtIipW/gw1/7wQdz5KGA6f4OwSI9X/YYXjoL
+         +QBS/ETAHg1HEpqTI6ofmBvy+poW13U7IwsPMHLWyqdCZw3abUIk/Quye9lzR0y/Pnf8
+         SINq9HJfdHirndbbAaiI9Okne3j+BbcfuTw2DV5/E0MBg5QCC8mHUZM0PkmhMWWi2jYW
+         vsNREYIKgS+XadznLE4FWbZzV+ZkzCXU2hUDhwTlFf7YQGu7jDi7eP/PgSLfKSnKUpuA
+         6xKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979738; x=1797584538;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=tY3nsCWRi7+ozW9bqwqIHjv5GOhK8X9XvFhV+MnG30o=;
-        b=18qzoaKXn0aqO9oGNTVx4DWtinywvC4KsNPmBG59+uzCQYu/Oc1lLQw79GW6Nwe2C3
-         Lc5zfL83F7gHCu5Fv+zrlf9lRtZVMwmyyRxBS43xQoFoSG0CvXcrCp+V+1QjW/qzZKYv
-         VHKyitq4fqOkyE7EubXMgJgZQxSNVqs7+20yeHP8D2f3ZdFk6cWXaj049WzCkqpyWBoM
-         8P/sdgmC5cVLhvqpxyFJcURkRkJohrs+ohXx345pn1uZoRWOa2V92Xpw7WrXOCJPGsqe
-         PDQctEm1aXagXJCjywlJtlwPcbVkbALOvOLUluGpYvtKU9rbecraNnxghNNrm+osfkhx
-         2pJg==
-X-Forwarded-Encrypted: i=1; AL+hErF1vLGmG6mDGMUNFjWREj892XIpYbcwJm+Qs1IWmoCIVtBy2ztLY6w0k/GYCtW7I/6QyMU61BZunS3OnQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGa2tOJNKi3eao7FvpFZMtLUZcVWZZ3BouLzBVBYWmBnXQHfTTs
-	uWW0C/HrUNd/6Yy+wFKd+ese42f45Ek4tEg/HeekxI4tKLLDs4PNy+L5lEXbXK6yd9bPyzECK2k
-	Yyi61
-X-Gm-Gg: AZFdTZeZZNFLATqdRx+B+0OwZktDksZuT5RaqDoaIFJKzd0csC9JI+cuZgJBUsy0Cus
-	GgTVhqvqJe8q7Ql5zowq2g6wTMg5KJ5Hlc1tjXiLg2OGGAOYMIPt85Ry1Mt7wdgDBN6VKABO62p
-	KuN0DSyj7dOch8LCgyLrCfA8MR9wONsN+hKZJ40CD5LxBpcEXZKwfrdDy2SdN1Xayy20YdZSIvs
-	pK7t4Z5THvdSuFEugyCthFEE6O+dUY5Yb2s93iAK/gUaACYyFy+0kgQ+fsYRVMZSEafH/k8o0fH
-	vvkeyQI5maCwfMBE89NYwmRrbH8W/na8RcPXRIDF1dYsbcDZrbKi3h8j98o30GKRFv3W4SwIRgX
-	PlapAzhxso3r7hoBclggz5GpAARmeFPKtWeYp1RcROcIQ75xfhDvLdSoSNn2Prps5kVw665ht8o
-	dq0UZk9yHdhVLwZNYqQZeuiA2sKAaQ8PCn9I80uPL6/0eCIddNz9/HT3miCUrYlU50aEUT9CLak
-	jLg+GIWybe6eUG1gb/VGghzi13ScFzWYXDZQ3ApT365vbeh5N6GzjqbbO4DfBjH/0LVFB9FwZgW
-	Oly3XVl3twAotwbfgS9K9aAtK0aHD43sKlYHnyfTmjWMQThTgwOZ5pMin6AjqxJItcW7+gMcY0r
-	+a/5Qrh7jecrswJP7RIqg7FOcP/oxOw==
-X-Received: by 2002:a17:907:fdca:b0:c55:8852:5272 with SMTP id a640c23a62f3a-c55d151d3a1mr112790966b.47.1796979738193;
-        Fri, 11 Dec 2026 01:02:18 -0800 (PST)
-Received: from [172.16.220.101] (144-178-202-138.static.ef-service.nl. [144.178.202.138])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d094ff44sm60362166b.26.2026.12.11.01.02.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 01:02:17 -0800 (PST)
-From: Luca Weiss <luca.weiss@fairphone.com>
-Date: Fri, 11 Dec 2026 10:02:15 +0100
-Subject: [PATCH] arm64: dts: qcom: milos-fairphone-fp6: Enable GPU
+        d=1e100.net; s=20260707; t=1796980692; x=1797585492;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TQ6ScvpC3IhsZRUTAjGTLS04gXjiBnIpiG4osFEp/qg=;
+        b=zhDjYyLYpYcHC5shi208EGEhRywM0J0QxIiVPGGHFoJJDg8gVFVztZ31s5k3NUsWxS
+         MtJ4LckEt2eDS3WCP0qtaZly1B4O3kclfe4IirjPi4SDrAV4RUd0kyh3AtIaOXXIqzfQ
+         J1DpKfaYtmH5+tKUq+OFVzODsLAIzl6qXk/iiMCNyyKX2wjDMWfg1jkhoee/Kd3UKs8J
+         nOtES8kmMshq9bThr8LCVDRQVRbpRRA9kRsQ2ZG5w/yq9bnU2cF/V9g9TImQ+A0VMeXa
+         5rk7lVrq+5P0r+3bBP3ROb5R+R761Hv3P1g+3jrvldymjUjByZgDnjh0vXhzhTF5hU8q
+         Mhsw==
+X-Forwarded-Encrypted: i=1; AL+hErEauo+adR4qWcUFA117FDjf/6c/q7cIMaJPf2NNy/ic87iysvcvaKNrqDHp4TTi5UYAKSdcH6Gxh4rgHQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9+WmrOgcKL4Ck/bOrgfA1YDqvlKVtiv4rDPzXuuOOkIrxvjZI8
+	BdaXYaE9Mrce+7FF1sOh2MPKk/O35xshAL5yvtXgG+dTqIE8kCABb/P9Fb9R5uyx35MnLdfXYa1
+	5OBHzBaM0hBGe/jm6fNBzdcCgjXtxPKQhYcFKlV2cUUGl5BAkS2gBb/EcKS+Tl8Pu5g==
+X-Gm-Gg: AZFdTZesD++/TL9oTZH7rWW2nAb15omES1Q1AAybEVZAMTdlp3974+JPVFysYvxm+n5
+	YEDGQKjnqHKhzAGQHrClQKQm1uMpbjZmB7eyKbTJD/kQRJN5QVq+n+HwIHydHNZl31euJVu8+qp
+	ygrSzG1oFEI09mVPzmVp578gWH3pzQupDjL2r61dvI5NNT94pEE7FjgSo/DyM+v+s78AV2VsHce
+	dUcYrT/5pFiZZCFiYNaD8XPcN3i3fFynynCuNd5HtBi4nKt5KIjeVDNWgm0YIEqeEogBn/0K0fr
+	t5u8Hf5ceVae0nO8ga/ySD6dkKqPU9cc5OhsZhO1/5tPBbxblKl7gZ0IW/hojOVDwQMiDh/P2k6
+	6SCXFyxIc1NJG9lXEeCWNrNJD5ehgVnGMeNs4vwqm/zRnFlZL7dkjUT9KVCmPh1OKgiDE6Ds=
+X-Received: by 2002:ac8:5693:0:b0:54b:18a5:ce08 with SMTP id d75a77b69052e-55e98e68173mr39939371cf.0.1796980692175;
+        Fri, 11 Dec 2026 01:18:12 -0800 (PST)
+X-Received: by 2002:ac8:5693:0:b0:54b:18a5:ce08 with SMTP id d75a77b69052e-55e98e68173mr39939031cf.0.1796980691587;
+        Fri, 11 Dec 2026 01:18:11 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0bc65e6sm59603566b.72.2026.12.11.01.18.09
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 01:18:10 -0800 (PST)
+Message-ID: <3c0d60e0-b604-49fe-80df-d9315f768fb7@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 10:18:08 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -93,61 +115,56 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: dts: qcom: milos-fairphone-fp6: Enable GPU
+To: Luca Weiss <luca.weiss@fairphone.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
+References: <20261211-fp6-gpu-v1-1-2059105a9356@fairphone.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261211-fp6-gpu-v1-1-2059105a9356@fairphone.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-fp6-gpu-v1-1-2059105a9356@fairphone.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NywqDMBBFf0Vm3QETU4v+SnER42inYEzzKIL47
- 02bLg+ce88BgTxTgL46wNObA282g7hUYB7aLoQ8ZQZZy1ZIIXB2LS4u4a3RoutIKHWdINvO08z
- 77+k+FA5pfJKJ3/nf8PRKORGLBqMOhGZbV459ZWmPWDK1guE8P1LzmRScAAAA
-X-Change-ID: 20261211-fp6-gpu-73a199e1445d
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- Luca Weiss <luca.weiss@fairphone.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796979737; l=933;
- i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
- bh=Qad7flezcf+y6Z5G+R/aRARniaeN9wX6hO71OYnfrfc=;
- b=diS9oWnwVZm4/XzdiVESA/nve/jOG5dbYtgLZxA6QfoloIY8M5bLF4RqAmvY9WUoEST/e8UhT
- 2TIprlxSh3sB640IHoNNHS5k7U7sNVAFErDk7t9bkve4EIW7LYtb4gK
-X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
- pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
+X-Proofpoint-ORIG-GUID: 9lGLIEPpJP1Sl64Pv1xpmjpKZ2WphDfB
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzNiBTYWx0ZWRfX2TKtnKRRLS/F
+ 9l+cW8x9xMFEtiUzFgGfZov3ifCbjKZHXSFXq2dYWxabzCrOiPejBk0kbPNYeoG56D57KDpIbM8
+ 3TNE+6luqwf733TlFcazCMgtTD04mFMlo1kLmHU37yXs3G1xDwN+sq8rNWjVk7Egk7gV8J7d7+V
+ A4pVptzk03zTdGoDFywc7OK+hIwr/muuxroRblO2nKiOCOOH7a5Tr6iwd6mwWJLoaxi4H5xZt+3
+ AucyvlgDYCxrUcwAXAuE/qOVoRJaWJkeDydCE2PA2f4IH4kxXWi7i7eFbrE5+ecwqV0fVpzxDgU
+ uO1eVI9GQiDQxLmrvykUM2EuUFvYjdG5UQxSWJT7nWOp1I+YkSSY0g629c10v0ZqlLysnzLWf9q
+ PGJbMOoj7aBpcY5IeJhLURho4tYxIaEgZ75v4X13IYvCPmMw6xW2OmUVmfDAvIjnu3w9YagM6pB
+ XhgzRe5CdA2VjSi4y5w==
+X-Proofpoint-GUID: 9lGLIEPpJP1Sl64Pv1xpmjpKZ2WphDfB
+X-Authority-Analysis: v=2.4 cv=LLPz05W9 c=1 sm=1 tr=0 ts=6b1bbfd5 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=6H0WHjuAAAAA:8 a=EUspDBNiAAAA:8 a=HTkqJST8Z-aRQ7syjMoA:9 a=QEXdDO2ut3YA:10
+ a=AYr37p2UDEkA:10 a=kacYvNCVWA4VmyqE58fU:22 a=Soq9LBFxuPC4vsCAQt-j:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzNiBTYWx0ZWRfXy+gSpQB1SUVM
+ DH+Sfszot4yrApdbY1/dtnU3MO/OIWhF70utV6yXJm480omaAjH1jxSqA74DZagREFIyjDKeBBd
+ Y1mVtlMhRBc3qgdQzCtvGOH2mAmwKvw=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 lowpriorityscore=0 adultscore=0 malwarescore=0 suspectscore=0
+ priorityscore=1501 phishscore=0 impostorscore=0 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110036
 
-Configure the path for the zap shader firmware and enable the GPU.
+On 12/11/26 10:02 AM, Luca Weiss wrote:
+> Configure the path for the zap shader firmware and enable the GPU.
+> 
+> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+> ---
 
-Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
----
- arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-diff --git a/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts b/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
-index 0799645a4380..5869fa61496c 100644
---- a/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
-+++ b/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
-@@ -662,6 +662,14 @@ &gcc {
- 			   <GCC_PCIE_1_SLV_AXI_CLK>, <GCC_PCIE_1_SLV_Q2A_AXI_CLK>;
- };
- 
-+&gpu {
-+	status = "okay";
-+};
-+
-+&gpu_zap_shader {
-+	firmware-name = "qcom/milos/fairphone/fp6/gen80300_zap.mbn";
-+};
-+
- &i2c1 {
- 	/* Samsung NFC @ 0x27 */
- 
-
----
-base-commit: 43e43ba26bd6085bf63c91fb6ea07fb4195b43ce
-change-id: 20261211-fp6-gpu-73a199e1445d
-
-Best regards,
---  
-Luca Weiss <luca.weiss@fairphone.com>
-
+Konrad
