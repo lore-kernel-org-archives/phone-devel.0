@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797030770;
-	b=tlDcR2FBSVuiMmh0VSrRd5qn3S60out7HjhYA1B36BxvjHNeRnKLxuu1m9ybLFhxosZS
-	 5YwdNtky1zy6eujwMi6WzNVngYtA+QkmJePnDbIOolhrkeQmyZoyHiji/sM8QGit33Mkp
-	 12qJ0829LzCiKOjCKfEuUCEFM1cHxx1qntFmN+FbdzcWG92/ao7+djVfPAhjRP91XZkO1
-	 71zlzoAhp6fCt0BNGNW1MvsDODlrhcaLUYYpG6ARLl8t/6QLvKMH+kOi4L3ZfuU084zr7
-	 BPVLiSOj9VfK2LGCp7g/LvHJooLl4qAmv0q6ocPOJjYR7IAaVgoG9QmziNJXlIceE3g==
+	t=1797093685;
+	b=Hx5H04Z5ihd0i6oF1e+pI9IXWbPX6NpQ0FeD1mN53RSfofBBkGh2tCEOjS//YO7cPBdc
+	 0cHg1Nr6Wb4Ij40i+2b2GeG15dT7oTDZE0PlNNYxBZtpXkBXOaaOHc/bz9K/+kzJjwjwo
+	 4yBUCa2Y5JRHJhTbTXXv8VYi5OD7LeLRubhzpqPV/xvmYEjJva9dPZ6dwyjgoBuSf/d08
+	 3quh0xY88q4gmtjb/yE4Au65jZWlylUy+HaSp+LkUEN/POeTdz0QhxKyEpb3hDK3jlVD1
+	 DU5DVf324z0v+7wOi5JHgLWCEHLsNW0jqSLS8Lu+A4qUhOwlMMgKshxiutoCWuN3nug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797030770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797093685;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=a0NgP9sdDhfOOpPyYY4JX1yxixW1bkyQOrpr2M8Hs2M=;
-	b=1vzyMhsW+aBbOOLruYsHR9nyPRz2YUKoAKoFTN4cgZOXTJORcWSJRNTha94lD9utRMgi
-	 m3pa8dXkKO12e5BYL8TlMbsAFrtzkQ5IZHQgf7tN1hkCRRvucsv28/7lJPir6j7bpKNao
-	 mEQr232Y3zIful+X6ydUUWCjGHuMCNCcXP2wCllpaSgcztotjJla6Z5RdSswX7nrDTJ2/
-	 h869CBLun+FjVy15dVkL9iJ6Vx8c9G6z7JM/Njho5zIpJqBjqsaHOecp3GF8GfEIlU9nj
-	 z9EbzpbMBt06E1rl2O09foNqin3m0jPG6KPJRj/eKBPdVKz3YmMqCPGsxqXl2X+BxRA==
+	bh=fhzjAbNqEh+kuPw7S+1jJ8O5fp2Z+pGKQWdj/G6mtIs=;
+	b=1zZL2EG9meOLaHT4xTAel9JOEt4FvA1HpSMx2PgvHe/onGOWMCvkyfSncY2KMDp8/FH6
+	 nQg/zrnpHku3R2Wr5Lpu3z6GDHYqWlFNP5GH1Mh4hkcfJ5INzFg6Zb6+Vq9pa5H+pTfB9
+	 ohVXa0SMgi1W1ua/alRVMRYvMUjQE+0/bnATGX2HHoa5sGvu9ZCQgpQQN95DKwOEA2jjC
+	 mVQ/pdG7n7XIJv1I2sdHqAliBeOIibsmVCWmL/1iklBF1AfHFacJLXT+XNujCex2GBFf1
+	 4GEbKq5We17AuYfql1ImO1Phd3v8n/XjjFCv/isYNBKDX5bH/1foIpftinxesPOOj6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ixit.cz;
 	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b="MxOoiFs/";
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=Wtxm6wzx;
 	arc=none smtp.remote-ip=84.42.129.46
 Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9AC0606A31A;
-	Fri, 11 Dec 2026 23:12:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9AC0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1468606A31A;
+	Sat, 12 Dec 2026 16:41:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1468606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=MxOoiFs/
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=Wtxm6wzx
 Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 20A1053400D5;
-	Sat, 12 Dec 2026 00:12:41 +0100 (CET)
+	by ixit.cz (Postfix) with ESMTPSA id 374EB53401DF;
+	Sat, 12 Dec 2026 17:41:22 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797030761;
+	t=1797093682;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=a0NgP9sdDhfOOpPyYY4JX1yxixW1bkyQOrpr2M8Hs2M=;
-	b=MxOoiFs/QKf3YYqWeiPYYj2RttdiRxANjIC8MtfF+sByd2Bv2roI7CHRF55lVC5ehpOMY1
-	/lPZ4fi0tT54ptyDTsBq9c7FrXLA3KgXyEAvj8sWDCfJTEKVBKA390O43uYyW2FyP26xj9
-	LUtWMTz7yG96ICsPp85BddwLZq75qf4=
-Message-ID: <aec5ac31-fadd-49fa-bb51-7f29a71f7110@ixit.cz>
-Date: Sat, 12 Dec 2026 00:12:40 +0100
+	bh=fhzjAbNqEh+kuPw7S+1jJ8O5fp2Z+pGKQWdj/G6mtIs=;
+	b=Wtxm6wzxAgaXq3Ce2XFJsY1YLLdmP0X/AyAv3lCbxb7Ibzu0BGLWaVI4Qx3uy0E0ecbVFq
+	nXz7KZGXdmrTNjVQqkjgfPBdtveIIP9nttz+K75vHFwNTUQTVl23MSAGyyoP53qpLf1Jgy
+	DaPSDDZU15Kvw9lQ888irTcnu5Cyp0Q=
+Message-ID: <03d17da3-a7b3-4945-b5b6-fe7f65f6187c@ixit.cz>
+Date: Sat, 12 Dec 2026 17:41:21 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -61,19 +61,16 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/6] ASoC: qcom: common: setup fe dais before be dais
-To: Riccardo Mereu <r.mereu.kernel@arduino.cc>,
- Srinivas Kandagatla <srini@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
- Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
- Takashi Iwai <tiwai@suse.com>, Arnaud Ferraris <aferraris@debian.org>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
- Riccardo Mereu <r.mereu@arduino.cc>,
+Subject: Re: [PATCH] media: qcom: camss: Use contiguous DMA buffers
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Todor Tomov
+ <todor.too@gmail.com>, Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Allan Siriani <allan@fatecpompeia.edu.br>,
  phone-devel <phone-devel@vger.kernel.org>
-References: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
- <20261201131212.161224-2-r.mereu.kernel@arduino.cc>
+References: <20261105-camss-fix-dma-v1-1-74e9ec56e518@oss.qualcomm.com>
 Content-Language: en-US, cs-CZ
 From: David Heidelberg <david@ixit.cz>
 Autocrypt: addr=david@ixit.cz; keydata=
@@ -119,57 +116,113 @@ Autocrypt: addr=david@ixit.cz; keydata=
  zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
  fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
  ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
-In-Reply-To: <20261201131212.161224-2-r.mereu.kernel@arduino.cc>
+In-Reply-To: <20261105-camss-fix-dma-v1-1-74e9ec56e518@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 01/12/2026 14:12, Riccardo Mereu wrote:
-> From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+On 05/11/2026 16:08, Loic Poulain wrote:
+> The VFE write masters are programmed with a single base address per
+> plane and then write the whole plane from there. video_buf_init() took
+> that address from sg_dma_address() of the first scatterlist entry of a
+> vb2_dma_sg buffer, which is only correct when the whole plane is mapped
+> as one contiguous range in the device address space.
 > 
-> qcom_snd_parse_of() registers DAI links in the devicetree order of
-> the sound{} child nodes. q6routing wires static routes such as
+> Neither the driver nor the hardware can handle a plane split across
+> several DMA segments, so scatter-gather buffers were never really
+> supported here. The issue stayed dormant because vb2_dma_sg gives no
+> IOVA contiguity guarantee but still tries hard to keep the number of
+> segments low, and with an IOMMU dma_map_sgtable() usually maps the
+> whole table into a single IOVA range. The mapping therefore almost
+> always came back contiguous in the device address space, so reading
+> only the first entry happened to work.
 > 
->      "MM_DL1" -> "MultiMedia1" -> "HDMI Mixer"
+> Where that does not hold, the write master runs past the first segment
+> and writes the rest of the frame into memory belonging to someone else.
 > 
-> which need the frontend (MultiMediaN) widgets to exist before the
-> backend widgets that reference them. This is a latent ordering
-> bug: any devicetree or overlay that lists a backend node before
-> its matching frontend trips it with
+> This recently surfaced as patch proposals enforcing contiguity in
+> camss itself, walking the scatterlist to verify that the DMA segments
+> follow each other, which amounts to re-implementing what the dma-contig
+> framework already provides.
 > 
->    q6routing ...routing: ASoC: Failed to add route MM_DL1(*) -> [MultiMedia1] -> HDMI Mixer
->    q6routing ...routing: ASoC: Failed to add route MM_DL2(*) -> [MultiMedia2] -> HDMI Mixer
->    ...
+> Use vb2_dma_contig instead. It guarantees that each plane is mapped as
+> a single contiguous range in the device address space, one IOVA range
+> when an IOMMU is present, physically contiguous memory when there is
+> none.
 > 
-> and today it is easily triggered just by reordering the sound{}
-> children, or by an overlay that appends a backend link.
-> 
-> Iterate the children twice, frontends (no codec child) first and
-> backends (codec child) after, so frontend PCM DAIs are always
-> registered before the backends. Per-node setup is moved into a
-> new qcom_snd_setup_dai_link() helper so both passes are identical;
-> cards where every child has a codec child (non-DPCM) hit only the
-> second pass and see no change.
-> 
-> Fixes: c25e295cd77b ("ASoC: qcom: Add support to parse common audio device nodes")
-> Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-> Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
+> Fixes: 0ac2586c410f ("media: camss: Add files which handle the video device nodes")
+> Reported-by: Allan Siriani <allan@fatecpompeia.edu.br>
+> Link: https://lore.kernel.org/all/20261104202313.72494-2-allan@fatecpompeia.edu.br/
 > ---
->   sound/soc/qcom/common.c | 182 ++++++++++++++++++++++++----------------
->   1 file changed, 109 insertions(+), 73 deletions(-)
-> 
-Heya!
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Hi Loic,
 
-While there isn't anything wrong with this series in general, it'll cause some 
-unpleasantness, due to fact some tools hardcoded ALSA PCM device numbers [1], 
-which is now changed.
+I'm afraid this commit made a slideshow from imx519 and imx363 (downstream code, 
+thou still, not shiny ccs driver yet :) ).
 
-[2] this approach can be solution to the upcoming problem.
+--- LLM measurement and reasoning below ---
 
-David
+   Why This Turns High-Res Cameras Into a Slideshow
 
-[1] 
-https://salsa.debian.org/DebianOnMobile-team/qcom-phone-utils/-/merge_requests/28
-[2] 
-https://salsa.debian.org/DebianOnMobile-team/qcom-phone-utils/-/merge_requests/28
+   1. Uncached (MT_NORMAL_NC) DMA buffers instead of cached (MT_NORMAL) pages:
+       • Previously, vb2_dma_sg allocated regular cacheable pages (alloc_pages + 
+dma_map_sgtable) and mapped them cached to userspace
+       (vm_map_pages), doing cache invalidation on dequeue 
+(dma_sync_sgtable_for_cpu).
+       • With vb2_dma_contig (and without q->allow_cache_hints = 1 / 
+V4L2_MEMORY_FLAG_NON_COHERENT), vb2_dc_alloc()
+       (drivers/media/common/videobuf2/videobuf2-dma-contig.c:191-208) defaults 
+to coherent DMA allocations (dma_alloc_attrs()).
+       • Because camss@acb3000 in arch/arm64/boot/dts/qcom/sdm845.dtsi:4441 is 
+not dma-coherent, dma_mmap_attrs() → dma_pgprot()
+       (kernel/dma/mapping.c:538-550) maps every CAMSS capture buffer to 
+userspace as pgprot_dmacoherent() = MT_NORMAL_NC (non-
+       cacheable).
+   2. Direct CPU read benchmarks on /dev/video0 (vb2_dma_contig mmap) vs normal 
+cached RAM:
+       • Pixel 3 (14.53 MB buffer):
+           • Sequential NEON memcpy: 57.55 ms (264.8 MB/s) vs 2.00 ms (7,635.9 
+MB/s) → 28.8× slower
+           • Scalar byte-loop (zlib.adler32, matching SwStatsCpu per-pixel 
+reads): 1,228.93 ms vs 7.18 ms → 171.2× slower
+       • OnePlus 6 (6.01 MB buffer):
+	  • Sequential NEON memcpy: 24.26 ms (259.8 MB/s) vs 0.69 ms (9,133.3 MB/s) → 
+35.2× slower
 
-[...]
+   3. Why libcamera's default GPU SoftISP (DebayerEGL) collapses while hardware 
+is still delivering 25–30 fps:
+       • CAMSS/VFE/CSID hardware IRQs confirm full sensor frame rates (vfe0 
+delta=290, csid0 delta=155 in 5s on Pixel 3; vfe0 delta=144,
+       csid0 delta=73 in 5s on OnePlus 6).
+       • Instead, SWIspWorker is pegged at ~90–92% CPU even on a 2.65 GHz big 
+core (cpu7), spending 120–288 ms/frame reading the
+       uncached /dmabuf: directly in DebayerEGL (SwStatsCpu scalar Bayer reads + 
+texture upload):
+           • Pixel 3 imx363 (raw=4032x3024, 15.2 MB) with default DebayerEGL:
+               • 3840x2400: 5.25 fps (21 frames in 4s, last_seq=92, 77% dropped)
+               • 1920x1080 (same 4032x3024 raw): 7.25 fps (29 frames in 4s, 70% 
+dropped)
+               • 640x480 (raw=1920x1080, 2.6 MB): 20.8 fps (83 frames in 4s, 0% 
+dropped)
+           • OnePlus 6 imx376 (raw=2592x1940, 6.3 MB) with default DebayerEGL:
+               • 2560x1600: 12.25 fps (49 frames in 4s, last_seq=99, 50% dropped)
+
+       • A/B proof via LIBCAMERA_SOFTISP_MODE=cpu (DebayerCpu copies lines into 
+cached lineBuffers_ via vector memcpy before running
+       SwStatsCpu, avoiding the 171× scalar uncached penalty):
+           • Pixel 3 imx363 (raw=4032x3024 → 1920x1080): jumps from 7.25 fps (29 
+frames) → 28.25 fps (113 frames, 0 drops!)
+	  • Pixel 3 imx363 (raw=4032x3024 → 3840x2400): doubles from 5.25 fps (21 
+frames) → 10.25 fps (41 frames)
+           • OnePlus 6 imx376 (raw=2592x1940 → 2560x1600): jumps from 12.25 fps 
+(49 frames) → 21.75 fps (87 frames)
+
+
+   Fix Direction
+
+   • Short-term / kernel: Revert b54a4c8ebf61f (or check if q->allow_cache_hints 
+= 1 + V4L2_MEMORY_FLAG_NON_COHERENT in libcamera can
+   opt into vb2_dc_alloc_non_coherent() / dma_alloc_noncontiguous(), which gives 
+both a single contiguous IOVA and cached CPU mappings
+   with dma_sync_sgtable_for_cpu(), though libcamera also needs to request 
+V4L2_MEMORY_FLAG_NON_COHERENT unless the driver/vb2 handles
+   it).
