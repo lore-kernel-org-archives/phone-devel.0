@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150916;
-	b=D8DtKa+RI1yEi5BAiFucLJLbLdASkzJU0hUd+V9GePB4nFT4tirU7igmaCkXEsbg2BUZ
-	 sXFi7pxhbxFhZsWNqp+UqV4kCJpOHRnHfS7S2336/HWotupd9+L5xADPh4blThQw5r7In
-	 3wzZJvT3W3C5/4PngAO4G65DiZX5Jra9O4yP9ZA72DfLLKxjmm/ZAogPv8xCipW76ZTgb
-	 bFs6h5YZ9zN1dfsvcxkNaLlyJimcmRENTbdNOTPxK63SH+5a4l4qg4ApSgogKoQsyI5g2
-	 FEOnmenTFCzWWOFcF4CKGw/uX8JE9vlsiJIbAaeeH94s/xH4WPRDgGdliiUH/7+T0Ng==
+	t=1797150917;
+	b=mOw8bLiiidTDYwWQcjIEJszUGRBKjdypm4uRzTT7wQdjcTCSec8iN3NU8+KJJ5N0ZZxf
+	 HOM8PGuI+7nBLuyTYqpJGuvvRVkLLAwt1GHV0nqZ+7yHpDZ3TMyAvunJMa53ZajyaKv/s
+	 jo2lEFtQ3Bm1eCZ/e3M6f0+KWcMtGiXCB7vOLwrecBMFs/kWa++yxfgat/vDNhpPgFpBj
+	 NqqEKGnJ/fqwyyAIEhYk35zA7zPKpvDdQD1FIAOr2rRzZL/G+WXi8Sxp6aP+5H6GoW+lC
+	 +VphZE5yeZgLjEx1rzG5wjp9++Ax4PqDp4myAj2gICbphpuQoT+oTnBvmJ6DJ56cy9Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150916;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150917;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1R38aJu5VWs7soJPx5/dglHpe9DzxoMw2b0h+SZKFeo=;
-	b=IKt0gBqUWL8QUIQkl8Nl7Lrv1//Zs5rwJO57s9VldKUCiJM4cE7NXtNDysvshQSk/1R2
-	 FpO4YCE+ttDGZ6boQixEdzmAD4w0pDb+X1aCZjs4sXIJINe28aghS/R1OpQ6Y4QLOV9aj
-	 co2up3vJW1QdT7smFf5WyRibd/Z8VdUIGY8+O3ab5FJH4TX5dJeLKBtsXGirbvrmv6Y+w
-	 cXI/RRS97bFpwvOSWOaLyg1CJJYmvTC+25Gk7mqMYGEUS/d+hgsn8sgLlFb1pgzg/YK7x
-	 J1waprLEzvdRM2mKoTW9OElg/3XttuAqmWSjIqrReILGneIv8XrZCKXn/d+edFbXZ/w==
+	bh=/T88+7A0GRo/hGBMTgbfTyehpGVs9PFz8akDcyS0d58=;
+	b=rTbHVp4pp3iPKHMWnL6ufmw5RBfJ5SXkSCiEi2SDk/lArbG9+YNGLzB6ntPN9CESknF2
+	 NntmDpl//uepa3xrwMvEac/WOD7YaSeFSlxxr+ft/hjuGg/HYe8bsxCS81yhyGjuqaQfe
+	 aXn0KjdDzxQEaPdk/+dttIEtNOXNYtY1Hem46nkLgR2DBQaVYXI5P4r+ECamhmamPMxgr
+	 HHi3cccBfPDuuKN/evGAY0CN3VsBDN2rhpQSPtzHfM2lnq0Ym50VTD1i5+aUvWjNJZ2KH
+	 9jo9WstzlfXPYHXAA8bQbqaE7nnAzNJLGUUub6crIfbMmmudGp6e+7cSnF5ZUo6Q+mg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkMh0YBj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cE4cJzOA;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0981606B550;
-	Sun, 13 Dec 2026 08:35:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED2BD60819E5;
+	Sun, 13 Dec 2026 08:35:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkMh0YBj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cE4cJzOA
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150915;
-	b=QJwrB4kcVJ+0il65k+uHkZB3X99Zw5acDuura3vAvlMr8TOaMkkU9TuobZ02CQwKkjT/
-	 d8B/GXTpjtHISM3O4FE7ptSMBCBK/rwkiftm1e42m7YkTJHWWh1cnyOPHQ4jrRJBnvYrT
-	 4sbBkKmFd3Rs9Z1+QctZVJNIqMQnK1ebdxxfgEiKldXy6SHTB07royWhXMADVD9g2u2Ep
-	 fTS/68NCj2nZ0L2KQ+RZZE3Ntuh5RM6OrqQwaab9UrCnFW7zkBVx05R4tvBGE3wNfqvcY
-	 K+4qygvvCDf+HJy242xhvhyn2sQ8qQH573h4s3ttHbF2tfl1ujsbxP616CfLBDlOvmg==
+	t=1797150916;
+	b=VNNIj4jA+DSRh7E6SBe8E6TE38gh0Zp212VFpyBbBU6iAsXsdlqgLVZDPXptWzowl8da
+	 uq+tPJw35NCWdEkDThZh14V+LC2qkn77M8ZkWJnriOjMZ5yK3aKCXB5MpRWKtfHQ/WeV3
+	 kCVu+yAFrBpTc0inxa8uixn21H2p/b/8SYZ/CA4mxK9aJHilIfbMbV+OM1orS/UYQrQQk
+	 7bJZ537nJ1Ogf9Uay0YxvW0GSTRzKlasN9bwwoRSpOeTE2zl/aopoUlPD8dqisbVsSfdF
+	 d3xpHuQd2vxgpeZR79EiTNJfnuQ2T6OZQCVGRB+WdZRGWx47fACuUUqr0Q32rXxZgKQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150915;
+	c=relaxed/relaxed; t=1797150916;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1R38aJu5VWs7soJPx5/dglHpe9DzxoMw2b0h+SZKFeo=;
-	b=wU/pf10/dILCHpt5c4vBR07qXhPDp1tcVBPzHUw2RYZltqVMMUB8WMW/6XhgZx1a1+Uf
-	 q7unT0RWXDNTyGaH6UBW+90/NTffRcAXXxgWl8fYjOMzUfAc3tCgvv+EuoahXQMV+VjYp
-	 u3mLnqgMFJE8qpY64PFf1RjSxSP70nyApDquv6ZeLLaL3UAuudKk88M3Jl/Baro4G4q5j
-	 lm5md3dWfmajZsdXKK0exrNBmzi0VPu8RzeBpkx8a+hdM/AJaa6ZJnMg1n+Q4rJXmrsVc
-	 QQxF9DN5wdfUh+FxRKzituLBWWXRbwP+XqvAJois2FlQDkb1iDHd2uyywmn66+EQ9uA==
+	bh=/T88+7A0GRo/hGBMTgbfTyehpGVs9PFz8akDcyS0d58=;
+	b=cfiRWMTUDLE5CCCojxDYTCp5ei5JXQrc1wEdRN6wZI/sPIgho5abZnsTuSTGhb1P/QA4
+	 /mYRX+uIwz27ud0imCL5Y4W6ezqbMKmCFxxZmNSMnRAoAjVlbRhrKAW/qtlFDXtZVsP+Z
+	 Qg4zmVS7Ckvl81zHKH3UTo49dLsR2xFqu84tNKE4IFztBwnKB1P5EHk5BkW5xI6G43bE9
+	 teUXzQRzamsF+OBw0G2+djX8VI7x3cIdQzewELVYLs/OwEEgQrSL2PZD0CEkK6v4SfAeN
+	 3UFqo0WN35tlTwTslqtC9EfueyRKXF31Tx73qWtlFd4aLI1E+9wRRhDAIS4JN+hBp+A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 69AEF1F01570;
-	Sun, 13 Dec 2026 08:35:08 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D932D1F01D5D;
+	Sun, 13 Dec 2026 08:35:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150915;
-	bh=1R38aJu5VWs7soJPx5/dglHpe9DzxoMw2b0h+SZKFeo=;
+	s=k20260515; t=1797150916;
+	bh=/T88+7A0GRo/hGBMTgbfTyehpGVs9PFz8akDcyS0d58=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hkMh0YBjaJAqnIhg+X6knUZZ80Z346N94e7BX1cxs5ZghMvu3RTAxo9FM9gFp0/T2
-	 bPXBdomz4/sFWNblHhJfJQPQ787kTOlGPR8CCOnxRUyjnH4kx0k1WQTJEaFC/ciA+k
-	 MRHydM3Fy9TdLk2xENqtg1KycsBBRz2gWuYXXlKiE+r5bPfAHcaoIE/wil3MY3ftIs
-	 XFFBMb995WYxMokgn7n5G4NYxnRzcSrmb4nxqlP7JClsX6qoYEyeMl64RYDNI141H3
-	 hVdNouceh543wx6u0O1s6yeXSk9Yb3OOF49UTE/1aTpVeUDEz/43X2i1b94XghDF4y
-	 Q22wSikq/f9GA==
+	b=cE4cJzOAkY4aVXWzxGyoZV+QfSX7GrGsef3L6S4LDQv2kAf7MF0y409aVT4+IiZon
+	 OrQGTUi33sRI2Tn5jILnFy7nh/L4wEIieOZwBneltwwh4dP/sG8QeCk9ypUX1yQgUo
+	 gJLQh1uDe+1R/Lx0h9vzQY8BDXon8gdduB4HDcPYSxHFqUHCBAmoMXzW8UxgyE6fAu
+	 Q3w8IO5gfG5JrvDrDjNusRqlYLBUYU2Q2WjcTMfMJlb5lVg+71+uvk5mOaq5aI6YGs
+	 Yao3FkebAXG3WCfNyiJyA6AQltZHK6neg9nk41omxEh459a4z6QFJWZ+eG5tw78+1Q
+	 uwTnRcKSSyQcg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EB954533EF;
-	Sun, 13 Dec 2026 08:35:07 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 68811533AD;
+	Sun, 13 Dec 2026 08:35:01 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:05:06 +0530
-Subject: [PATCH 1/7] media: v4l2: Add the MediaTek MT21S tiled NV12 format
+Date: Sun, 13 Dec 2026 14:05:00 +0530
+Subject: [PATCH 2/6] leds: flash: Add Awinic AW36515
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -83,30 +83,27 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-vcp-v1-1-29d691be3039@yahoo.com>
-References: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
-In-Reply-To: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+Message-Id: <20261213-aries-camera-v1-2-88d84cb310dc@yahoo.com>
+References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
+In-Reply-To: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Sumit Semwal <sumits@kernel.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Tiffany Lin <tiffany.lin@mediatek.com>, 
- Andrew-CT Chen <andrew-ct.chen@mediatek.com>, 
- Yunfei Dong <yunfei.dong@mediatek.com>
-Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, dri-devel@lists.freedesktop.org, 
- linaro-mm-sig@lists.linaro.org, phone-devel@vger.kernel.org, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150905; l=3333;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150899; l=14763;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=2dQ7SJU3W8XllBMWt196lwlj4rOa0+zbpkE61bsaaZY=;
- b=1wI8gSypynDZ+eF9QGyn+SvU9CND47v7rSWHzmWstVCwKgCGodgFc/FAjijMWziHrtW9czWG/
- LfJiI1JyGexC6nssmiyt6dq+AyM0lJHqsYH6+YInDet4elQ1XUCzhVp
+ bh=ZJ/4hsQx+B3u7rDQNidOIMcowAinq85sONGgxjJe96w=;
+ b=AVqXjKAxeJxtTMUkdLerdXTzi6dB0JZ4qfP8Y+GFqXeIgOiNO+l/BRwLSSDbNukoJrvZy7GYv
+ hfsDmhMVKkbB+jpFtztI8+QWtY1U7ZUrOPLa1osuRoJhiMGhB74hcV7
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -117,64 +114,469 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The video decoder of the MT6983 writes the tiles of V4L2_PIX_FMT_MM21
-in a single memory plane, with the chroma tiles after the luma ones.
-Add a format for it.
+Add a driver for the Awinic AW36515 dual flash and torch LED controller.
+Both outputs are registered as flash LED class devices, and as V4L2
+flash sub-devices when V4L2 flash support is enabled.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- Documentation/userspace-api/media/v4l/pixfmt-yuv-planar.rst | 5 +++++
- drivers/media/v4l2-core/v4l2-ioctl.c                        | 1 +
- include/uapi/linux/videodev2.h                              | 1 +
- 3 files changed, 7 insertions(+)
+ MAINTAINERS                       |   7 +
+ drivers/leds/flash/Kconfig        |  14 ++
+ drivers/leds/flash/Makefile       |   1 +
+ drivers/leds/flash/leds-aw36515.c | 392 ++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 414 insertions(+)
 
-diff --git a/Documentation/userspace-api/media/v4l/pixfmt-yuv-planar.rst b/Documentation/userspace-api/media/v4l/pixfmt-yuv-planar.rst
-index 0631919bd667..5a38f4683ac8 100644
---- a/Documentation/userspace-api/media/v4l/pixfmt-yuv-planar.rst
-+++ b/Documentation/userspace-api/media/v4l/pixfmt-yuv-planar.rst
-@@ -376,6 +376,7 @@ with no padding between each component. A group of 4 components are stored over
- .. _V4L2-PIX-FMT-NV12M-8L128:
- .. _V4L2-PIX-FMT-NV12-8L128:
- .. _V4L2-PIX-FMT-MM21:
-+.. _V4L2-PIX-FMT-MT21S:
+diff --git a/MAINTAINERS b/MAINTAINERS
+index a6474e59d1e5..15b5979c59c1 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -4622,6 +4622,13 @@ L:	linux-media@vger.kernel.org
+ S:	Maintained
+ F:	drivers/media/pci/hws/
  
- Tiled NV12
- ----------
-@@ -445,6 +446,10 @@ image height must be aligned to a multiple of 32. The number of luma and chroma
- tiles are identical, even though the tile size differ. The image is formed of
- two non-contiguous planes.
++AWINIC AW36515 FLASH LED DRIVER
++M:	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++L:	linux-leds@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/leds/awinic,aw36515.yaml
++F:	drivers/leds/flash/leds-aw36515.c
++
+ AWINIC AW88399 HDA SIDE CODEC DRIVER
+ M:	Marco Giunta <marco_giunta@outlook.it>
+ L:	linux-sound@vger.kernel.org
+diff --git a/drivers/leds/flash/Kconfig b/drivers/leds/flash/Kconfig
+index 9b6dd3f1ffe8..36501f06da45 100644
+--- a/drivers/leds/flash/Kconfig
++++ b/drivers/leds/flash/Kconfig
+@@ -20,6 +20,20 @@ config LEDS_AS3645A
+ 	  controller. V4L2 flash API is provided as well if
+ 	  CONFIG_V4L2_FLASH_API is enabled.
  
-+``V4L2_PIX_FMT_MT21S`` stores the same tiles as ``V4L2_PIX_FMT_MM21`` in
-+one memory plane. The chroma tiles start at ``bytesperline * height``,
-+where ``height`` is the aligned capture height from the format ioctl.
-+The compose rectangle gives the visible portion of the frame.
++config LEDS_AW36515
++	tristate "LED support for the Awinic AW36515"
++	depends on I2C && OF && GPIOLIB
++	depends on V4L2_FLASH_LED_CLASS || !V4L2_FLASH_LED_CLASS
++	select REGMAP_I2C
++	help
++	  Enable support for both LED outputs of the Awinic AW36515 flash
++	  and torch controller, controlled over I2C. The LEDs are registered
++	  as flash LED class devices, and as V4L2 flash sub-devices when
++	  V4L2 flash support is enabled.
++
++	  To compile this driver as a module, choose M here: the module will
++	  be called leds-aw36515.
++
+ config LEDS_KTD2692
+ 	tristate "LED support for Kinetic KTD2692 flash LED controller"
+ 	depends on OF
+diff --git a/drivers/leds/flash/Makefile b/drivers/leds/flash/Makefile
+index 44e6c1b4beb3..d387828dc9e8 100644
+--- a/drivers/leds/flash/Makefile
++++ b/drivers/leds/flash/Makefile
+@@ -1,4 +1,5 @@
+ # SPDX-License-Identifier: GPL-2.0
++obj-$(CONFIG_LEDS_AW36515)	+= leds-aw36515.o
  
- .. _V4L2-PIX-FMT-NV15-4L4:
- .. _V4L2-PIX-FMT-NV12M-10BE-8L128:
-diff --git a/drivers/media/v4l2-core/v4l2-ioctl.c b/drivers/media/v4l2-core/v4l2-ioctl.c
-index b7d248ab7db2..6f86572020e3 100644
---- a/drivers/media/v4l2-core/v4l2-ioctl.c
-+++ b/drivers/media/v4l2-core/v4l2-ioctl.c
-@@ -1444,6 +1444,7 @@ static void v4l_fill_fmtdesc(struct v4l2_fmtdesc *fmt)
- 	case V4L2_PIX_FMT_CIT_YYVYUY:	descr = "GSPCA CIT YYVYUY"; break;
- 	case V4L2_PIX_FMT_KONICA420:	descr = "GSPCA KONICA420"; break;
- 	case V4L2_PIX_FMT_MM21:		descr = "Mediatek 8-bit Block Format"; break;
-+	case V4L2_PIX_FMT_MT21S:	descr = "MediaTek Tiled NV12"; break;
- 	case V4L2_PIX_FMT_HSV24:	descr = "24-bit HSV 8-8-8"; break;
- 	case V4L2_PIX_FMT_HSV32:	descr = "32-bit XHSV 8-8-8-8"; break;
- 	case V4L2_SDR_FMT_CU8:		descr = "Complex U8"; break;
-diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
-index 5373dba640fa..e974d08b00d9 100644
---- a/include/uapi/linux/videodev2.h
-+++ b/include/uapi/linux/videodev2.h
-@@ -813,6 +813,7 @@ struct v4l2_pix_format {
- #define V4L2_PIX_FMT_Z16      v4l2_fourcc('Z', '1', '6', ' ') /* Depth data 16-bit */
- #define V4L2_PIX_FMT_MT21C    v4l2_fourcc('M', 'T', '2', '1') /* Mediatek compressed block mode  */
- #define V4L2_PIX_FMT_MM21     v4l2_fourcc('M', 'M', '2', '1') /* Mediatek 8-bit block mode, two non-contiguous planes */
-+#define V4L2_PIX_FMT_MT21S    v4l2_fourcc('M', '2', '1', 'S') /* MM21, one plane */
- #define V4L2_PIX_FMT_MT2110T  v4l2_fourcc('M', 'T', '2', 'T') /* Mediatek 10-bit block tile mode */
- #define V4L2_PIX_FMT_MT2110R  v4l2_fourcc('M', 'T', '2', 'R') /* Mediatek 10-bit block raster mode */
- #define V4L2_PIX_FMT_INZI     v4l2_fourcc('I', 'N', 'Z', 'I') /* Intel Planar Greyscale 10-bit and Depth 16-bit */
+ obj-$(CONFIG_LEDS_MT6360)	+= leds-mt6360.o
+ obj-$(CONFIG_LEDS_MT6370_FLASH)	+= leds-mt6370-flash.o
+diff --git a/drivers/leds/flash/leds-aw36515.c b/drivers/leds/flash/leds-aw36515.c
+new file mode 100644
+index 000000000000..6990e5d50983
+--- /dev/null
++++ b/drivers/leds/flash/leds-aw36515.c
+@@ -0,0 +1,392 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Awinic AW36515 dual flash LED controller
++ *
++ * Register programming is based on the downstream AW36515 driver,
++ * Copyright (c) 2021 Oplus.
++ */
++
++#include <linux/bits.h>
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
++#include <linux/i2c.h>
++#include <linux/kernel.h>
++#include <linux/led-class-flash.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/pm.h>
++#include <linux/property.h>
++#include <linux/regmap.h>
++#include <linux/slab.h>
++#include <media/v4l2-flash-led-class.h>
++
++#define AW36515_NUM_LEDS			2
++#define AW36515_REG_ENABLE		0x01
++#define AW36515_REG_FLASH_CURRENT	0x03
++#define AW36515_REG_TORCH_CURRENT	0x05
++#define AW36515_REG_TIMEOUT		0x08
++#define AW36515_REG_FLAGS		0x0a
++
++#define AW36515_MODE_TORCH		0x08
++#define AW36515_MODE_FLASH		0x0c
++#define AW36515_MODE_MASK		GENMASK(3, 2)
++#define AW36515_OUTPUT_MASK		GENMASK(1, 0)
++#define AW36515_TIMEOUT_MASK		GENMASK(4, 0)
++
++#define AW36515_FLAG_TIMEOUT		BIT(0)
++#define AW36515_FLAG_OVER_TEMP		BIT(2)
++#define AW36515_FLAG_SHORT		GENMASK(5, 4)
++
++#define AW36515_TORCH_MIN_UA		980U
++#define AW36515_TORCH_STEP_UA		1960U
++#define AW36515_TORCH_MAX_CODE		127U
++#define AW36515_FLASH_MIN_UA		3910U
++#define AW36515_FLASH_STEP_UA		7830U
++#define AW36515_FLASH_MAX_CODE		255U
++#define AW36515_TIMEOUT_STEP_US		200000U
++#define AW36515_TIMEOUT_MAX_US		1600000U
++
++struct aw36515;
++
++struct aw36515_led {
++	struct led_classdev_flash flash;
++	struct aw36515 *chip;
++	unsigned int index;
++};
++
++struct aw36515 {
++	struct regmap *regmap;
++	struct gpio_desc *enable_gpio;
++	struct mutex lock;	/* serializes the register updates of both LEDs */
++	struct aw36515_led leds[AW36515_NUM_LEDS];
++};
++
++static int aw36515_torch_set(struct led_classdev *cdev, enum led_brightness brightness)
++{
++	struct aw36515_led *led = container_of(cdev, struct aw36515_led, flash.led_cdev);
++	struct aw36515 *chip = led->chip;
++	unsigned int channel = BIT(led->index);
++	unsigned int enabled, mask;
++	int ret;
++
++	guard(mutex)(&chip->lock);
++
++	ret = regmap_read(chip->regmap, AW36515_REG_ENABLE, &enabled);
++	if (ret)
++		return ret;
++	if ((enabled & AW36515_MODE_MASK) == AW36515_MODE_FLASH)
++		return brightness ? -EBUSY : 0;
++
++	mask = 0;
++	if ((enabled & AW36515_MODE_MASK) == AW36515_MODE_TORCH)
++		mask = enabled & AW36515_OUTPUT_MASK & ~channel;
++	if (brightness) {
++		ret = regmap_write(chip->regmap, AW36515_REG_TORCH_CURRENT + led->index,
++				   brightness - 1);
++		if (ret)
++			return ret;
++		mask |= channel;
++	}
++
++	return regmap_write(chip->regmap, AW36515_REG_ENABLE,
++			    mask ? AW36515_MODE_TORCH | mask : 0);
++}
++
++static enum led_brightness aw36515_torch_get(struct led_classdev *cdev)
++{
++	struct aw36515_led *led = container_of(cdev, struct aw36515_led, flash.led_cdev);
++	struct aw36515 *chip = led->chip;
++	unsigned int enabled, code;
++	int ret;
++
++	guard(mutex)(&chip->lock);
++
++	ret = regmap_read(chip->regmap, AW36515_REG_ENABLE, &enabled);
++	if (ret)
++		return ret;
++	if ((enabled & AW36515_MODE_MASK) != AW36515_MODE_TORCH ||
++	    !(enabled & BIT(led->index)))
++		return LED_OFF;
++
++	ret = regmap_read(chip->regmap, AW36515_REG_TORCH_CURRENT + led->index, &code);
++	return ret ? ret : (int)(code & AW36515_TORCH_MAX_CODE) + 1;
++}
++
++static int aw36515_strobe_set(struct led_classdev_flash *flash, bool enable)
++{
++	struct aw36515_led *led = container_of(flash, struct aw36515_led, flash);
++	struct aw36515 *chip = led->chip;
++	unsigned int enabled, mode, timeout_us, timeout_code, current_code;
++	int ret;
++
++	guard(mutex)(&chip->lock);
++
++	ret = regmap_read(chip->regmap, AW36515_REG_ENABLE, &enabled);
++	if (ret)
++		return ret;
++	mode = enabled & AW36515_MODE_MASK;
++	if (enable && mode)
++		return -EBUSY;
++	if (!enable && (mode != AW36515_MODE_FLASH || !(enabled & BIT(led->index))))
++		return 0;
++
++	/* Timeout clears the mode bits and leaves the channel selection latched. */
++	ret = regmap_write(chip->regmap, AW36515_REG_ENABLE, 0);
++	if (ret || !enable)
++		return ret;
++
++	timeout_us = flash->timeout.val;
++	timeout_code = 0x07 + timeout_us / AW36515_TIMEOUT_STEP_US;
++	if (timeout_us == AW36515_TIMEOUT_STEP_US)
++		timeout_code = 0x04;
++	ret = regmap_update_bits(chip->regmap, AW36515_REG_TIMEOUT,
++				 AW36515_TIMEOUT_MASK, timeout_code);
++	if (ret)
++		return ret;
++
++	current_code = (flash->brightness.val - AW36515_FLASH_MIN_UA) /
++		       AW36515_FLASH_STEP_UA;
++	ret = regmap_write(chip->regmap, AW36515_REG_FLASH_CURRENT + led->index, current_code);
++	if (ret)
++		return ret;
++
++	return regmap_write(chip->regmap, AW36515_REG_ENABLE,
++			    AW36515_MODE_FLASH | BIT(led->index));
++}
++
++static int aw36515_strobe_get(struct led_classdev_flash *flash, bool *state)
++{
++	struct aw36515_led *led = container_of(flash, struct aw36515_led, flash);
++	struct aw36515 *chip = led->chip;
++	unsigned int enabled;
++	int ret;
++
++	guard(mutex)(&chip->lock);
++
++	ret = regmap_read(chip->regmap, AW36515_REG_ENABLE, &enabled);
++	if (ret)
++		return ret;
++	*state = (enabled & AW36515_MODE_MASK) == AW36515_MODE_FLASH &&
++		 enabled & BIT(led->index);
++	return 0;
++}
++
++static int aw36515_fault_get(struct led_classdev_flash *flash, u32 *fault)
++{
++	struct aw36515_led *led = container_of(flash, struct aw36515_led, flash);
++	struct aw36515 *chip = led->chip;
++	unsigned int flags;
++	int ret;
++
++	guard(mutex)(&chip->lock);
++
++	ret = regmap_read(chip->regmap, AW36515_REG_FLAGS, &flags);
++	if (ret)
++		return ret;
++
++	*fault = 0;
++	if (flags & AW36515_FLAG_TIMEOUT)
++		*fault |= LED_FAULT_TIMEOUT;
++	if (flags & AW36515_FLAG_OVER_TEMP)
++		*fault |= LED_FAULT_OVER_TEMPERATURE;
++	if (flags & AW36515_FLAG_SHORT)
++		*fault |= LED_FAULT_SHORT_CIRCUIT;
++
++	return 0;
++}
++
++/* The LED class stores the requested settings. Apply them when firing. */
++static int aw36515_pulse_setting(struct led_classdev_flash *flash, u32 value)
++{
++	return 0;
++}
++
++static const struct led_flash_ops aw36515_flash_ops = {
++	.flash_brightness_set = aw36515_pulse_setting,
++	.timeout_set = aw36515_pulse_setting,
++	.strobe_set = aw36515_strobe_set,
++	.strobe_get = aw36515_strobe_get,
++	.fault_get = aw36515_fault_get,
++};
++
++static const struct v4l2_flash_ops aw36515_v4l2_ops;
++
++static void aw36515_release_v4l2(void *flash)
++{
++	v4l2_flash_release(flash);
++}
++
++static int aw36515_register_led(struct device *dev, struct aw36515_led *led,
++				struct fwnode_handle *child)
++{
++	struct led_init_data init_data = { .fwnode = child };
++	struct v4l2_flash_config config = {};
++	struct led_classdev_flash *flash = &led->flash;
++	struct led_classdev *cdev = &flash->led_cdev;
++	struct v4l2_flash *v4l2_flash;
++	u32 torch_ua, flash_ua, timeout_us;
++	unsigned int torch_code, flash_code;
++	int ret;
++
++	if (fwnode_property_read_u32(child, "led-max-microamp", &torch_ua) ||
++	    fwnode_property_read_u32(child, "flash-max-microamp", &flash_ua) ||
++	    fwnode_property_read_u32(child, "flash-max-timeout-us", &timeout_us) ||
++	    torch_ua < AW36515_TORCH_MIN_UA || flash_ua < AW36515_FLASH_MIN_UA ||
++	    timeout_us < AW36515_TIMEOUT_STEP_US)
++		return dev_err_probe(dev, -EINVAL, "invalid limits for LED %u\n", led->index);
++
++	torch_code = min((torch_ua - AW36515_TORCH_MIN_UA) / AW36515_TORCH_STEP_UA,
++			 AW36515_TORCH_MAX_CODE);
++	flash_code = min((flash_ua - AW36515_FLASH_MIN_UA) / AW36515_FLASH_STEP_UA,
++			 AW36515_FLASH_MAX_CODE);
++	flash_ua = AW36515_FLASH_MIN_UA + flash_code * AW36515_FLASH_STEP_UA;
++	timeout_us = rounddown(min(timeout_us, AW36515_TIMEOUT_MAX_US),
++			       AW36515_TIMEOUT_STEP_US);
++
++	cdev->max_brightness = torch_code + 1;
++	cdev->brightness_set_blocking = aw36515_torch_set;
++	cdev->brightness_get = aw36515_torch_get;
++	cdev->flags = LED_DEV_CAP_FLASH | LED_CORE_SUSPENDRESUME;
++	flash->brightness = (struct led_flash_setting) {
++		.min = AW36515_FLASH_MIN_UA, .max = flash_ua,
++		.step = AW36515_FLASH_STEP_UA, .val = flash_ua,
++	};
++	flash->timeout = (struct led_flash_setting) {
++		.min = AW36515_TIMEOUT_STEP_US, .max = timeout_us,
++		.step = AW36515_TIMEOUT_STEP_US, .val = AW36515_TIMEOUT_STEP_US,
++	};
++	flash->ops = &aw36515_flash_ops;
++
++	ret = devm_led_classdev_flash_register_ext(dev, flash, &init_data);
++	if (ret)
++		return ret;
++
++	strscpy(config.dev_name, dev_name(cdev->dev));
++	torch_ua = AW36515_TORCH_MIN_UA + torch_code * AW36515_TORCH_STEP_UA;
++	config.intensity = (struct led_flash_setting) {
++		.min = AW36515_TORCH_MIN_UA, .max = torch_ua,
++		.step = AW36515_TORCH_STEP_UA, .val = torch_ua,
++	};
++	config.flash_faults = LED_FAULT_TIMEOUT | LED_FAULT_OVER_TEMPERATURE |
++			      LED_FAULT_SHORT_CIRCUIT;
++	v4l2_flash = v4l2_flash_init(dev, child, flash, &aw36515_v4l2_ops, &config);
++	if (IS_ERR(v4l2_flash))
++		return PTR_ERR(v4l2_flash);
++
++	return devm_add_action_or_reset(dev, aw36515_release_v4l2, v4l2_flash);
++}
++
++static void aw36515_power_off(void *data)
++{
++	struct aw36515 *chip = data;
++
++	guard(mutex)(&chip->lock);
++
++	gpiod_set_value_cansleep(chip->enable_gpio, 0);
++}
++
++static int aw36515_power_on(struct aw36515 *chip)
++{
++	int ret;
++
++	gpiod_set_value_cansleep(chip->enable_gpio, 1);
++	fsleep(1000);
++	ret = regmap_write(chip->regmap, AW36515_REG_ENABLE, 0);
++	if (ret)
++		gpiod_set_value_cansleep(chip->enable_gpio, 0);
++
++	return ret;
++}
++
++static const struct regmap_config aw36515_regmap_config = {
++	.reg_bits = 8,
++	.val_bits = 8,
++	.max_register = 0x0f,
++};
++
++static int aw36515_probe(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	struct aw36515 *chip;
++	unsigned int seen = 0;
++	int ret;
++
++	chip = devm_kzalloc_obj(dev, *chip);
++	if (!chip)
++		return -ENOMEM;
++
++	mutex_init(&chip->lock);
++	chip->regmap = devm_regmap_init_i2c(client, &aw36515_regmap_config);
++	if (IS_ERR(chip->regmap))
++		return PTR_ERR(chip->regmap);
++
++	chip->enable_gpio = devm_gpiod_get(dev, "enable", GPIOD_OUT_LOW);
++	if (IS_ERR(chip->enable_gpio))
++		return dev_err_probe(dev, PTR_ERR(chip->enable_gpio), "failed to get HWEN\n");
++
++	ret = aw36515_power_on(chip);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to initialize the flash controller\n");
++	ret = devm_add_action_or_reset(dev, aw36515_power_off, chip);
++	if (ret)
++		return ret;
++
++	device_for_each_child_node_scoped(dev, child) {
++		unsigned int index;
++
++		ret = fwnode_property_read_u32(child, "reg", &index);
++		if (ret || index >= AW36515_NUM_LEDS || (seen & BIT(index)))
++			return dev_err_probe(dev, -EINVAL, "invalid LED index\n");
++
++		chip->leds[index].chip = chip;
++		chip->leds[index].index = index;
++		ret = aw36515_register_led(dev, &chip->leds[index], child);
++		if (ret)
++			return ret;
++		seen |= BIT(index);
++	}
++
++	if (!seen)
++		return dev_err_probe(dev, -EINVAL, "no flash LEDs described\n");
++
++	i2c_set_clientdata(client, chip);
++	return 0;
++}
++
++static int aw36515_suspend(struct device *dev)
++{
++	aw36515_power_off(dev_get_drvdata(dev));
++	return 0;
++}
++
++static int aw36515_resume(struct device *dev)
++{
++	return aw36515_power_on(dev_get_drvdata(dev));
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(aw36515_pm_ops, aw36515_suspend, aw36515_resume);
++
++static void aw36515_shutdown(struct i2c_client *client)
++{
++	aw36515_power_off(i2c_get_clientdata(client));
++}
++
++static const struct of_device_id aw36515_of_match[] = {
++	{ .compatible = "awinic,aw36515" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, aw36515_of_match);
++
++static struct i2c_driver aw36515_driver = {
++	.driver = {
++		.name = "aw36515",
++		.of_match_table = aw36515_of_match,
++		.pm = pm_sleep_ptr(&aw36515_pm_ops),
++	},
++	.probe = aw36515_probe,
++	.shutdown = aw36515_shutdown,
++};
++module_i2c_driver(aw36515_driver);
++
++MODULE_DESCRIPTION("Awinic AW36515 dual flash LED controller");
++MODULE_LICENSE("GPL");
 
 -- 
 2.56.1
