@@ -1,84 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171829;
-	b=BAY55iC8zifFI5OYVvUJbtB3Cw6YGLsVO/7811KNqwehQ8yShy9zk0JdJROdxktn63rU
-	 WdPdGIDhYQUs4GxKLq0Dajv6f4viUdhyVQ/KIPVruCSydtXH6b/EcN7mKduD8vpyPOnZk
-	 0tNCu5Ebv+er7e5ZnmyTjicTLMAzK05EAQ3ZYLw21404yyCRxt2vCkH2E3vFfgVuFlKUc
-	 2N2gVwpWV2UbSI/5/jO8jGNZuMjIBwEW+3uh4NQ8Z7cFc+AisK0E41Nh+bh6BJVPvqLpx
-	 i/gg5YOJDrnypdV6ZSJww6M2wFhsyO/SMY9Ca9atVwG8EgrXif/rlb9UQQxMq9DxTyA==
+	t=1797178502;
+	b=JrpVoZ10euRZVAomMnAhh7wcnpOFfaVLMgF0YN0LQ24EcfDxvitCf0DJUSvBM42kcRbl
+	 Y+PtB5KxFGDXr67qUyRgRWO6EymvPBSQHgwIy5xidmK70XGJjUNtcRa3/CtCCpSZMhQ5m
+	 lckq6yol07sI0EJpg4n54DwpLttkDnzqObkb7qqO94+YNs+8h+NcH2iqPyhSTffgkmPWd
+	 k1XFPm50pqC0HzOtcPaEsw8wXTqvGlH89VSr2gBrvPxXYp48wdTks8pt1lT97+C9V3qm9
+	 X34pqECCLyVYBeOFwb2NgbvXZGHYacMwzcRuSgX/0C0RF3R0uC55avnXudXgZyyb/nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171829;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=pNE+zJ02dQCi3AuPqK0JwtWPs1dsjUzwHV55Ta/0Em4=;
-	b=B+xWUq8RottWBJcLLEmeVZUc4btN+baGJvSP62i+pVbhpMnNmv96Rtc6ec/LgN7ejOvv
-	 Mx0EXUs3Qt+4yg5bG17CikCx0itF+Nt2MVIKRVP6dEcQDIqkp1+q/xiZq/Zk27TLvOh0L
-	 wMW0j2vInsb+a7bLisCtNQAJvaiU9Knws3N4LSAShzRcB/jJjjyVfFtX2yMSoIBS7ZkF1
-	 Ud0cliNpLa7fTOQWoBbVgROE3qSyJy2LhF6NZXdiGKU8bNOLSjWqm82ZhibAmVONHFKxm
-	 yzPGCE//fLThMMaAmr/jEDcoqQ9RGf1b+RO3UZfntGbB7kDbaAFuAujSpJsgRKZvR9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178502;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HDMCuGkkbrcxk380NCX6Sep+AempVr+P4FxcQb9Zgpk=;
+	b=botzWU1IkSjxB6Ico5+ZGz1CFOHjjgCV35lXsw7J73IupnjBOScgjDRK8G+IqgFHTjrx
+	 tKnPdoGvneKb4Y/ixtH5icDxAjEItDxjdiajjHqro5Zy5RX4znpii+P4NILEJZ58CkkCM
+	 dc4YdQC5pHKFVJag/USIQrb7GbMtqYQyDOC5SanfmKG/tPqvpY2OTrGz8Tq8PrAkdJViL
+	 slHbXIOWyZXlXvh7bSOAGPagDq2tTwG326UW8lhhNxc2w9ckPkMdW1IlXUZs/tL1ifqTm
+	 OeI6HXjHKFtP2uwaZgUpIaIj1KRw9jeXTs54pRer4jENURmG+Skyi423AyGt71UrAPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OYw2fszW;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQdh6ELf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF89606A327;
-	Sun, 13 Dec 2026 14:23:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EF89606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C3A2606A32F;
+	Sun, 13 Dec 2026 16:15:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OYw2fszW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797171830; x=1828707830;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=eeZs9KcGu/aaRxSm/HQXiC1qe6aP+r0cDbt4lZcS/8I=;
-  b=OYw2fszWtEikeesinTQLH/yy/5pETvoXrPinTyNu+sAKNOBTLay7y+Uq
-   mXFYrYwDP7dTo0kOnSt5LVduWmJye7XdXoqsPg/kZLMGeWLOjx8tmzJ09
-   PfQhx86tCm0+gxM7/AWl6pEjtvy4pfswO5n//rp5UNJRJgDdFLCcJV+BJ
-   CwVRNxcSGIiNrNGCr5YHImV8r1qRU35aeynePNmD6eX36jpNZqfk8vJ6/
-   0797LGbJW2DbK0yJcLCkZKk4clJhQIo8rHFHIgqqTxZAfY/aEEWshbbXz
-   iV81+zGWadh6ft3E6NTLethbKgOpUECW7UsiXp1aUwgt3e9zTt9rFowxO
-   A==;
-X-CSE-ConnectionGUID: IYG+cmqJT3OxvwIao3OOxg==
-X-CSE-MsgGUID: HNHipldmQdKh/FMeMVxu3w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="957543"
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="957543"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:23:49 -0800
-X-CSE-ConnectionGUID: lnszJY4NQFix2AtZM7NT3g==
-X-CSE-MsgGUID: zxYM8+fvQV6aIBhrw2nXjQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="16156963"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:23:45 -0800
-Date: Sun, 13 Dec 2026 16:23:43 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: venkat.yadlapati@yahoo.com
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	=?iso-8859-1?Q?N=EDcolas_F=2E_R=2E_A=2E?= Prado <nfraprado@collabora.com>,
-	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH 4/4] iio: adc: mt6359-auxadc: Disconnect the VIN pull-up
- on errors
-Message-ID: <ax6qb45f0mSLkqOq@ashevche-desk.local>
-References: <20261213-aries-auxadc-fixes-v1-0-36cddec191d3@yahoo.com>
- <20261213-aries-auxadc-fixes-v1-4-36cddec191d3@yahoo.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQdh6ELf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5742B1F01567;
+	Sun, 13 Dec 2026 16:15:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797178502;
+	bh=HDMCuGkkbrcxk380NCX6Sep+AempVr+P4FxcQb9Zgpk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jQdh6ELf0mHvz/6ZmGYrdISjV5y+irhYASp0VFcVFogCL1WF9GxOMEpkOamMbtCXh
+	 M/K3/1ggx3co2xhiAXVR4+dsrcxSr4kqpTw2gcsppfWYKYOMwuY/l6oDhSK3yMetRy
+	 UmpqNQkSPP7i3AJtlnlZmLj5nA56chvXvVrXVnfzTRd5X/D67RzrU5WIJypcxWItGT
+	 XuGMH3oflavp8rr+yC9vZYNeeeOCbnBg8qCepV0bY2YYwwtKPW6EtRk/pM8KsDLJfP
+	 HHPzXn0CuRovOQT/D5WkFrGu8Cqtmcd2TxTbtVpzb6VhrU2+b9LMzE5ahmJWpXWART
+	 B8ylXY71PfwmQ==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Alexey Minnekhanov <alexeymin@minlexx.ru>
+Cc: linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 0/3] arm64: dts: qcom: sdm630-sony-nile: A few fixes
+Date: Sun, 13 Dec 2026 10:14:36 -0600
+Message-ID: <179717849272.1234987.3955733361446988045.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
+References: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -88,47 +65,31 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213-aries-auxadc-fixes-v1-4-36cddec191d3@yahoo.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 02:03:00PM +0530, Venkat Yadlapati via B4 Relay wrote:
+
+On Mon, 07 Dec 2026 10:08:22 +0300, Alexey Minnekhanov wrote:
+> 3 independent but distinct device tree fixes for the Sony Xperia Nile
+> family (sdm630-sony-nile and related boards):
 > 
-> When a VIN conversion fails, the pull-up stays connected to the input,
-> loading what is connected to it. Disconnect it in all cases.
+> 1. Set pin properties for the volume down key, which was missing a
+>    pinctrl description.
+> 2. Fix the touchscreen interrupt flags. The 0x2008 value looks like
+>    a downstream copy-paste.
+> 3. Add the missing SD card detect GPIO.
+> 
+> [...]
 
-...
+Applied, thanks!
 
-> -	/* If any sampling error occurred, the retrieved value is invalid */
-> -	if (ret)
-> -		return ret;
-> -
-> -	/* ...and deactivate the ADC GPIO if previously done */
-> +	/* Disconnect the pull-up even if the ADC did not complete. */
->  	if (desc->ext_sel_idx >= 0) {
->  		ext_sel = FIELD_PREP(MT6363_EXT_PURES_MASK, MT6363_PULLUP_RES_OPEN);
->  
-> -		ret = regmap_update_bits(regmap, cinfo->regs[desc->ext_sel_idx],
-> -					 MT6363_EXT_PURES_MASK, ext_sel);
-> -		if (ret)
-> -			return ret;
-> +		adc_stop_err = regmap_update_bits(regmap, cinfo->regs[desc->ext_sel_idx],
-> +						  MT6363_EXT_PURES_MASK, ext_sel);
-> +		if (adc_stop_err)
+[1/3] arm64: dts: qcom: sdm630-sony-nile: Set pin properties for volume down
+      commit: 66a78925c9f8de4a6350a859baef7918da2f69fe
+[2/3] arm64: dts: qcom: sdm630-sony-nile: Fix touchscreen interrupt flags
+      commit: 55a5eb8d1a5fdad6ca971e505ccb4e59060c783f
+[3/3] arm64: dts: qcom: sdm630-sony-nile: Add missing SD card detect GPIO
+      commit: 90a44fb36062b767370792952417b1bf5ba729dd
 
-> +			return ret ?: adc_stop_err;
-
-You don't need ternary, right?
-
->  	}
->  
-> +	if (ret)
-> +		return ret;
-
+Best regards,
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+Bjorn Andersson <andersson@kernel.org>
