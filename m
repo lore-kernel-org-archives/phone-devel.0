@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797150858;
-	b=M6AmqGzJC6roGM5gXb8TCeSE8F0cuu6saMqN+kuNGaC4fL5anWXZN/JSeIQMtxxrTaTv
-	 C7B0CoK5tojIbPQmlT9PUJHsaX8UfL/a5qlgqjhQHcYkofU+fQOw6s/nT19NUDxZxDO+a
-	 k7oYUyu/aEs4DewIOe9ZN3kUYTvK2/KxClQWl1mm1vYw2+8qQvK+uesxQrO9kpgiHmluu
-	 ClTxaRIULXfh9IvSIDAwMsbII0Ras1k/JakAP/fIbIOpc8Ccg6BhF173mwSMmuzNFHSJI
-	 C2Yo53de1uKezFl7o1zGNFwEBKIT7PuBjDTTMu6mJAHejGYbg/iV8z44Ewxw8B16YdA==
+	b=Z6VjG1GCseVHg8pRfB+rCYQx/7F60achzVXAihySkYAzXt5lt/OlcLUBLg6jRzFQcSVa
+	 a0OkYqfCLIFbUMJuXPzGYQQau1F/sRwPqnZ2+zjSBZw/GxV31uX7ePMPSyUuouKCa2Khx
+	 k0iXTWep/Wh7P581JVnbTQe7+Cv8ls/oUR7FF0SQxoQKYr1aXAZJiUCmeWYez6ISA092F
+	 ajDpB5gliMe8sWN+z/+DmxYdFPY6XdjuBMVnBSi3cWU3jKsmjBk/o2d+xXCaKv/tPfQnF
+	 Ci8XNP5IJCo4xjD5pEa27F8MefVk8IkfotiLeW+9BJe9GL3YVOJOy1d/Ij+DUxZfO+A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797150858;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dIn1HufFNt0YdqTUXvz7440RASxkwxXz0YspIP3KjAA=;
-	b=jqLFUYyzCzYi7/56VK2Gji/IX2d/HfvMsPfAykq4tugqFYiXoNWkpway3sMhtXcTY9Cj
-	 vHWAfv+WyG4yrBIw5Zvui6rLeQcVpkJZaFgmYRduEjvfQYkihRP4a2EbWhg88SU33/wjZ
-	 7MAP/ZYujHBwWwJO4nS8J10r/r3FUeSGyATEA3+tmTVsui/XN7uqlF928wRsB11zoCMFd
-	 VSmE5R73wvuBxeUt7Sn1BLgHwmuaWXOxmD2h/hbiSvn4TGmI56IWVwhIFHydcDzbaMzR0
-	 pH9+q2Jn/iG7+qQnDIeBTM3kSB/zvhpU0bGOMe5dQaP3zAekI3BaliSjYx5hY+bbnRA==
+	bh=pYhbt80mg04ZtkHQvGltV8Aby4lQasGo9Gh5TVpob/g=;
+	b=wOfyw0LFdWZW+RBg/3G/waArccc4bSz41ALedvS1PJDQjgefx9NiATRMqNldzR/roW8d
+	 zv6kBXUgPyphnjByQTKODSarIwKK7p4q2a76E8q6fBeHDqFtvNk7pWmULAx12t4tHESXH
+	 hFYIby6oGJ8PpU8Ewu0ucXIPPeJR/O2XHyolVHWz1Oegbd7X1SFwTlGH0N5zbMlsNXnQk
+	 oO0wsx1iT9oojR4ZS7QmjmPaTKZydO9LU7PD6n4jRJ+VNryL3z8lddtnWtcxXe1KwFLBI
+	 Z4451e55R+Tuaf1L6/6WX/H5CTLbrtEZ6WTq324Eqa61LV4GcoZitiqV6SdE8Si0FxA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1em0DLL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+BZuleK;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D28B606C20E;
-	Sun, 13 Dec 2026 08:34:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6536060A3808;
+	Sun, 13 Dec 2026 08:34:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1em0DLL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+BZuleK
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150857;
-	b=hmVh7qgxkH3fhQQhWwdEEGCSAdz3X31ingVk1G+hlXdOlges1NGesdusF4aZ/s1TFvaP
-	 6goV8mfs0Xl1XV7u4B/ekvFrQ89Ulx1mRQwZlqJuvwx2BosfdCsMJpaIaedY7L9wbtCLm
-	 /6GjJT+WPNVb/rI3V/dvPF9w1qJVxzfu8l5HFc75CqWJHNNpFldkIc/4XDxaMBFZN35dZ
-	 nw4V9bykwqI+68AyVz27Blp+PlbTmSFlVly9wl7oGoOV3Reupb0yicOQ59qKgQ44Wr9X7
-	 yaq3W/bU667cabbiWPZ5//LpMvDAzWVasQDv0LSrx2n5P6uxD4E/CFwF0XB0NHlFZww==
+	t=1797150858;
+	b=vwzBw9ndvI80XPrkChJYcf63u/+WvVqzrpvs0XJAQrc0Ujru0cnyUwO31/oTBAUeeXeX
+	 jyTBmyLjJyMe9RhrEGkk98t8JIwHEZH+GszG4EU8zybbuMLeZg4ys4SSayKVj1YaSumpv
+	 5W3fwH1SM872ajHivhqlp8lOSqrcyXYZCqyDDIAy4qxQ64JgwOmcwaJHsim2Uehc+Mh2y
+	 09ZBLrEhwy2wywI77RfrqqA4DmTYUlddFLXGCy9Gb06Jg0D3DnXZ2xs6BbbT3Kau0lb3k
+	 S5ctNP0+R96XY/LzRgwkQansnJJFe2gKhzLmuQVtQoI5nz6R1vWTBSFulzi1v4mk0VA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150857;
+	c=relaxed/relaxed; t=1797150858;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dIn1HufFNt0YdqTUXvz7440RASxkwxXz0YspIP3KjAA=;
-	b=L6jnJQVpIzMylDSeaw7hy5rtrrp/PPtgu1u8hytspat7zJwQdTRq+fmq5SKfApxBOXHl
-	 U2ELR1nm0hs4s0bQeJHM1QBAjjs9BMtPcCWXh8N15xEbQLM7LIFAmRlalW7HDpEhXWcsm
-	 MRmVp6jRetcGj3diY4kq7sbHJHlH80IowSG1j6gKs0VGfRZHc4pUJGmVB+t4VCTdoNV0r
-	 kGxoj9FjcJaObmQQnVJU4BMgeMN9FX7FyiV00+WtIxATg1UAq7TVU3e3UClh/jUYrG/1g
-	 9DOGH6IYKRH9inJ2E/0UrumFPJ3k5xs72ksTWeVS92fpQkcKWhfMYQjuxJtIeTjFhPw==
+	bh=pYhbt80mg04ZtkHQvGltV8Aby4lQasGo9Gh5TVpob/g=;
+	b=j2fv4savYGyJwxNE0jCncqmNEC/frS++do0563bZcXhyZbNOHMdLhuq0WrwbkW05jWaW
+	 +87BPp4W6PwzfdzmLGZfZop3IU/D0X5xOf2cDtWzEwt1GTRDKNnwJq3QnBIfonOBF/a+4
+	 wi1DKKjZfcQ8b8I+3hB3jly8W3wiRG1uLLCv9COipG3fS42EFDT2IeYGLS4tL72M61o3L
+	 1Jr6wl4wGGvfPMoz/THDj6Y9Wxd/uS8zT53ZpjKc3pJ0SCOVMYyMkichAa5WWFikKajbe
+	 Dn3fWoCdJ+RREfFfd3Jz7a++oZxO0bq05F0/UuHLXBTVGd/Ba+Crv7HKWpWWzRguAWQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9C5E11F01812;
+	by smtp.kernel.org (Postfix) with ESMTPS id D18111F01571;
 	Sun, 13 Dec 2026 08:34:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150857;
-	bh=dIn1HufFNt0YdqTUXvz7440RASxkwxXz0YspIP3KjAA=;
+	s=k20260515; t=1797150858;
+	bh=pYhbt80mg04ZtkHQvGltV8Aby4lQasGo9Gh5TVpob/g=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=O1em0DLLzAiWqjGRVFh1mn+dTR1ZkC8zkr98Epl0/bNoEVZuGeBcTxZD1KIkTJ9z3
-	 zB4dmX27Dhhx3Q3XI3OBw62EFo/gmkIqiM2c629nGR2uNCwQWVQscCEbo2jwaa7mOb
-	 aqve45/iXy1deB2dq2JDEPuItL2TdohqQU/Sp2j+/frPa1mkgXLV64Xera1Pg+yQUd
-	 EhlsrCWQnnJwryxmEYlkksiHD+0hI1b/CHcHo/owOKGIpqcjcbW6EKJzTu7BPiMC/Y
-	 JnlsrDqaJlh57OPoQ3LB7jNrCpdb6988EtPWUvm5Aysu2+CMLGTdmBWe1YZr1YWMwJ
-	 sKn4JbgPFTHTg==
+	b=G+BZuleKiyJ6xL6/VfYNCvLY+m7typPgwqJfmVMCgIWhd2Y88y0EcPBT8OyuX3i8y
+	 57QIrLCX6X5B3qWswFqBBYmem9sAOvusl7wj8ByZMi5mkaj5xnp0+xJrpr2RsVKYYz
+	 3vVKE7YEX167qnMHx9TGMAj2rjeGS44SHclzIDGATZ2zsy46FnRAz1SNfPac70EUTy
+	 jNH93hG4yUUefac9wwIRpTxZzwYPwVZDfYvIdtiCR2cN+S71jdZ3USLipzG7BnzBnv
+	 DKOC2mVQgrbYDUYxExLcZG72rnbI5qClhACo6k3hdRdA2gIelWkIm60xKirBNN6KGC
+	 kKE/92pNbPGIA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 281B453348;
+	by lkml.kernel.org (Postfix) with ESMTP id 5CC8F5334C;
 	Sun, 13 Dec 2026 08:34:16 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:17 +0530
-Subject: [PATCH 3/4] rtc: mt6397: Add a year offset and alarm quirks
+Date: Sun, 13 Dec 2026 14:04:18 +0530
+Subject: [PATCH 4/4] rtc: mt6397: Add MT6685
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-rtc-v1-3-f47b95696e4f@yahoo.com>
+Message-Id: <20261213-aries-rtc-v1-4-f47b95696e4f@yahoo.com>
 References: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
 In-Reply-To: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
@@ -98,11 +98,11 @@ Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org,
  linux-mediatek@lists.infradead.org, mfd@lists.linux.dev, 
  phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150854; l=6295;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150854; l=9402;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=ufNvR+n0n6Co6eNf6R5fA8E8e8QZVNjTqI22dhctPAw=;
- b=AQgtaHbpKtn72qQrWvvXcgzh4eG2BSQwPNwAMvcY/jEURWlvQTcRlQZq3B22Hrxg5R8MJL+Xj
- XE8QIo6mFmGBCubyUSMT9DJ8CqJLWI3fc/z3gSejD8B4wlNdaNHg26v
+ bh=orCHy+nJ7j4cOz8jLPydePuNUf9Wy+ioS/zgHlP5H4Q=;
+ b=FYiZsmVtgEk3yAL0jy+4idNdVFmWBlYM8vV41tl+QXdXWl5TwtSQoSBK8zrxtGYJ0hceHC5+X
+ T+2j15mQiSODsDGzQCIO+faVZd3VAL43xh8DqGlc0LhXn/fZ9B2aEh8
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -113,168 +113,309 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The MT6685 RTC differs from the MT6397 family in a few ways:
-- its year counter starts in 1968, as set by the vendor software that may
-  share it, instead of 1900;
-- the alarm status in BBPU must be reset before the next alarm can fire;
-- in one-shot mode, the alarm enable is cleared before the alarm
-  interrupt status latches, so the alarm never raises an interrupt.
+Add the RTC of the MT6685 SPMI PMIC. Its registers are 16 bit wide but
+the SPMI bus is 8 bit: access them through a 16 bit regmap on top of the
+one of the PMIC. The RTC block needs its main clock ungated to be
+accessed.
 
-Add SoC data for these.
-
-No functional change for the existing PMICs.
+Its battery backed storage is two fuel gauge bytes, each unlocked by its
+own key sequence. The alarm interrupt is optional.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/rtc/rtc-mt6397.c       | 49 ++++++++++++++++++++++++++++++++++--------
- include/linux/mfd/mt6397/rtc.h | 11 ++++++++++
- 2 files changed, 51 insertions(+), 9 deletions(-)
+ drivers/rtc/Kconfig            |   2 +-
+ drivers/rtc/rtc-mt6397.c       | 176 +++++++++++++++++++++++++++++++++++------
+ include/linux/mfd/mt6397/rtc.h |   5 ++
+ 3 files changed, 160 insertions(+), 23 deletions(-)
 
+diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
+index 4e5faa3a0a03..9d4e9c21fbf2 100644
+--- a/drivers/rtc/Kconfig
++++ b/drivers/rtc/Kconfig
+@@ -1970,7 +1970,7 @@ config RTC_DRV_MT2712
+ 
+ config RTC_DRV_MT6397
+ 	tristate "MediaTek PMIC based RTC"
+-	depends on MFD_MT6397 || COMPILE_TEST
++	depends on MFD_MT6397 || MFD_MTK_SPMI_PMIC || COMPILE_TEST
+ 	select IRQ_DOMAIN
+ 	help
+ 	  This selects the MediaTek(R) RTC driver. RTC is part of MediaTek
 diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
-index 5bac0836f4fe..840617635640 100644
+index 840617635640..ddebfdd7e64e 100644
 --- a/drivers/rtc/rtc-mt6397.c
 +++ b/drivers/rtc/rtc-mt6397.c
-@@ -38,6 +38,21 @@ static int mtk_rtc_write_trigger(struct mt6397_rtc *rtc)
+@@ -17,6 +17,12 @@
+ #include <linux/rtc.h>
+ #include <linux/mfd/mt6397/rtc.h>
+ 
++/* MT6685 top registers */
++#define MT6685_TOP_DIG_WPK		0x3a8
++#define MT6685_TOP_DIG_WPK_H		0x3a9
++#define MT6685_SCK_TOP_CKPDN_CON0_CLR	0x516
++#define MT6685_RTC_MCLK_PDN		BIT(4)
++
+ static int mtk_rtc_write_trigger(struct mt6397_rtc *rtc)
+ {
+ 	int ret;
+@@ -275,6 +281,14 @@ static const struct mtk_rtc_spare mtk_rtc_alarm_spares[] = {
+ 	{ .reg = RTC_AL_MTH, .mask = RTC_SPARE_MASK },
+ };
+ 
++/* Fuel gauge bytes of the MT6685, each unlocked by its own key sequence */
++static const struct mtk_rtc_spare mt6685_rtc_spares[] = {
++	{ .reg = RTC_RG_FG2_MT6685, .mask = GENMASK(7, 0),
++	  .key = { 0xaf, 0xaf, 0x5e } },
++	{ .reg = RTC_RG_FG3_MT6685, .mask = GENMASK(7, 0),
++	  .key = { 0x66, 0x66, 0xf1 } },
++};
++
+ static const struct mtk_rtc_spare *mtk_rtc_spares(struct mt6397_rtc *rtc,
+ 						  unsigned int *num)
+ {
+@@ -370,10 +384,103 @@ static int mtk_rtc_nvram_write(void *priv, unsigned int offset, void *val,
  	return ret;
  }
  
-+static int mtk_rtc_reset_alarm_status(struct mt6397_rtc *rtc)
++/*
++ * On PMICs connected over SPMI the RTC registers are 16 bit wide but the
++ * bus is 8 bit: access them through a 16 bit regmap on top of the one of
++ * the PMIC, covering only the RTC block.
++ */
++#define MTK_RTC_SPMI_MAX_REG	0x50
++
++struct mtk_rtc_spmi {
++	struct regmap *pmic;
++	u32 base;
++};
++
++static int mtk_rtc_spmi_reg_read(void *context, unsigned int reg,
++				 unsigned int *val)
 +{
++	struct mtk_rtc_spmi *spmi = context;
++	u8 buf[2];
 +	int ret;
 +
-+	if (!rtc->data->reset_alarm_status)
-+		return 0;
-+
-+	ret = regmap_write(rtc->regmap, rtc->addr_base + RTC_BBPU,
-+			   RTC_BBPU_KEY | RTC_BBPU_PWREN | RTC_BBPU_RESET_AL);
++	ret = regmap_bulk_read(spmi->pmic, spmi->base + reg, buf, sizeof(buf));
 +	if (ret)
 +		return ret;
 +
-+	return mtk_rtc_write_trigger(rtc);
++	*val = buf[0] | buf[1] << 8;
++
++	return 0;
 +}
 +
- static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
- {
- 	struct mt6397_rtc *rtc = data;
-@@ -52,6 +67,7 @@ static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
- 		if (regmap_write(rtc->regmap, rtc->addr_base + RTC_IRQ_EN,
- 				 irqen) == 0)
- 			mtk_rtc_write_trigger(rtc);
-+		mtk_rtc_reset_alarm_status(rtc);
- 		mutex_unlock(&rtc->lock);
- 
- 		return IRQ_HANDLED;
-@@ -78,7 +94,7 @@ static int __mtk_rtc_read_time(struct mt6397_rtc *rtc,
- 	tm->tm_mday = data[RTC_OFFSET_DOM];
- 	tm->tm_wday = data[RTC_OFFSET_DOW];
- 	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_TC_MTH_MASK;
--	tm->tm_year = data[RTC_OFFSET_YEAR];
-+	tm->tm_year = data[RTC_OFFSET_YEAR] + rtc->data->year_offset;
- 
- 	ret = regmap_read(rtc->regmap, rtc->addr_base + RTC_TC_SEC, sec);
- exit:
-@@ -120,7 +136,7 @@ static int mtk_rtc_set_time(struct device *dev, struct rtc_time *tm)
- 	data[RTC_OFFSET_DOM] = tm->tm_mday;
- 	data[RTC_OFFSET_DOW] = tm->tm_wday;
- 	data[RTC_OFFSET_MTH] = tm->tm_mon;
--	data[RTC_OFFSET_YEAR] = tm->tm_year;
-+	data[RTC_OFFSET_YEAR] = tm->tm_year - rtc->data->year_offset;
- 
- 	mutex_lock(&rtc->lock);
- 	ret = regmap_bulk_write(rtc->regmap, rtc->addr_base + RTC_TC_SEC,
-@@ -166,7 +182,8 @@ static int mtk_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
- 	tm->tm_hour = data[RTC_OFFSET_HOUR] & RTC_AL_HOU_MASK;
- 	tm->tm_mday = data[RTC_OFFSET_DOM] & RTC_AL_DOM_MASK;
- 	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_AL_MTH_MASK;
--	tm->tm_year = data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK;
-+	tm->tm_year = (data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK) +
-+		      rtc->data->year_offset;
- 
- 	tm->tm_mon--;
- 
-@@ -202,7 +219,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
- 	data[RTC_OFFSET_MTH] = ((data[RTC_OFFSET_MTH] & ~(RTC_AL_MTH_MASK)) |
- 				(tm->tm_mon & RTC_AL_MTH_MASK));
- 	data[RTC_OFFSET_YEAR] = ((data[RTC_OFFSET_YEAR] & ~(RTC_AL_YEA_MASK)) |
--				(tm->tm_year & RTC_AL_YEA_MASK));
-+				((tm->tm_year - rtc->data->year_offset) &
-+				 RTC_AL_YEA_MASK));
- 
- 	if (alm->enabled) {
- 		ret = regmap_bulk_write(rtc->regmap,
-@@ -217,7 +235,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
- 		ret = regmap_update_bits(rtc->regmap,
- 					 rtc->addr_base + RTC_IRQ_EN,
- 					 RTC_IRQ_EN_ONESHOT_AL,
--					 RTC_IRQ_EN_ONESHOT_AL);
-+					 rtc->data->alarm_no_oneshot ?
-+					 RTC_IRQ_EN_AL : RTC_IRQ_EN_ONESHOT_AL);
- 		if (ret < 0)
- 			goto exit;
- 	} else {
-@@ -385,6 +404,10 @@ static int mtk_rtc_probe(struct platform_device *pdev)
- 	rtc->regmap = mt6397_chip->regmap;
- 	mutex_init(&rtc->lock);
- 
-+	ret = mtk_rtc_reset_alarm_status(rtc);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret, "Failed to reset the alarm status\n");
++static int mtk_rtc_spmi_reg_write(void *context, unsigned int reg,
++				  unsigned int val)
++{
++	struct mtk_rtc_spmi *spmi = context;
++	u8 buf[2] = { val & 0xff, val >> 8 };
 +
- 	platform_set_drvdata(pdev, rtc);
++	return regmap_bulk_write(spmi->pmic, spmi->base + reg, buf, sizeof(buf));
++}
++
++static const struct regmap_config mtk_rtc_spmi_regmap_config = {
++	.name = "rtc",
++	.reg_bits = 16,
++	.val_bits = 16,
++	.reg_stride = 2,
++	.max_register = MTK_RTC_SPMI_MAX_REG,
++	.reg_read = mtk_rtc_spmi_reg_read,
++	.reg_write = mtk_rtc_spmi_reg_write,
++};
++
++static int mtk_rtc_spmi_init(struct platform_device *pdev,
++			     struct mt6397_rtc *rtc)
++{
++	struct device *dev = &pdev->dev;
++	struct mtk_rtc_spmi *spmi;
++	struct regmap *pmic;
++	int ret;
++
++	spmi = devm_kzalloc(dev, sizeof(*spmi), GFP_KERNEL);
++	if (!spmi)
++		return -ENOMEM;
++
++	pmic = dev_get_regmap(dev->parent, NULL);
++	if (!pmic)
++		return -ENODEV;
++
++	ret = of_property_read_u32(dev->of_node, "reg", &spmi->base);
++	if (ret)
++		return ret;
++
++	spmi->pmic = pmic;
++	/* The regmap below is relative to the RTC block */
++	rtc->addr_base = 0;
++
++	/* The RTC needs its main clock to be accessed */
++	ret = regmap_write(pmic, MT6685_TOP_DIG_WPK, 0x15);
++	if (!ret)
++		ret = regmap_write(pmic, MT6685_TOP_DIG_WPK_H, 0x63);
++	if (!ret)
++		ret = regmap_write(pmic, MT6685_SCK_TOP_CKPDN_CON0_CLR,
++				   MT6685_RTC_MCLK_PDN);
++	if (ret)
++		return ret;
++
++	rtc->regmap = devm_regmap_init(dev, NULL, spmi,
++				       &mtk_rtc_spmi_regmap_config);
++	if (IS_ERR(rtc->regmap))
++		return PTR_ERR(rtc->regmap);
++
++	rtc->irq = platform_get_irq_optional(pdev, 0);
++	if (rtc->irq < 0 && rtc->irq != -ENXIO)
++		return rtc->irq;
++
++	return 0;
++}
++
+ static int mtk_rtc_probe(struct platform_device *pdev)
+ {
+ 	struct resource *res;
+-	struct mt6397_chip *mt6397_chip = dev_get_drvdata(pdev->dev.parent);
++	struct mt6397_chip *mt6397_chip;
+ 	struct nvmem_config nvmem_cfg = {
+ 		.name = "mt6397_rtc_spare",
+ 		.word_size = 1,
+@@ -390,18 +497,28 @@ static int mtk_rtc_probe(struct platform_device *pdev)
+ 	if (!rtc)
+ 		return -ENOMEM;
  
- 	rtc->rtc_dev = devm_rtc_allocate_device(&pdev->dev);
-@@ -405,10 +428,18 @@ static int mtk_rtc_probe(struct platform_device *pdev)
- 	device_init_wakeup(&pdev->dev, true);
+-	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+-	if (!res)
+-		return -EINVAL;
+-	rtc->addr_base = res->start;
+-
+ 	rtc->data = of_device_get_match_data(&pdev->dev);
  
- 	rtc->rtc_dev->ops = &mtk_rtc_ops;
--	rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
--	rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
--	rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
--	rtc->rtc_dev->set_start_time = true;
-+	if (rtc->data->year_offset) {
-+		/* 7 bit year counter starting in 1900 + year_offset */
-+		rtc->rtc_dev->range_min = mktime64(1900 + rtc->data->year_offset,
-+						   1, 1, 0, 0, 0);
-+		rtc->rtc_dev->range_max = mktime64(1900 + rtc->data->year_offset + 127,
-+						   12, 31, 23, 59, 59);
+-	rtc->irq = platform_get_irq(pdev, 0);
+-	if (rtc->irq < 0)
+-		return rtc->irq;
++	if (rtc->data->spmi) {
++		ret = mtk_rtc_spmi_init(pdev, rtc);
++		if (ret)
++			return dev_err_probe(&pdev->dev, ret,
++					     "Failed to set up the SPMI RTC\n");
 +	} else {
-+		rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
-+		rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
-+		rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
-+		rtc->rtc_dev->set_start_time = true;
++		mt6397_chip = dev_get_drvdata(pdev->dev.parent);
++
++		res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
++		if (!res)
++			return -EINVAL;
++		rtc->addr_base = res->start;
++
++		rtc->irq = platform_get_irq(pdev, 0);
++		if (rtc->irq < 0)
++			return rtc->irq;
++
++		rtc->regmap = mt6397_chip->regmap;
 +	}
  
- 	ret = devm_rtc_register_device(rtc->rtc_dev);
- 	if (ret)
+-	rtc->regmap = mt6397_chip->regmap;
+ 	mutex_init(&rtc->lock);
+ 
+ 	ret = mtk_rtc_reset_alarm_status(rtc);
+@@ -414,19 +531,22 @@ static int mtk_rtc_probe(struct platform_device *pdev)
+ 	if (IS_ERR(rtc->rtc_dev))
+ 		return PTR_ERR(rtc->rtc_dev);
+ 
+-	ret = devm_request_threaded_irq(&pdev->dev, rtc->irq, NULL,
+-					mtk_rtc_irq_handler_thread,
+-					IRQF_ONESHOT | IRQF_TRIGGER_HIGH,
+-					"mt6397-rtc", rtc);
++	if (rtc->irq > 0) {
++		ret = devm_request_threaded_irq(&pdev->dev, rtc->irq, NULL,
++						mtk_rtc_irq_handler_thread,
++						IRQF_ONESHOT | IRQF_TRIGGER_HIGH,
++						"mt6397-rtc", rtc);
++		if (ret) {
++			dev_err(&pdev->dev, "Failed to request alarm IRQ: %d: %d\n",
++				rtc->irq, ret);
++			return ret;
++		}
+ 
+-	if (ret) {
+-		dev_err(&pdev->dev, "Failed to request alarm IRQ: %d: %d\n",
+-			rtc->irq, ret);
+-		return ret;
++		device_init_wakeup(&pdev->dev, true);
++	} else {
++		clear_bit(RTC_FEATURE_ALARM, rtc->rtc_dev->features);
+ 	}
+ 
+-	device_init_wakeup(&pdev->dev, true);
+-
+ 	rtc->rtc_dev->ops = &mtk_rtc_ops;
+ 	if (rtc->data->year_offset) {
+ 		/* 7 bit year counter starting in 1900 + year_offset */
+@@ -457,7 +577,7 @@ static int mt6397_rtc_suspend(struct device *dev)
+ {
+ 	struct mt6397_rtc *rtc = dev_get_drvdata(dev);
+ 
+-	if (device_may_wakeup(dev))
++	if (rtc->irq > 0 && device_may_wakeup(dev))
+ 		enable_irq_wake(rtc->irq);
+ 
+ 	return 0;
+@@ -467,7 +587,7 @@ static int mt6397_rtc_resume(struct device *dev)
+ {
+ 	struct mt6397_rtc *rtc = dev_get_drvdata(dev);
+ 
+-	if (device_may_wakeup(dev))
++	if (rtc->irq > 0 && device_may_wakeup(dev))
+ 		disable_irq_wake(rtc->irq);
+ 
+ 	return 0;
+@@ -481,6 +601,17 @@ static const struct mtk_rtc_data mt6358_rtc_data = {
+ 	.wrtgr = RTC_WRTGR_MT6358,
+ };
+ 
++static const struct mtk_rtc_data mt6685_rtc_data = {
++	.wrtgr = RTC_WRTGR_MT6358,
++	.spmi = true,
++	/* Same year 0 as the vendor kernel, which may share the RTC */
++	.year_offset = 68,
++	.reset_alarm_status = true,
++	.alarm_no_oneshot = true,
++	.spares = mt6685_rtc_spares,
++	.num_spares = ARRAY_SIZE(mt6685_rtc_spares),
++};
++
+ static const struct mtk_rtc_data mt6397_rtc_data = {
+ 	.wrtgr = RTC_WRTGR_MT6397,
+ };
+@@ -490,6 +621,7 @@ static const struct of_device_id mt6397_rtc_of_match[] = {
+ 	{ .compatible = "mediatek,mt6357-rtc", .data = &mt6358_rtc_data },
+ 	{ .compatible = "mediatek,mt6358-rtc", .data = &mt6358_rtc_data },
+ 	{ .compatible = "mediatek,mt6397-rtc", .data = &mt6397_rtc_data },
++	{ .compatible = "mediatek,mt6685-rtc", .data = &mt6685_rtc_data },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, mt6397_rtc_of_match);
 diff --git a/include/linux/mfd/mt6397/rtc.h b/include/linux/mfd/mt6397/rtc.h
-index 0f43ae61af52..019e473d6b09 100644
+index 019e473d6b09..aa917761e4d6 100644
 --- a/include/linux/mfd/mt6397/rtc.h
 +++ b/include/linux/mfd/mt6397/rtc.h
-@@ -15,6 +15,8 @@
- #include <linux/rtc.h>
+@@ -58,6 +58,10 @@
+ #define RTC_AL_MTH             0x0022
+ #define RTC_SPARE_MASK         GENMASK(15, 8)
  
- #define RTC_BBPU               0x0000
-+#define RTC_BBPU_PWREN         BIT(0)
-+#define RTC_BBPU_RESET_AL      BIT(3)
- #define RTC_BBPU_CBUSY         BIT(6)
- #define RTC_BBPU_KEY            (0x43 << 8)
- 
-@@ -80,6 +82,15 @@ struct mtk_rtc_spare {
++/* MT6685 fuel gauge bytes (vendor RTC_RG_FG2/3, relative to BBPU) */
++#define RTC_RG_FG2_MT6685      0x004c
++#define RTC_RG_FG3_MT6685      0x004e
++
+ #define RTC_AL_SEC_MASK        0x003f
+ #define RTC_AL_MIN_MASK        0x003f
+ #define RTC_AL_HOU_MASK        0x001f
+@@ -82,6 +86,7 @@ struct mtk_rtc_spare {
  
  struct mtk_rtc_data {
  	u32                     wrtgr;
-+	/* Years between 1900 and the year 0 of the hardware, if not handled by the core */
-+	int                     year_offset;
-+	/* The alarm status in BBPU must be reset before the next alarm */
-+	bool                    reset_alarm_status;
-+	/*
-+	 * In one-shot mode the alarm enable is cleared before the alarm
-+	 * interrupt status is latched, so no interrupt is ever raised
-+	 */
-+	bool                    alarm_no_oneshot;
- 	/* Spare bytes, if not the ones of the alarm registers */
- 	const struct mtk_rtc_spare *spares;
- 	unsigned int            num_spares;
++	bool                    spmi;
+ 	/* Years between 1900 and the year 0 of the hardware, if not handled by the core */
+ 	int                     year_offset;
+ 	/* The alarm status in BBPU must be reset before the next alarm */
 
 -- 
 2.56.1
