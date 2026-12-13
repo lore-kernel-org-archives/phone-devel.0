@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150904;
-	b=V/Apl7KawX8ms04ATLgbWYyJrfvCoWo2rw5L/K1kc9o3ySiCxu66SXQDlfA8cKVxuK85
-	 mMLoBFlzrKmaUcSF+TZgZfgYucXbvoRSgj6jOKQKLheVZwoWoDhBC5p5uozfNs5j20EZe
-	 g6lqdlXvNMGYt0fjXJ1edpKRV3hVLVGQgy889/xEUh5fiTCT3kw14e0+i7DpDc0krO+nn
-	 pRlWfGkMztnisq2e7j27/BTfFCKRcBHGidto2tZhOOik8OiCfSti0g8F9oQikET/GM2Wg
-	 VD6LeQ6ZQ1puI8+4H4fuCqh4oER0KVpDa98q2TgzeuLajpZ7vjAAZfSsdhgjmDKP4BQ==
+	t=1797150906;
+	b=z02MymmBVwgDcaZfcng0yU9mvTfnHcvtXM5Q9dshw+un2SSQow5gODjpkslhm6VHQzl5
+	 2JgsnLTP9fj8vN6UpXUYpd/flfPSw4cWKifeH6kqv3EXukpLTUgrzoF1JPOSkLwAth7jk
+	 i4O03RuPiIL6bmTdZuiKvU+zaoB73X3gD5xndimMKH6MOvY2PRc5gwLBiJ50JdbYvEbfb
+	 XrM4e7zhI3rrfMtWrTT503WM7eHljeh4evzrHtYRs5BHG0muSFkdoaDsTpaCq03fbct9Q
+	 WJyM5B4GlGsVpvGOHlgT/z/UBtZMYQ+anBISWwU2vguLDKCLBABWdH9H+XmMQlu6OFA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150906;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q/v8v1nHQmRIhlSS71W7ow7xp+9J7hmJpvTafP2gG1k=;
-	b=FGY5DCoh9Z5rnawpV5a3JKoQvaHAsE9MHnWeHToQcEfSurFKWgElFbKpZMab40P0Crpv
-	 ohtLsbof9MpDvbIcxeqUuLyazbchP9dKP5I0rhE6qZGHRC/CcaT8oI3+ZJKj6Fcr4rjf/
-	 b0IQMSduWnd91f7YUpoWrPqeMFbylZNsh2LXHV25orLL8XkwJGh9fB7DpK2c9iNC0RAIq
-	 OwtwfqAXRu5SXhgh4q0Au0HSVJSAwweV8aqGrVA00g9vF19PBf2GsoJaA5TKyDOpDteJJ
-	 8xNT/QNMO2yFBzkP8y5iHHA4mc23Ijp/Wz0QYXKN2XOcnOvR6eZnECCwy3L+4Cynu0w==
+	bh=mEWypKuf8vN6Cnfjz8CjI0kl6q7Eo0c6lGW8nt/H7VY=;
+	b=touukVmHObiOFYSlzlT/+djiKheOGtre6ur38DE5WanWuDafUjUJ8fe9F+QwvfPi2f48
+	 yXwRVMJO1BXdOXNwnw7xwtPZ/Zr0O2MwM66ZZ7Ii8+ljkwMxQ/+MytlrpTZwPzLvXbZao
+	 pYYXKxucHsNPQUtJ7I8dNHzK3jUsGvdJmXT/MRPpMh0MoWcc25W3B5yykva+DD6hwsExd
+	 toaV6Bai05xwkFZEhzKRvq+UGSPYOGDJrSoSXEkGmUrDOJLV0TgyfXZu9Pgo6kVG1dtkD
+	 rHPwtogHNYalYjwhUdBTpGZY2CI3f78C7fUqOqhska1yr9y9ofH0MbKSxSl6rLWDUAg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lApdh+K6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJNyL8ke;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 414C7607EE28;
-	Sun, 13 Dec 2026 08:35:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B58660A6F6D;
+	Sun, 13 Dec 2026 08:35:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lApdh+K6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJNyL8ke
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150904;
-	b=Odcva8hq7Eg4J9ORkHU/pb4nAjZUZQXbOqWwmYNnyEsBjr6e3epv7G+Lp9umpvOktyXs
-	 95UN84AAb+EG+K6XaLjg4Y99gc86/wCrjQUsswAVXubEwKMSU7AfqDSP/t5YCglSCGRI2
-	 DR/v26wsgkIJb/wWu5AOSVj1RtfjadyGYi9iCEq6tpQrUA6Kpoqi94UJwvjQaWWTHqR2J
-	 9E9AgLRWzVgcko2dKE1RzMv2onNQis0+sb8hINLY/tQSSJy90MGwbXwly4ahL2S4iqrMC
-	 rEfNnlGyAY933a3Nh/hwPjo6vgzVpLFcsa16DQ9Mw47eT4K1qsLube4oE9U9Sx2mFhA==
+	t=1797150906;
+	b=nhzeRw/xQmyUzDqvSQJ6SXdQdK0m63N+FRAkV0WoOsmo5fZa9Sc2J8u9+vTzVKdVlxGe
+	 OFgXFQcLDEM+nYg36SYU16Lr5D2Hhd+xO0SxIVx52q4Oaih9TVS4/hNIg4+l+cnU0asZr
+	 eNVorGEag8Ps4fDsYMHlVlOtz9FNfZibug3xf2sepjdK9l5VQiiMXIwad2vdhbJyGBJlD
+	 sDcjC4WU8jXt07rgHd1DaC8wH80cHAxgiFT/EAQut4qF4XB0bSXiZjVYWX3OELAUUesLM
+	 Y+BNwGdt6+SoG9uUN93a+8b8MlLxwBvUnC7TLTwGhcSaQXRzB/Y5ghNJLCg0wojCCxg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150904;
+	c=relaxed/relaxed; t=1797150906;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q/v8v1nHQmRIhlSS71W7ow7xp+9J7hmJpvTafP2gG1k=;
-	b=Jn8lxa69iQ6lATwFjLDL/rBE5w9fVuKTNLvUXa9urUmnC/04AmPFhrHRq826AFVuYozq
-	 k4+jmWmYrqqJmbOWWsMbvXrcGX1xoa14mT+Y0+18P6cYVTY/QxRtKBIYpWwBmFSSNci/v
-	 vqjsPPzFtRnVVtft2IG2LfeNfkioxomnVvyuOUgtR06N2M6+MhooA5ZaQHh0gHP/cKDSK
-	 IlKo77oyC/aWSWFU2A4rMtAg6HtPuoEGwjjP6ljeIM/7TmHw429XjGThniHnfyBvByYEg
-	 hd3pCAD/GaxkE2Hj+aTGH8DM5NU4/hXfc2ijIlxERNIl+wFqUaiv8c001DXbmLqpazA==
+	bh=mEWypKuf8vN6Cnfjz8CjI0kl6q7Eo0c6lGW8nt/H7VY=;
+	b=E4vxRw6KMrSn/j9oMZKaIlQXNa3HBClmDZ2kqbOv9BMZX/r/cvPbsiVUKAyOCHpe14fz
+	 b+IXwozIaBe2I9cQ2UApJ4iWivbcLb+c/NuFhecptLLP9b2PD0XjXERLd/7Byrbt1TzHe
+	 VakrpY3SXJqmfZ0WAkTi4hNqa9lBhpZ2VpUy72+5iDpjGwvRM62JkYON07PVl4LhLJPE5
+	 Icksdzh52LKaP8LCpO4I0pFKPigqhOADF69dfVhId/ECAgyCO7fz98dIO06N00hN9LLqA
+	 vjXoQZD4r8KeokEUqGbL8bhWNfn7+J6xVBvzC+TUhswuj5ipHggqdv1RPY3I4TkyhtQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EEBCF1F01563;
-	Sun, 13 Dec 2026 08:34:55 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 160691F01D5E;
+	Sun, 13 Dec 2026 08:35:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150904;
-	bh=Q/v8v1nHQmRIhlSS71W7ow7xp+9J7hmJpvTafP2gG1k=;
+	s=k20260515; t=1797150906;
+	bh=mEWypKuf8vN6Cnfjz8CjI0kl6q7Eo0c6lGW8nt/H7VY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lApdh+K6dYJmqUr31pGnSS6IB6RMauslr8HrBMrO7E/J/Yk4cTmQN0lwrxxRbeKlo
-	 OHzkkfAcYz/mwNVtNYDVUwGgH9TgkzzMVtswXPQrgltg+JviLLYR1mph8lM1TQWDrO
-	 xIj97RDP4J6sbtKq3aRBOhJDYVLXT6qJ1VOcgzx8pyuyZLO3HvvFcEUH6Y1HAZz674
-	 12AHq3RFr09atdUt60X7yZfUVzIm9E+1Ks2+QZ430egulUu46TZR4+yaljSYSOhnqK
-	 uDwJ3oA0BgVMDHbOlqKWq8647xTpfIHz4Uxcv7lYi/xAXfI7WRjlZsXZ5qdyrrOhrX
-	 9PngeCSiK5Xng==
+	b=NJNyL8kepcSvqi4B7mVhZiDJ3N4IYkzG9A9OjmHqYU1QTUdtXP8eFMime4z6UGp4c
+	 Gahwx0wIzqcc1mSpLzJIUA6AJngBgLgXjVjOjNHRQVf1LZINeQ1YDT1WqX/BL9VutV
+	 OrEsNlvY4fZ/e/O0AHvqIpFsZ2Gs7x4q1Tu6rNzpX5iDIGlVBasWyHpfMT8c/tmkej
+	 wkUQc64cy8Rbf6rGNCZqyX81p6yb2bvDnJ0qMBzATkfLHibDXDItSxxxvbRacpgrrj
+	 THnxc4Pg2oqeRBF+zKIT0RCF/xEvQXgw8NFuRCHcwEun0Z0tnihQ268fertKyo4Umx
+	 Z0fkUUWUmnD6w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7F098533C9;
-	Sun, 13 Dec 2026 08:34:55 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 9AAF4533DC;
+	Sun, 13 Dec 2026 08:35:01 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:55 +0530
-Subject: [PATCH 3/6] soc: mediatek: Add the MT6983 tinysys SCP driver
+Date: Sun, 13 Dec 2026 14:05:01 +0530
+Subject: [PATCH 3/6] dt-bindings: media: i2c: Add SK Hynix HI1336
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -83,28 +83,27 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-scp-v1-3-c971ecd4f07f@yahoo.com>
-References: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
-In-Reply-To: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
-To: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
+Message-Id: <20261213-aries-camera-v1-3-88d84cb310dc@yahoo.com>
+References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
+In-Reply-To: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jjian Zhou <Jjian.Zhou@mediatek.com>, Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150893; l=19040;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150899; l=2232;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=G9oF14rysJdO8SVYI0dK+/87oYK/d2smwKpXpsNjxJM=;
- b=SZhT0SH46L7O0s4gLsZ57iFIcrRuhqpxlWeVJ028T+n8PnbK/sy1gDBiqpNgSG2x/RTifSdSy
- FBpUYUIK8kVDngSFY7brzEE8wYenzU4ev+e2MoqfPJ8j8Jl8cGJ0qhb
+ bh=MqvPB9pyIyG+XPSKB6yCW6bRfbuOKMQtidgJ9baeAP4=;
+ b=edMTLLsmuav072oQzQzoZe0s/kjDBX41r+rUT1Q5ZFDE1YUk4yARQ9/vikOjktM1PAnHzwHWY
+ xYAVRdZPB/gDnc5dNjY8bEUdt2zY72yWsF3Xmu3qCUY63kiunUOIukp
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -115,618 +114,93 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add a driver for the System Companion Processor of the MT6983 (Dimensity
-9000). Its firmware is installed by the bootloader: release the core,
-and provide the IPI service of the firmware, over its mailboxes and
-shared SRAM, to the drivers of the child nodes.
-
-The SCP must be told to stay awake while the AP accesses it, through a
-request in infracfg that it acknowledges.
+The HI1336 is a 13 megapixel Bayer camera sensor with a four lane MIPI
+CSI-2 output.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/soc/mediatek/Kconfig                 |  11 +
- drivers/soc/mediatek/Makefile                |   1 +
- drivers/soc/mediatek/mtk-tinysys-scp.c       | 502 +++++++++++++++++++++++++++
- include/linux/soc/mediatek/mtk-tinysys-scp.h |  49 +++
- 4 files changed, 563 insertions(+)
+ .../bindings/media/i2c/hynix,hi1336.yaml           | 73 ++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
 
-diff --git a/drivers/soc/mediatek/Kconfig b/drivers/soc/mediatek/Kconfig
-index d7293977f06e..152f2fb65b8d 100644
---- a/drivers/soc/mediatek/Kconfig
-+++ b/drivers/soc/mediatek/Kconfig
-@@ -16,6 +16,17 @@ config MTK_CMDQ
- 	  driver. The CMDQ is used to help read/write registers with critical
- 	  time limitation, such as updating display configuration during the
- 	  vblank.
-+config MTK_TINYSYS_SCP
-+	tristate "MediaTek Tinysys SCP support"
-+	depends on ARM64
-+	select MAILBOX
-+	select MTK_VCP_MBOX
-+	help
-+	  Say yes here to support the System Companion Processor (SCP) of
-+	  the MediaTek MT6983. Its RISC-V cores run a firmware installed by
-+	  the bootloader: start them, and provide the IPI services of the
-+	  firmware to the drivers of its features, such as the sensor hub.
-+
- 
- config MTK_DEVAPC
- 	tristate "Mediatek Device APC Support"
-diff --git a/drivers/soc/mediatek/Makefile b/drivers/soc/mediatek/Makefile
-index 0665573e3c4b..a4d9ca5ad897 100644
---- a/drivers/soc/mediatek/Makefile
-+++ b/drivers/soc/mediatek/Makefile
-@@ -1,5 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0-only
- obj-$(CONFIG_MTK_CMDQ) += mtk-cmdq-helper.o
-+obj-$(CONFIG_MTK_TINYSYS_SCP) += mtk-tinysys-scp.o
- obj-$(CONFIG_MTK_DEVAPC) += mtk-devapc.o
- obj-$(CONFIG_MTK_DVFSRC) += mtk-dvfsrc.o
- obj-$(CONFIG_MTK_INFRACFG) += mtk-infracfg.o
-diff --git a/drivers/soc/mediatek/mtk-tinysys-scp.c b/drivers/soc/mediatek/mtk-tinysys-scp.c
+diff --git a/Documentation/devicetree/bindings/media/i2c/hynix,hi1336.yaml b/Documentation/devicetree/bindings/media/i2c/hynix,hi1336.yaml
 new file mode 100644
-index 000000000000..655072d869c8
+index 000000000000..6fd0e36a88b2
 --- /dev/null
-+++ b/drivers/soc/mediatek/mtk-tinysys-scp.c
-@@ -0,0 +1,502 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * MediaTek Tinysys SCP driver.
-+ *
-+ * On these SoCs the bootloader (LK) loads the SCP firmware into a secure
-+ * carve-out; the kernel only asks the secure monitor to release the core from
-+ * reset.  Communication uses the tinysys mailboxes (mtk-vcp-mailbox): every
-+ * mailbox carries a fixed set of "pins", each with its own interrupt bit and
-+ * slot range, laid out by a table that must match the firmware.
-+ */
-+
-+#include <linux/arm-smccc.h>
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/io.h>
-+#include <linux/mailbox_client.h>
-+#include <linux/mailbox/mtk-vcp-mailbox.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/of.h>
-+#include <linux/of_platform.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+#include <linux/soc/mediatek/mtk_sip_svc.h>
-+#include <linux/soc/mediatek/mtk-tinysys-scp.h>
-+#include <linux/workqueue.h>
-+
-+#define MTK_SIP_TINYSYS_SCP_CONTROL	MTK_SIP_SMC_CMD(0x528)
-+#define SCP_KERNEL_OP_RESET_RELEASE	3
-+
-+#define SCP_MAX_MBOX			5
-+#define SCP_SLOT_SIZE			4
-+
-+/* core0 monitor registers (scp_cfgreg_core0) */
-+#define R_CORE0_STATUS			0x70
-+#define R_CORE0_MON_PC			0x80
-+
-+/* infracfg_ao: AP -> SCP awake request */
-+#define INFRA_IRQ_SET			0xb14
-+#define INFRA_IRQ_CLEAR			0xb18
-+#define AP_AWAKE_LOCK			BIT(0)
-+#define AP_AWAKE_UNLOCK			BIT(1)
-+#define AP_AWAKE_MAGIC			0xa0
-+
-+struct scp_pin_desc {
-+	u8 id;
-+	u8 mbox;
-+	u8 size;	/* 32-bit words */
-+	u8 resp;	/* receive pin is a response to a send pin */
-+};
-+
-+struct scp_pin {
-+	const struct scp_pin_desc *desc;
-+	u32 index;	/* interrupt bit in the mailbox */
-+	u32 offset;	/* slot offset in words */
-+};
-+
-+struct mtk_tinysys_scp_data {
-+	const struct scp_pin_desc *send;
-+	unsigned int num_send;
-+	const struct scp_pin_desc *recv;
-+	unsigned int num_recv;
-+	unsigned int num_mbox;
-+};
-+
-+struct scp_ipi_handler {
-+	mtk_tinysys_scp_ipi_handler_t fn;
-+	void *priv;
-+};
-+
-+struct mtk_tinysys_scp;
-+
-+struct scp_mbox {
-+	struct mtk_tinysys_scp *scp;
-+	unsigned int id;
-+	struct mbox_client cl;
-+	struct mbox_chan *chan;
-+	struct mutex lock;	/* one message in flight per mailbox */
-+};
-+
-+struct mtk_tinysys_scp {
-+	struct device *dev;
-+	const struct mtk_tinysys_scp_data *data;
-+	void __iomem *core0;
-+	struct regmap *infracfg;
-+	struct scp_mbox mbox[SCP_MAX_MBOX];
-+	struct scp_pin *send;
-+	struct scp_pin *recv;
-+	struct scp_ipi_handler handler[MTK_SCP_IPI_COUNT];
-+	struct mutex handler_lock;	/* protects handler */
-+	struct mutex awake_lock;	/* protects awake_count and the AP awake request */
-+	int awake_count;
-+	bool ready;
-+	struct work_struct ready_work;
-+	struct blocking_notifier_head notifier;
-+	struct mutex notifier_lock;	/* serializes the ready notification and new notifiers */
-+};
-+
-+static const struct scp_pin_desc mt6983_scp_send[] = {
-+	{ 0, 0, 9 }, { 14, 0, 1 }, { 15, 0, 2 }, { 16, 0, 1 },
-+	{ 17, 1, 6 }, { 18, 1, 2 },
-+	{ 4, 2, 1 }, { 5, 2, 2 }, { 6, 2, 1 }, { 33, 2, 16 },
-+	{ 3, 3, 2 }, { 37, 3, 1 }, { 26, 3, 9 }, { 35, 3, 2 },
-+	{ 29, 4, 16 }, { 31, 4, 7 },
-+};
-+
-+static const struct scp_pin_desc mt6983_scp_recv[] = {
-+	{ 1, 0, 2 }, { 2, 0, 26 }, { 36, 0, 1 }, { 15, 0, 1, 1 },
-+	{ 20, 1, 10 }, { 21, 1, 6 }, { 22, 1, 1 },
-+	{ 5, 2, 1, 1 }, { 8, 2, 10 }, { 34, 2, 16 },
-+	{ 7, 3, 2 }, { 38, 3, 1 }, { 28, 3, 5 }, { 27, 3, 2 },
-+	{ 35, 3, 4, 1 }, { 30, 4, 2 }, { 32, 4, 7 },
-+};
-+
-+static const struct mtk_tinysys_scp_data mt6983_scp_data = {
-+	.send = mt6983_scp_send,
-+	.num_send = ARRAY_SIZE(mt6983_scp_send),
-+	.recv = mt6983_scp_recv,
-+	.num_recv = ARRAY_SIZE(mt6983_scp_recv),
-+	.num_mbox = 5,
-+};
-+
-+/*
-+ * Pins of one mailbox are numbered send pins first, then receive pins.  With
-+ * 64-bit slots each pin takes DIV_ROUND_UP(size, 2) interrupt bits/slots.
-+ */
-+static void scp_setup_pins(struct mtk_tinysys_scp *scp)
-+{
-+	const struct mtk_tinysys_scp_data *d = scp->data;
-+	unsigned int mbox, i, idx;
-+
-+	for (mbox = 0; mbox < d->num_mbox; mbox++) {
-+		idx = 0;
-+		for (i = 0; i < d->num_send; i++) {
-+			if (d->send[i].mbox != mbox)
-+				continue;
-+			scp->send[i].desc = &d->send[i];
-+			scp->send[i].index = idx;
-+			scp->send[i].offset = idx * 2;
-+			idx += DIV_ROUND_UP(d->send[i].size, 2);
-+		}
-+		for (i = 0; i < d->num_recv; i++) {
-+			if (d->recv[i].mbox != mbox)
-+				continue;
-+			scp->recv[i].desc = &d->recv[i];
-+			scp->recv[i].index = idx;
-+			scp->recv[i].offset = idx * 2;
-+			idx += DIV_ROUND_UP(d->recv[i].size, 2);
-+		}
-+		WARN_ON(idx > 32);
-+	}
-+}
-+
-+static struct scp_pin *scp_find_send(struct mtk_tinysys_scp *scp,
-+				     unsigned int id)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < scp->data->num_send; i++)
-+		if (scp->send[i].desc->id == id)
-+			return &scp->send[i];
-+	return NULL;
-+}
-+
-+static struct scp_pin *scp_find_recv(struct mtk_tinysys_scp *scp,
-+				     unsigned int id)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < scp->data->num_recv; i++)
-+		if (scp->recv[i].desc->id == id && !scp->recv[i].desc->resp)
-+			return &scp->recv[i];
-+	return NULL;
-+}
-+
-+/* Keep the SCP from entering its sleep state while the AP talks to it. */
-+static int scp_awake(struct mtk_tinysys_scp *scp, bool lock)
-+{
-+	u32 bit = lock ? AP_AWAKE_LOCK : AP_AWAKE_UNLOCK;
-+	u32 val = 0;
-+	int ret;
-+
-+	if (!scp->infracfg)
-+		return 0;
-+
-+	guard(mutex)(&scp->awake_lock);
-+	if (lock && scp->awake_count++ > 0)
-+		return 0;
-+	if (!lock && --scp->awake_count > 0)
-+		return 0;
-+
-+	/*
-+	 * The SCP clears the request bit once it has handled it, or the
-+	 * whole magic if it reset meanwhile, which is a failure too.
-+	 */
-+	regmap_write(scp->infracfg, INFRA_IRQ_SET, AP_AWAKE_MAGIC | bit);
-+	ret = regmap_read_poll_timeout(scp->infracfg, INFRA_IRQ_SET, val,
-+				       (val & AP_AWAKE_MAGIC) != AP_AWAKE_MAGIC ||
-+				       !(val & bit), 10, 20 * USEC_PER_MSEC);
-+	if (!ret && (val & AP_AWAKE_MAGIC) != AP_AWAKE_MAGIC)
-+		ret = -EIO;
-+	regmap_write(scp->infracfg, INFRA_IRQ_CLEAR, AP_AWAKE_MAGIC | bit);
-+	if (ret)
-+		dev_err_ratelimited(scp->dev, "awake %s failed (%#x): %d\n",
-+				    lock ? "lock" : "unlock", val, ret);
-+	return ret;
-+}
-+
-+int mtk_tinysys_scp_ipi_send(struct mtk_tinysys_scp *scp, unsigned int id,
-+			     const void *data, unsigned int len)
-+{
-+	struct scp_pin *pin = scp_find_send(scp, id);
-+	u32 buf[MTK_VCP_MBOX_SLOT_MAX_SIZE / 4] = {};
-+	struct mtk_ipi_info info;
-+	struct scp_mbox *mb;
-+	int ret;
-+
-+	if (!pin)
-+		return -ENOENT;
-+	if (len > pin->desc->size * SCP_SLOT_SIZE)
-+		return -EMSGSIZE;
-+	if (!READ_ONCE(scp->ready))
-+		return -ENODEV;
-+
-+	memcpy(buf, data, len);
-+	info.msg = buf;
-+	/* mtk-vcp-mailbox copies @len 32-bit words */
-+	info.len = pin->desc->size;
-+	info.id = id;
-+	info.index = pin->index;
-+	info.slot_ofs = pin->offset * SCP_SLOT_SIZE;
-+
-+	mb = &scp->mbox[pin->desc->mbox];
-+	mutex_lock(&mb->lock);
-+	scp_awake(scp, true);
-+	ret = mbox_send_message(mb->chan, &info);
-+	scp_awake(scp, false);
-+	mutex_unlock(&mb->lock);
-+
-+	return ret < 0 ? ret : 0;
-+}
-+EXPORT_SYMBOL_GPL(mtk_tinysys_scp_ipi_send);
-+
-+unsigned int mtk_tinysys_scp_ipi_size(struct mtk_tinysys_scp *scp,
-+				      unsigned int id)
-+{
-+	struct scp_pin *pin = scp_find_send(scp, id);
-+
-+	if (!pin)
-+		pin = scp_find_recv(scp, id);
-+	return pin ? pin->desc->size * SCP_SLOT_SIZE : 0;
-+}
-+EXPORT_SYMBOL_GPL(mtk_tinysys_scp_ipi_size);
-+
-+int mtk_tinysys_scp_ipi_register(struct mtk_tinysys_scp *scp, unsigned int id,
-+				 mtk_tinysys_scp_ipi_handler_t fn, void *priv)
-+{
-+	if (id >= MTK_SCP_IPI_COUNT || !scp_find_recv(scp, id))
-+		return -ENOENT;
-+
-+	mutex_lock(&scp->handler_lock);
-+	scp->handler[id].fn = fn;
-+	scp->handler[id].priv = priv;
-+	mutex_unlock(&scp->handler_lock);
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(mtk_tinysys_scp_ipi_register);
-+
-+void mtk_tinysys_scp_ipi_unregister(struct mtk_tinysys_scp *scp,
-+				    unsigned int id)
-+{
-+	mtk_tinysys_scp_ipi_register(scp, id, NULL, NULL);
-+}
-+EXPORT_SYMBOL_GPL(mtk_tinysys_scp_ipi_unregister);
-+
-+int mtk_tinysys_scp_register_notifier(struct mtk_tinysys_scp *scp,
-+				      struct notifier_block *nb)
-+{
-+	int ret;
-+
-+	mutex_lock(&scp->notifier_lock);
-+	ret = blocking_notifier_chain_register(&scp->notifier, nb);
-+	if (!ret && READ_ONCE(scp->ready))
-+		nb->notifier_call(nb, MTK_SCP_EVENT_READY, NULL);
-+	mutex_unlock(&scp->notifier_lock);
-+	return ret;
-+}
-+EXPORT_SYMBOL_GPL(mtk_tinysys_scp_register_notifier);
-+
-+void mtk_tinysys_scp_unregister_notifier(struct mtk_tinysys_scp *scp,
-+					 struct notifier_block *nb)
-+{
-+	blocking_notifier_chain_unregister(&scp->notifier, nb);
-+}
-+EXPORT_SYMBOL_GPL(mtk_tinysys_scp_unregister_notifier);
-+
-+struct mtk_tinysys_scp *mtk_tinysys_scp_get(struct device *dev)
-+{
-+	struct mtk_tinysys_scp *scp = NULL;
-+	struct platform_device *pdev;
-+	struct device_node *np;
-+
-+	np = of_parse_phandle(dev->of_node, "mediatek,scp", 0);
-+	if (!np)
-+		np = of_node_get(dev->parent ? dev->parent->of_node : NULL);
-+	if (!np)
-+		return ERR_PTR(-ENODEV);
-+
-+	pdev = of_find_device_by_node(np);
-+	of_node_put(np);
-+	if (!pdev)
-+		return ERR_PTR(-EPROBE_DEFER);
-+
-+	scp = platform_get_drvdata(pdev);
-+	put_device(&pdev->dev);
-+	return scp ?: ERR_PTR(-EPROBE_DEFER);
-+}
-+EXPORT_SYMBOL_GPL(mtk_tinysys_scp_get);
-+
-+static void scp_ready_work(struct work_struct *work)
-+{
-+	struct mtk_tinysys_scp *scp =
-+		container_of(work, struct mtk_tinysys_scp, ready_work);
-+
-+	mutex_lock(&scp->notifier_lock);
-+	blocking_notifier_call_chain(&scp->notifier, MTK_SCP_EVENT_READY, NULL);
-+	mutex_unlock(&scp->notifier_lock);
-+}
-+
-+static void scp_handle_ready(void *priv, const void *data, unsigned int len)
-+{
-+	struct mtk_tinysys_scp *scp = priv;
-+
-+	dev_dbg(scp->dev, "firmware ready (image size %#x)\n",
-+		*(const u32 *)data);
-+	if (!xchg(&scp->ready, true))
-+		schedule_work(&scp->ready_work);
-+}
-+
-+static void scp_handle_error(void *priv, const void *data, unsigned int len)
-+{
-+	struct mtk_tinysys_scp *scp = priv;
-+	const u32 *d = data;
-+
-+	dev_err(scp->dev, "firmware error info: case %u sensor %u\n",
-+		d[0], d[1]);
-+}
-+
-+static void scp_mbox_rx(struct mbox_client *cl, void *mssg)
-+{
-+	struct scp_mbox *mb = container_of(cl, struct scp_mbox, cl);
-+	struct mtk_tinysys_scp *scp = mb->scp;
-+	struct mtk_ipi_info *info = mssg;
-+	unsigned int i;
-+
-+	for (i = 0; i < scp->data->num_recv; i++) {
-+		struct scp_pin *pin = &scp->recv[i];
-+		unsigned int id = pin->desc->id;
-+		const struct scp_ipi_handler *h = &scp->handler[id];
-+
-+		if (pin->desc->mbox != mb->id || pin->desc->resp ||
-+		    !(info->irq_status & BIT(pin->index)))
-+			continue;
-+
-+		mutex_lock(&scp->handler_lock);
-+		if (h->fn)
-+			h->fn(h->priv, (u8 *)info->msg + pin->offset * SCP_SLOT_SIZE,
-+			      pin->desc->size * SCP_SLOT_SIZE);
-+		else
-+			dev_dbg(scp->dev, "mbox%u: unhandled ipi %u\n",
-+				mb->id, id);
-+		mutex_unlock(&scp->handler_lock);
-+	}
-+}
-+
-+static int scp_boot(struct mtk_tinysys_scp *scp)
-+{
-+	struct arm_smccc_res res;
-+
-+	if (readl(scp->core0 + R_CORE0_MON_PC)) {
-+		/* already released (e.g. driver rebind): assume running */
-+		dev_dbg(scp->dev, "core already running (pc %#x)\n",
-+			readl(scp->core0 + R_CORE0_MON_PC));
-+		if (!xchg(&scp->ready, true))
-+			schedule_work(&scp->ready_work);
-+		return 0;
-+	}
-+
-+	arm_smccc_smc(MTK_SIP_TINYSYS_SCP_CONTROL, SCP_KERNEL_OP_RESET_RELEASE,
-+		      0, 0, 0, 0, 0, 0, &res);
-+	if (res.a0) {
-+		dev_err(scp->dev, "reset release SMC failed: %#lx\n", res.a0);
-+		return -EIO;
-+	}
-+	return 0;
-+}
-+
-+static void scp_release_channels(void *data)
-+{
-+	struct mtk_tinysys_scp *scp = data;
-+	unsigned int i;
-+
-+	for (i = 0; i < scp->data->num_mbox; i++)
-+		if (!IS_ERR_OR_NULL(scp->mbox[i].chan))
-+			mbox_free_channel(scp->mbox[i].chan);
-+	cancel_work_sync(&scp->ready_work);
-+}
-+
-+static int mtk_tinysys_scp_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct mtk_tinysys_scp *scp;
-+	struct clk *clk;
-+	unsigned int i;
-+	int ret;
-+
-+	scp = devm_kzalloc(dev, sizeof(*scp), GFP_KERNEL);
-+	if (!scp)
-+		return -ENOMEM;
-+
-+	scp->dev = dev;
-+	scp->data = of_device_get_match_data(dev);
-+	mutex_init(&scp->handler_lock);
-+	mutex_init(&scp->awake_lock);
-+	mutex_init(&scp->notifier_lock);
-+	BLOCKING_INIT_NOTIFIER_HEAD(&scp->notifier);
-+	INIT_WORK(&scp->ready_work, scp_ready_work);
-+
-+	clk = devm_clk_get_optional_enabled(dev, NULL);
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk), "SCP clock\n");
-+
-+	scp->core0 = devm_platform_ioremap_resource_byname(pdev, "core0");
-+	if (IS_ERR(scp->core0))
-+		return PTR_ERR(scp->core0);
-+
-+	scp->infracfg = syscon_regmap_lookup_by_phandle(dev->of_node,
-+							"mediatek,infracfg");
-+	if (IS_ERR(scp->infracfg)) {
-+		dev_warn(dev, "no infracfg, no awake handshake\n");
-+		scp->infracfg = NULL;
-+	}
-+
-+	scp->send = devm_kcalloc(dev, scp->data->num_send, sizeof(*scp->send),
-+				 GFP_KERNEL);
-+	scp->recv = devm_kcalloc(dev, scp->data->num_recv, sizeof(*scp->recv),
-+				 GFP_KERNEL);
-+	if (!scp->send || !scp->recv)
-+		return -ENOMEM;
-+	scp_setup_pins(scp);
-+
-+	ret = devm_add_action_or_reset(dev, scp_release_channels, scp);
-+	if (ret)
-+		return ret;
-+
-+	mtk_tinysys_scp_ipi_register(scp, MTK_SCP_IPI_IN_SCP_READY_1,
-+				     scp_handle_ready, scp);
-+	mtk_tinysys_scp_ipi_register(scp, MTK_SCP_IPI_IN_SCP_ERROR_INFO_1,
-+				     scp_handle_error, scp);
-+
-+	for (i = 0; i < scp->data->num_mbox; i++) {
-+		struct scp_mbox *mb = &scp->mbox[i];
-+
-+		mb->scp = scp;
-+		mb->id = i;
-+		mutex_init(&mb->lock);
-+		mb->cl.dev = dev;
-+		mb->cl.rx_callback = scp_mbox_rx;
-+		mb->cl.tx_block = true;
-+		mb->cl.tx_tout = 100;
-+		mb->chan = mbox_request_channel(&mb->cl, i);
-+		if (IS_ERR(mb->chan))
-+			return dev_err_probe(dev, PTR_ERR(mb->chan), "mbox%u\n", i);
-+	}
-+
-+	platform_set_drvdata(pdev, scp);
-+
-+	ret = scp_boot(scp);
-+	if (ret)
-+		return ret;
-+
-+	return devm_of_platform_populate(dev);
-+}
-+
-+static const struct of_device_id mtk_tinysys_scp_of_match[] = {
-+	{ .compatible = "mediatek,mt6983-scp", .data = &mt6983_scp_data },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, mtk_tinysys_scp_of_match);
-+
-+static struct platform_driver mtk_tinysys_scp_driver = {
-+	.probe = mtk_tinysys_scp_probe,
-+	.driver = {
-+		.name = "mtk-tinysys-scp",
-+		.of_match_table = mtk_tinysys_scp_of_match,
-+	},
-+};
-+module_platform_driver(mtk_tinysys_scp_driver);
-+
-+MODULE_DESCRIPTION("MediaTek tinysys SCP driver");
-+MODULE_LICENSE("GPL");
-diff --git a/include/linux/soc/mediatek/mtk-tinysys-scp.h b/include/linux/soc/mediatek/mtk-tinysys-scp.h
-new file mode 100644
-index 000000000000..65eb076802df
---- /dev/null
-+++ b/include/linux/soc/mediatek/mtk-tinysys-scp.h
-@@ -0,0 +1,49 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * MediaTek "tinysys" SCP (RISC-V system companion processor) IPI interface.
-+ */
-+
-+#ifndef __SOC_MEDIATEK_MTK_TINYSYS_SCP_H
-+#define __SOC_MEDIATEK_MTK_TINYSYS_SCP_H
-+
-+#include <linux/notifier.h>
-+#include <linux/types.h>
-+
-+struct device;
-+struct mtk_tinysys_scp;
-+
-+/* IPI channel ids shared with the SCP firmware */
-+enum mtk_tinysys_scp_ipi_id {
-+	MTK_SCP_IPI_IN_SCP_ERROR_INFO_1	= 20,
-+	MTK_SCP_IPI_IN_LOGGER_CTRL	= 21,
-+	MTK_SCP_IPI_IN_SCP_READY_1	= 22,
-+	MTK_SCP_IPI_OUT_SENSOR_CTRL	= 29,
-+	MTK_SCP_IPI_IN_SENSOR_CTRL	= 30,
-+	MTK_SCP_IPI_OUT_SENSOR_NOTIFY	= 31,
-+	MTK_SCP_IPI_IN_SENSOR_NOTIFY	= 32,
-+	MTK_SCP_IPI_COUNT		= 52,
-+};
-+
-+/* notifier events */
-+#define MTK_SCP_EVENT_READY	0
-+#define MTK_SCP_EVENT_STOP	1
-+
-+typedef void (*mtk_tinysys_scp_ipi_handler_t)(void *priv, const void *data,
-+					       unsigned int len);
-+
-+struct mtk_tinysys_scp *mtk_tinysys_scp_get(struct device *dev);
-+int mtk_tinysys_scp_ipi_register(struct mtk_tinysys_scp *scp, unsigned int id,
-+				 mtk_tinysys_scp_ipi_handler_t handler,
-+				 void *priv);
-+void mtk_tinysys_scp_ipi_unregister(struct mtk_tinysys_scp *scp,
-+				    unsigned int id);
-+int mtk_tinysys_scp_ipi_send(struct mtk_tinysys_scp *scp, unsigned int id,
-+			     const void *data, unsigned int len);
-+unsigned int mtk_tinysys_scp_ipi_size(struct mtk_tinysys_scp *scp,
-+				      unsigned int id);
-+int mtk_tinysys_scp_register_notifier(struct mtk_tinysys_scp *scp,
-+				      struct notifier_block *nb);
-+void mtk_tinysys_scp_unregister_notifier(struct mtk_tinysys_scp *scp,
-+					 struct notifier_block *nb);
-+
-+#endif
++++ b/Documentation/devicetree/bindings/media/i2c/hynix,hi1336.yaml
+@@ -0,0 +1,73 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/i2c/hynix,hi1336.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: SK Hynix HI1336 MIPI CSI-2 image sensor
++
++maintainers:
++  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++
++description:
++  The HI1336 is a raw Bayer image sensor with an I2C control bus and a
++  four-lane MIPI CSI-2 output.
++
++allOf:
++  - $ref: /schemas/media/video-interface-devices.yaml#
++
++properties:
++  compatible:
++    const: hynix,hi1336
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++    description: 24 MHz reference clock.
++
++  reset-gpios:
++    maxItems: 1
++    description: Active-low reset.
++
++  vddio-supply:
++    description: Digital I/O supply at 1.8 V.
++
++  vdda-supply:
++    description: Analog supply at 2.8 V.
++
++  vddd-supply:
++    description: Digital core supply at 1.1 V.
++
++  port:
++    $ref: /schemas/graph.yaml#/$defs/port-base
++    unevaluatedProperties: false
++
++    properties:
++      endpoint:
++        $ref: /schemas/media/video-interfaces.yaml#
++        unevaluatedProperties: false
++        properties:
++          data-lanes:
++            items:
++              - const: 1
++              - const: 2
++              - const: 3
++              - const: 4
++          link-frequencies: true
++        required:
++          - data-lanes
++          - link-frequencies
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - reset-gpios
++  - vddio-supply
++  - vdda-supply
++  - vddd-supply
++  - port
++
++unevaluatedProperties: false
 
 -- 
 2.56.1
