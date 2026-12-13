@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178502;
-	b=JrpVoZ10euRZVAomMnAhh7wcnpOFfaVLMgF0YN0LQ24EcfDxvitCf0DJUSvBM42kcRbl
-	 Y+PtB5KxFGDXr67qUyRgRWO6EymvPBSQHgwIy5xidmK70XGJjUNtcRa3/CtCCpSZMhQ5m
-	 lckq6yol07sI0EJpg4n54DwpLttkDnzqObkb7qqO94+YNs+8h+NcH2iqPyhSTffgkmPWd
-	 k1XFPm50pqC0HzOtcPaEsw8wXTqvGlH89VSr2gBrvPxXYp48wdTks8pt1lT97+C9V3qm9
-	 X34pqECCLyVYBeOFwb2NgbvXZGHYacMwzcRuSgX/0C0RF3R0uC55avnXudXgZyyb/nw==
+	t=1797178507;
+	b=q2XDd1ZhhhmKra30hOb3dtc8+1Oto7t7IVp/3BjcdYvm0qz+Okgm3ahVMczr9oOXn4q7
+	 gUTSKAqOIcXPDScIYN4BRzq7mFdUG3Mf2hdwlbchWfL5/w1dRukP9ko9aO6t5y/kBROAR
+	 fHQ8b6SFpbW7pcxJYDfMZ0R2gfyTOhWCZMsFExc2VO0Be/Ao1GyZV3+rozB5cqZ+BcL0r
+	 SFDlfnScAgIZV0qVdM/S0CvD7qv27/8emC81CB+aEs6n2Qa78M3U3OpBIV2GjmE2nZhHK
+	 K7hklMGBtFQ0Cxq6/se36EkX4zr1cKDswCwFZSItw32JOU0I5W05MeD8xUlr2pIFizQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178507;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=HDMCuGkkbrcxk380NCX6Sep+AempVr+P4FxcQb9Zgpk=;
-	b=botzWU1IkSjxB6Ico5+ZGz1CFOHjjgCV35lXsw7J73IupnjBOScgjDRK8G+IqgFHTjrx
-	 tKnPdoGvneKb4Y/ixtH5icDxAjEItDxjdiajjHqro5Zy5RX4znpii+P4NILEJZ58CkkCM
-	 dc4YdQC5pHKFVJag/USIQrb7GbMtqYQyDOC5SanfmKG/tPqvpY2OTrGz8Tq8PrAkdJViL
-	 slHbXIOWyZXlXvh7bSOAGPagDq2tTwG326UW8lhhNxc2w9ckPkMdW1IlXUZs/tL1ifqTm
-	 OeI6HXjHKFtP2uwaZgUpIaIj1KRw9jeXTs54pRer4jENURmG+Skyi423AyGt71UrAPw==
+	bh=IA2uZJtFEQQA06lhsYijYhjJu+gVhR2r7o6m6n0S0rM=;
+	b=pYG6xCLjIjUUl60+lUL18vUVGRuCJrkYq7X8TykossCykxCLoZrtB67Io4jPqjghgkDZ
+	 pPU3pLCtm/yzlOhKc235JdTtY3tXfjcwZ5esYwrGMUUmISPqKvZH7+05id1JvNUOsYiQh
+	 75/u74MtdJwPcaZAoyj93nUfGbKxCpQ8xNuiXTN6fGIuWYkzna1VIpP74uf0fbc99Di6U
+	 xrh8uiuPmRk+aRDO/wCOKcQ79NgFpSXYwRu4ef3X/V+UVM7w1H8QLkMg87+NZM3+pVZT7
+	 DuX/G2h7u/AxFw2bHPWW57z0dMJvQUK7sqT7W0719jERQ8HkpaNVmxU9xhSh5XaHIsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQdh6ELf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWO8eAdG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C3A2606A32F;
-	Sun, 13 Dec 2026 16:15:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3047C606A6B6;
+	Sun, 13 Dec 2026 16:15:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQdh6ELf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5742B1F01567;
-	Sun, 13 Dec 2026 16:15:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWO8eAdG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 281841F01801;
+	Sun, 13 Dec 2026 16:15:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178502;
-	bh=HDMCuGkkbrcxk380NCX6Sep+AempVr+P4FxcQb9Zgpk=;
+	s=k20260515; t=1797178507;
+	bh=IA2uZJtFEQQA06lhsYijYhjJu+gVhR2r7o6m6n0S0rM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jQdh6ELf0mHvz/6ZmGYrdISjV5y+irhYASp0VFcVFogCL1WF9GxOMEpkOamMbtCXh
-	 M/K3/1ggx3co2xhiAXVR4+dsrcxSr4kqpTw2gcsppfWYKYOMwuY/l6oDhSK3yMetRy
-	 UmpqNQkSPP7i3AJtlnlZmLj5nA56chvXvVrXVnfzTRd5X/D67RzrU5WIJypcxWItGT
-	 XuGMH3oflavp8rr+yC9vZYNeeeOCbnBg8qCepV0bY2YYwwtKPW6EtRk/pM8KsDLJfP
-	 HHPzXn0CuRovOQT/D5WkFrGu8Cqtmcd2TxTbtVpzb6VhrU2+b9LMzE5ahmJWpXWART
-	 B8ylXY71PfwmQ==
+	b=CWO8eAdGxMhICFSssrlrtIx43/aRjmNv0lr8k+PynyhzWZj7TTRlk47NlX1NyMmbF
+	 QTYW+Sevs2YV/0qfn8TMx8BDgxL/YQMmwp4Lrsvr+tLmFDWtew5xJwOP2sCPT0x7cc
+	 zAIaKhLqrPxk8pn939XXl52PmMliO4H/Eg+z93PJjXLxskpiuB8ImgOf2KLQQ9f/sP
+	 sBgpH5y7AB0CwTc8dCi5y306MuokVVaiFU5RzjU5USDbrQPFWE+qpehpitiBpKoCso
+	 8KdyRDIiOIpRiF6rZm99j+7oBEapn2b7nnMIx9YF+aDXansZQww5TEAG5oqpVt++pm
+	 oItcO68/XnuQw==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Alexey Minnekhanov <alexeymin@minlexx.ru>
+	Dmitry Baryshkov <lumag@kernel.org>,
+	David Heidelberg <david@ixit.cz>
 Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 0/3] arm64: dts: qcom: sdm630-sony-nile: A few fixes
-Date: Sun, 13 Dec 2026 10:14:36 -0600
-Message-ID: <179717849272.1234987.3955733361446988045.b4-ty@b4>
+	phone-devel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: sdm845: DP output must have sound-dai-cells property
+Date: Sun, 13 Dec 2026 10:14:40 -0600
+Message-ID: <179717849291.1234987.5456441215665111921.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
-References: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
+In-Reply-To: <20261209-sdm845-sound-dai-cells-v1-1-10b05e531979@ixit.cz>
+References: <20261209-sdm845-sound-dai-cells-v1-1-10b05e531979@ixit.cz>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -69,26 +71,14 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 07 Dec 2026 10:08:22 +0300, Alexey Minnekhanov wrote:
-> 3 independent but distinct device tree fixes for the Sony Xperia Nile
-> family (sdm630-sony-nile and related boards):
-> 
-> 1. Set pin properties for the volume down key, which was missing a
->    pinctrl description.
-> 2. Fix the touchscreen interrupt flags. The 0x2008 value looks like
->    a downstream copy-paste.
-> 3. Add the missing SD card detect GPIO.
-> 
-> [...]
+On Wed, 09 Dec 2026 22:40:53 +0100, David Heidelberg wrote:
+> As documentation says, every DP output (excluding eDP) has audio output,
+> thus must have #sound-dai-cells property
 
 Applied, thanks!
 
-[1/3] arm64: dts: qcom: sdm630-sony-nile: Set pin properties for volume down
-      commit: 66a78925c9f8de4a6350a859baef7918da2f69fe
-[2/3] arm64: dts: qcom: sdm630-sony-nile: Fix touchscreen interrupt flags
-      commit: 55a5eb8d1a5fdad6ca971e505ccb4e59060c783f
-[3/3] arm64: dts: qcom: sdm630-sony-nile: Add missing SD card detect GPIO
-      commit: 90a44fb36062b767370792952417b1bf5ba729dd
+[1/1] arm64: dts: qcom: sdm845: DP output must have sound-dai-cells property
+      commit: 403192ec301f16f8b8ce4eacbcc7a7d5b885277d
 
 Best regards,
 -- 
