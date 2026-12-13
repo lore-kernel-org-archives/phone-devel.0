@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797187100;
-	b=x8HUldF1NEhu6H0TRcLPMo9oDthOFJseJOrHZBdjsrZ/P3s86prpsIz2qaOQ5SbFQ3CY
-	 FhgXPomnqbFpne1ZkiumPo5xYPsGQHDGVAHS1yIyQEdcY0B+qYrar98PSZnOQ84nOqDvv
-	 CJ5NNKvAtmRhTuPal3iAokd46fyyCBR4LURqJrP/M5SnUnIVT+XaNAysItCxpUdDtxatg
-	 AiF5Lh4GD76UbAfFMyf7vVBZai3rD/nmOp9cJ3icN14bUfYGfocBL4XWgrboTKBous+Hk
-	 fQtuCYVEAXyj2FX/NL9KxdcyuuQalykjWNY6ywrGNmb+YAmqQ6VVlhTdrPEjVZ163aQ==
+	t=1797187101;
+	b=GXIgug7O9gTyRe6WLD4two+zsl9HMCnkQ8oDkASG6bhbrSNzYYPjI6jYRMD44gqHZmJY
+	 FNk9eUtvO2Fi1s7ZKBhfuHhDtOM8WGPyTfDO/w5gl9Ck2se8PU7jvsN3WmSKy2dKvtvAs
+	 er2VpY6ENxTup92F19UTNm+bTb2j5MphUtIo3eRBrmd7JrI5CWKtRTLdr93g04eHeazPF
+	 H6nuGMMho5wzuKI2b5hacbt7lqKJAA/nKVlwm+Nt6O+KFX7lfaddd8EPG/0uJjdFC/X2Z
+	 urwqP0r2+BlZxGlbffsgYkkViLYTLxse4ABkeDjbkTNh1U7UHUeuUwK09GdtBTUXAFg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797187100;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797187101;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Rfkzsj/L2bJgg/SE+hIsA0jvqL10E2juQTSajjljn/Y=;
-	b=MlX7b7LlfuAC5VS3h1fIH2eQcIzh+4p+9LcZSNs5fR/N5qcD+RiTaEaFwtgTvxYkAKgj
-	 cPoA5UyfcVvaR/uChqTPsc5f/CQgCs4k1/fMN+w7FcBY0YhTryhiOYm0ftgxYcH6UzNG8
-	 xkeKHy3oCrgT/CSs3SvFxXyb/Xwbvfrf8z94V5DqCpYq4Mrg78yjdQ6veYWed6kOPzsu2
-	 gBbcr+l7tjIdpQxbYnM2/hRMb9uTIrVDXC31MKrhuPSuYsgrtcbbje5XpF2JLpQ5/wDA+
-	 GmSHoQPOORGf4RvNA4kzxrTlw4zd+jgJyfeLAbxxkHoLGikNr3nbmk4yCyh5RPfemkA==
+	bh=9jIHSdOZc8H5WL2CX3IeTFewi9tKgy8xTMGqHD4GCk0=;
+	b=Hx56cW//b9ANQs6C0FOgNAhxX0LQhWigXlpzrC/n/goGYIJo/5tAxBqttfm3C6lvMTVC
+	 vcTddnzhd9ctjiwrCe0WuH9x3SLutWKdBR6J2vdXaB7av3Y914bDzohc+9nQZh9UZE4Jt
+	 Su4r6HKBSaIeS7I5qkC1VW9qbpOdNzwf9XBoreNdRChQ6XCbvJ5u7DYuRg+5AeuGT4b26
+	 Z6Zsf3Uy9+g1G094l77bquLpjkkHd0XoOoFX+C8tQt6QEyz2DFGge/f023viEFAHz2Xup
+	 KqlpwGb1SrFkZXSO3YhrBqmGZBoFVwxnkJFiadBB3xYxyUgosVqVqM7eMtB/ilVSuYA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CeMpsr/I";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hphPKLZK;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D3D606A327;
-	Sun, 13 Dec 2026 18:38:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3807D606A33A;
+	Sun, 13 Dec 2026 18:38:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CeMpsr/I
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hphPKLZK
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797187100;
-	b=nQ/178JhYdpO+HetCswGPq3AXd+4xNEyLeY37UcdNuoL6mO/YS7hQZKhdhjPXE5w9vaS
-	 Bz3iqCIh6+5Fb78Cza9nLl/bZUbZpEC1bwgB/Bvhvv+6wZA5JDNWh/M1ZNFaAzkS7cCpz
-	 N904Fexz1FpqeV8FXyUHiUOuJDFT1fE/9nHL9oP2hR3MUxIoOThbo13F7Y/R6x6yQbZie
-	 B6YDj5h2X0PMqtQZn9PUCYoMz/bMNJRiV6seN2G4eNUy3tBRC7KMavFbcT6M5d6hTxAN4
-	 /2KWOzdSQnbVkeQbvYJuQwNVEsAea1xMUKd1P6oKu3ul2m/b1B7lKU0OJKRVpiD+ISA==
+	t=1797187101;
+	b=grC0sG0RkWy7EFPmLPVzOJX2ngV6zJqJOQyosysRSqHs9Vql1o83OOy+nw0Jw+oxy9cs
+	 VAiH4GDHYYa8EJ24gEcos+oKS7udWsNKUO3XbCzEHls50hfVmBrTG6LBo8in31LmYTc7W
+	 02sZTnsp0Q+MmexpXcAoauYm+r0f7XQ2peATq1Bb+iwLp3diKhc4yjkUMmNf5QcfdQ0HJ
+	 XknZez+CWcZMsA2vfroyGSz6PktRq9FhwE0BT6BTz8AMlhZ96kiR2mBKq2SfF9wnllu2q
+	 DgeZv8mFQpmna5H5jEgchYBI+oQNybhZ4nqT/bqmWTPvVx7oYT4CJ0qFfJIjyFrRoyA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797187100;
+	c=relaxed/relaxed; t=1797187101;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Rfkzsj/L2bJgg/SE+hIsA0jvqL10E2juQTSajjljn/Y=;
-	b=A9DUhp90RK+jXQ0LAKTHTJMC27+Y6/Pw9wdst91PcCFtpCeFMHSdL/uZ6TruS3Y66lA9
-	 wzhaVDgZz+ninYLlylaBvVJMrHwJgX2opbabhzV3K3ePLQwO2912qI5fLHaAMSuEZx6wX
-	 QCY6QHys55fvG16gYWQqBi/88peMGJiALUbRNtfSxpzbqFMbjpWOKt295bffnvdFSSQn5
-	 ByGfbDuTNTm0PH7oyZj9VMs6c5S68rri/NkPyj8/IAL30GdtmtdjaQpEdUgp5i8zT69ua
-	 VQdDh5EH1EotkZAUmQEM6VuN1/WO13wW5w7l1N0i5zD1Oa292iuNIhustDOk+FyCnSg==
+	bh=9jIHSdOZc8H5WL2CX3IeTFewi9tKgy8xTMGqHD4GCk0=;
+	b=qIR52wCvDgXvysazvmWWLur0QsInZEQZ4W7goIYFKrEuQ/5uOgQernXI73NSh7yCjEvI
+	 EiPHCkCXfdfVZ4g5j9RVlVmKKg36xF7r27Abtv2TLwsjqfa/TXxBSQLIOp2SNXnxuy7uv
+	 a75kubUO9T99Bs4S7oPXG7SgpZpnTkwI99eHj/5gsttTbo6xU7CPdEwEFvtN6wS6UPD3J
+	 pjTvBp6iOjCWBlwQ3cLwZL32OEypRaAufld1+99L1+evlkKBsffjrhI5VysrSskSew8ct
+	 zgaVTYPgkF7lUHKjPrnRlBldvY5asmvpcw2gYgwERvLFo/YIzMi1EzDQsNfi3tmltTw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D97B41F00936;
-	Sun, 13 Dec 2026 18:38:19 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4C71F1F01562;
+	Sun, 13 Dec 2026 18:38:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797187100;
-	bh=Rfkzsj/L2bJgg/SE+hIsA0jvqL10E2juQTSajjljn/Y=;
+	bh=9jIHSdOZc8H5WL2CX3IeTFewi9tKgy8xTMGqHD4GCk0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CeMpsr/Il2o/xPU7ET2BNBGGc5fYARcMZ5ZBmdNzFXTz9wwVkA0cTmIK6KEhqwfI3
-	 aJCHn+J2Dw37F2ylv9o4uBaR9kx3ySCwwtcSFWvSx7U5NK5kTq4G9epyL+OJ0ZAwGX
-	 FLgbaIRJxEUpwPw/04KzSrWKWCn7PynpWhZcbRLj3k4Vq77UFMYBEqwuVBuLk4MUfr
-	 fAGbQ1mgmWFgRhQyEBDL1NAPdHIz8486P8C5M1WsUtpj2axsyIL+VswNxaoJDxnO9z
-	 z1OpRO50DWuGyaqj0cQssDn2Cl6bE51QyCuNywe+JY2uLQKEUk6mxtijZiTQbF1aK6
-	 +It0cn+yS2f+g==
+	b=hphPKLZKZnd4h9FzFpsRAuoYCBNxHUt6MEF7tMTy5UsBxE70jdvugUAQFJcVgaFNG
+	 uOuVftQFx58bOtQC0yiiY2Igg4qdxH5OUym1vjwqzqqnvCXzCKLDNemDxIbXpe65gP
+	 rcL3TmOfK0U+gaqCUFqO9lxfYuWvinMefJ91xrUQIJOciVc0YEh3y0VUDs78eL9oTi
+	 gkVmnQDLMEEGNY7592bpSgaV3p5PiHeRhDklTfRv1A0iObhiMzBNKcMhro9umByjen
+	 IHxMPAH5BfVsu1ELMHaCI1HpRS5R95vnb2r9NP1k6XkSgmCCxaJFDFufoVwO+jRvLd
+	 qfGvxumuON2+w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 69CF453637;
+	by lkml.kernel.org (Postfix) with ESMTP id D23D05365C;
 	Sun, 13 Dec 2026 18:38:19 +0000 (UTC)
 From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Sun, 13 Dec 2026 19:38:12 +0100
-Subject: [PATCH 1/4] ASoC: codecs: wcd-mbhc-v2: Fix default button
- threshold unit
+Date: Sun, 13 Dec 2026 19:38:14 +0100
+Subject: [PATCH 3/4] ASoC: qcom: sdm845: Extract sdm845_slim_port_setup()
+ helper
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-wcd-mbhc-no-jack-v1-1-40a3cda068d0@ixit.cz>
+Message-Id: <20261213-wcd-mbhc-no-jack-v1-3-40a3cda068d0@ixit.cz>
 References: <20261213-wcd-mbhc-no-jack-v1-0-40a3cda068d0@ixit.cz>
 In-Reply-To: <20261213-wcd-mbhc-no-jack-v1-0-40a3cda068d0@ixit.cz>
 To: Srinivas Kandagatla <srini@kernel.org>, 
@@ -94,21 +94,21 @@ Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1706; i=david@ixit.cz;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4297; i=david@ixit.cz;
  h=from:subject:message-id;
- bh=+0wN+1aOe4ovJpFgLgRaefrrW267CAxEgrtoN92X2QU=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrHuYZ1rriUA/TXILXPPA3xkPRXxXyvwfv7tzit
- Qn/N9FNUwqJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCax7mGQAKCRBgAj/E00kg
- cs4oD/9otTyHvkInI2nrHIjapprAZJpOlzizxOD880ebqVzWfzaas88v2YgSInWM52OfKkL9tZg
- iy5eYMx3A6eJ0doVywEdb+XXLs1U0zT5m02BVMidKCHWPK4Ovnz5gVN5ssvblURpEOpg/agsOtb
- KLvc1wg3e06jQm0grrp+ZXCuWYbOmwHjkQyD0g5yqxJYMMdhW88UaNSGSbA6aE9FhP550tIbQVM
- YKk1FvVH8PCQpsI56chq4DUYP+jxMivn7lIENNOxTytFqIcwzJfAKKl6BC5tIAnGXW9pvddc3/R
- 3TXrYKVr8+z0OSN42518mU80kLJTj/WJwuwYH0A5c8p9kXlG6/q8lmjwmj6zHT4GI4qtziTuEkW
- nJR7cIvcUopDKj9PARBoivtoU1r4YUOIZpIQFOFF8ACC8fCqlwxlfawOqlLTkmqaYjpnxjoiXTS
- IZhBwslVSXNUckqbvCD4afYUzSnY1F1WVRSeSUIj/MJsX/XbdnWkQ4a29N1W7feDP8Pb7pvFdiB
- GvL8rkQQYwPOu+uO+MsE47Jmh5QtZnCnWcMDYvKPSYBNKNhboDqvJ7g9QA3QQhiyrfrz829bffl
- eAEuEFxP1kPYEjx2fpZhg06sVQ/m4lKuibJhGEEet1zenaBAIRKs542/6idB+zhSYNXjhZUrFRV
- tKvJlrT3orCzwRg==
+ bh=4qXaDjxfaKC96zVqMfgXNIMKrJ7C7VPvxH/UYP83muU=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrHuYZ6xjWBGVtNTrudSF79AiDl6qf1hvssIMyD
+ 6i6rtLBPiiJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCax7mGQAKCRBgAj/E00kg
+ cmjZD/9Gq2qEE1cceJN9EwQNHFJZxYA14qoLnWicVsg74zGBO67quz52W2pMKir7PJcvmecIwIa
+ /1Lb3CdweqTAwb6AtdbFcpSDvbaIS1G6tchUhVZ5YzFCXC1e1wo8oVC+iarzn6EnA1vRG63TEEh
+ 3ciJfB+AyuVEyg3ilod6z2awc905Npma9QJKdwwbSZ/QlPt4PGEDoaqmsx2XgmKLaKYaBtind1W
+ vUEyMxVnXbDw5a1zrGDBQOp5MPXozcrx84jikV+UDWfBryVRvbUKMJWWsKeGvCLKf0+bLVmzJ+q
+ OFkBNAUHurQR2jbdNcmVn9Tk4LkyIjKgksYzzfSgAifVDDDH0ij7nhY5XIEhoK0bxS/sFPKKBOc
+ xnupIBujgXZfH1zzVsAvZfxPyJr8ASSbVZKA7izP2l7aXZPjasZCYpqxeX+5XKXUV2RsJ7eCb7m
+ NT8xMHh6BqdvVqjQ4DRDbEAVwhujg/2M82yVh/nDW9dhBI8vqT5GAwWe+23mXofxGCu94arMFCH
+ O4GTLwfWigGM0zzkMz2UeAebayBPsJSWPBEmFLr9vFLXzrIvkCdY4socZYz9kFlQcTjQKZaGpPH
+ om6vQc1zy0/+yYm1QVfGSpCSrZC3r+fMsrtOdwzGvSnXWOCVzJaXCoqvPdtMm1IKaN+7jJ3OIBJ
+ qU35MmHzO0NtIxQ==
 X-Developer-Key: i=david@ixit.cz; a=openpgp;
  fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
 X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
@@ -118,49 +118,139 @@ Content-Transfer-Encoding: 7bit
 
 From: David Heidelberg <david@ixit.cz>
 
-In wcd_dt_parse_mbhc_data(), the entries of cfg->btn_high[] are stored in
-millivolts, as seen in the DT-present branch (dividing microvolts by 1000)
-and in every codec's set_btn_thr callback which programs the hardware.
+Extract the one-time SLIMbus channel map and sysclk setup from
+sdm845_dai_init() into a dedicated sdm845_slim_port_setup() helper in
+preparation for detaching SLIMbus port configuration from headset jack
+attachment.
 
-When qcom,mbhc-buttons-vthreshold-microvolt is absent from DT, the fallback
-incorrectly assigns 500000 (microvolts) instead of 500 (millivolts). With
-500000, ((500000 * 2) / 25) & 0x3F evaluates to 0x9C40 & 0x3F == 0,
-programming a 0 mV button threshold and triggering spurious button press
-interrupts.
+No functional change, thou this is a prerequisite for a follow-up fix.
 
-Use 500 (mV) for the default fallback so the register is programmed to
-500 mV (0x28) as intended.
-
-Fixes: 0e5c9e7ff899 ("ASoC: codecs: wcd: add multi button Headset detection support")
 Cc: stable@vger.kernel.org
 Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
- sound/soc/codecs/wcd-mbhc-v2.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/soc/qcom/sdm845.c | 61 +++++++++++++++++++++++++++++++------------------
+ 1 file changed, 39 insertions(+), 22 deletions(-)
 
-diff --git a/sound/soc/codecs/wcd-mbhc-v2.c b/sound/soc/codecs/wcd-mbhc-v2.c
-index 6bd7cf1f2ffed..89046d3168db0 100644
---- a/sound/soc/codecs/wcd-mbhc-v2.c
-+++ b/sound/soc/codecs/wcd-mbhc-v2.c
-@@ -1485,17 +1485,17 @@ int wcd_dt_parse_mbhc_data(struct device *dev, struct wcd_mbhc_config *cfg)
- 					 "qcom,mbhc-buttons-vthreshold-microvolt",
- 					 &cfg->btn_high[0],
- 					 WCD_MBHC_DEF_BUTTONS);
- 	if (ret)
- 		dev_err(dev, "missing qcom,mbhc-buttons-vthreshold-microvolt entry\n");
+diff --git a/sound/soc/qcom/sdm845.c b/sound/soc/qcom/sdm845.c
+index d5f417566f68f..1da049a4a9486 100644
+--- a/sound/soc/qcom/sdm845.c
++++ b/sound/soc/qcom/sdm845.c
+@@ -262,36 +262,63 @@ static int sdm845_jack_init(struct snd_soc_card *card,
+ 	snd_jack_set_key(jack, SND_JACK_BTN_1, KEY_VOICECOMMAND);
+ 	snd_jack_set_key(jack, SND_JACK_BTN_2, KEY_VOLUMEUP);
+ 	snd_jack_set_key(jack, SND_JACK_BTN_3, KEY_VOLUMEDOWN);
+ 	pdata->jack_setup = true;
  
- 	for (i = 0; i < WCD_MBHC_DEF_BUTTONS; i++) {
- 		if (ret) /* default voltage */
--			cfg->btn_high[i] = 500000;
-+			cfg->btn_high[i] = 500;
- 		else
- 			/* Micro to Milli Volts */
- 			cfg->btn_high[i] = cfg->btn_high[i]/1000;
+ 	return 0;
+ }
+ 
+-static int sdm845_dai_init(struct snd_soc_pcm_runtime *rtd)
++static int sdm845_slim_port_setup(struct snd_soc_pcm_runtime *rtd,
++				  struct sdm845_snd_data *pdata)
+ {
+-	struct snd_soc_component *component;
+-	struct snd_soc_card *card = rtd->card;
+-	struct snd_soc_dai *codec_dai = snd_soc_rtd_to_codec(rtd, 0);
+-	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+-	struct sdm845_snd_data *pdata = snd_soc_card_get_drvdata(card);
+-	struct snd_soc_dai_link *link = rtd->dai_link;
+-	struct snd_jack *jack;
+ 	/*
+ 	 * Codec SLIMBUS configuration
+ 	 * RX1, RX2, RX3, RX4, RX5, RX6, RX7, RX8, RX9, RX10, RX11, RX12, RX13
+ 	 * TX1, TX2, TX3, TX4, TX5, TX6, TX7, TX8, TX9, TX10, TX11, TX12, TX13
+ 	 * TX14, TX15, TX16
+ 	 */
+ 	unsigned int rx_ch[SLIM_MAX_RX_PORTS] = {144, 145, 146, 147, 148, 149,
+ 					150, 151, 152, 153, 154, 155, 156};
+ 	unsigned int tx_ch[SLIM_MAX_TX_PORTS] = {128, 129, 130, 131, 132, 133,
+ 					    134, 135, 136, 137, 138, 139,
+ 					    140, 141, 142, 143};
++	struct snd_soc_dai *codec_dai;
++	int rval, i;
++
++	/* setting up wcd multiple times for slim port is redundant */
++	if (pdata->slim_port_setup)
++		return 0;
++
++	for_each_rtd_codec_dais(rtd, i, codec_dai) {
++		rval = snd_soc_dai_set_channel_map(codec_dai,
++						   ARRAY_SIZE(tx_ch), tx_ch,
++						   ARRAY_SIZE(rx_ch), rx_ch);
++		if (rval != 0 && rval != -ENOTSUPP)
++			return rval;
++
++		snd_soc_dai_set_sysclk(codec_dai, 0,
++				       WCD934X_DEFAULT_MCLK_RATE,
++				       SNDRV_PCM_STREAM_PLAYBACK);
++	}
++
++	pdata->slim_port_setup = true;
++
++	return 0;
++}
++
++static int sdm845_dai_init(struct snd_soc_pcm_runtime *rtd)
++{
++	struct snd_soc_component *component;
++	struct snd_soc_card *card = rtd->card;
++	struct snd_soc_dai *codec_dai = snd_soc_rtd_to_codec(rtd, 0);
++	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
++	struct sdm845_snd_data *pdata = snd_soc_card_get_drvdata(card);
++	struct snd_soc_dai_link *link = rtd->dai_link;
++	struct snd_jack *jack;
+ 	int rval, i;
+ 
+ 	rval = sdm845_jack_init(card, pdata);
+ 	if (rval)
+ 		return rval;
+ 
+ 	switch (cpu_dai->id) {
+ 	case PRIMARY_MI2S_RX:
+@@ -307,39 +334,29 @@ static int sdm845_dai_init(struct snd_soc_pcm_runtime *rtd)
+ 			return rval;
+ 		}
+ 		break;
+ 	case SLIMBUS_0_RX...SLIMBUS_6_TX:
+ 		/* setting up wcd multiple times for slim port is redundant */
+ 		if (pdata->slim_port_setup || !link->no_pcm)
+ 			return 0;
+ 
+-		for_each_rtd_codec_dais(rtd, i, codec_dai) {
+-			rval = snd_soc_dai_set_channel_map(codec_dai,
+-							  ARRAY_SIZE(tx_ch),
+-							  tx_ch,
+-							  ARRAY_SIZE(rx_ch),
+-							  rx_ch);
+-			if (rval != 0 && rval != -ENOTSUPP)
+-				return rval;
+-
+-			snd_soc_dai_set_sysclk(codec_dai, 0,
+-					       WCD934X_DEFAULT_MCLK_RATE,
+-					       SNDRV_PCM_STREAM_PLAYBACK);
++		rval = sdm845_slim_port_setup(rtd, pdata);
++		if (rval)
++			return rval;
+ 
++		for_each_rtd_codec_dais(rtd, i, codec_dai) {
+ 			rval = snd_soc_component_set_jack(codec_dai->component,
+ 							  &pdata->jack, NULL);
+ 			if (rval != 0 && rval != -ENOTSUPP) {
+ 				dev_warn(card->dev, "Failed to set jack: %d\n", rval);
+ 				return rval;
+ 			}
+ 		}
+ 
+-		pdata->slim_port_setup = true;
+-
+ 		break;
+ 	default:
+ 		break;
  	}
  
  	return 0;
  }
- EXPORT_SYMBOL(wcd_dt_parse_mbhc_data);
+ 
 
 -- 
 2.55.0
