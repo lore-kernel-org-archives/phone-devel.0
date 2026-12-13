@@ -1,87 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797157542;
-	b=dRKhVnN4Ubjithohq7VplMdmYScqBMni+xY3m2mu2M7KgbsKSW9z5pex9+4LCm6ejloL
-	 Z24z4DBxOF5IoYa0ukv2FMmkuXgZBDkjYh2iAvfkLuVXX4XaxgAqt7vs9oqIBIVqtvLuO
-	 B2etJpT7fB59/5eqAVvcxfDQOB7Fe5YzzBwHKq5w+8z8AagaVAhxHrVhzr54m83AOhBlE
-	 xibgppnzu9OIteHOQQxwo+ORgLZQnA++vK2w2U+8gbe3FAzrimF2tkFgkcBzdeot/LdDd
-	 3EC0m05CpsI+NBzByEz/iJe2Es76aJwjIpshX8Zulf2Xhkgtiqb+L29ld1ZKu4oQ+Eg==
+	t=1797162742;
+	b=aKbxnwVVAKluzuFPVW6x0AoLBjGVlRjDUAYHGDjn80GFX8xurJ0MxSEJLquJvCagdjqd
+	 CWAS3IeEMz3tOkACgEse8y0rHNj+GGebttWx9AtZarABeQ7aes91LTVOmY72BIntHQUNH
+	 7Yc77Ug1rKno+OOFPEwul1IWyNXg7DFPBr3oBk7hWJuyY49FPahcFxS9NHbuaNssyslN5
+	 T+bJss+Q7SzA7T2xCopHMB3xikSf072airNhbEcYQa7pR1szCi1l9yR95Qj92ANtGgPUw
+	 CY0KdWZkW4NUmSlw6ISQ1EXQu1fhlTXv85ByibN0OLpYoX0dR7KQ8TX7UaPD4P17tDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797157542;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=WeXUQnG4eyLiUBdVdmlhMwmMr3ULfZixoa0H6qKspLs=;
-	b=0Gtj1Y6nxp1PYJgFgCHLMjSfOLXnUIci2xQklE0QqH5m2pH5UHXg/0NPyiZDj1B3747V
-	 CDgs+4+3xZhnvdllkF3QNGmsnXpaGjuTjQgUBMz/MKHXz7dD8v9oko81hxR4F5OSa77AP
-	 FNCwzD32DjheHdlkEqZPtgTCGyRVXee9xWn9aSibuebP6MajKXqtTP6iY+nPGF9mY/QHZ
-	 EGkSDgwPZphUUGMoPiDwfQpGSQsQoAeeVOrm+jw/jtadewRIMDR433Yw5upLfiySqxPQN
-	 M8gN7OHmKYPzNgjOcc9+AFsPkYeiyZ7HZS6Ma4J5FZdk2Cnxb6vz/g8aSB272M8fEkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797162742;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Ej/RD6BbLFX+vIdFh5W03VHXrvjV4Jtg/Vj3Q64zCww=;
+	b=c9ok6wwJNNE5MXltk5IeoECFEWC/4ysRmQvWF5IhBZ3IrSAivk3lNsm9HhclFPmu7VEv
+	 Z4YSf84Yr3TPOQXqRCv1KjAkKgqj9kBfzRFsAgpEYMkwMD6f3oUKFB4c8cc5ycEYuKrg4
+	 MS4Fni5jQkMnqtg3+6WxiIeWi3hXq6caTVniVgRm+t9cAG4S1A0KFu9wLJMcvdDfPkMGr
+	 wJF2iKkTfZMjHWtQkeldHgtnUTEieeJ3HvzEaGW9iiB9u9Wt1oAx5ecCx6NwogeJJLCVO
+	 npK7ovpRsYSymiL1arzFl9OMA+l2B0B2F/1nxALjHo04XPfGTjbEhSG9+z58eC2p91Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="gCw0Og/7";
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=zTHv+3LU;
+	arc=none smtp.remote-ip=185.70.43.100
+Received: from mail-43100.protonmail.ch (mail-43100.protonmail.ch [185.70.43.100])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8518606A329
-	for <phone-devel@vger.kernel.org>; Sun, 13 Dec 2026 10:25:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8518606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB35606A329;
+	Sun, 13 Dec 2026 11:52:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDB35606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=gCw0Og/7
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48e3b22e971so1005634f8f.0
-        for <phone-devel@vger.kernel.org>; Sun, 13 Dec 2026 02:25:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797157540; x=1797762340; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WeXUQnG4eyLiUBdVdmlhMwmMr3ULfZixoa0H6qKspLs=;
-        b=gCw0Og/7wtjIBg0Wa9sK5YmfoQKQkUqnXw6E4ZUF6tKthWxSRth1mxIDkV4nm9b09f
-         gdZld7yEtzD0Q0Ure6fRUPuvgl345K2/HRGmXV0GCf7mxo2vyLb4QgJZl+Oo02qzgVgM
-         W0khMgEDOOKXoQV1Lxsjw/Eq+uxoCj+p1sfzpbsoOEkLXW5RGLU6quDSnAZx0aBtg6VK
-         7N3kx2ZdUOQRS26qbYBTUP0b4xnPaGiaugdGqGBJaFhcGqho4LkFViPx7G21amd+InGk
-         ARyM0X35NkMvn+b4C8qz+OdeuKc9ynuhS82jUFWvrNmk0YH5RDb3k+jXsHsvp7OcfCiI
-         9R7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797157540; x=1797762340;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WeXUQnG4eyLiUBdVdmlhMwmMr3ULfZixoa0H6qKspLs=;
-        b=cgAryKJtuwnSVPFG+Lpk+Ni8k30+x/gXfC/RhgjDI0IB8BHlCZ06yfWYdm20IviBNX
-         RQKsoZQt/O6JSXdYuX+w/1IEYrRmGhcIBGhnFWzwhbGobItegrNpC7BZGjOr1FdP/ItD
-         Qd3Bvd2ljthyOz94VWL9PwfMELkFFT1QL1ithLS6R2qtE37WbOmS9350EmMKsHjTeLyw
-         ZSG7vYojr60xhppkoImlEAmtRHC9qM1yB65cFlnuEXR1fV2pbyDHAXQ4EgbZH4me9OI8
-         g5KScSVQpi8M6XigjoizKRWVO5E3IJLZ0ag6uKeahcubm2CjwVZusGGlMPnSOLjI5DTI
-         GFrQ==
-X-Forwarded-Encrypted: i=1; AL+hErFdNb1mYUGdaB55yoUHzzAbx0TR4BJuEJu2O/erSGieGfHImvjE0nC+XIzrPNC/cws16al9XWG5oFRZoA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFEiegUzIc76Sl59Wl24JSyBgwAvuL2CVYhXh7hZlS94xOZoFo7
-	rIr9vceOi0NpT37c3kHEm7SYoj4FxCQLaZkijnroWOdMJp4xPPR7i+fR0NsOkTnYKmvpqhAhKLm
-	YqwakCTI=
-X-Gm-Gg: AZFdTZdothZew6Q91VPDYO8Y46SxYH4aroQAa5Rpegj3kLjFM5/1ZhzHLvQWaGZ7s7g
-	kmz4a/eISNcJ+5Q+Z+bRpOZ8KlUJU/uNB4XQKEMc9EL1Yu5zKz3DXU0VEduzxuXciGjW6QC1Y6b
-	udAXiDmOiUA8ZKjQXtPPNf1Oee6+Lix71b5UxDrXoAzqZUTnANxGAtXwty3SgNZvGiI0Z4TcYK7
-	F3jUtNMNXTeJG5kjNy+YmqMdp9AVAjLJ7HTL2ukXMa874/nbx+nGKU4tWRTQgET3dYV+LjzHDhj
-	uGnQi+s8ZgoyEfb7AdlDYXgPUcZq92GlqwswsJ+tbl2GrlkBMnXszta8gkFTKZRN1ezbc3NOzMv
-	4Kk4qQ1HQ6nze3Ehf9LzYs0/PiiARSxt66n4dgSC415bpLhg9ErpMUCMCWvxhD3S8OrNj9Fl6ky
-	15eeiN5EmFle1IO6EkWZEVN2K0CABYUWuLKkIlCujWVa5iymtgsaHKC1lGZ4KxHt+oNKDRCM9Yz
-	4XKQUCf8qvJdt60vmZEpL45hZUYPxGgyiOog9d+/2WS73zvuBxSSEpznwYbxhCesldBamlvZZ5X
-	jb0u1Y4w7DV4SS/4WOH3odZaDukssskuj0cm3S+Tuw==
-X-Received: by 2002:a5d:5850:0:b0:4a6:4862:28f5 with SMTP id ffacd0b85a97d-4e4e35ef942mr7097100f8f.3.1797157539632;
-        Sun, 13 Dec 2026 02:25:39 -0800 (PST)
-Received: from [192.168.0.167] ([109.76.11.222])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9cff1sm2810590f8f.42.2026.12.13.02.25.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 02:25:39 -0800 (PST)
-Message-ID: <bdd19646-285f-4bdd-b19f-8cf6d8353a80@linaro.org>
-Date: Sun, 13 Dec 2026 10:25:37 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=zTHv+3LU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797162739; x=1797421939;
+	bh=Ej/RD6BbLFX+vIdFh5W03VHXrvjV4Jtg/Vj3Q64zCww=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=zTHv+3LUvvOSepcmkpDKuKbW3Xm7pCYijabPO6adjaWk3qsxnBsiOnTaBs0YMlw2q
+	 HAuIABSmhjjWMOVTo3YMV5Q0xdLGVZGlY9A6N7HzFU5ILs84CZmiw35bBFtMWpWwfE
+	 mxzTnZSbWm3CYJyo6OOgEjA1VMmrLnArTEHWi2igz2ard3utarpOHlLqX/l0gbM7aC
+	 5CN3H399zbytQWOKK2xwzATuUHGMDD8zHOBlRBYQFDR4rbZhoLIXWU2zLF4VSutJMA
+	 QU+NwkMcHkVZWyORr+m4G5tGslLaSa5/6dwUI+jICXOaogSZVekIr6ccJwwjv40a56
+	 LL+AM7DBK601g==
+Date: Sun, 13 Dec 2026 11:52:13 +0000
+To: venkat.yadlapati@yahoo.com
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Chunfeng Yun <chunfeng.yun@mediatek.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, =?utf-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Badhri Jagan Sridharan <badhri@google.com>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH 11/11] usb: typec: tcpci: Add MediaTek MT6375 driver
+Message-ID: <N2RpiPqbcNrJKTTljHv8_9FgeisZFpuMkHlUr3RqG3VUpr1kes5V4nPeeYo5FbE_3V3I_14jsr_0lN2CtLhi1RSEjeBsmpqsIM1h5DIiPSs=@protonmail.com>
+In-Reply-To: <20261213-aries-mt6375-v1-11-ec9d2d66f980@yahoo.com>
+References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com> <20261213-aries-mt6375-v1-11-ec9d2d66f980@yahoo.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 5a2896280eb74e07cd5bbb19adf6c2b546b5d03c
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -91,73 +64,47 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: qcom: camss: Use contiguous DMA buffers
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: David Heidelberg <david@ixit.cz>,
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Todor Tomov
- <todor.too@gmail.com>, Hans Verkuil <hverkuil@kernel.org>,
- linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, Allan Siriani <allan@fatecpompeia.edu.br>,
- phone-devel <phone-devel@vger.kernel.org>
-References: <20261105-camss-fix-dma-v1-1-74e9ec56e518@oss.qualcomm.com>
- <03d17da3-a7b3-4945-b5b6-fe7f65f6187c@ixit.cz>
- <2827be3a-e506-4b86-83f1-41a0369db5c6@linaro.org>
- <CAFEp6-3++EhtcvF2w-7tbjCiiURaU1HVDLf_ZQq7S-xW_gisWA@mail.gmail.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <CAFEp6-3++EhtcvF2w-7tbjCiiURaU1HVDLf_ZQq7S-xW_gisWA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 13/12/2026 09:30, Loic Poulain wrote:
-> Hi,
-> 
-> On Sun, Dec 13, 2026 at 2:16 AM Bryan O'Donoghue
-> <bryan.odonoghue@linaro.org> wrote:
->>
->> On 12/12/2026 16:41, David Heidelberg wrote:
->>>> Fixes: 0ac2586c410f ("media: camss: Add files which handle the video
->>>> device nodes")
->>>> Reported-by: Allan Siriani <allan@fatecpompeia.edu.br>
->>>> Link: https://lore.kernel.org/all/20261104202313.72494-2-
->>>> allan@fatecpompeia.edu.br/
->>>> ---
->>>> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
->>> Hi Loic,
->>>
->>> I'm afraid this commit made a slideshow from imx519 and imx363
->>> (downstream code, thou still, not shiny ccs driver yet 🙂 ).
->>>
->>> --- LLM measurement and reasoning below ---
->>
->> Too much LLMing already not enough animal humps problem. Simple
->> reversion is the wrong thing to do.
->>
->> "Sorry, Mr. Kim. You may be the Captain someday, but not today,"
->>
->> - Check the DT for the presence of iommu
->> - Set flag if missing
->> - Use contig ops if missing
->> - Else use previous method
-> 
-> I found this nice/long thread, I think this matches what we want to
-> achieve: https://lore.kernel.org/all/20250102-b4-rkisp-noncoherent-v1-1-bba164f7132c@gmail.com/
-> 
-> Regards,
-> Loic
+On Sunday, December 13th, 2026 at 10:38 AM, Venkat Yadlapati via B4 Relay <=
+devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
 
-No I already investigated that, the LLM suggested it but, user-space has 
-to churn for this.
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+>=20
+> Add a driver for the TCPCI compliant USB Type-C port controller of the
+> MediaTek MT6375 SubPMIC, based on the MT6370 one, with the vendor
+> register setup of the MediaTek downstream driver.
+>=20
+> It also implements the BC1.2 detection of TCPM with the detector of the
+> MT6375, during which the USB2 PHY hands it the data lines.
+>=20
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-We 100% have to change what is in -next right now, this is a regression.
+...
 
-Adding q->allow_cache_hints = 1; and churning libcamera is requiring 
-user-space to change because of a bug we introduced.
+> +=09/*
+> +=09 * Not "vbus": i2c-mt65xx looks up a "vbus" bus supply, and the regul=
+ator
+> +=09 * core also searches its child nodes, which would make the I2C bus w=
+ait
+> +=09 * for the regulator behind itself.
+> +=09 */
+> +=09priv->vbus =3D devm_regulator_get_optional(dev, "otg-vbus");
+> +=09if (IS_ERR(priv->vbus)) {
+> +=09=09if (PTR_ERR(priv->vbus) !=3D -ENODEV)
+> +=09=09=09return dev_err_probe(dev, PTR_ERR(priv->vbus),
+> +=09=09=09=09=09     "Failed to get the OTG regulator\n");
+> +=09} else {
+> +=09=09priv->tcpci_data.set_vbus =3D mt6375_tcpc_set_vbus;
+> +=09}
 
-It is also possible to use q->allow_cache_hints = 1; with the existing 
-previous buffer allocation scheme and the one you introduced.
+This is i2c driver bug, not something you should work around here.
 
----
-bod
+You can apply my patch [1] to fix this behavior.
+
+[1] https://lore.kernel.org/linux-mediatek/20261121-6768-i2c-v1-1-98d51691f=
+d8d@protonmail.com/
+
+Best regards,
+Roman
