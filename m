@@ -1,62 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178509;
-	b=m05ByN+z8AqFivGsiCiuMDedqG7CSuVLrfs2ePWfQ9t+Z7U4b34LxGfr68a2ok+76Qo7
-	 KHjatzgrhuwpGrmqo4TDlGj8/0GLkTI6eroUXuQCro4YtX1OpPwsOx3YXzSchidwtDZ0L
-	 XYlP6sDLfWMzyp1MF4MqorcEeSkgaCW7MuVBetzCRJGq4OhGSoQ5miRS5hUwisowa8C+V
-	 0dywvXzs9LwxlbXR1ug1DXzZ4wYIqTib77vOapEX8YFYR1kqIvL00uMBLecW01ehtlpYe
-	 AVQhgo5FM7SclGI7OJa9+Dyb7Un7FaLVjDsv10iklbpeU4Qb4EdsVjQ+ZvGa9eyFaog==
+	t=1797178506;
+	b=NpfIn2tYzNA/PiuCK37zf+9/T7qrVhnbzP+gbarfQ5/tBcxHAgMwHanXlfHP3c3rDdoh
+	 5whIiGq0kUBXIvBUk/68AzMSBUloKgWez7PkY0cAZArti3U1p/YiGh5w2/hVsmkM9LQ9w
+	 18uGsWrH3Z31yPSnpcxuMVyDoOcQOzEri+vczHKqMX2XQWurE5a02Q/GxIQN0GT0pv7Ff
+	 6+ia3aFXj3L2NL/PtJnGvvw5Hpwp2kIQzGzCaAJPUtTfWwDZvjRkyDrnomMJjHnfj3LgZ
+	 q+0pKQRl02eyPo41mwwQUJ2PemDFurYItgcJR/rsIEi5YnrVEOwzS6wmv/vqjmvv8Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178509;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178506;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=P7V2k8LnPCk1t1Ok2HJJAymxqg1TdcxuFOAiZ5NJWqM=;
-	b=V252S0BLiSgGwcDObx4+D6j9xqqW/giWQZ05RNNY+jdGkuDtFxQWERvA4zkwIrDMZfs6
-	 CF63LgoqjUDKTc8o23jHkak5wXUjpQgXg1JwwCHUXOpD7pgR4Rm6OzhPQIjipJ8D6kcUK
-	 2q3r4D+qNToS6AJcX4DEPTyoYl56xmZT5FQtF0HpnvPmQmOA2eCcptj/JhUVRt30YqPfh
-	 jArR2tbOpzDCzlnUSJiXCAjt4rW7NM7Y2OZLcyHlAZNbxJAJZlXn88KrR+f9hkPiXvD+w
-	 kdEU22WDZoplI0Pd4rpSB2Mw6nLYPSTA60WP4N4XzWxEiMfwwEzNk4hoLX83GMMaQzQ==
+	bh=9NYEIIZksBY+vASggaaE6eWesjeNvAmasde9H1dRZy4=;
+	b=K1ll6p1AFjOrwNW1QiH6DUpTNpJvH1xS/GMfws2jmpWkqlQQ/6fsmOBvdsIqQl6LHV3i
+	 3BJGAjOUoMwGITkSDkbdMZHhOZt5PtmC0JXvwB831Zxw5YD4Of24MYK7zkXVHsHA6S+ch
+	 4QBpu/NMrla3qLxtn0wGhOnRf3PoWjmE3vBd+36gr19I/2722arbI0lx4Df2pReYxkpj7
+	 9iED//FlClu01lSxVrvADGvpphif9v4DY6sF0C9Mlr1+TDGRh39GAnBsWmj+j1cdkAuSQ
+	 yXyEOkvvXYJknYYf6UwMNh953MW91BvdUGJ9P3u15gi8feOZTVrMZisuWRDjGU7Sgug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISbqVcGf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiiabIR+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54FCE606A698;
-	Sun, 13 Dec 2026 16:15:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6162D606A681;
+	Sun, 13 Dec 2026 16:15:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISbqVcGf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 379891F00936;
-	Sun, 13 Dec 2026 16:15:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiiabIR+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B71D21F0157F;
+	Sun, 13 Dec 2026 16:15:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178509;
-	bh=P7V2k8LnPCk1t1Ok2HJJAymxqg1TdcxuFOAiZ5NJWqM=;
+	s=k20260515; t=1797178505;
+	bh=9NYEIIZksBY+vASggaaE6eWesjeNvAmasde9H1dRZy4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ISbqVcGf0ncjLAfL23338X7GKlS7XDCKPnLIh0SseavJI0bVQs4lKXtMkLnYUsqCX
-	 7g8XVg9zR6eXfK3HyQaGscEP3JcjBu/9F5MDxYXcFSibuK5g7ff17iThXVYYD1rL/P
-	 X9N+5aUQKLyHd6n31NFnTktbaupSuj8yTYzEWzGeZLJL+gBY3eF135cBEKKpQkj07O
-	 39J9IChb5y+pzfNQm0Y/5+e2oiPjTQroK8cRRgd20W9bHz6I2Y4DLwQc9tyGXmIS2j
-	 XWQZt0/GVqVyxTcDHXmpnbLaLkKFe2tmMjVcCJeO1QYlE3cBUVejNlOvY0KdFolLJ7
-	 GUTro+aZTjfPg==
+	b=NiiabIR+NRnSSJHcjK2Isstjm34EEGu0P18Xy7+um1S/suv4sZQJXtMEvI4gbVa1D
+	 wXB0iJuZv4Hq3d9GINltRUf6Y4YX0n6n2Rf1dhwQyfBGGNfXXnZj/Lmvy9mtZH3vok
+	 UhjDJcPvVxQq3kgnxs/4Uk/UgxpNcecApL9ArnfJAeVVXKvmBe10WbXIW76ZC1ztE5
+	 chQjf5qJs/lxFuxZika3wF4r5Sx4LhCn7G8b5H4/2s2Yz/TbWSxlaLGaCLCLCflSXJ
+	 iBk9DY6w9puttQ2F5a4CMfPF4k6W/KqOnURacOYByrS7ZiGlZEzFOsZvJW/XY3TQGw
+	 alKTxuJ+ODrLg==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
+To: Sebastian Reichel <sre@kernel.org>,
+	Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
+	Dimitri Fedrau <dima.fedrau@gmail.com>,
+	Thomas Antoine <t.antoine@uclouvain.be>,
+	Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Luca Weiss <luca.weiss@fairphone.com>
-Cc: ~postmarketos/upstreaming@lists.sr.ht,
-	phone-devel@vger.kernel.org,
+	David Heidelberg <david@ixit.cz>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+	linux-pm@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: milos-fairphone-fp6: Enable GPU
-Date: Sun, 13 Dec 2026 10:14:42 -0600
-Message-ID: <179717849302.1234987.16309052180626352593.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	phone-devel@vger.kernel.org
+Subject: Re: (subset) [PATCH 0/2] power: Enable MAX17201 fuel gauge for Pixel 3 / 3 XL
+Date: Sun, 13 Dec 2026 10:14:39 -0600
+Message-ID: <179717849275.1234987.6109720993460020504.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211-fp6-gpu-v1-1-2059105a9356@fairphone.com>
-References: <20261211-fp6-gpu-v1-1-2059105a9356@fairphone.com>
+In-Reply-To: <20261208-pixel3-max1720x-v1-0-827edcc51ca5@ixit.cz>
+References: <20261208-pixel3-max1720x-v1-0-827edcc51ca5@ixit.cz>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -70,13 +76,13 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 11 Dec 2026 10:02:15 +0100, Luca Weiss wrote:
-> Configure the path for the zap shader firmware and enable the GPU.
+On Tue, 08 Dec 2026 17:44:32 +0100, David Heidelberg wrote:
+> Pixel has two fuel gauge drivers, this one is used as the primary one.
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: milos-fairphone-fp6: Enable GPU
-      commit: 68a13cd991c4c273e5e49ad0fc2b9a43fd6a7c59
+[2/2] arm64: defconfig: Enable Maxim MAX1720x fuel gauge
+      commit: 45afa0f4341538f9b434d29cd6a6acb4d9f41872
 
 Best regards,
 -- 
