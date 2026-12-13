@@ -1,63 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178507;
-	b=q2XDd1ZhhhmKra30hOb3dtc8+1Oto7t7IVp/3BjcdYvm0qz+Okgm3ahVMczr9oOXn4q7
-	 gUTSKAqOIcXPDScIYN4BRzq7mFdUG3Mf2hdwlbchWfL5/w1dRukP9ko9aO6t5y/kBROAR
-	 fHQ8b6SFpbW7pcxJYDfMZ0R2gfyTOhWCZMsFExc2VO0Be/Ao1GyZV3+rozB5cqZ+BcL0r
-	 SFDlfnScAgIZV0qVdM/S0CvD7qv27/8emC81CB+aEs6n2Qa78M3U3OpBIV2GjmE2nZhHK
-	 K7hklMGBtFQ0Cxq6/se36EkX4zr1cKDswCwFZSItw32JOU0I5W05MeD8xUlr2pIFizQ==
+	t=1797178509;
+	b=m05ByN+z8AqFivGsiCiuMDedqG7CSuVLrfs2ePWfQ9t+Z7U4b34LxGfr68a2ok+76Qo7
+	 KHjatzgrhuwpGrmqo4TDlGj8/0GLkTI6eroUXuQCro4YtX1OpPwsOx3YXzSchidwtDZ0L
+	 XYlP6sDLfWMzyp1MF4MqorcEeSkgaCW7MuVBetzCRJGq4OhGSoQ5miRS5hUwisowa8C+V
+	 0dywvXzs9LwxlbXR1ug1DXzZ4wYIqTib77vOapEX8YFYR1kqIvL00uMBLecW01ehtlpYe
+	 AVQhgo5FM7SclGI7OJa9+Dyb7Un7FaLVjDsv10iklbpeU4Qb4EdsVjQ+ZvGa9eyFaog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178509;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=IA2uZJtFEQQA06lhsYijYhjJu+gVhR2r7o6m6n0S0rM=;
-	b=pYG6xCLjIjUUl60+lUL18vUVGRuCJrkYq7X8TykossCykxCLoZrtB67Io4jPqjghgkDZ
-	 pPU3pLCtm/yzlOhKc235JdTtY3tXfjcwZ5esYwrGMUUmISPqKvZH7+05id1JvNUOsYiQh
-	 75/u74MtdJwPcaZAoyj93nUfGbKxCpQ8xNuiXTN6fGIuWYkzna1VIpP74uf0fbc99Di6U
-	 xrh8uiuPmRk+aRDO/wCOKcQ79NgFpSXYwRu4ef3X/V+UVM7w1H8QLkMg87+NZM3+pVZT7
-	 DuX/G2h7u/AxFw2bHPWW57z0dMJvQUK7sqT7W0719jERQ8HkpaNVmxU9xhSh5XaHIsg==
+	bh=P7V2k8LnPCk1t1Ok2HJJAymxqg1TdcxuFOAiZ5NJWqM=;
+	b=V252S0BLiSgGwcDObx4+D6j9xqqW/giWQZ05RNNY+jdGkuDtFxQWERvA4zkwIrDMZfs6
+	 CF63LgoqjUDKTc8o23jHkak5wXUjpQgXg1JwwCHUXOpD7pgR4Rm6OzhPQIjipJ8D6kcUK
+	 2q3r4D+qNToS6AJcX4DEPTyoYl56xmZT5FQtF0HpnvPmQmOA2eCcptj/JhUVRt30YqPfh
+	 jArR2tbOpzDCzlnUSJiXCAjt4rW7NM7Y2OZLcyHlAZNbxJAJZlXn88KrR+f9hkPiXvD+w
+	 kdEU22WDZoplI0Pd4rpSB2Mw6nLYPSTA60WP4N4XzWxEiMfwwEzNk4hoLX83GMMaQzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWO8eAdG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISbqVcGf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3047C606A6B6;
-	Sun, 13 Dec 2026 16:15:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54FCE606A698;
+	Sun, 13 Dec 2026 16:15:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWO8eAdG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 281841F01801;
-	Sun, 13 Dec 2026 16:15:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISbqVcGf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 379891F00936;
+	Sun, 13 Dec 2026 16:15:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178507;
-	bh=IA2uZJtFEQQA06lhsYijYhjJu+gVhR2r7o6m6n0S0rM=;
+	s=k20260515; t=1797178509;
+	bh=P7V2k8LnPCk1t1Ok2HJJAymxqg1TdcxuFOAiZ5NJWqM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CWO8eAdGxMhICFSssrlrtIx43/aRjmNv0lr8k+PynyhzWZj7TTRlk47NlX1NyMmbF
-	 QTYW+Sevs2YV/0qfn8TMx8BDgxL/YQMmwp4Lrsvr+tLmFDWtew5xJwOP2sCPT0x7cc
-	 zAIaKhLqrPxk8pn939XXl52PmMliO4H/Eg+z93PJjXLxskpiuB8ImgOf2KLQQ9f/sP
-	 sBgpH5y7AB0CwTc8dCi5y306MuokVVaiFU5RzjU5USDbrQPFWE+qpehpitiBpKoCso
-	 8KdyRDIiOIpRiF6rZm99j+7oBEapn2b7nnMIx9YF+aDXansZQww5TEAG5oqpVt++pm
-	 oItcO68/XnuQw==
+	b=ISbqVcGf0ncjLAfL23338X7GKlS7XDCKPnLIh0SseavJI0bVQs4lKXtMkLnYUsqCX
+	 7g8XVg9zR6eXfK3HyQaGscEP3JcjBu/9F5MDxYXcFSibuK5g7ff17iThXVYYD1rL/P
+	 X9N+5aUQKLyHd6n31NFnTktbaupSuj8yTYzEWzGeZLJL+gBY3eF135cBEKKpQkj07O
+	 39J9IChb5y+pzfNQm0Y/5+e2oiPjTQroK8cRRgd20W9bHz6I2Y4DLwQc9tyGXmIS2j
+	 XWQZt0/GVqVyxTcDHXmpnbLaLkKFe2tmMjVcCJeO1QYlE3cBUVejNlOvY0KdFolLJ7
+	 GUTro+aZTjfPg==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	David Heidelberg <david@ixit.cz>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	Luca Weiss <luca.weiss@fairphone.com>
+Cc: ~postmarketos/upstreaming@lists.sr.ht,
 	phone-devel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: sdm845: DP output must have sound-dai-cells property
-Date: Sun, 13 Dec 2026 10:14:40 -0600
-Message-ID: <179717849291.1234987.5456441215665111921.b4-ty@b4>
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: milos-fairphone-fp6: Enable GPU
+Date: Sun, 13 Dec 2026 10:14:42 -0600
+Message-ID: <179717849302.1234987.16309052180626352593.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209-sdm845-sound-dai-cells-v1-1-10b05e531979@ixit.cz>
-References: <20261209-sdm845-sound-dai-cells-v1-1-10b05e531979@ixit.cz>
+In-Reply-To: <20261211-fp6-gpu-v1-1-2059105a9356@fairphone.com>
+References: <20261211-fp6-gpu-v1-1-2059105a9356@fairphone.com>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -71,14 +70,13 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 09 Dec 2026 22:40:53 +0100, David Heidelberg wrote:
-> As documentation says, every DP output (excluding eDP) has audio output,
-> thus must have #sound-dai-cells property
+On Fri, 11 Dec 2026 10:02:15 +0100, Luca Weiss wrote:
+> Configure the path for the zap shader firmware and enable the GPU.
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: sdm845: DP output must have sound-dai-cells property
-      commit: 403192ec301f16f8b8ce4eacbcc7a7d5b885277d
+[1/1] arm64: dts: qcom: milos-fairphone-fp6: Enable GPU
+      commit: 68a13cd991c4c273e5e49ad0fc2b9a43fd6a7c59
 
 Best regards,
 -- 
