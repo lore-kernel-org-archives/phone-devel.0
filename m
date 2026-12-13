@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150892;
-	b=dGbuhKGZU9Ssd3VL/99jooACTHofokv0LIlIceaEnuUhyKmRRPde8r6xJswB7emOHCe7
-	 xL+V9NoKeWHlIiQDgFUIXUwjBCMPQC3z3XUF4HK4ZSa+vfSoQpFuP+p94sbpwqiLbFWvH
-	 3A411PY8aAuv9+t9Cb7J7LVRMR8OKH9eu4RrRwfd3u6dZjIQGT+lrlhPc22+l8XsJoOGR
-	 0NTGJlOtqkmTASSX+7cb/cDee+eIeoNyj6R3CiQK84aMZ5LsDspwIeDiMb6P6uSiqYly5
-	 3/j3pHI5qLb64e1HU+WvYePz6eIwdfRIXRV5/kpdM52F2yZ3oKVbS1DFE+vDLr9yvCw==
+	t=1797150893;
+	b=dAIBoxtIj1WKhGmvw59oqMgM+c0zVI+Z43S/bq4s+RRPAIVsMDnbBjZst8w8gmm9nKVu
+	 rY3skjYBuUqV67LnmEqAeCfd3rxcSXw4LXtq77Z9qItuaywcMhb2zE7IRoUIrRPUQOMZI
+	 BDIhM7Ak0Gnw848s4bMLJnxJQl8ApIeAN6n39ZeeiSw87Nr482tkM4SKfw31SkOejzJQk
+	 QvYDaxxwWNxrmF7uyaP6BGeoAedsOhDz25uVaA+UHC9cYBFv9oeXhJWx9xtAymi27zNB0
+	 EQagtUTFxxqpUsXp7icxGp6EFkDp0vQDynVHrspf9LHBucZLtXtCc3ygMvHur+OIsTQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150892;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=fheySRET3ctYKQFVOYZVepGTfxLoh/AVPd8NZOdd2aY=;
-	b=q9jqZY7gVU1GoJpVX+urJSeqGE3gGvrPYmD9VHsrbVtpXYHkJ2gxGE5ZnMr/rq+7SFrY
-	 DIfdS+8FZu5KpdxT76sPOkpXicxQB64HkHLaTtz8OZfoKzVs7C0x8rkuSWOTg8NKjzxpT
-	 9HaR6HkuYsIXxUvZ0ID7Jc9sXqV9bAkBcmzA4WQDHTnZQsqXTiCTEX1n7VWBVNg6Bs7Fl
-	 2sGe4ij4B0IJj+N0a6modevCsBWQ5edLFVaghsXAsHMTQHQTdTGjT70nwGgl2UFQGJtVl
-	 jKIKUFXLTexaMrKtIExxLqwaufz/YX2aWWkPsS+cE8YZPHt0+mbKzTHO9da69NAzgYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150893;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xSobzysM4fxCW1Zg2cwq6ERRNeumS4YfngK6rlMVfB8=;
+	b=ECqDY0XUJhcuRNlq98mhVekS+UtmH8qFXa1mFzhq/s5zNuEQ1B1lXxC4c37P53n9ewGW
+	 w1e7DspIgPqOgtRtIgknpvOY8xQUoyhdQ8aPPnC/jljT9i8ZWtqNncMaw21vkKruBclPI
+	 87va9aXz92OhFE/9jRiIkSi/B0UCOZGmn9fDL3iLOFb//OgV0yO9rnFSNStkqY/AP13Hj
+	 vwhcXVJ2mYyZhAw47IDPdTn39oPDQgHPBVi0ZaptnBwVXVfk5+IKq33nj/Nex8hdlOube
+	 xa8O7RH7TJlGs0ZUXu8jsq9x2d17WqwDXQd+2m1Lo2TlYwD2HlI+lTgHR4yKYkQe7/g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4aTUxZC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsvJNqAH;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F030B606E40D;
-	Sun, 13 Dec 2026 08:34:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B096079EF5;
+	Sun, 13 Dec 2026 08:34:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4aTUxZC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsvJNqAH
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150891;
-	b=3nxawJhBvreFJ/6ppgPUy35e1cEB4e1KBYtaujemwNGOvF/3RFeYrQGIbz/KScRCJVnB
-	 xRFJTa0kJT9DqAzVGno9lTwdQAlVZ+TIfOj2O02trshGQmAMdUJGwPA7gaTLNyHlMQOP+
-	 t6ISTRAkPIhLmVQDtjAuaHEGoTCM1Zxh1V4hw/kOcLxTyq18JxnNVJ25iO6U/aZ1CxmMo
-	 ockzZPzbKOU7j7+AVz2q01HmSeQiED+7+QNsPqG5HQu2L8yIKzr3v/WGRR6NYOwfKJ2e3
-	 yfuE0+lIWGW9TxCBm2EMOJFdPkFZ7WOo50X2E9AWXt2NNJCt3P49XRN4lZDE0GH3vaQ==
+	t=1797150892;
+	b=tsmz2xHjN5dRCbqvDNar3LIl4g0M4SGOqKvFuI9oi+BIOhPOQ7DQ4WevNPwLYtaJqoh6
+	 WCeZhOtjlD6g2Ef4EMjK94vIIoxMkxyH/JklnEGioO1fPeXtDwfl9uXF/FScuNJ2VBcQF
+	 FJQUGKGWzRNJfbmWgl5umTTV5jo1llAZWo1LFTZuZVJ7UWhQoCae25JA/loAkJNAulAh/
+	 jAmS+HJgqEostRAm2orgCq9+69r6CUCx9LEFJXNM3DAUa/D5iyL0+SxpWTTS2AyVz9JmH
+	 XManrC7pRFiTeXovXNrHyrJwT5nUjRNpnS8DeMKCBBMHH7a8ibrRQAvea09i1+6OTlg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150891;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=fheySRET3ctYKQFVOYZVepGTfxLoh/AVPd8NZOdd2aY=;
-	b=tfDYGhDD0KTUrQlFS9r9PIBAF4DIeYHSad5JE1PtsUKHMc6Ivff+F8hNbsKWT7+FqsyW
-	 LntBDHgf0r4kCAhXpARqxuqV6PjUMyRDDvKerz20CfOyXqFa4ilXRIEkHKqnc/GamxZS2
-	 WJg4HznimiOek+KTD+NvphO7XmdtCV0eUKs6YaydYYteg1zo8gQ2KfB0X42Rs9fMbmtC9
-	 Y6I6QL4RlHmr2teusvlU0+3EJsgKh4CTqceGyThGplgPNNWSOLA/+hasffWsH1PUZC1u7
-	 HH7o+FerUcul0+p1MMDeklXwqUJb+muXKfSd9yAcig4iiHAuxaEkk/un5JTLL7SwCww==
+	c=relaxed/relaxed; t=1797150892;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xSobzysM4fxCW1Zg2cwq6ERRNeumS4YfngK6rlMVfB8=;
+	b=xJRGGOH1ElLcnPMTDpsVGdWEU3iGLj5H/+SbrtBvbYNyg3/xqvoJMXbDF9PF03rnuhAn
+	 GtFv0JVmGAGBLAPzz0h/Be154JVagtw/bO+96VoTJrUiOKfoXzQaDmN3q7yssDV1D3gp2
+	 0D3vDUtED3tqgwIaWzD5zDeiZ3YrwLoFe0K9VbziwpYAckaAg9oA86ac90gXNYtUuMOlT
+	 9+5RLA5PUS8DL/mBmRIaGNpuPgD0g1KZ+sF+Jw4ZCahQFTizSPBenMkibbZXxTdZOPAiW
+	 ziJE6rPMm5/uc4t+fspfd7DcPF/k3Kj9PGYZez5RpgT1HAITnUTglqfWhvZb8tfItxg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6FE241F01D76;
-	Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 75F481F01572;
+	Sun, 13 Dec 2026 08:34:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150891;
-	bh=fheySRET3ctYKQFVOYZVepGTfxLoh/AVPd8NZOdd2aY=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=R4aTUxZCJgYZ+ov6nDiy1mECXn6OLbZ18691malUYT4GxtuAiqWwjmQ9IDEFw4CAl
-	 MPH4ydGQlYin8qefVqFRmNBrIMAfWtoyGmqbc45GkwgADaKksLmtznpmIfHkjXT6hK
-	 AMXT+USALmWjn1LPWhRrIJD5286NzmRR/AIKvUQ0ZtPPTLLihBDeChWtKqxqOByN8u
-	 zzYy5EjXxlX4/0+ucU0PAogJs5WCDqkdwwG4IAIodpbom52D3RdGfZbI26thQVO2zB
-	 Eu4TUY6ZENt/QI6IyGpfVxFARy7+Y38OoDSvvJw/OoocnjX7ae5w8uGMHHwwJ0bkF/
-	 Iqaps8DtOgp4Q==
+	s=k20260515; t=1797150892;
+	bh=xSobzysM4fxCW1Zg2cwq6ERRNeumS4YfngK6rlMVfB8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ZsvJNqAHzUCRXE8e951XjiPj9VlEVHX1VthrWGZ6Hd1FamuySylF6PMGprBT5d1XW
+	 RryP+oImTjLnKxqN/tnJ+8pP2TJZYcdeqUpLJUiFaQPHZ7n//MB+Tx9kYjIa8ZRqMz
+	 2t/xyeT3MtN+S7CjO9wG44effhjzFsmybt+AYs9+YIKGXFNQXwoarhyIZehSf9RkxR
+	 Lc1kO7EyGX7MtbemZ1w1X9E8bFjXrT464lW4vyk5xFWahAG+iywg9ZnzdR4pzi3ATD
+	 GHfXL8Ke3qKnEcxjdIdAQBqWLnK71mrkHP1lO4a/to775S7rzUWuN9zms8KVZdHiGi
+	 570kQB+jreCFA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AABB353317;
-	Sun, 13 Dec 2026 08:34:39 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 04182533A1;
+	Sun, 13 Dec 2026 08:34:47 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Subject: [PATCH 0/6] Add the MediaTek MT6983 GPU
-Date: Sun, 13 Dec 2026 14:04:37 +0530
-Message-Id: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+Date: Sun, 13 Dec 2026 14:04:47 +0530
+Subject: [PATCH 03/11] dt-bindings: sound: Add NXP TFA9873 and TFA9874
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -84,78 +83,121 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqAIBBA4avErBPUqLCrRIt+RpsWJpoRRHdPa
- /nB490Q0BMG6IobPJ4UaLcJoixgXkdrkNGSDJLLRkhRsTHnzLjIlKok11zXbcsh9c6jput79cP
- vEKcN5yMP4HleOFBriG0AAAA=
-X-Change-ID: 20261213-aries-gpu-99320f0f5770
-To: Daniel Almeida <daniel.almeida@collabora.com>, 
- Alice Ryhl <aliceryhl@google.com>, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
- Lukas Zapolskas <lukas.zapolskas@arm.com>, 
- Chris Diamand <chris.diamand@arm.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+Message-Id: <20261213-aries-audio-v1-3-686258d9d0d8@yahoo.com>
+References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+In-Reply-To: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jassi Brar <jassisinghbrar@gmail.com>, 
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- Ulf Hansson <ulfh@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-pm@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150878; l=1454;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150884; l=2267;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=PUHcVSQcxX9YxNJ4PBmfIcXFTbGNpx353TjKhoKZRgQ=;
- b=LxHtJE2nUwGGZFhSMasmqrlYolzMnxko0VIC/7ABYPNNXmlIY2eiYxA+7GxjAgOtwiJ8+EFae
- I+DIrS1oZ65AkVH2w6twzjM65mQI9Okq8/bCGrhiKeCIWdXnMAWUtRs
+ bh=6xupCc3DowtUUqL0HFLEQtMf2v91mj+sJRM40ElM+xM=;
+ b=5Bau4yHsqb4Tbu+u56uDPpSGaUb1jeY7DJ3bBu0XRQukmwsPUkeVi95qQizXk8GDWk/9xTHxb
+ Efj/D5t/FhMDDOP3nyWd1ISDi8Dx9YxIh4sLtVviqWcv5n1StkDQEIu
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
  with auth_id=1303
 X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 Reply-To: venkat.yadlapati@yahoo.com
+Content-Transfer-Encoding: 7bit
 
-Add the Mali-G710 of the MediaTek MT6983 (Dimensity 9000) to the
-mtk-mfg power domain and GPUEB mailbox drivers. The MT6983 runs an older
-GPUEB firmware with another IPI ABI and shared memory layout, which is
-moved into the variant data first.
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Tested with panthor on the OnePlus Pad (Mesa needs the G710 id).
-
-I used an LLM-based coding assistant to help write and split these
-patches. I reviewed every change and tested them on the OnePlus Pad.
+Add the NXP TFA9873 and TFA9874 mono class-D speaker amplifiers. Unlike
+the TFA989x, they have no on-chip DSP. Their board settings come from an
+NXP container file, which firmware-name can name.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
-Venkat Yadlapati (6):
-      dt-bindings: gpu: mali-valhall-csf: Add MT6983
-      dt-bindings: mailbox: mediatek,mt8196-gpueb-mbox: Add MT6983
-      dt-bindings: power: mediatek,mt8196-gpufreq: Add MT6983
-      mailbox: mtk-gpueb: Add MT6983
-      pmdomain: mediatek: mtk-mfg: Move the firmware ABI to the variant
-      pmdomain: mediatek: mtk-mfg: Add MT6983
+ .../devicetree/bindings/sound/nxp,tfa9873.yaml     | 67 ++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
 
- .../bindings/gpu/arm,mali-valhall-csf.yaml         |   5 +-
- .../mailbox/mediatek,mt8196-gpueb-mbox.yaml        |  15 +-
- .../bindings/power/mediatek,mt8196-gpufreq.yaml    |  84 ++++--
- drivers/mailbox/mtk-gpueb-mailbox.c                |  26 +-
- drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c       | 322 +++++++++++++++++++--
- 5 files changed, 409 insertions(+), 43 deletions(-)
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261213-aries-gpu-99320f0f5770
+diff --git a/Documentation/devicetree/bindings/sound/nxp,tfa9873.yaml b/Documentation/devicetree/bindings/sound/nxp,tfa9873.yaml
+new file mode 100644
+index 000000000000..6a34da1504cc
+--- /dev/null
++++ b/Documentation/devicetree/bindings/sound/nxp,tfa9873.yaml
+@@ -0,0 +1,67 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/sound/nxp,tfa9873.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: NXP TFA9873 and TFA9874 Audio Amplifiers
++
++maintainers:
++  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++
++description:
++  The TFA9873 and TFA9874 are mono class-D speaker amplifiers with an
++  integrated boost converter and current and voltage sensing, and no
++  on-chip DSP. They are controlled over I2C and receive audio over TDM.
++  The board specific settings are loaded from an NXP container file.
++
++allOf:
++  - $ref: dai-common.yaml#
++
++properties:
++  compatible:
++    enum:
++      - nxp,tfa9873
++      - nxp,tfa9874
++
++  reg:
++    maxItems: 1
++
++  reset-gpios:
++    maxItems: 1
++
++  vddd-supply:
++    description: Digital supply (1.8 V)
++
++  firmware-name:
++    maxItems: 1
++    description:
++      Name of the NXP container file holding the board settings, if not
++      tfa98xx.cnt.
++
++  '#sound-dai-cells':
++    const: 0
++
++required:
++  - compatible
++  - reg
++  - '#sound-dai-cells'
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        amplifier@35 {
++            compatible = "nxp,tfa9874";
++            reg = <0x35>;
++            reset-gpios = <&pio 69 GPIO_ACTIVE_HIGH>;
++            sound-name-prefix = "Speaker 35";
++            #sound-dai-cells = <0>;
++        };
++    };
 
-Best regards,
---  
-Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+-- 
+2.56.1
 
 
