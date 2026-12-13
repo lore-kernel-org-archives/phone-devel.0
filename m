@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150897;
-	b=5qoiqD0TmyD54moVnQaA+3pEin2VtHjFvJ7E9nd4XcJmOg2Aso51Tn/E/a47Lf89GDGW
-	 NW3OQ2QG8vtbzrjRWAyMsgKJ6azgu383Vyg3Jlfmyb+nr4bZGpeFUCnsruORs1N7wrhr1
-	 MOLY6RnwE8d0NPk8SusUp4+5Rlvt7J3MgB8nh6AHLzXOkiY68G7ZL6jPvkUTpLAyw3ibU
-	 hLthZIsKmeqI2W1xEvjhXHIDbZZ78r80OMjmVPF6JV/ROTsDPFFXpK6Tp84TeXCBKB4mo
-	 n5Yx4rvxGRwYyXYS06i/CIvPbzMRAcUShOsshq9Y3sPIrSEF/rP6Yx0i3jH/xt5Zu4w==
+	t=1797150893;
+	b=S8x/g83PVkczmAmjQ+9xaLROqgdgLc0dkhsVICF/bcffOn9SNkYC+gXcQqeW6YvH7oPN
+	 fVP4x45R9uXEEADlUMuUWH+r4WugE6BWzNYkaEd+g0ljxYECC99JSteeLV90pkBCx/jh+
+	 cFUcE2DKOqO08RHNSVv8Y1ICZ672/w676MZ3sPF17EAukz87k2dpV4RN5vSaxNnjdLTh4
+	 UwESKzzS0ZJ3F57QvGfSwTe4jQLzaXevmzeag+GjFhOgQnaSgBQ614KfTDQ7HRfhf5ZgS
+	 /KslaQjxs9m+/mGbarmB8SpeBW6gM7xm5cEh8fJ30OYjkhTztBJ44lwjapu5rt+anHg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150893;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FynjXJmt9nONYP+UHEGS0eBFgSwsoRIJHLNH33ZZ+xM=;
-	b=cybMs9mhW28Wg45hkmJatUuRzXmn1miaREp8NJvLOZFXe5LdvzSHIgmTus2KON0xxwA1
-	 ZMvBuCKIRKW0vSb+2kO+8RwlKTcoe9L6t+AZBMmKMAsH3i3SNG1+D4W/5j2/82bRCbBXk
-	 WX3KeYiH5vfxlmpdXloheKZs5nmsQaSfk2Me6FJDdv5z+MJwpU2ODw3I9zDzm9PPWViTr
-	 XMkbvPvgelC+CqX4dx3JIb/4PaTbmx86m+YvuYVRKbPJeX9Ln3eKC9GKV6/YVDj6+xwFc
-	 77H4yYgiANwNZllc37iOI2ywm+u6gPJ0h9jeSi2XnS1sdu8K4Jgw/6JZtjXmg+Di4eg==
+	bh=l54LRnU7MEHMTiiB/eRtk+h2X32uWMh6/TCA0oBlkn4=;
+	b=P9Wj8h3Nfr42WzjrAZTFN2PBAc8SaYatGfnf2zGXXR3rDwmAw/NhU+Qo8mStYs6KwLUs
+	 J+lZo9Y5M6Qk3cwebh7x1MDiZBuTwHFo0sxDphq3NR6SSE0fN0HHGE3QibV5DH2/Cu/4C
+	 QuQBeMwltlHLDyMwFhS8GKmwuYHfNxL3PyQOJtzagA1L91pnHZ/Ykyg5OweXZOjTG0UhK
+	 dONVLnDYBHQFdEQyKxzJZd3ihvoRV6Qw1xKcjhn9b1hNT0MnLQ0g4SMXZPL7mrneQQwYV
+	 V6/AhkYHk7SXhKJJy2Icy/Ai8VxwLp4umjClOC3F+1VYS0mmCFfxyhOcfIsQddQgyXQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mXBs/aYh";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DK/yzJwn";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3711606F194;
-	Sun, 13 Dec 2026 08:34:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8273860A5BC8;
+	Sun, 13 Dec 2026 08:34:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXBs/aYh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DK/yzJwn
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150897;
-	b=1fKHYXWltn/v0iCrCE9bHifRt9lgNJoV09D46VTH4m46KNmLxdOAVcrt0JsDTrZKeQUr
-	 hvB0ksZbimD13mn+jqy3dBB5nRUrfT/cZ8C/A0p7ekiY8jXh9STDpCw67nZMwrJ+nBMEY
-	 KPeZ9VSUHQ32S+cu8MglTy2YAOo59HqlgyWImEv7KnbrF7iRKHi/K4g3wOezKmSnvcpRi
-	 Biq3DQ8T3AD9SA/djr6RdSTwEq1GywoZMl4woDbTmAUdkB0s89Wmp3la2T66NkxJCJfHe
-	 hfPUtTRu24QRyvE6I5XCV0EA0y2GE2c2R1nxf7gM0HsZNHtgvPzz0ysiTcvhf5gJwLQ==
+	t=1797150893;
+	b=S6AvrEux/DTaGekw3NCS6RiyinQIksqOmT/9X8LWmKCodJwG14FMR+DaFvx3ftD5uHgH
+	 EDN3v7ESA59ntHk2GDDOsYvOOWzbqChusDZvO0MI+HBnGexPcazBfNZmra45UwQQPHmMp
+	 q/i/yyeOmoFPfGtuIhYBfGZn6X5dRkf41lSaq+LCBTBGQir/hkku6M8gTqKpBI/Kpjbyh
+	 fO6Cs9yOa9VPe+gfx2jPRuSx+cDclB1QGHxy/u3LyKg5lwHh7O2rbvSQeDInbFBFGfes6
+	 PC9Wwf+bvHtkJO/nRuloEPC2i8wlgr/2qLqlvIrVH3pQh4gRyZtL9cVyM2RrdAUrISQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150897;
+	c=relaxed/relaxed; t=1797150893;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FynjXJmt9nONYP+UHEGS0eBFgSwsoRIJHLNH33ZZ+xM=;
-	b=VIe9aXoQqpFwRsmfQN79ZYzrtmaXLZ46iYPmH2q7X8G/tg42ak6M3KgRG5/U/FA0okJe
-	 XvTdA7UJ5hz4+IpQTt6EEsOpSKUPZ+aTj2h6UkrS+BUePYTLGuK18lJrSLbtvC4ZwIJnV
-	 SJjM6v6pjsAHbDvv9iI0YlaqSmkkk2by13F7NBjZwiDmkSGX2pXmYQh1hJ8epOSijqU+L
-	 GatcOeDJrIF2gAYthdEe88YU6c+nTtXMyHE4Cobt97lUh7YmygYJdsYg3JAtPS5/NuDWX
-	 Ax4SkoPKhYAYMFrbEQ96aQLRvD7W+qwWp49YHXO4zSJw+pk0XF12O8/KTbrryvaiWlQ==
+	bh=l54LRnU7MEHMTiiB/eRtk+h2X32uWMh6/TCA0oBlkn4=;
+	b=n5uwB05SBjbLeQTYuVxb078Rco3W90lsYfKR56U554zG2Z/3/YtZY0OIeM6GJG1SL6a1
+	 5gWG3s/Awm0Y1X6cCmCoE6SM7l0OMrAOG6sBn6cEfNOoChZTvYvHGs8CMTUK+Jb8sEzoN
+	 rbeZdz3+stdC6NrMTg7IpnaCjhzOD9FalY81BOhErRtKrWh1RTK9TPKH3joEWCRWfmXCU
+	 vi5ZPXAYaUMbRhCem/Ayq97rnd/oNllxC5RbtfzUE11C+eHJ7TMXbCy8azFPMKQDN/lWA
+	 i5mxXb6l3b3g9gNN4Nde7O0AUMhuCXsT0Pdg3iovI3F9PGYBaWzQQ6U22dYR0hKyxsA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B746A1F0180D;
-	Sun, 13 Dec 2026 08:34:48 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A68351F01811;
+	Sun, 13 Dec 2026 08:34:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150897;
-	bh=FynjXJmt9nONYP+UHEGS0eBFgSwsoRIJHLNH33ZZ+xM=;
+	s=k20260515; t=1797150893;
+	bh=l54LRnU7MEHMTiiB/eRtk+h2X32uWMh6/TCA0oBlkn4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mXBs/aYhFrvtupSZAPAFwEDW+HJtjtPGeHRWd3mlHYYDWJTpD0fGqJZDaObffBHfg
-	 m1KSr+1E7eSe2dTbGqxkuCnpcAS4NBI0L+QyjRo/N+bOF2EhHOkO6v9jdKk4K/KYHi
-	 GX8fTIy1Sp/S0U+3N4G+RZn8A8+B4K6Omjhp/XmK1/w3CkeI89Yn01oyReYPgzXOdO
-	 7MkGl3JHdVoHsFatQDDbn3XDrBuZgOHgMx/Mz2BqnjMRue0drtTIyW1557R7srNUrV
-	 PRnY+wjxa+G2sJvObCtiaSSmENNTvN11+WgaWs9xX3a3IcFcqV/rHVB0iDNnfxdGZz
-	 AWQGtKPhngmYg==
+	b=DK/yzJwnAOvTAfeQ9/bSxtGOYjbz2vfZfR9j2ZX5OcMZ066mmwybuuosNqydrYQgl
+	 S64Z74nu679YYmKNogJIuL9FdcVZAdC0SQpOt3slsw01RrHnC7+LXZjP5w8zhCxXNq
+	 EkqXT4zBgX+b5C/+UdqU99arVvUceOYHxq6t2LSUzowH6YFJw3N0/qHfFlbtljm4Xd
+	 w3GfP8gNTHTEt/gH1DXB6+NcsPuV/1q3PHGUlLBtbfEYH86IMunHaoQYOMRwY4oyAP
+	 3uWmdRfTr/pulgaAGAitCEf9qWi+AQ4lcaFh2bhutQ+TdlkQHJpWetNasY5LymHNjq
+	 ooLBInnQ6CdUw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 40316533B8;
-	Sun, 13 Dec 2026 08:34:48 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 9176253396;
+	Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:53 +0530
-Subject: [PATCH 09/11] ASoC: codecs: Add MediaTek MT6338
+Date: Sun, 13 Dec 2026 14:04:42 +0530
+Subject: [PATCH 5/6] pmdomain: mediatek: mtk-mfg: Move the firmware ABI to
+ the variant
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -83,27 +84,37 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-audio-v1-9-686258d9d0d8@yahoo.com>
-References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
-In-Reply-To: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+Message-Id: <20261213-aries-gpu-v1-5-dce6149d3a96@yahoo.com>
+References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+In-Reply-To: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+To: Daniel Almeida <daniel.almeida@collabora.com>, 
+ Alice Ryhl <aliceryhl@google.com>, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, 
+ Chris Diamand <chris.diamand@arm.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+ Jassi Brar <jassisinghbrar@gmail.com>, 
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-pm@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150884; l=10935;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150878; l=6373;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=WQ0gjJkZs67yLSfnnfxbQzXbuRVuFF19vRAJDV+8YW4=;
- b=z81XUHvvm6R4voZpXt70Cufx/e9GRnxtzbmQBVjKoH6e/GkBWDMPR26fGcRbL3D3vESYFAM7t
- czNjdHPwpiqAeIrobJeAXER1bJvIsMIFbUqA/LcJXK0cafYo21uovYN
+ bh=V03GPXKV98FeMt5/6pnTU7iJGMZvZ6TKsSmCZ+LvwUw=;
+ b=2B72ytGLcJlieIUVIZGHPwvfwcgj/ZwB1Jdc5XUg2DlzLXDhjhTGJL/2Hgg6Ggue2D0r6TXtk
+ Z7o6xYc8b3nAfVAzZKoU7M/kawwhZjLexALk48akWxsmETvpQp1hRle
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -114,333 +125,179 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add a driver for the MT6338 audio codec found on MT6983 (Dimensity 9000)
-boards, controlled over I2C. Only analog microphone capture on AIN0 is
-supported: the codec returns it to the AFE of the SoC over MTKAIF.
+Older GPUEB firmware, as on the MT6983, has a different IPI message
+format and command set, and a different shared memory layout.
 
-The power sequence and MTKAIF setup are based on the MediaTek downstream
-driver.
+Move the IPI commands and the shared memory offsets to the variant data,
+and factor out sending an IPI and waiting for its reply. Also clear a
+reply that arrived after its request timed out before sending the next
+request, so that it isn't taken for the reply to that one.
+
+No functional change otherwise.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- MAINTAINERS               |   7 ++
- sound/soc/codecs/Kconfig  |  10 ++
- sound/soc/codecs/Makefile |   2 +
- sound/soc/codecs/mt6338.c | 247 ++++++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 266 insertions(+)
+ drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 72 +++++++++++++++++++++-------
+ 1 file changed, 56 insertions(+), 16 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index a6474e59d1e5..4d22c73e7e7e 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17361,6 +17361,13 @@ M:	Roman Vivchar <rva333@protonmail.com>
- S:	Maintained
- F:	drivers/nvmem/mt6323-efuse.c
+diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+index a52e71b3912a..8607da69caf4 100644
+--- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
++++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+@@ -284,7 +284,19 @@ struct mtk_mfg_variant {
+ 	unsigned int num_regulators;
+ 	/** @turbo_below: opp indices below this value are considered turbo */
+ 	unsigned int turbo_below;
++	/** @ipi_timeout_ms: how long to wait for a GPUEB reply */
++	unsigned int ipi_timeout_ms;
++	/** @reg_freq_gpu: shared memory offset of current GPU freq in kHz */
++	u16 reg_freq_gpu;
++	/** @reg_freq_stack: shared memory offset of current stack freq in kHz */
++	u16 reg_freq_stack;
++	/** @reg_shader_present: shared memory offset of the shader core mask */
++	u16 reg_shader_present;
+ 	int (*init)(struct mtk_mfg *mfg);
++	int (*init_shared_mem)(struct mtk_mfg *mfg);
++	int (*read_opp_tables)(struct mtk_mfg *mfg);
++	int (*power_control)(struct mtk_mfg *mfg, bool enabled);
++	int (*set_oppidx)(struct mtk_mfg *mfg, unsigned int opp_idx);
+ };
  
-+MEDIATEK MT6338 AUDIO CODEC DRIVER
-+M:	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+L:	linux-sound@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/sound/mediatek,mt6338.yaml
-+F:	sound/soc/codecs/mt6338.c
-+
- MEDIATEK MT6397 PMIC AUXADC DRIVER
- M:	Ryan Brue <ryanbrue.dev@gmail.com>
- L:	linux-iio@vger.kernel.org
-diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
-index f4f21560e5a3..e09d8c5d03f7 100644
---- a/sound/soc/codecs/Kconfig
-+++ b/sound/soc/codecs/Kconfig
-@@ -2959,6 +2959,16 @@ config SND_SOC_MT6358
- 	  Enable support for the platform which uses MT6358 as
- 	  external codec device.
+ static inline struct mtk_mfg *mtk_mfg_from_genpd(struct generic_pm_domain *pd)
+@@ -307,7 +319,7 @@ static unsigned long mtk_mfg_recalc_rate_gpu(struct clk_hw *hw,
+ {
+ 	struct mtk_mfg *mfg = container_of(hw, struct mtk_mfg, clk_core_hw);
  
-+config SND_SOC_MT6338
-+	tristate "MediaTek MT6338 analog microphone codec"
-+	depends on I2C
-+	select REGMAP_I2C
-+	help
-+	  Enable support for the MediaTek MT6338 audio codec, found on
-+	  boards with the MediaTek Dimensity 9000 (MT6983). Only analog
-+	  microphone capture is supported: the codec returns it to the AFE
-+	  of the SoC over the MTKAIF interface.
-+
- config SND_SOC_MT6359
- 	tristate "MediaTek MT6359 Codec"
- 	depends on MTK_PMIC_WRAP
-diff --git a/sound/soc/codecs/Makefile b/sound/soc/codecs/Makefile
-index a8a7fd6598c6..4959c70a67ff 100644
---- a/sound/soc/codecs/Makefile
-+++ b/sound/soc/codecs/Makefile
-@@ -198,6 +198,7 @@ snd-soc-msm8916-digital-y := msm8916-wcd-digital.o
- snd-soc-mt6351-y := mt6351.o
- snd-soc-mt6357-y := mt6357.o
- snd-soc-mt6358-y := mt6358.o
-+snd-soc-mt6338-y := mt6338.o
- snd-soc-mt6359-y := mt6359.o
- snd-soc-mt6359-accdet-y := mt6359-accdet.o
- snd-soc-mt6660-y := mt6660.o
-@@ -648,6 +649,7 @@ obj-$(CONFIG_SND_SOC_MSM8916_WCD_DIGITAL) +=snd-soc-msm8916-digital.o
- obj-$(CONFIG_SND_SOC_MT6351)	+= snd-soc-mt6351.o
- obj-$(CONFIG_SND_SOC_MT6357)	+= snd-soc-mt6357.o
- obj-$(CONFIG_SND_SOC_MT6358)	+= snd-soc-mt6358.o
-+obj-$(CONFIG_SND_SOC_MT6338)	+= snd-soc-mt6338.o
- obj-$(CONFIG_SND_SOC_MT6359)	+= snd-soc-mt6359.o
- obj-$(CONFIG_SND_SOC_MT6359_ACCDET) += mt6359-accdet.o
- obj-$(CONFIG_SND_SOC_MT6660)	+= snd-soc-mt6660.o
-diff --git a/sound/soc/codecs/mt6338.c b/sound/soc/codecs/mt6338.c
-new file mode 100644
-index 000000000000..296920e39748
---- /dev/null
-+++ b/sound/soc/codecs/mt6338.c
-@@ -0,0 +1,247 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * MediaTek MT6338 analog microphone capture.
-+ *
-+ * The AIN0 power sequence and MTKAIF setup are based on the MediaTek
-+ * downstream codec driver, Copyright (c) 2020 MediaTek Inc.
-+ */
-+
-+#include <linux/bits.h>
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/i2c.h>
-+#include <linux/module.h>
-+#include <linux/regmap.h>
-+#include <sound/soc.h>
-+
-+#define MT6338_SWCID_H		0x000b
-+#define MT6338_SWCID		0x38
-+#define MT6338_GPIO_MODE3	0x00b2
-+#define MT6338_CLKSQ_CON0	0x098f
-+#define MT6338_AUD_CKPDN	0x230b
-+#define MT6338_AUD_PAD_TOP	0x232b
-+#define MT6338_AUD_SRAM		0x2331
-+#define MT6338_DCCLK1_CFG0	0x2332
-+#define MT6338_DCCLK1_CFG1	0x2333
-+#define MT6338_DCCLK1_CFG2	0x2334
-+#define MT6338_AUDIO_TOP_CON0	0x2387
-+#define MT6338_AFE_TOP_CON0	0x238b
-+#define MT6338_MTKAIF_MUX	0x238f
-+#define MT6338_AFE_UL_DL_CON0	0x2509
-+#define MT6338_UL_SRC_CON2	0x250b
-+#define MT6338_UL_SRC_CON1	0x250c
-+#define MT6338_UL_SRC_CON0	0x250d
-+#define MT6338_MTKAIF_TX0	0x2c87
-+#define MT6338_MTKAIF_TX1	0x2c88
-+#define MT6338_MTKAIF_TX_CFG	0x2c89
-+#define MT6338_LEFT_PGA		0x2e88
-+#define MT6338_LEFT_ADC		0x2e89
-+#define MT6338_AUDENC_MODE	0x2e94
-+#define MT6338_AUDADC_MODE	0x2e96
-+#define MT6338_ADC_L_CLK	0x2e9a
-+#define MT6338_MICBIAS0_CFG	0x2ebd
-+#define MT6338_MICBIAS0		0x2ec3
-+#define MT6338_MICBIAS_PULL	0x2ecc
-+#define MT6338_ADC_CLKMODE	0x2ed9
-+#define MT6338_AUD_GLOBAL_BIAS	0x2f2a
-+
-+#define MT6338_PGA_ENABLE	BIT(0)
-+#define MT6338_PGA_DCC		BIT(1)
-+#define MT6338_PGA_PRECHARGE	BIT(2)
-+#define MT6338_ADC_ENABLE	BIT(4)
-+#define MT6338_LEFT_ADC_CLKMODE	BIT(0)
-+#define MT6338_MTKAIF_48K	(5 << 3)
-+#define MT6338_MTKAIF_4CH	BIT(1)
-+#define MT6338_MTKAIF_ENABLE	BIT(0)
-+
-+struct mt6338_setting {
-+	u16 reg;
-+	u8 mask;
-+	u8 value;
-+	u16 delay_us;
-+};
-+
-+static const struct mt6338_setting mt6338_ain0_settings[] = {
-+	/* MISO0 and MOSI clock pins, 26 MHz audio clock and ADC gates. */
-+	{ MT6338_GPIO_MODE3, 0x7f, 0x11 },
-+	{ MT6338_AUD_GLOBAL_BIAS, BIT(4), 0 },
-+	{ MT6338_CLKSQ_CON0, 0x0e, 0x0e, 250 },
-+	{ MT6338_AUD_CKPDN, BIT(1) | BIT(2), 0 },
-+	{ MT6338_AUD_SRAM, 0x06, 0 },
-+	{ MT6338_AUDIO_TOP_CON0, BIT(7) | BIT(5) | BIT(4) | BIT(2), 0 },
-+	{ MT6338_AFE_TOP_CON0, BIT(0), BIT(0) },
-+
-+	/* 50 kHz DCC clock and the board's 2.7 V microphone bias. */
-+	{ MT6338_DCCLK1_CFG1, 0xff, 0x20 },
-+	{ MT6338_DCCLK1_CFG0, 0xef, 0x61 },
-+	{ MT6338_DCCLK1_CFG2, BIT(4), BIT(4) },
-+	{ MT6338_MICBIAS_PULL, BIT(0), BIT(0) },
-+	{ MT6338_MICBIAS0_CFG, 0xff, 0x10 },
-+	{ MT6338_MICBIAS0, 0x7d, 0x71, 1000 },
-+
-+	/* AIN0 to left PGA, 12 dB gain, then left ADC. */
-+	{ MT6338_LEFT_PGA, 0xc7, MT6338_PGA_ENABLE | MT6338_PGA_DCC |
-+				 MT6338_PGA_PRECHARGE, 1000 },
-+	{ MT6338_AUDENC_MODE, 0x07, 0x02 },
-+	{ MT6338_ADC_L_CLK, 0x7e, 0x2e },
-+	{ MT6338_ADC_CLKMODE, MT6338_LEFT_ADC_CLKMODE, MT6338_LEFT_ADC_CLKMODE },
-+	{ MT6338_AUDADC_MODE, 0x07, 0x02 },
-+	{ MT6338_LEFT_ADC, 0x7f, 0x46 | MT6338_ADC_ENABLE, 500 },
-+	{ MT6338_LEFT_PGA, MT6338_PGA_PRECHARGE, 0 },
-+
-+	/* Send UL1 CH1 over both slots of MTKAIF v4 at 48 kHz. */
-+	{ MT6338_MTKAIF_MUX, 0x0f, 0 },
-+	{ MT6338_AFE_UL_DL_CON0, BIT(0), BIT(0) },
-+	{ MT6338_UL_SRC_CON2, 0x07, 0x03 },
-+	{ MT6338_UL_SRC_CON1, 0x0f, 0x08 },
-+	{ MT6338_UL_SRC_CON0, BIT(0) | BIT(1), BIT(0) },
-+	{ MT6338_AUD_PAD_TOP, 0xff, 0x39 },
-+	{ MT6338_MTKAIF_TX_CFG, BIT(2), BIT(2) },
-+	{ MT6338_MTKAIF_TX0, 0xff, MT6338_MTKAIF_48K | MT6338_MTKAIF_4CH |
-+				  MT6338_MTKAIF_ENABLE },
-+	{ MT6338_MTKAIF_TX1, 0xff, MT6338_MTKAIF_48K | MT6338_MTKAIF_4CH |
-+				  MT6338_MTKAIF_ENABLE },
-+};
-+
-+struct mt6338 {
-+	struct regmap *regmap;
-+	struct clk *clock;
-+	unsigned int saved[ARRAY_SIZE(mt6338_ain0_settings)];
-+	unsigned int applied;
-+};
-+
-+static int mt6338_capture_power(struct snd_soc_dapm_widget *widget,
-+				struct snd_kcontrol *control, int event)
+-	return readl(mfg->shared_mem + GF_REG_FREQ_OUT_GPU) * HZ_PER_KHZ;
++	return readl(mfg->shared_mem + mfg->variant->reg_freq_gpu) * HZ_PER_KHZ;
+ }
+ 
+ static unsigned long mtk_mfg_recalc_rate_stack(struct clk_hw *hw,
+@@ -315,7 +327,7 @@ static unsigned long mtk_mfg_recalc_rate_stack(struct clk_hw *hw,
+ {
+ 	struct mtk_mfg *mfg = container_of(hw, struct mtk_mfg, clk_stack_hw);
+ 
+-	return readl(mfg->shared_mem + GF_REG_FREQ_OUT_STK) * HZ_PER_KHZ;
++	return readl(mfg->shared_mem + mfg->variant->reg_freq_stack) * HZ_PER_KHZ;
+ }
+ 
+ static const struct clk_ops mtk_mfg_clk_gpu_ops = {
+@@ -420,6 +432,33 @@ static int mtk_mfg_eb_off(struct mtk_mfg *mfg)
+ 	return 0;
+ }
+ 
++/* Send @msg on the gpufreq channel and wait for the reply to land in rx_data */
++static int mtk_mfg_ipi_xfer(struct mtk_mfg *mfg, void *msg)
 +{
-+	struct snd_soc_component *component = snd_soc_dapm_to_component(widget->dapm);
-+	struct mt6338 *codec = snd_soc_component_get_drvdata(component);
-+	int ret = 0;
-+
-+	if (event == SND_SOC_DAPM_PRE_PMU) {
-+		if (codec->applied)
-+			return 0;
-+
-+		ret = clk_prepare_enable(codec->clock);
-+		if (ret)
-+			return ret;
-+
-+		while (codec->applied < ARRAY_SIZE(mt6338_ain0_settings)) {
-+			unsigned int index = codec->applied;
-+			const struct mt6338_setting *setting = &mt6338_ain0_settings[index];
-+
-+			ret = regmap_read(codec->regmap, setting->reg, &codec->saved[index]);
-+			if (ret)
-+				break;
-+			++codec->applied;
-+			ret = regmap_update_bits(codec->regmap, setting->reg,
-+						 setting->mask, setting->value);
-+			if (ret)
-+				break;
-+			if (setting->delay_us)
-+				fsleep(setting->delay_us);
-+		}
-+		if (!ret)
-+			return 0;
-+	} else if (!codec->applied) {
-+		return 0;
-+	}
-+
-+	while (codec->applied) {
-+		unsigned int index = --codec->applied;
-+		const struct mt6338_setting *setting = &mt6338_ain0_settings[index];
-+		int restore;
-+
-+		restore = regmap_update_bits(codec->regmap, setting->reg,
-+					     setting->mask, codec->saved[index]);
-+		if (!ret)
-+			ret = restore;
-+	}
-+
-+	clk_disable_unprepare(codec->clock);
-+	return ret;
-+}
-+
-+static const struct snd_soc_dapm_widget mt6338_widgets[] = {
-+	SND_SOC_DAPM_INPUT("AIN0"),
-+	SND_SOC_DAPM_AIF_OUT("AIF1TX", "MT6338 Capture", 0, SND_SOC_NOPM, 0, 0),
-+	SND_SOC_DAPM_SUPPLY("Microphone Power", SND_SOC_NOPM, 0, 0,
-+			    mt6338_capture_power, SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
-+};
-+
-+static const struct snd_soc_dapm_route mt6338_routes[] = {
-+	{ "AIF1TX", NULL, "AIN0" },
-+	{ "AIF1TX", NULL, "Microphone Power" },
-+};
-+
-+static const struct snd_soc_component_driver mt6338_component = {
-+	.dapm_widgets = mt6338_widgets,
-+	.num_dapm_widgets = ARRAY_SIZE(mt6338_widgets),
-+	.dapm_routes = mt6338_routes,
-+	.num_dapm_routes = ARRAY_SIZE(mt6338_routes),
-+};
-+
-+static struct snd_soc_dai_driver mt6338_dai = {
-+	.name = "mt6338-mtkaif",
-+	.capture = {
-+		.stream_name = "MT6338 Capture",
-+		.channels_min = 1,
-+		.channels_max = 2,
-+		.rates = SNDRV_PCM_RATE_48000,
-+		.formats = SNDRV_PCM_FMTBIT_S16_LE | SNDRV_PCM_FMTBIT_S24_LE |
-+			   SNDRV_PCM_FMTBIT_S32_LE,
-+	},
-+};
-+
-+static const struct regmap_config mt6338_regmap = {
-+	.reg_bits = 16,
-+	.val_bits = 8,
-+	.reg_format_endian = REGMAP_ENDIAN_BIG,
-+	.max_register = MT6338_AUD_GLOBAL_BIAS,
-+};
-+
-+static int mt6338_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct mt6338 *codec;
-+	unsigned int id;
++	struct device *dev = &mfg->pdev->dev;
++	unsigned long wait;
 +	int ret;
 +
-+	codec = devm_kzalloc_obj(dev, *codec);
-+	if (!codec)
-+		return -ENOMEM;
++	/*
++	 * A reply that arrived after a previous request timed out has already
++	 * completed rx_done: don't take it for the reply to this one.
++	 */
++	reinit_completion(&mfg->gf_mbox->rx_done);
 +
-+	codec->regmap = devm_regmap_init_i2c(client, &mt6338_regmap);
-+	if (IS_ERR(codec->regmap))
-+		return dev_err_probe(dev, PTR_ERR(codec->regmap), "regmap setup failed\n");
++	ret = mbox_send_message(mfg->gf_mbox->ch, msg);
++	if (ret < 0) {
++		dev_err(dev, "Cannot send GPUFreq IPI command: %pe\n", ERR_PTR(ret));
++		return ret;
++	}
 +
-+	ret = regmap_read(codec->regmap, MT6338_SWCID_H, &id);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "cannot read chip ID\n");
-+	if (id != MT6338_SWCID)
-+		return dev_err_probe(dev, -ENODEV, "unexpected chip ID %#x\n", id);
++	wait = wait_for_completion_timeout(&mfg->gf_mbox->rx_done,
++					   msecs_to_jiffies(mfg->variant->ipi_timeout_ms));
++	if (!wait)
++		return -ETIMEDOUT;
 +
-+	codec->clock = devm_clk_get(dev, NULL);
-+	if (IS_ERR(codec->clock))
-+		return dev_err_probe(dev, PTR_ERR(codec->clock), "cannot get audio oscillator\n");
-+
-+	i2c_set_clientdata(client, codec);
-+	return devm_snd_soc_register_component(dev, &mt6338_component, &mt6338_dai, 1);
++	return 0;
 +}
 +
-+static const struct of_device_id mt6338_of_match[] = {
-+	{ .compatible = "mediatek,mt6338" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, mt6338_of_match);
-+
-+static struct i2c_driver mt6338_driver = {
-+	.driver = {
-+		.name = "mt6338",
-+		.of_match_table = mt6338_of_match,
-+	},
-+	.probe = mt6338_probe,
-+};
-+module_i2c_driver(mt6338_driver);
-+
-+MODULE_DESCRIPTION("MediaTek MT6338 analog microphone codec");
-+MODULE_LICENSE("GPL");
+ /**
+  * mtk_mfg_send_ipi - synchronously send an IPI message on the gpufreq channel
+  * @mfg: pointer to this driver instance's private &struct mtk_mfg
+@@ -434,20 +473,13 @@ static int mtk_mfg_eb_off(struct mtk_mfg *mfg)
+ static int mtk_mfg_send_ipi(struct mtk_mfg *mfg, struct mtk_mfg_ipi_msg *msg)
+ {
+ 	struct device *dev = &mfg->pdev->dev;
+-	unsigned long wait;
+ 	int ret;
+ 
+ 	msg->magic = mfg->ipi_magic;
+ 
+-	ret = mbox_send_message(mfg->gf_mbox->ch, msg);
+-	if (ret < 0) {
+-		dev_err(dev, "Cannot send GPUFreq IPI command: %pe\n", ERR_PTR(ret));
++	ret = mtk_mfg_ipi_xfer(mfg, msg);
++	if (ret)
+ 		return ret;
+-	}
+-
+-	wait = wait_for_completion_timeout(&mfg->gf_mbox->rx_done, msecs_to_jiffies(500));
+-	if (!wait)
+-		return -ETIMEDOUT;
+ 
+ 	msg = mfg->gf_mbox->rx_data;
+ 
+@@ -624,7 +656,15 @@ static const struct mtk_mfg_variant mtk_mfg_mt8196_variant = {
+ 	.regulator_names = mtk_mfg_mt8196_regulators,
+ 	.num_regulators = ARRAY_SIZE(mtk_mfg_mt8196_regulators),
+ 	.turbo_below = 7,
++	.ipi_timeout_ms = 500,
++	.reg_freq_gpu = GF_REG_FREQ_OUT_GPU,
++	.reg_freq_stack = GF_REG_FREQ_OUT_STK,
++	.reg_shader_present = GF_REG_SHADER_PRESENT,
+ 	.init = mtk_mfg_mt8196_init,
++	.init_shared_mem = mtk_mfg_init_shared_mem,
++	.read_opp_tables = mtk_mfg_read_opp_tables,
++	.power_control = mtk_mfg_power_control,
++	.set_oppidx = mtk_mfg_set_oppidx,
+ };
+ 
+ static void mtk_mfg_mbox_rx_callback(struct mbox_client *cl, void *mssg)
+@@ -724,7 +764,7 @@ static int mtk_mfg_power_on(struct generic_pm_domain *pd)
+ 
+ 	mfg->ipi_magic = readl(mfg->gpr + GPR_IPI_MAGIC);
+ 
+-	ret = mtk_mfg_power_control(mfg, true);
++	ret = mfg->variant->power_control(mfg, true);
+ 	if (ret)
+ 		goto err_eb_off;
+ 
+@@ -756,7 +796,7 @@ static int mtk_mfg_power_off(struct generic_pm_domain *pd)
+ 	struct device *dev = &mfg->pdev->dev;
+ 	int ret;
+ 
+-	ret = mtk_mfg_power_control(mfg, false);
++	ret = mfg->variant->power_control(mfg, false);
+ 	if (ret) {
+ 		dev_err(dev, "power_control failed: %pe\n", ERR_PTR(ret));
+ 		return ret;
+@@ -896,7 +936,7 @@ static int mtk_mfg_init_nvmem_provider(struct mtk_mfg *mfg)
+ 		return dev_err_probe(dev, PTR_ERR(nvdev), "Couldn't register nvmem provider\n");
+ 
+ 	cell.name = "shader-present";
+-	cell.offset = GF_REG_SHADER_PRESENT;
++	cell.offset = mfg->variant->reg_shader_present;
+ 	cell.bytes = 4;
+ 	cell.np = of_get_child_by_name(dev->of_node, cell.name);
+ 
+@@ -1006,13 +1046,13 @@ static int mtk_mfg_probe(struct platform_device *pdev)
+ 		goto err_free_mbox;
+ 	}
+ 
+-	ret = mtk_mfg_init_shared_mem(mfg);
++	ret = data->init_shared_mem(mfg);
+ 	if (ret) {
+ 		dev_err_probe(dev, ret, "Couldn't initialize EB shared memory\n");
+ 		goto err_power_off;
+ 	}
+ 
+-	ret = mtk_mfg_read_opp_tables(mfg);
++	ret = data->read_opp_tables(mfg);
+ 	if (ret) {
+ 		dev_err_probe(dev, ret, "Error reading OPP tables from EB\n");
+ 		goto err_power_off;
 
 -- 
 2.56.1
