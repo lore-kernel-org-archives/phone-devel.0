@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150795;
-	b=hpD2lkuKquJRVLwCNNePQqJ3mj5PVStCCoXGFs4zZ850dAxzBKFFLv/zAWjTfWi/JwHv
-	 lvG6Y6Sr0vmNrySqX4wU93HBUFNnPBbmP2HngFAT/jnnVKSaPXbTZmozFvxCCE4B76sVC
-	 QwJHOoLnNnH3SADnlkFM9zxZRCrrrrc+MgWWk0+d66EBvdF7L+mxPO3bZSB6xchMgwpbT
-	 wXeOU30KMDSMoT+2wWJXd01AEdYRMq5upzz3TYJ6B9buVYrGmJjAarjUwFpOvNQkj1Lze
-	 JWVNq6ZvAbClwZIM95c22YJQ3AKLnQoDjQ/vY+1MMMPNDXrpVd5Pi/hcVkd/TKs1Fmw==
+	t=1797150796;
+	b=4ilKPo8PAGVvn7vKcw/k4eHUaY0Qs1qSHoXQhCJY9U8ZeiIVf4aab/8K09oLmgIjJOwP
+	 zGEFahTZCILSfSG4n9TqdHl3Cbu0HSWywb72w9GPMv8y0dx4Di8wB7BrLPnmFkzlJ6QaS
+	 fieJL6OrH2OW93+0IZe5wjUfYzbUu6GA5QJZ3bpzfw/oFQenVNZgGlbVaTSpwl0xp3I2z
+	 8gSwnKqI2XdSizUmb5PeN7Vt2jtSqeCgYi6UiGhr4eulRFUBLhFB0JcXZcRGC/btvqPIL
+	 cgPg5CBNi7MGPJ4jG+qWRFqGyavzWCwMxnxdPagZ6eJNRi3nEVmTMC3YUqrevafnIDw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150796;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YqHFGjiOy4QXudT64KK4vYZMIwseZFsUTPxolVF5P8g=;
-	b=zxY388PDJ5+Px/dZ85QhkCFotOz2nmA7qyeP1OYOeOPukJvsaPvs03FYGoZrjUj7OI07
-	 nxY4QDwjrNPm/R06kYnnr0UUuN3rWPBVi0yb6+2YhFXeTVko9BNH5dwiGYeDJ/E0mrvrO
-	 Xqop00qwQ5dOgjvUECDBmocPbAB++lnjBRQOgDChA7pxo42PpLA0x96j0NVLz15D2SKoQ
-	 l+l2b6rGtUGYmoI3dsXYcoJ3Muxrw6JmdMRQJ4jMTz9e4YaOE+XCiwdqx551XYfZNXnzE
-	 PyWVM5qT+xgzABhnDARxaKh+ln2ImtcZK8POZCKY8rXPg+HYj2e7Pq5cGHFs5Wa/ufQ==
+	bh=cMiRGwfOKj+XZYfBz5JRy3TxgG+JSCRYEmid7LPJnXI=;
+	b=z9N+7qE0YtkPcFr3nOIfS2AfOHMb/2uLjP+nDVsSwz95O/u1fplouOB0LiBdHVPeDUOM
+	 oi/EhQxfdcFtSVhHGDThkgquhiRRdkwpsDV/o3j2VbdiCtm6I7bRUM47NWdkBjauwmAyf
+	 +gjcZcQ716Q/xjoFtmPH/7VR6N+zNMhSM8SBxXSNxQO6mVLN8O6NQjvYcNpltXqNhQsW0
+	 6kudegfKUfld0NS8TW2DYVHVswNyAvHkwMPwTnCe5Sy2j2ge4xokvWDse2S8WOi43h0T9
+	 s4ih5EJ5VjUd/xAcTOLC5/uba2BaXflt3/KlybFEPSepqiSHxo35V78LOpaC1l9I+PQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuwtsJzx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gdK1wEJ0;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95EB060A2607;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB1260A260A;
 	Sun, 13 Dec 2026 08:33:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuwtsJzx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gdK1wEJ0
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797150795;
-	b=w1DqxXPECRueVsz7/G4oWzPKpcPasxWKQSMQkLPGSPoDl3ReMHJatvpoMKkYxTEi2GjT
-	 mPBJFADy/LTcLsyFUYw+q9+9kR7FHzRhYZ5HK+XdTleEWxHMhqOAQcY1PYwafTfvWRpHR
-	 13aIcLNsij5KvBCXXq3r4aOm07zXeGptfl97BucMxr/hXEkkZ14rdXqtrjDOD7tPoKIf7
-	 bS4Na6snMmrZbtmryb6CdXi+XoDn+TrLXVVomzu+R56kUwOur9GYeaKJ2I1dS5IFLP4bA
-	 Zs3ElzuL0CFiicjT4faqRbnTxvKZUCzUCHtmU1MfU0U8usXaefMQzHfNzEt5N6fIViQ==
+	b=TRKQqDavHcmmntB6dyke1rU2BtW+QtoGEbpBMfJ7f5nYa8wYXKFkKZGLQz3kwevasP85
+	 HqYOLZCYu5VG/Yi4LCK5ES/2h5YoMV4HgFYxcUfe76NyboY6VC9/tP+qCq3fJLTVXGQra
+	 ra6SrF/V1aClud7xMeCPRJGI6/zXgaRodUGnOPzUayHA8YsZDOU3CZmzDdx2MLBBIDmRZ
+	 CHQ1Mo24ajqF+4V0xS13qkUvhxUEIVO2YQOUv1f7bEhwsRsD6iOaWl1RXL0PA9mUTrDDl
+	 1iDKDtxxow+JfnGKXYN5xzP3LBu36Byo+Ui15b+xExRJ8k3CDlhdIbY/4AGKg9ddX4g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797150795;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YqHFGjiOy4QXudT64KK4vYZMIwseZFsUTPxolVF5P8g=;
-	b=OrfurG3yS5E6oo6oDcc6L3OzYf+xcG1omYJqktTuE39zRsVWwc6K4dXl13QjBp7Jiksp
-	 4rRwTV3kdoqgkw5jSbzB+qQ9R/ei4w9xyztQ2nuWn43bdnAHnYdCsqIwW6ouNSJBBhnaV
-	 QtaCe0DF7bmode75hFZuGB267bHR65QTxcOsq5Ly6W/YlxM0Y9ArSWOEb24eM5FfyeDuk
-	 Oa2kiJnTENmIRkV1JWNUmydZZ7AapG05KXj3wyyrkE3qSj8jC2z1dJb3pw4FRIKziY/Zt
-	 mskN7cF9DaOrEEzu7I0SfKNDVZZ0d1xt6FCjWGTaOXaEGyD17wcl450e20JOpa+MyQQ==
+	bh=cMiRGwfOKj+XZYfBz5JRy3TxgG+JSCRYEmid7LPJnXI=;
+	b=XYUnrTDluuE8yU+GAkKzMZw80Vv28ti91kU5/L/Ub5UxhH0KjLaA+wl0sXuTON9vWKO1
+	 2OZaIRuyVm0haINA1t8hlMTTqTVAIYYGCP0waEz2s8rX6OYsuTO2Sc9Qh7MnMvzahkne0
+	 daG0OsWUoOHri61rBxE3fM69elAbDVotZjrnhWLMizVoTnLHs3eJtYS2jsVVAAs0OMSio
+	 eVH9XnUJeGPNjH4CK1U4WiWc32vqVbAIohthlfJjBtR7sx2HQlyvOI6PnWxgQwdLBanir
+	 YmNaPEOX597wDm3NcKarXZBiSlCbqye2rz2sBhkK4r552Joa7xm0OyrTylDLJqw5QsA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 32D951F0156B;
-	Sun, 13 Dec 2026 08:33:14 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4AB0A1F01825;
+	Sun, 13 Dec 2026 08:33:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797150795;
-	bh=YqHFGjiOy4QXudT64KK4vYZMIwseZFsUTPxolVF5P8g=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=LuwtsJzxegw9Uyb011Mib3bodTsfp5soG6vZSACJPOVn6rdbgFmCsGE7xwDrIdL2B
-	 5UmiP+KQMMgUB6f8qSreyry28ek1oW7S2RdPY1qBwai+RPiCFtx853r2ojDn5IS5qE
-	 JG9qBJfoIO4GcwMxrQYUrYOy5GtqRHC0Z3htFz8YrcKwSvsyL9sLqgI74W0rFJIF/w
-	 ogqWe16Li2pQ6bqxicSm2hOH94C5uHIG2m7D4tDeYc1RLjtp1P02IUBkOBgzW1p1IS
-	 AhT72sfkCxkLuiXnF1RjbcGUaQ5ychFamvlzQpHO6zMPa5oZ4D3mYag5Fqk1DFQQ+z
-	 me1ohAYzCj99w==
+	bh=cMiRGwfOKj+XZYfBz5JRy3TxgG+JSCRYEmid7LPJnXI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=gdK1wEJ0KQypDRJGnglQMuuh7shc0qVb6JbmCiCq6WI+2KLqK22FaC7beOFiy+Md7
+	 8fjpO0S57XKUqifR0Jv483R8F9HZOwgrqUDTPuZIlSXBBsbKmR+AcqqDLHUm7Cfgcw
+	 AcMKBK5tb5m3irggcp6i6dTdHxlHhLvDlLerGUKP2ke5P8037SjslWWQZUk93wrRyt
+	 Xjp4iEH/3IHhUTgNDmWpIOt0McaCoKKb+h3UT8LjpzDRNxvuUxlzJ/y/DfUjMQ18Uk
+	 Y8JrK19AmUEyaU2+9yievWzBQZGPQsH2+y2dx4cyhpWQjRE+O0I06XNnldNT8Jgpl5
+	 +0ma4BhFdwHCA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B356953245;
-	Sun, 13 Dec 2026 08:33:13 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id CB2C5532A8;
+	Sun, 13 Dec 2026 08:33:10 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:13 +0530
-Subject: [PATCH] Bluetooth: hci_sync: Check the command support of Read
- Sync Train Params
+Date: Sun, 13 Dec 2026 14:03:11 +0530
+Subject: [PATCH 2/2] media: mediatek: vcodec: Fix the first job after the
+ H.264 header
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -84,21 +84,27 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-hci-sync-v1-1-1f5db1ab4b48@yahoo.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Nj3USQct2M5Ezd4sq8ZF2TFPPENItEUyMjA2MloKaCotS0zAqwgdG
- xEH5xaVJWanIJyBSl2loAQ9KiW3IAAAA=
-X-Change-ID: 20261213-aries-hci-sync-4d7af8a52203
-To: Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org, phone-devel@vger.kernel.org, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Message-Id: <20261213-aries-vcodec-fixes-v1-2-912e71c0e397@yahoo.com>
+References: <20261213-aries-vcodec-fixes-v1-0-912e71c0e397@yahoo.com>
+In-Reply-To: <20261213-aries-vcodec-fixes-v1-0-912e71c0e397@yahoo.com>
+To: Tiffany Lin <tiffany.lin@mediatek.com>, 
+ Andrew-CT Chen <andrew-ct.chen@mediatek.com>, 
+ Yunfei Dong <yunfei.dong@mediatek.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Alexandre Courbot <acourbot@chromium.org>
+Cc: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, 
+ linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150792; l=1660;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150789; l=1542;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=K1UMCOJIdDsmIIKc66l73DiK2nEw8zsffPqysX4q4IY=;
- b=UhYzR0l4JDDIgC6Tm4zKs0S+0EomZkhuy6tKSdR6qjgmwqW7HSA6fmt6OXFZeHCcq86jbCwzX
- OP6FDe4kOLVAkVkJtDOdxRfDBuc1TzlmRpi49pmLcjZB8Yblfsj0xtK
+ bh=6/dEoFfXkIkgPfSg3eax0VAM6UuYZ79lyu8cB21kIeY=;
+ b=Hrt/hCD4kmlmVxaVBI5qYG0rq61PTILoqul57GkSvHXzIApLKs3qqGUS1xW/zByUT7goOyWCZ
+ VGRLUJdWMqbBFovRyBSB59hJd3XeuQkhtZm2/Ep1F68b2EAJoPMbVDx
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -109,47 +115,40 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-HCI_OP_READ_SYNC_TRAIN_PARAMS is sent whenever the controller reports
-the Synchronization Train LMP feature. Some controllers, such as the
-one of the MediaTek MT6983 connectivity subsystem, report the feature
-but not the command, and fail it: the initialization then fails and the
-controller can't be used.
+When the H.264 header is encoded at the start of the first job, the job
+is queued without applying the parameter changes of its source buffer,
+and it is queued even when encoding the header failed.
 
-Also check the Supported Commands bit of the command (octet 31, bit 7),
-as done for the other optional commands.
+Finish the job when the header fails, and otherwise continue with the
+parameter changes as for the other jobs.
 
+Fixes: 4e855a6efa54 ("[media] vcodec: mediatek: Add Mediatek V4L2 Video Encoder Driver")
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
-The Bluetooth controller of the MediaTek MT6983 connectivity subsystem
-reports the Synchronization Train feature but not the command, and fails
-it, which fails the initialization.
+ drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc.c | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-I used an LLM-based coding assistant to help write and split this patch.
-I reviewed every change and tested it on the OnePlus Pad.
----
- net/bluetooth/hci_sync.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index ece4d8e44713..56eb51032f3f 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -5554,7 +5554,7 @@ static int hci_get_mws_transport_config_sync(struct hci_dev *hdev)
- /* Check for Synchronization Train support */
- static int hci_read_sync_train_params_sync(struct hci_dev *hdev)
+diff --git a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc.c b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc.c
+index f7e3fbe875d5..52ffd5a85f55 100644
+--- a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc.c
++++ b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc.c
+@@ -1200,11 +1200,9 @@ static void m2mops_venc_device_run(void *priv)
  {
--	if (!lmp_sync_train_capable(hdev))
-+	if (!lmp_sync_train_capable(hdev) || !(hdev->commands[31] & 0x80))
- 		return 0;
+ 	struct mtk_vcodec_enc_ctx *ctx = priv;
  
- 	return __hci_cmd_sync_status(hdev, HCI_OP_READ_SYNC_TRAIN_PARAMS,
+-	if ((ctx->q_data[MTK_Q_DATA_DST].fmt->fourcc == V4L2_PIX_FMT_H264) &&
+-	    (ctx->state != MTK_STATE_HEADER)) {
+-		/* encode h264 sps/pps header */
+-		mtk_venc_encode_header(ctx);
+-		queue_work(ctx->dev->encode_workqueue, &ctx->encode_work);
++	if (ctx->q_data[MTK_Q_DATA_DST].fmt->fourcc == V4L2_PIX_FMT_H264 &&
++	    ctx->state != MTK_STATE_HEADER && mtk_venc_encode_header(ctx)) {
++		v4l2_m2m_job_finish(ctx->dev->m2m_dev_enc, ctx->m2m_ctx);
+ 		return;
+ 	}
+ 
 
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261213-aries-hci-sync-4d7af8a52203
-
-Best regards,
---  
-Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+-- 
+2.56.1
 
 
