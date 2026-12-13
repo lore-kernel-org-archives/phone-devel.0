@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150832;
-	b=TSDrMsCTCmjZEuUG54zUp81fphBYwtn5MlgYQK3MXwUBfpiDLRfYjbSflLAb4EvB0SGU
-	 /D9pv8HkBQymaYGkFkm2TFVyvqu6AOeVfquvnTQRHC8qw9OxQVTI7n5QkH55s/RCV/M9n
-	 fCxYBkLGvkKMdPXlIP72Gn/iJ5n8siOX/uvGMtARAJflicebAhhdErzKQn/oJsUrYKSFD
-	 fHABRkoMBR49jg+vdHpgaa7HavndOzvTWCMbaoIoQ5QzjK2yoRMMDhlkK3ZA6icP9zki0
-	 fMSW98210H0BavToMTbvz2kMVZ3pf8vW1ghePrkn192s4m29KoWQW8sOIAYGkhluqwA==
+	t=1797150835;
+	b=fa1BNCZDJ/DG0ZTyiEBN5c4gu/pnZ8pyFwF+BxbLOeLm3adCOX0g4q8jDHY+9bUs5L4L
+	 /ikpq9HP7HeZTf8Y7Q3z9c/qpsg1EIiwBJjkT0Lr2Mqpc+5MyH4R+Omaz97beIK1HVXMr
+	 /9sVmZFtzm+CLqzEY6aS0JhVwdS9I6wMv8Q8myogn5GGWGIQKUbdv8zukbshlTy30MSpr
+	 YdUD4fygmiHgqfoVTGPFt7gpy0EBO4sQkBnwxkiYJUhXfIGtGS7s23/q+tR54SPS8/hV+
+	 MlyP5esLV4s2CeYzavxosAmYKcPrgRnJFI80QayrVVUF/CCiiQs1QQazsoSr0+ns/6A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150832;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+7lg34K8KZwYyFLmFxEMtsx9lx+yBWe4St+cTcajqoQ=;
-	b=2LonjqKkgLFnAG5yseKPC1BgsBIN7106z0GBNOA07UtbvXMgFVXt5qUuGWOaMDGBWLSA
-	 0KZatyy7h7aySttMFsFGvuYipff87K/+rKQrQqT2g/amrhQucO37zDlB5JbNYggcbWiNp
-	 WMIuwP6uY7ew//bGoio9f1vc3XROzl/VXap5flwSCVuhgTd6kooAnTrcnYLuYMCgvBxHp
-	 7xkebNrKkne/+HP4n5hgkOevXWu5c9mEf5mdVwBss0yu6U17GKMFVLUVTAEJWtxKqFOww
-	 PLok7vGR8nPVFNaKm9+A02aJL0+FJfOoApEGJp59zggaccoHmj06UpZ02PU04eRtUlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150835;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=rv2fpAIBTgYoDwh1t+MoulXYU70WDIDTuOk773p0xrI=;
+	b=Q8KQWJh1y5ml0QaRGn8w4DsGGwnVxffMuuRkvc4MFFswcLVFXSm7rRyqzPZ4rjpkdroC
+	 0vk11L9Sz4WZOecagF2Bp7j7rpGcik/h4W+9MT+n7agoCRH+HXDd0QZIghMTI5ouyIZyv
+	 oL26VrW6gn4V15CjU1k2Yur/oQX10tiyAnf4Dfc23kxxSLJPJ1Flk2iNozYY1k/txyyoH
+	 MgdwFCKr/5Cn0+XEfkVBjNbQaL1FWkgozFyb4GGIervBxy4vHeZZs8qhDz4cI3H76F2Mn
+	 X2wUvXuPqHiI0yXMZ7cfSIib6ZyD7HvQMzwqXm+DfXMTQ4e2wq9o0Snao6Ga+L/rjig==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axjI42kp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hEfZVz7Y;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 744306070BD1;
-	Sun, 13 Dec 2026 08:33:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 918216070BCF;
+	Sun, 13 Dec 2026 08:33:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axjI42kp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hEfZVz7Y
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150832;
-	b=tGHk2olvYLNEOJj/NtZL8eRCBMzoKbqZaFQhIp4tvrb5OS1MXXZt2dnQEG/QgkwU2dgJ
-	 FsR02tgaKkemcu354+IXC/rXc0i4BJdke6UJrsitwjY5nvJwV2ND+Zqydb11xBarC86ES
-	 lsuw67ahvHl28q65ZWHI3BSp1wBYxYXwSzHjtjQwL6YcXDmu7vGhRupKtqwKgLNix46AV
-	 RTgRGojwnlyCOR7s53oW/fQHAC/MRubwSycBCfmB9FvlOnqkSTSqSHgxvNTmsGpHDi9LX
-	 JdWyfzJekZIKkEbsAKoVRjAJomyabjqv3HUo44SHesTlYQlX4vZYhu1ia/nyGigRpVQ==
+	t=1797150835;
+	b=Fffrb6AIpM6Ujwu8HpMPNoFKs92kqhv7zRzRmSjT3VbS6I2uN8yq3uJUfO+j6ov2FApw
+	 gQBuxCfLaB+frUE3Uu0Zfv+eBwvjAtwrgX0rwNBKryWJ3ign0893ckh9HeAjV+mqu3J55
+	 kHyFNfsSiDWp9vUwmUjqfrgwY+YsEEXIZK2Uwx7VhIegw9TyxXKWSFyLDlf6prq0O+UKt
+	 SKKoqYn7s0n2jDa0QuS1kZynwUuf3iG+OnPsMx4CEGFIXqqxXz3rWSmYj8efIB4eCMew8
+	 2C019cs5bNYrse9sImd1nN7wCCfbuAf5s52sQtkwz/1aQTF/R2jQy610xR+ZWb05zTA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150832;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+7lg34K8KZwYyFLmFxEMtsx9lx+yBWe4St+cTcajqoQ=;
-	b=xRLh9awyGRFcgR4DZwTGbyOyj9+YPMSsidS3++8gZpkWo7cd0g4ug/3MxZREkmDDOdMw
-	 zXOWTGA4LCPyUBdjYECESwPYAegIAZfrjrXWYiuYefaJvrFrskvAdlAAngt/VIg0F/Kke
-	 8C9YWj2THk1lT7vrVTEz2fDGUUKlHYb3+KWHy4qQ8YOZnn5i70MpB0l6qWgYdv5AEtoQC
-	 ArXlJsI/6FimiSAKpRM2RdnxkapmSBXXYlazp+D98zwyOKq8RPttWJRElI1DzrheVAv4K
-	 XNPm4aUdY98VIX7VF/2NqHl9IZpK/mOIV7q5zkmVCeVPQyGZWyP8wjoo9cAcrf8SKMw==
+	c=relaxed/relaxed; t=1797150835;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=rv2fpAIBTgYoDwh1t+MoulXYU70WDIDTuOk773p0xrI=;
+	b=XnbSgLyT/UJWMd90n+yIL+k4QX8ZkkML1NDBHkibQPeOBclAGVQUorsmetxoKRvGv+k2
+	 N2MbEBDGuue0wq+oPfRE4IfNIARKUAr/pVrBr5+iNamnfuAXy+j8kprY3FdC/q2cJC9JD
+	 4vUVIC+CykTh1SgTaA5zBrvmSO6cV02Hqlmk/aHuFjk0GxX2ssr97ZonZjMzXcmgR7dgk
+	 QD+zZ5v52uCOMWAI8+8Q8z5uZ3vbQF4vNFZROAI7sAc1+7WY2xdAAbWQrgDOmMQnPNuIx
+	 PnqxRLGvnru2z9rZHiAmwRMz+sGlcA78DpSzw3eL8nVzwESA47egGdqLjbhItPvYxzA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 63CF21F01565;
-	Sun, 13 Dec 2026 08:33:51 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id EE1851F00936;
+	Sun, 13 Dec 2026 08:33:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150832;
-	bh=+7lg34K8KZwYyFLmFxEMtsx9lx+yBWe4St+cTcajqoQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=axjI42kpJyPAzM5ysAprf1nWbxzRiKCX5SEqddxG1cGRLcYEAvJp1Zd8iU1RI/dFd
-	 GbznAy4J3OeMEjO/54dgeju/BXmss7pDyXjyhPjUqC5rI5SzSF4RQ7qoCG/Gf3Zoo5
-	 OFZnuvzbPhyHUxF/lJn28KQCiL4ADfNNvy1Clwo3MBluM0xETYDKCZN3pMFR63fsoE
-	 eRJEsGnHJh8p0dT9XbM2t+KNonw8W0XukI3bQdrEl6HeXpqAOmCJG0vG7gA8bZzqjv
-	 Fr0CZyu3WKgGcHKQLWq+oDZNcm8dxHyaDvzAqxMKXVL5cM7YddUv6mnl9cH24+PD9O
-	 +t1IWh1Lr2Ygg==
+	s=k20260515; t=1797150835;
+	bh=rv2fpAIBTgYoDwh1t+MoulXYU70WDIDTuOk773p0xrI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=hEfZVz7Y8fRDp90wCNOezCDEI22fefsyrBz36z6RNQ7pQ2fo/N0D6vrbiLQ7Qy1FD
+	 0ei3M+SE9m7QR4wEmSW0K1Mlt4dil6Ej4HQd0GijQexO3pCBp6EQXqvCXydh1IRZwl
+	 Jdclapr1g8E0+dRn/Vi2qoeafVXHZxFlXmiDdgbFQddBlVgZWF9sNYeF+GwSk8KlAT
+	 ezDbNgy71lFemMR6SkBTG7T/klGtp5E9+F/UBoT/cG0/e5i7HDxptz2F0Lsr9UKJeN
+	 HNucwJauv8o6SZ8GjnqiOyVelgEqS6naFs83Ze74R96ceI4d5otqolfNaqadq/3vqb
+	 UFnG0mq8FoCEQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E56BF532FA;
-	Sun, 13 Dec 2026 08:33:50 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 7C280532DA;
+	Sun, 13 Dec 2026 08:33:54 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:51 +0530
-Subject: [PATCH 3/3] spmi: mtk-pmif: Add MT6983 support
+Subject: [PATCH 0/2] i2c: mt65xx: Add MT6983
+Date: Sun, 13 Dec 2026 14:03:53 +0530
+Message-Id: <20261213-aries-i2c-v1-0-2fb1592c46cc@yahoo.com>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -83,76 +84,57 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-spmi-v1-3-1a034162f18d@yahoo.com>
-References: <20261213-aries-spmi-v1-0-1a034162f18d@yahoo.com>
-In-Reply-To: <20261213-aries-spmi-v1-0-1a034162f18d@yahoo.com>
-To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>, 
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqAIBBA0avErBN0JImuEi3MxpoWFloRRHfPa
+ vng8y9IFJkSNMUFkQ5OvIQMVRbgJhtGEjxkA0o0CpUW9s0FoxMetTVVLaXXPeR+jeT5/F5t9zv
+ t/Uxuewdw3w/FyY4fbQAAAA==
+X-Change-ID: 20261213-aries-i2c-f23a65800f3b
+To: Qii Wang <qii.wang@mediatek.com>, Andi Shyti <andi.shyti@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
- Hsin-Hsiung Wang <hsin-hsiung.wang@mediatek.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
- phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-i2c@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150829; l=1326;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150833; l=1048;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=0RNf5p+og8BnxFITFNaRHqIeiBfg2fzsVUtBiMckJvE=;
- b=Bw95VRwhH9W5DN7obXGb2wqOiQPSjlthX31Tr3ixkOqJ9AnN2yYqjjA8CgphGmvJICNJbPK7Z
- uUGhCJ6hF2mC8Zl72mO+e2t3hLgmKvZ0XWYsmPizD4MvQJywkmWEw3S
+ bh=CZKnuEwHPOnuATKh8T26LJFFkeyu3HeNrxH1IF6o0rs=;
+ b=qoxOqb/xbh/JlrKBA1YeWms/w0ox6bngzwQKTP6cp+sveCIsk59LGHms03iCVhkE3IDiQuQSx
+ 3XxmRA/tHuFAgkXoItbJUKgMPMFlHHsjliE7lyNrCJ1IAhpR1Az9il0
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
  with auth_id=1303
 X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 Reply-To: venkat.yadlapati@yahoo.com
-Content-Transfer-Encoding: 7bit
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Add the I2C controllers of the MediaTek MT6983 (Dimensity 9000), and the
+controllers of its SCP subsystem, which the AP shares with the SCP: they
+have no DMA engine, and the AP has to route their interrupt to itself
+and resume the arbitration with the SCP after errors. The MT6338 audio
+codec of the OnePlus Pad is on one of them.
 
-The MT6983 SPMI controller uses the MT8195 register layout, with the
-SoC channel 2 for the application processor like the MT6873. It is a
-SPMI 2.0 controller with the Request Capable Slave interrupt, which the
-PMICs on the bus (MT6363, MT6373 and MT6685) use for their interrupts.
+I used an LLM-based coding assistant to help write and split these
+patches. I reviewed every change and tested them on the OnePlus Pad.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/spmi/spmi-mtk-pmif.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Venkat Yadlapati (2):
+      dt-bindings: i2c: i2c-mt65xx: Add MT6983
+      i2c: mt65xx: Add MT6983 SCP I2C controller support
 
-diff --git a/drivers/spmi/spmi-mtk-pmif.c b/drivers/spmi/spmi-mtk-pmif.c
-index 067dd468f8b5..697f505aaead 100644
---- a/drivers/spmi/spmi-mtk-pmif.c
-+++ b/drivers/spmi/spmi-mtk-pmif.c
-@@ -640,6 +640,13 @@ static const struct pmif_data mt6873_pmif_arb = {
- 	.soc_chan = 2,
- };
- 
-+static const struct pmif_data mt6983_pmif_arb = {
-+	.regs = mt8195_regs,
-+	.spmimst_regs = mt8195_spmi_regs,
-+	.soc_chan = 2,
-+	.spmi_ver = 2,
-+};
-+
- static const struct pmif_data mt8195_pmif_arb = {
- 	.regs = mt8195_regs,
- 	.spmimst_regs = mt8195_spmi_regs,
-@@ -859,6 +866,9 @@ static const struct of_device_id mtk_spmi_match_table[] = {
- 	{
- 		.compatible = "mediatek,mt6873-spmi",
- 		.data = &mt6873_pmif_arb,
-+	}, {
-+		.compatible = "mediatek,mt6983-spmi",
-+		.data = &mt6983_pmif_arb,
- 	}, {
- 		.compatible = "mediatek,mt8195-spmi",
- 		.data = &mt8195_pmif_arb,
+ .../devicetree/bindings/i2c/i2c-mt65xx.yaml        |  15 +++
+ drivers/i2c/busses/i2c-mt65xx.c                    | 142 +++++++++++++++++++--
+ 2 files changed, 145 insertions(+), 12 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-i2c-f23a65800f3b
 
--- 
-2.56.1
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 
