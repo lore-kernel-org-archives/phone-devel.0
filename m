@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150880;
-	b=yO7CKYUXd6Bfd0VjzumA1LmgYDLC33LAUtp9S+bOTj58dGzSdgZx01EDF8svTAYKEunp
-	 ai0JPXGbmHMm+hJnE+mWmro/r2F+vkt2GQEomHPiXtXpQ9N6+85HmhJkH8uRFm5osuIYj
-	 gv8nAW6mIQxcOT6plmMmorX70sBjwZdViMPpBBlTdeimAMc3HM4rJ8w16WQ2nNlemQojt
-	 D7FFIfqKBoJ2VqcNkxz06yV+RnNqHr+8Vg+jJJcza9eqHRFm9+BVaHIcOCx5BYFTrDpZ5
-	 jvwb92iJU51ZQ2F2TNLI55IKT2huuIxSKpjcxQ4cCi+i8mb52pmKaWBWXpSu63X+ipg==
+	t=1797150882;
+	b=sLWRJIOCF6E8488H3XXVDDXrwIoJHCj9L13ng9zwA9pM29pdcgMoPKfT2Se1PT2yyceQ
+	 nNJNfabRKVLKAdaAX8SlHmihI3ZfL0eU3ryPUqJFEQqIV2WSTwsCnSLxM7a5W55v7QQkA
+	 H//4/4pkQqm2KhASHz+kXVPAjKqYsu9mazx/tNH11GzG3CUuzASdJ2wwgQnWsZg1oVDQA
+	 mjRjqJx0hyjUnURLhl0KLiW2G3OmYSt4EdDBMK6JpY/cL5B5LWnQRNGl85zq1MicvyY19
+	 gct1nkQ5/bmDQphvtOjji9fXGl/nIyFOJvKZBREuzjcRErW4ySII115bxmKjW21Pm+w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150882;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2upssKPXQqguBHPXCchALA7sYIiLmVUX/7TbUI7GAF8=;
-	b=R6lIVxAo0lDB7hNghsa23yD3SP//VyNhSJGoJMn913aCHfPRAQjN+ogFy2G/VmIj9K4n
-	 179gSzcizsgy8WRlZ7/nNY33jfp+VXDIg33wh2ikHxUkngPIJheiynYKNE5ow//6xgREq
-	 crhP+LGFhnncjDOgCNXjRmDv84CKv4b0JqbVIDWlX5gu4QzHElJC4BVqTK2rejSQ/XCbu
-	 3QjztVd89yIhr+ymxG7JQEFUXi7OyUlNtvS1ySywPX9iw5wtuO4ho/3eSUdGQ3GHtqjBR
-	 9yv7MyepdeFhlNmNL/7Ijn3D/LbKWgRJ3CpWHMN2lJbkEwwTBkqW9Bjo9RlIeOqwqcA==
+	bh=DOO6vQclsxt2SnOWFUCkishAUXXaoJxX68e/wpVE9xg=;
+	b=wLUL2hY2nOKe9sI9hpuU7ok+T/lrfMyYmJ6Ha4h+aXLlWH7d0kdMBedoy+eWMpHkG3yW
+	 UdD4IPbBWfHgnNDqEXe7y9LftCgdx49bCDNrZVxp5knfj2IE1P8nhBuzbuCObv8NHjg1P
+	 DVesitcv4XRrZFlamKkCzvQ+PjQotmZPXuVE7F0VJHNfBTO/JnFt4jGhpiWXwr1xEZgR3
+	 /p+XrIRcMGFWiDB+8wRKpUa8kH3RAO5FfQVt2DdCoNSAu0gw2TITRPnqkxv1Q/rZLVNO9
+	 6JFMQiki4QCxY07bFTBgsyJGsNXzFpU+1Xq2OPu56CJltzMkpxZiZ3AH6cwFPdqcUFw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+e0gDGP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGd6GAio;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE07A606B561;
-	Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B8A760A6F6D;
+	Sun, 13 Dec 2026 08:34:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+e0gDGP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGd6GAio
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150880;
-	b=2EB9kCDpbT9OrI7BuOQOuf/hZJvBMDzFyYWPf2meIUK2khhYbhVG/PDOQ5cvnIxOHxe8
-	 fswbHW6miV/7NEciiIxWlbccpl3JR8DEaR1RlGK7E68vB9jCd+VHbxY+wPnJKguCmP2ex
-	 67A824Vb4SF8QKPFzR98y42iCGVb5Ikd8oqUl8Nyj40clYzpOn0aOLimhNzZVIOmd6NMR
-	 uRzuo/qg8y7qlzTLlaloFzZtcWHd2qpv6MSegHy50TQ6rnu+abFejVzGqmG9HLSRoJMcg
-	 g5EH9K68RP8WmOgMVTgG3uKdt/tPnPXw7nVpip/x/tj90EOiCtp8lA2GiXIjnyQJHew==
+	t=1797150882;
+	b=KWzUCnoOeqywC7F6VEf6KKSa9t7+sRjMJ9aripCgr1e96EbKfLja1MW/FmDKQnvmpxy2
+	 ZtzSEBJhJ++Boknn43CfwgNo8Hrz5+oseJ13QxPFyTxD/GKmpPQbj9tJ/ldHB1dJR+RYR
+	 Z7LoOGusR8ys8dn8BfRFQb+TXkiZJ5/d3y0D+gXVPm9KmGe3aphvf5EfQghSe2Pglqgcq
+	 3PKAcCbdD4UtFJWTyRe4Wy3FT51KpplMhgGSG2HBHDUZkMYG7JFKMW+LXnqn/WBmjoMrs
+	 sqYfkv6JXRA0bFpDESF4RhVaiLAt6xgcIEj2OTn8f/nkz61x2ZRbPTl8cH8aN42VvkA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150880;
+	c=relaxed/relaxed; t=1797150882;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2upssKPXQqguBHPXCchALA7sYIiLmVUX/7TbUI7GAF8=;
-	b=NSFSQl7ZEhizTFNgMUeB+e50moVqjLJbWq5BCJehnCCE6/DOmt5BwiOkRIoyZBhCwRBE
-	 PuRYQnCpn9z2gARGVDSjixuO7b0G6gvBtRuhqP18bs5dPNScwf4TekIQXExWQw99YYCRj
-	 aRQxavQkTyLlwN6ivai2LkusGBrphrdrAeA7BYhw3VAC0zXdvOJycYqCbCH7jT9JdI/X5
-	 IUtYGYBgszd5m2Eud7tiyGM+Tw5fQd7unqqUMvlOlIOq6/MIxLxzXe/yehOjuW1LY3PAd
-	 CptS1Qlp5eT8lfVTpH3J7UYDome+Kw4uxzViHb+iI6uiRm72izjmV2OZx60S6ro1vWA==
+	bh=DOO6vQclsxt2SnOWFUCkishAUXXaoJxX68e/wpVE9xg=;
+	b=ja+pi3FNdHfahdTvLfdo1lsfXrgTf543EHGA0k4hqu0Lsd8E7HExYUVwmrblbBUdYlBF
+	 O/US+kzs8/m2ipbohIFlll6agFsXQpYe4ZQgQRNTlIFnREd03ApU2Niz42i5O/n1xY8cd
+	 bBKcsM2Ib+A2COM8EdAOU+WFzB8loEUvL5wj5wyWZWGEAM4w9WIuSLJMzpzfQ22x4TiyH
+	 0QrhJmLdHg5bn4V/t4BdohZ/7Mnilg/oCATUsV9cSJBaTtqbWACFX//YkMJDF10MAQoX/
+	 jypIEtPRh3Z/tVEnbCHrn6LyBH23I0IILChfV4fmHPqrxHiZOIwueMoJjqhYHRT9R0w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D21851F0156D;
-	Sun, 13 Dec 2026 08:34:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150880;
-	bh=2upssKPXQqguBHPXCchALA7sYIiLmVUX/7TbUI7GAF8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=M+e0gDGPxH0GeEKT2MKD4xeCxGU+utrLAnLOcRmBqQBk4ebOsAbB6KEJZfUi7OL2C
-	 rgEa0/oMpOF+XqqLw1L1eMowv5yszivEoM2DmTWjL2UESWgYPcBnISBq3wN1H4bY/E
-	 gWLFTf/zO+bz6+l58s2XyIqqUxrO855i6bdGn3jFT7BbzYUlpQn+9KCvJ8rdxKIsNu
-	 aTJ8CfhJyOmOsQlJjo47bI3ZW0HJSyAXtfb0beMBnfDw+V9jBehZlz029P8bRqaSiV
-	 cRSJW23fmNx8MmdWVJaQEMfNK6m0qtmMJn8/PlY5bHUvfadMy4qZczKo1eZw3MmUb3
-	 u0q5AUuDk432g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 045015337F;
+	by smtp.kernel.org (Postfix) with ESMTPS id B32A31F01576;
 	Sun, 13 Dec 2026 08:34:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797150882;
+	bh=DOO6vQclsxt2SnOWFUCkishAUXXaoJxX68e/wpVE9xg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=gGd6GAiouP5YojvQQAXFHLd6wFPL3uZPMguAv7tmLep+E2EBF32267E80VjcBImj7
+	 dEHo5peyJY1xnv11tIkNTJMP/ey8K3GgLnIjdz1UbT70jeWRmug64eDaPOFpsSez1l
+	 sz18EtXD7heFzjaJo/6EMTq7UDplZb2m/s9yOIxpevzpRpcs24IRvCipOFSO5Whj0k
+	 mU73FPxDtZw+1fyTEjVOMBt8yQ5plqojaalSVV3IyauTIYdITR5nWBeXiZ3b0FhBJz
+	 rV5jBf5oHerV33o+6mM8Ua2bJUiGOjcBsmixlDC1lIilSnPQVwOtYePrMTMuE/Hms3
+	 +XjYGbcguMphA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1B7AC5336B;
+	Sun, 13 Dec 2026 08:34:33 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:33 +0530
-Subject: [PATCH 10/11] usb: typec: tcpci: Pass the BC1.2 operations through
+Date: Sun, 13 Dec 2026 14:04:28 +0530
+Subject: [PATCH 05/11] mfd: Add MediaTek MT6375 SubPMIC
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-mt6375-v1-10-ec9d2d66f980@yahoo.com>
+Message-Id: <20261213-aries-mt6375-v1-5-ec9d2d66f980@yahoo.com>
 References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
 In-Reply-To: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
 To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -105,11 +105,11 @@ Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
  mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150863; l=2644;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150863; l=10939;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=QEQq1l/Fkl2Dhg80UcwWNG+Wf13CVn9hdigPoxEMJSg=;
- b=JNEJPbiaX0B4jk82gmnQ5Cbq6uxyVoQwnLeLeaeeBSJUXz5Gac+72+jjKnERja//DSUSbAr21
- 27WXTvq9c2bBdWv2levPHTnItPjio6m9XsbFw7jbZSyzGVB+yzkAc7+
+ bh=j1dz/wYmz9pbyyQlIwSDhL9LI9m0UK23mNJDUM9VUFs=;
+ b=Ina/Yptl/M0S6k8sL+3K0qN12c7gdIKkmiH8M/ivZlv0Ze1zzfBTCfSQNjnVI6a2jiKCXtG7K
+ YzXlke64dWpDbiaAISlonnB7yTkehPEEBF/j8YBToQb0cFWXIIscqnn
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -120,75 +120,344 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Let TCPCI drivers provide the BC1.2 detection operations of TCPM.
+The MediaTek MT6375 SubPMIC answers on six I2C addresses, one per
+register bank. Register addresses are 16 bit for its function drivers:
+the high byte selects the bank and the low byte the register in it, and
+bank 0xf2 is the second page of the Type-C controller registers, which
+take a 16 bit address on the Type-C client.
+
+Add the core driver, which provides that regmap, and the interrupt
+controller for the charger, ADC and Type-C interrupts, and registers the
+ADC, charger, fuel gauge and Type-C functions.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/usb/typec/tcpm/tcpci.c | 19 +++++++++++++++++++
- include/linux/usb/tcpci.h      |  6 ++++++
- 2 files changed, 25 insertions(+)
+ MAINTAINERS          |   9 ++
+ drivers/mfd/Kconfig  |  12 +++
+ drivers/mfd/Makefile |   1 +
+ drivers/mfd/mt6375.c | 259 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 281 insertions(+)
 
-diff --git a/drivers/usb/typec/tcpm/tcpci.c b/drivers/usb/typec/tcpm/tcpci.c
-index 94277de40843..1c2238fbadde 100644
---- a/drivers/usb/typec/tcpm/tcpci.c
-+++ b/drivers/usb/typec/tcpm/tcpci.c
-@@ -379,6 +379,20 @@ static int tcpci_set_pd_rx(struct tcpc_dev *tcpc, bool enable)
- 	return 0;
- }
+diff --git a/MAINTAINERS b/MAINTAINERS
+index a6474e59d1e5..5b682bcd2b94 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -17361,6 +17361,15 @@ M:	Roman Vivchar <rva333@protonmail.com>
+ S:	Maintained
+ F:	drivers/nvmem/mt6323-efuse.c
  
-+static int tcpci_start_bc12(struct tcpc_dev *tcpc)
-+{
-+	struct tcpci *tcpci = tcpc_to_tcpci(tcpc);
++MEDIATEK MT6375 SUBPMIC DRIVERS
++M:	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml
++F:	Documentation/devicetree/bindings/power/supply/mediatek,mt6375-*.yaml
++F:	Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml
++F:	drivers/mfd/mt6375.c
++F:	include/dt-bindings/iio/adc/mediatek,mt6375-adc.h
 +
-+	return tcpci->data->start_bc12(tcpci, tcpci->data);
+ MEDIATEK MT6397 PMIC AUXADC DRIVER
+ M:	Ryan Brue <ryanbrue.dev@gmail.com>
+ L:	linux-iio@vger.kernel.org
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 86da51203dc1..483bee985734 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -1179,6 +1179,18 @@ config MFD_MT6360
+ 	  PMIC part includes 2-channel BUCKs and 2-channel LDOs
+ 	  LDO part includes 4-channel LDOs
+ 
++config MFD_MT6375
++	tristate "MediaTek MT6375 SubPMIC"
++	select MFD_CORE
++	select REGMAP
++	select REGMAP_IRQ
++	depends on I2C && OF
++	help
++	  Say Y or M here to support the MediaTek MT6375 SubPMIC, an I2C power
++	  management IC with a battery charger, a fuel gauge, a USB Type-C
++	  port controller and an ADC. This driver provides the register
++	  access and the interrupt controller shared by its function drivers.
++
+ config MFD_MT6370
+ 	tristate "MediaTek MT6370 SubPMIC"
+ 	select MFD_CORE
+diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+index 75c337797125..c2400245ee56 100644
+--- a/drivers/mfd/Makefile
++++ b/drivers/mfd/Makefile
+@@ -191,6 +191,7 @@ obj-$(CONFIG_MFD_MP2629)	+= mp2629.o
+ 
+ obj-$(CONFIG_MFD_MT6360)	+= mt6360-core.o
+ obj-$(CONFIG_MFD_MT6370)	+= mt6370.o
++obj-$(CONFIG_MFD_MT6375)	+= mt6375.o
+ mt6397-objs			:= mt6397-core.o mt6397-irq.o mt6358-irq.o
+ obj-$(CONFIG_MFD_MT6397)	+= mt6397.o
+ 
+diff --git a/drivers/mfd/mt6375.c b/drivers/mfd/mt6375.c
+new file mode 100644
+index 000000000000..067a65f67c36
+--- /dev/null
++++ b/drivers/mfd/mt6375.c
+@@ -0,0 +1,259 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * MediaTek MT6375 SubPMIC: charger, Type-C port controller, ADC, fuel gauge
++ *
++ * The chip answers on several I2C addresses, one per register bank. Register
++ * addresses are 16 bit: the high byte selects the bank (I2C client), the low
++ * byte is the register in that bank. Bank 0xf2 is the second (16 bit
++ * addressed) page of the Type-C controller.
++ */
++
++#include <linux/bitfield.h>
++#include <linux/i2c.h>
++#include <linux/interrupt.h>
++#include <linux/mfd/core.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/regmap.h>
++
++#define MT6375_REG_DEV_INFO	0x100
++#define MT6375_VENID_MASK	GENMASK(7, 4)
++#define MT6375_VENID		0x7
++#define MT6375_REG_CHG_IRQ0	0x1d0
++#define MT6375_REG_CHG_MSK0	0x1f0
++#define MT6375_NUM_IRQ_REGS	16
++#define MT6375_BANK_TCPC_RT2	0xf2
++#define MT6375_REG_MAX		0xf2ff
++
++enum {
++	MT6375_BANK_TCPC,
++	MT6375_BANK_PMU,
++	MT6375_BANK_BM,
++	MT6375_BANK_HK1,
++	MT6375_BANK_HK2,
++	MT6375_BANK_TM,
++	MT6375_NUM_BANKS,
++};
++
++static const u8 mt6375_bank_addr[MT6375_NUM_BANKS] = {
++	[MT6375_BANK_TCPC] = 0x4e,
++	[MT6375_BANK_PMU]  = 0x34,
++	[MT6375_BANK_BM]   = 0x1a,
++	[MT6375_BANK_HK1]  = 0x4a,
++	[MT6375_BANK_HK2]  = 0x64,
++	[MT6375_BANK_TM]   = 0x3f,
++};
++
++struct mt6375_info {
++	struct i2c_client *i2c[MT6375_NUM_BANKS];
++	struct regmap_irq_chip_data *irq_data;
++};
++
++static struct i2c_client *mt6375_bank_client(struct mt6375_info *info, u8 bank)
++{
++	if (bank == MT6375_BANK_TCPC_RT2)
++		return info->i2c[MT6375_BANK_TCPC];
++	if (bank >= MT6375_NUM_BANKS)
++		return NULL;
++	return info->i2c[bank];
 +}
 +
-+static int tcpci_stop_bc12(struct tcpc_dev *tcpc)
++static int mt6375_regmap_read(void *context, const void *reg_buf,
++			      size_t reg_size, void *val_buf, size_t val_size)
 +{
-+	struct tcpci *tcpci = tcpc_to_tcpci(tcpc);
++	struct mt6375_info *info = context;
++	const u8 *reg = reg_buf;
++	struct i2c_client *client = mt6375_bank_client(info, reg[0]);
++	struct i2c_msg msgs[2];
++	int ret;
 +
-+	return tcpci->data->stop_bc12(tcpci, tcpci->data);
-+}
++	if (!client)
++		return -EINVAL;
 +
- static int tcpci_set_vconn(struct tcpc_dev *tcpc, bool enable)
- {
- 	struct tcpci *tcpci = tcpc_to_tcpci(tcpc);
-@@ -929,6 +943,11 @@ struct tcpci *tcpci_register_port(struct device *dev, struct tcpci_data *data)
- 	tcpci->tcpc.cable_comm_capable = tcpci_cable_comm_capable;
- 	tcpci->tcpc.attempt_vconn_swap_discovery = tcpci_attempt_vconn_swap_discovery;
- 
-+	if (data->start_bc12 && data->stop_bc12) {
-+		tcpci->tcpc.start_bc12 = tcpci_start_bc12;
-+		tcpci->tcpc.stop_bc12 = tcpci_stop_bc12;
++	if (reg[0] != MT6375_BANK_TCPC_RT2) {
++		ret = i2c_smbus_read_i2c_block_data(client, reg[1], val_size,
++						    val_buf);
++		if (ret < 0)
++			return ret;
++		return ret == val_size ? 0 : -EIO;
 +	}
 +
- 	if (tcpci->data->check_contaminant)
- 		tcpci->tcpc.check_contaminant = tcpci_check_contaminant;
- 
-diff --git a/include/linux/usb/tcpci.h b/include/linux/usb/tcpci.h
-index 580fbdac7ede..6f273966e557 100644
---- a/include/linux/usb/tcpci.h
-+++ b/include/linux/usb/tcpci.h
-@@ -213,6 +213,10 @@ struct tcpci;
-  * @set_orientation:
-  *		Optional; Enable setting the connector orientation
-  *		CONFIG_STANDARD_OUTPUT (0x18) bit0.
-+ * @start_bc12:
-+ *		Optional; TCPC-specific BC1.2 start callback.
-+ * @stop_bc12:
-+ *		Required with start_bc12; stops BC1.2 and returns the result.
-  */
- struct tcpci_data {
- 	struct regmap *regmap;
-@@ -228,6 +232,8 @@ struct tcpci_data {
- 	int (*start_drp_toggling)(struct tcpci *tcpci, struct tcpci_data *data,
- 				  enum typec_cc_status cc);
- 	int (*set_vbus)(struct tcpci *tcpci, struct tcpci_data *data, bool source, bool sink);
-+	int (*start_bc12)(struct tcpci *tcpci, struct tcpci_data *data);
-+	int (*stop_bc12)(struct tcpci *tcpci, struct tcpci_data *data);
- 	void (*frs_sourcing_vbus)(struct tcpci *tcpci, struct tcpci_data *data);
- 	void (*set_partner_usb_comm_capable)(struct tcpci *tcpci, struct tcpci_data *data,
- 					     bool capable);
++	/* The second Type-C page takes the full 16 bit address */
++	msgs[0].addr = client->addr;
++	msgs[0].flags = 0;
++	msgs[0].len = 2;
++	msgs[0].buf = (u8 *)reg;
++	msgs[1].addr = client->addr;
++	msgs[1].flags = I2C_M_RD;
++	msgs[1].len = val_size;
++	msgs[1].buf = val_buf;
++
++	ret = i2c_transfer(client->adapter, msgs, ARRAY_SIZE(msgs));
++	if (ret < 0)
++		return ret;
++	return ret == ARRAY_SIZE(msgs) ? 0 : -EIO;
++}
++
++static int mt6375_regmap_write(void *context, const void *data, size_t count)
++{
++	struct mt6375_info *info = context;
++	const u8 *buf = data;
++	struct i2c_client *client = mt6375_bank_client(info, buf[0]);
++	int ret;
++
++	if (!client)
++		return -EINVAL;
++
++	if (buf[0] == MT6375_BANK_TCPC_RT2) {
++		ret = i2c_master_send(client, data, count);
++		if (ret < 0)
++			return ret;
++		return ret == count ? 0 : -EIO;
++	}
++
++	return i2c_smbus_write_i2c_block_data(client, buf[1], count - 2, buf + 2);
++}
++
++static const struct regmap_bus mt6375_regmap_bus = {
++	.read = mt6375_regmap_read,
++	.write = mt6375_regmap_write,
++};
++
++static const struct regmap_config mt6375_regmap_config = {
++	.reg_bits = 16,
++	.val_bits = 8,
++	.reg_format_endian = REGMAP_ENDIAN_BIG,
++	.max_register = MT6375_REG_MAX,
++};
++
++#define MT6375_IRQ(_n)	REGMAP_IRQ_REG_LINE(_n, 8)
++
++/* hwirq = 8 * (register - 0x1d0) + bit */
++static const struct regmap_irq mt6375_irqs[MT6375_NUM_IRQ_REGS * 8] = {
++	MT6375_IRQ(0),   /* fl_pwr_rdy */
++	MT6375_IRQ(1),   /* fl_detach */
++	MT6375_IRQ(2),   /* fl_rechg */
++	MT6375_IRQ(3),   /* fl_chg_done */
++	MT6375_IRQ(4),   /* fl_bk_chg */
++	MT6375_IRQ(5),   /* fl_ieoc */
++	MT6375_IRQ(6),   /* fl_chg_rdy */
++	MT6375_IRQ(7),   /* fl_vbus_gd */
++	MT6375_IRQ(8),   /* fl_vbus_ov */
++	MT6375_IRQ(9),   /* fl_chg_batov */
++	MT6375_IRQ(10),  /* fl_chg_sysov */
++	MT6375_IRQ(11),  /* fl_chg_tout */
++	MT6375_IRQ(12),  /* fl_chg_busuv */
++	MT6375_IRQ(13),  /* fl_chg_threg */
++	MT6375_IRQ(14),  /* fl_chg_aicr */
++	MT6375_IRQ(15),  /* fl_chg_mivr */
++	MT6375_IRQ(16),  /* fl_sys_short */
++	MT6375_IRQ(17),  /* fl_sys_min */
++	MT6375_IRQ(18),  /* fl_aicc_done */
++	MT6375_IRQ(19),  /* fl_pe_done */
++	MT6375_IRQ(21),  /* pp_pgb_evt */
++	MT6375_IRQ(22),  /* ft_dig_thr */
++	MT6375_IRQ(23),  /* fl_wdt */
++	MT6375_IRQ(24),  /* fl_otg_fault */
++	MT6375_IRQ(25),  /* fl_otg_bat_lbp */
++	MT6375_IRQ(26),  /* fl_otg_cc */
++	MT6375_IRQ(27),  /* fl_batpro_done */
++	MT6375_IRQ(29),  /* fl_dcd_done */
++	MT6375_IRQ(30),  /* fl_bc12_hvdcp */
++	MT6375_IRQ(31),  /* fl_bc12_dn */
++	MT6375_IRQ(32),  /* int_chrdet_uv */
++	MT6375_IRQ(33),  /* int_chrdet_ov */
++	MT6375_IRQ(34),  /* int_chrdet_ext */
++	MT6375_IRQ(43),  /* adc_vbat_mon_ov */
++	MT6375_IRQ(44),  /* adc_donei */
++	MT6375_IRQ(64),  /* otp0 */
++	MT6375_IRQ(65),  /* otp1 */
++	MT6375_IRQ(67),  /* qonb_rst */
++	MT6375_IRQ(68),  /* mrstb */
++	MT6375_IRQ(70),  /* vddaov */
++	MT6375_IRQ(104), /* gm30 (fuel gauge) */
++	MT6375_IRQ(112), /* usbid */
++	MT6375_IRQ(120), /* pd (Type-C controller) */
++};
++
++static const struct regmap_irq_chip mt6375_irq_chip = {
++	.name = "mt6375-irqs",
++	.status_base = MT6375_REG_CHG_IRQ0,
++	.ack_base = MT6375_REG_CHG_IRQ0,
++	.mask_base = MT6375_REG_CHG_MSK0,
++	.num_regs = MT6375_NUM_IRQ_REGS,
++	.irqs = mt6375_irqs,
++	.num_irqs = MT6375_NUM_IRQ_REGS * 8,
++};
++
++static const struct mfd_cell mt6375_devices[] = {
++	MFD_CELL_OF("mt6375-adc", NULL, NULL, 0, 0, "mediatek,mt6375-adc"),
++	MFD_CELL_OF("mt6375-charger", NULL, NULL, 0, 0, "mediatek,mt6375-charger"),
++	MFD_CELL_OF("mt6375-tcpc", NULL, NULL, 0, 0, "mediatek,mt6375-tcpc"),
++	MFD_CELL_OF("mt6375-gauge", NULL, NULL, 0, 0, "mediatek,mt6375-gauge"),
++};
++
++static int mt6375_probe(struct i2c_client *i2c)
++{
++	struct device *dev = &i2c->dev;
++	struct mt6375_info *info;
++	struct regmap *regmap;
++	unsigned int devinfo;
++	int i, ret;
++
++	info = devm_kzalloc(dev, sizeof(*info), GFP_KERNEL);
++	if (!info)
++		return -ENOMEM;
++
++	for (i = 0; i < MT6375_NUM_BANKS; i++) {
++		if (i == MT6375_BANK_PMU) {
++			info->i2c[i] = i2c;
++			continue;
++		}
++		info->i2c[i] = devm_i2c_new_dummy_device(dev, i2c->adapter,
++							 mt6375_bank_addr[i]);
++		if (IS_ERR(info->i2c[i]))
++			return dev_err_probe(dev, PTR_ERR(info->i2c[i]),
++					     "Failed to add I2C client 0x%02x\n",
++					     mt6375_bank_addr[i]);
++	}
++
++	regmap = devm_regmap_init(dev, &mt6375_regmap_bus, info,
++				  &mt6375_regmap_config);
++	if (IS_ERR(regmap))
++		return dev_err_probe(dev, PTR_ERR(regmap), "Failed to init regmap\n");
++
++	ret = regmap_read(regmap, MT6375_REG_DEV_INFO, &devinfo);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to read device info\n");
++	if (FIELD_GET(MT6375_VENID_MASK, devinfo) != MT6375_VENID)
++		return dev_err_probe(dev, -ENODEV, "Unknown device 0x%02x\n", devinfo);
++
++	dev_info(dev, "MT6375 rev %u\n", devinfo & 0xf);
++
++	ret = devm_regmap_add_irq_chip(dev, regmap, i2c->irq, IRQF_ONESHOT, -1,
++				       &mt6375_irq_chip, &info->irq_data);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to add IRQ chip\n");
++
++	return devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO, mt6375_devices,
++				    ARRAY_SIZE(mt6375_devices), NULL, 0,
++				    regmap_irq_get_domain(info->irq_data));
++}
++
++static const struct of_device_id mt6375_of_match[] = {
++	{ .compatible = "mediatek,mt6375" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, mt6375_of_match);
++
++static struct i2c_driver mt6375_driver = {
++	.driver = {
++		.name = "mt6375",
++		.of_match_table = mt6375_of_match,
++	},
++	.probe = mt6375_probe,
++};
++module_i2c_driver(mt6375_driver);
++
++MODULE_DESCRIPTION("MediaTek MT6375 SubPMIC driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.56.1
