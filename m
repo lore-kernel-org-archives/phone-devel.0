@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150831;
-	b=wmfA3gKoaY/rolnNckeIX31rLxpkYEz7+v0Y/n7cs9hIN5YYEsXkOJS/FlLdm+8bglrI
-	 HBhOsvaTpzuPhdEep8abpXzjKy/zra3t/sxf6cluCm5DRjUX7ZmY5xmoEqJLTHIOCVC1z
-	 k3bRDVY0iev9OW0NJrrMamsnobGDO3VqfuCZNf+bMsDp5FhnoDU6yI+r1Z/ZbWt3hSLbI
-	 LHYKryQRpG5+mW/Lf0IzrdxzWwr/w8dtJuFiS5eF/hjZC531SblX6XHFer/Z1MgSjVDKj
-	 fznSzU9pgOeIJEo5xAIHGmKXRo2tn4gI+FYdP/p/FeRUVL+oW9KaTk2Cffj9B1SUFlg==
+	t=1797150832;
+	b=TY3m5jpov3Km64NZdrW8sQnE3HSUMOfoYbBuUZqcSC6KApTG81+fPBBK/GRHgQVWuzwA
+	 36MjHRPnrspkMld2C9hz7O99x1ZWq0T3ppTPJOmQrEsyMRg2ohgAAv7hvvUdRmturz11C
+	 6LKaPcSNUvQJIFcfdJrSbppcR/kh7cGi/H51rKmgEnvP9LIceCCWwTHbgQ0jnnXrdsfTZ
+	 nwOVCxJ68OgiQ+Ip1iqGapBvlIdjtfrX12S90Wj32+/ut1gac5wGaa59vN1ELohbUPfkn
+	 Kna36dxTu9MtnpGaXeXQv8MNHM+Cwh+6GcKOykvdvrpFHN40HilMhwciO44Mi5Dj6cQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150832;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PZLx3EGEJLJW4bdp+37ZScupmhrWypM10mP+bOaWfOs=;
-	b=VyVLPU21RCjKzc+RZF/mcmd6k09Ci3iSX8VcGNtQCobN5rkLfMHNZw0DXNTfN5yJVQ0F
-	 nfLXGfMfoaQ64DiBaZOIdM2RSw8bMQ7fl231TgQjXShFtSFYutlSzwoXVNWDbn5w9QLnM
-	 jVq7Imj24dHfp9W3mUBmle6z7ksuhSMwAbdLj+ZzjQ2ElZ6QrrDg3RYvh+/EWhD9GBs+o
-	 ZGSOPhGRM92w0L1O/4835rXGkNa4o5TfWhuLVarjon/0RokOSaVqdrnHehjqhLLef3pwT
-	 1nsh2gG/9GWXJ99uDaM1DtjP21nhlKd73ssBtuiWI7oUEv9z7R0wQ1TsPl82Xq7njDw==
+	bh=dgJ9XcfVxTZirmat0L4+XfViUsfznVOB3EDhkUGZMEA=;
+	b=HH6nUkDsmXPgmjQehTD61TnmjQnVoAXb76I1xVcrz+IQ2ZlU7LCtHKWvdFRDqcqVEEWf
+	 NSzkiV7ghRR3BrnOz2GRvn1SyqYHH8VJkWFCMqHTTi/3Q0ilCGIXykTk2+KOH9vE+6340
+	 42Tq1/r94+aBqVK2HtVbZngprfWeaZNrckJm4Onjq/UkaivjeDnNLgk1fLREwFOQkBT9F
+	 fs2yFSeQweHE+gDp6cw9D+L7FlQPUpQjpUIogEJbqLl3/Jg0UvzwUFl2uEvHh/TMIg7Vo
+	 aOfd08clfPrutpaF0nUdweUg9HJZJ2tzGc7NCn8sV871LVdesDrBLXU8EIgrvTsZtdQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y4YgaehT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ702zSi;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF4E3606E43A;
-	Sun, 13 Dec 2026 08:33:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 704026070BCF;
+	Sun, 13 Dec 2026 08:33:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y4YgaehT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ702zSi
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150831;
-	b=k4rnwVA9hvgwcE0ZpCR+KYZnR8o2QGeTaOwFNZGeCGLhn/xTF7zRqTYUj+J4+3DaeRKD
-	 Q35vaL9Ve2m61hKtF6s6wRlxxjpQ0wPSy/U+LnsT+bSwcOKwy/iY8dAxej10d8p58svEl
-	 0MAx9wyRNiY0U3E74eghikX5CoFJ188i1HBQudqUFN1Mb/3O6oEJ0FRL4jfDLE3fP45gU
-	 8nBgaOxxCH9Q5r0yx9eAby1LdS+q5Al9w9yeTn7Eovwyn3+QHCQHGvhAJMO6KlUbFx+H/
-	 XGPnFZcFIkpWd68/j7K4uasquys5nklcXaYxpYqHEsOB30zZdHA34pkiN2MmCXbah3g==
+	t=1797150832;
+	b=CudHNj2KLs+L8cvtWLPNAQaLHrPCKmfkw1MMf7aFjOS4QQMqalL3UCvtFxp9KhUFMNy+
+	 ab650A+Bs78igp3EP2dSjwmZqcTszVwFeek8aafUBEgcuqJacon4MD36OD8AQpYVfvtJp
+	 W/kdENIG6NuEJPTtV2kuSI81PFwDsbkuHBtUi80xExvOJ/gZ2ZMYSg2R456b2gS0I0xJ/
+	 AvEdTsRXqEGZ1z4Qrzz3kfvUv6iBvmPApYkkYFRuwZ/V8fTXMSxdL9uDxu5Hc5cxpYUFh
+	 f0QXJTbw33bik48SrVmiYby54py+v40L+FhgtldJEgJ8LR1/bDnxNNAXkppRBClppiA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150831;
+	c=relaxed/relaxed; t=1797150832;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PZLx3EGEJLJW4bdp+37ZScupmhrWypM10mP+bOaWfOs=;
-	b=jSGDxa/I+uYTfav5nqQi54tQ11+GE98ZeUyO6nkNmx3+2jGjEaOPMLrGDGy4nqvQ/3nA
-	 MdbBVVwR8BbBw2Z1Vk/Hq+Fcrjlw3Uw74wIn+ZO3M8t9Ph/dLkRKUX0H/hhtDBgLarMcf
-	 KKWQjK7lM36qL7BO+JHsHR6g/0JS7TVMddi1zzYRgER0nJMuXhThPRv1k/qb+Iewcjhr9
-	 9ReKAPSJxXr4eP8tLbt9g/gRH6vtpHt1SnoW6mlnUOa8PJDdpRv23EPj6RB+6O46q0Z+F
-	 eMSEJGwqePjAT8r2gKWscCYRK1OEFShOjxeoZIvJgy7h2nO9RhRhlxyrjWYp6OkSRMA==
+	bh=dgJ9XcfVxTZirmat0L4+XfViUsfznVOB3EDhkUGZMEA=;
+	b=DFxxz+RlrZTmnmDPlCjMTMUTnd9/QV0R9rxD7rPbYT4PAVmrORbj98Oo07A7U4EEIKoK
+	 sRIgqXL5rMO9aNwU5TcwTQ3yhXJy94ARvuH+LrJHu8U2trbM4wSbexicWxFjMBXl9hU+W
+	 4K9AtOKDyPfR/eQokYvYH1AYPtYVbIMqQWw99iC+UJrAU2PkRDQPAaCZid37PevGQS9xZ
+	 8kw9nDsB+oBY1C4qc9nQhWd1uswkGWxyhyFqb/facsLz1jTxGSj0+FZrAMIDxBSRwJrMv
+	 1xa+tLD8624AYiGEWpJGihAgpHHv7HgQzg5Zm2fePrO4FjYgAS0kqtjYzeQCfzruiAQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 030DF1F01562;
+	by smtp.kernel.org (Postfix) with ESMTPS id 33EFF1F01569;
 	Sun, 13 Dec 2026 08:33:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797150831;
-	bh=PZLx3EGEJLJW4bdp+37ZScupmhrWypM10mP+bOaWfOs=;
+	bh=dgJ9XcfVxTZirmat0L4+XfViUsfznVOB3EDhkUGZMEA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Y4YgaehTQGApSZBXFKqLU/tRdNZh9nW9R23UooLtjv4KUCPmJV/RnKMfi4ZcY0ohw
-	 rIpkkkswY2TE/ZEXvir3U5PdEm0qCaPKZeKHHTl92F6dBz4PX5xE0usVjATH+vKJRo
-	 YmPvloOLc8B0Xl99IdP4Vq0ajrNL/W9IVxGVk3eherwf1HN4Fx0QGxuVEjGypFKnPT
-	 tQVawuNjFYRMhw7wlkYPKPpjM3RakcLQZwanIL8mwylcRrFJXc7rpyEk6vk++1UE9N
-	 H4fa7Gyt/xfhXgJc5I6sLdnU9kb89fvheAhDcWktmoKxTklc2tDPIhVBKB/z2GGPke
-	 Ug8dgT0bwpIMQ==
+	b=OQ702zSijrKMK3eCVtGkyTgOw40m04VaDB9ui4GkdLbKa02oGz72YsiHpYDxZ33kt
+	 QtlHMsKo8LTiYINImHnKn2DsTm4ujCUNq83OFKHOshsh6D953YSpOSfI2dc6zWcGCT
+	 68gIc7w4JuUXk9TeKG+Yxz9lSzR+ciMjmbWmM3MRChTc17eUJ1WaH/QswkyinreMeR
+	 /xq/sGVoA/il701nn0SxmtBFV4LE8LgWR/Rdydpz8dTFwU8lJA43NmlSSyOUOwmWkH
+	 8J/F+qvp1NrYyRShvG5LWA32o3G3QYuLhdbLLJr0RpE2NkUURVQ2MCVnXfz255KOpX
+	 rVGM0XsmXH08w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 84BE4532F1;
+	by lkml.kernel.org (Postfix) with ESMTP id B6179532ED;
 	Sun, 13 Dec 2026 08:33:50 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:49 +0530
-Subject: [PATCH 1/3] spmi: mtk-pmif: Scan all RCS interrupt status
- registers
+Date: Sun, 13 Dec 2026 14:03:50 +0530
+Subject: [PATCH 2/3] dt-bindings: spmi: mtk,spmi-mtk-pmif: Add MT6983 and
+ the RCS interrupt
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-spmi-v1-1-1a034162f18d@yahoo.com>
+Message-Id: <20261213-aries-spmi-v1-2-1a034162f18d@yahoo.com>
 References: <20261213-aries-spmi-v1-0-1a034162f18d@yahoo.com>
 In-Reply-To: <20261213-aries-spmi-v1-0-1a034162f18d@yahoo.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -99,11 +99,11 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
  phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150829; l=2532;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150829; l=1926;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=9gSYgvejoh32DHAHPIh1eHTD+RGsbnWWiHE+FbNHoKo=;
- b=UZKQKtp3Dg2rVcG94QFYOS8XUSqg6BRcaL86/N7RjV2oG/eJytzT2C/hF79wF2tNTlw9QF1n+
- PFHJigPbu2uAUcnEj+1+RGKFLvoTg+McupsyBfZZRSEFpAyPzeYjfQv
+ bh=YIQGJ/5ZWAYevEtXZJ+GfmKwLOGKv1ZcFHX+o4GHJJ8=;
+ b=P1x5Tl+1ZmR99ihT0dDGqcLuCOVGaPlsAiLHn0PXCZmmL/vnaZyMG6v8Rphr1oBtULuVL0TEk
+ 9ATC5qBEMvFCChweDr6SMu3vpPNQylaTS2LE+64ZAieYmj1vSt7PUvg
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -114,73 +114,72 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The RCS interrupt handler only scans the SPMI_SLV_x_EINT registers
-between irq_min_sid / 4 and irq_max_sid / 4. These limits are only
-updated when an interrupt of a slave is translated, i.e. when a consumer
-maps it, so until then only the first register is scanned.
+The MT6983 has a SPMI 2.0 controller compatible with the MT8195 one for
+its register layout, with in addition the Request Capable Slave (RCS)
+interrupt that the driver already supports: the slaves signal their
+interrupts through it, and the controller acts as an interrupt
+controller for them, with three cells (SID, interrupt number of the
+slave and sense type).
 
-A slave whose RCS interrupt is pending before its driver mapped one
-(for example because the bootloader left it pending), or a slave that
-has no driver at all, is then never seen by the handler. Its bank is
-never acknowledged, and as the RCS interrupt is level triggered it is
-raised again as soon as the handler returns IRQ_NONE, until the
-spurious interrupt detector disables it.
+Document the compatible, the RCS interrupt and the interrupt controller
+properties, and require them on MT6983.
 
-The handler already acknowledges the banks of the slaves that have no
-mapped or enabled interrupt: scan all four status registers so that it
-gets to see them, and drop irq_min_sid and irq_max_sid.
-
-Fixes: ab1b3469fc28 ("spmi: mtk-pmif: Implement Request Capable Slave (RCS) interrupt")
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/spmi/spmi-mtk-pmif.c | 17 +----------------
- 1 file changed, 1 insertion(+), 16 deletions(-)
+ .../bindings/spmi/mtk,spmi-mtk-pmif.yaml           | 26 ++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/drivers/spmi/spmi-mtk-pmif.c b/drivers/spmi/spmi-mtk-pmif.c
-index 36329eec2bdd..067dd468f8b5 100644
---- a/drivers/spmi/spmi-mtk-pmif.c
-+++ b/drivers/spmi/spmi-mtk-pmif.c
-@@ -63,8 +63,6 @@ struct pmif_bus {
- 	int irq;
- 	struct clk_bulk_data clks[PMIF_MAX_CLKS];
- 	size_t nclks;
--	u8 irq_min_sid;
--	u8 irq_max_sid;
- 	u16 irq_en;
- 	raw_spinlock_t	lock;
- };
-@@ -495,17 +493,10 @@ static irqreturn_t mtk_spmi_irq_thread(int irq, void *data)
- {
- 	struct pmif_bus *pbus = data;
- 	struct pmif *arb = to_mtk_pmif(pbus->ctrl);
--	u8 regidx_min, regidx_max;
- 	bool irq_handled = false;
- 	unsigned int i;
+diff --git a/Documentation/devicetree/bindings/spmi/mtk,spmi-mtk-pmif.yaml b/Documentation/devicetree/bindings/spmi/mtk,spmi-mtk-pmif.yaml
+index dc61d88008a9..8f61a3b7cd26 100644
+--- a/Documentation/devicetree/bindings/spmi/mtk,spmi-mtk-pmif.yaml
++++ b/Documentation/devicetree/bindings/spmi/mtk,spmi-mtk-pmif.yaml
+@@ -21,6 +21,7 @@ properties:
+     oneOf:
+       - enum:
+           - mediatek,mt6873-spmi
++          - mediatek,mt6983-spmi
+           - mediatek,mt8195-spmi
+       - items:
+           - enum:
+@@ -37,6 +38,19 @@ properties:
+       - const: pmif
+       - const: spmimst
  
--	regidx_min = pbus->irq_min_sid / 4;
--	regidx_min += SPMI_SLV_3_0_EINT;
--
--	regidx_max = pbus->irq_max_sid / 4;
--	regidx_max += SPMI_SLV_3_0_EINT;
--
--	for (i = regidx_min; i <= regidx_max; i++) {
-+	for (i = SPMI_SLV_3_0_EINT; i <= SPMI_SLV_F_C_EINT; i++) {
- 		u32 val = mtk_spmi_readl(arb, pbus, i);
++  interrupts:
++    maxItems: 1
++    description: Remote Control Slave (RCS) interrupt, only on SPMI 2.x controllers
++
++  interrupt-names:
++    items:
++      - const: rcs
++
++  interrupt-controller: true
++
++  '#interrupt-cells':
++    const: 3
++
+   clocks:
+     minItems: 3
+     maxItems: 3
+@@ -60,6 +74,18 @@ required:
+   - clocks
+   - clock-names
  
- 		while (val) {
-@@ -601,12 +592,6 @@ static int mtk_spmi_rcs_irq_translate(struct irq_domain *d, struct irq_fwspec *f
- 	*out_hwirq = intspec[0];
- 	*out_type = intspec[2] & IRQ_TYPE_SENSE_MASK;
++if:
++  properties:
++    compatible:
++      contains:
++        const: mediatek,mt6983-spmi
++then:
++  required:
++    - interrupts
++    - interrupt-names
++    - interrupt-controller
++    - '#interrupt-cells'
++
+ unevaluatedProperties: false
  
--	if (pbus->irq_min_sid > intspec[0])
--		pbus->irq_min_sid = intspec[0];
--
--	if (pbus->irq_max_sid < intspec[0])
--		pbus->irq_max_sid = intspec[0];
--
- 	dev_dbg(dev, "Found SPMI IRQ %u (map: 0x%lx)\n", intspec[0], *out_hwirq);
- 
- 	return 0;
+ examples:
 
 -- 
 2.56.1
