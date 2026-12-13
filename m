@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797150896;
-	b=mlIODwPTrCx/LTc+JwRpLP5rQaJu4N97OEqvYPPuHgVZ1hIj1bY1OUiN6l53dVlBPjSI
-	 Mc6ephDVmqBzA/tK4hNkLl/VKfdLSDa0vNBCiBXrjtd8HPKliDHxp2Pyj4uMkobTvpuk3
-	 XsmI7b5QsQ10QDNmHiyUDShnwlk58XEAWQU1VRyhLFi48PFY868a0AlxYMAjzdhHVR3sW
-	 pL8mgLW3RPLh0H0lOurUuadC03XSl/XB6Yfj4KLOVpvs/VmOb4KjWnlfeELnkBQa2c8t7
-	 Ljho1tCh5uPvnOfra4sS8udCEBnKw9/HaVK0m0IS/yL1taxF8lBmISYshsL6NQPvsIA==
+	b=1X9oz7r9u0sL7fNkHNN4Pq5yKCqtSz4wq3YUZsllcgVDgZhfWwky9mJyH4uGU07Qfcl5
+	 dWTm4iHXfx4L8L7ftFvr4HVfpODVFjvfbWpBHMgp+x71I0ArgjvNwWB7tgRtEIo6EB2xF
+	 0adu59JsvFQi/y4JCr1RyquYrXIfWt1VMIgabDiBud57fhmqlOJiXPqHi5koEOi7eh9Vs
+	 yByRv5WWzOmI1Fz3V2N2o4MPaiVSbT48fphZQ5kvm5u0F8tywTulb3ioZ8o8SEeU0YPdt
+	 RC/147snb2ZcBENcw6kKjwJX8Os6N/cMY3PHMW/Fd6fMUoG/h+UX0xlsrtYVaMZXlaw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797150896;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hdw7ArvHFDkpD64W7sFCg6fivtD6jFMlQoArLzw26xs=;
-	b=vAFihT7PUWaNGbwkzef/g790VxEVBe7Qop3BvMBJ+t1tBqlz/CtgSZwB0UXBmnVEzqA7
-	 HAmfVeVNVLbSZCITS3TO41cwdiC1NRYe6LiizaRyhz7ymMfVKzElqIBX2A00LE2AMve1X
-	 ukbg2RZAKSjUnmQoDZgpQnkTRtQYfkAmMB1gtfCrwZXC9gsBF0dXJKDmL6jrlgEdzTX5X
-	 2dzJqNiEs38XTa3hUGAUjo/tDtRiTQxaG9/lb1jSIBgSGWRSs4z4nU25gHyxKkeWHqb8o
-	 wXgd8d5AMQjdz3vUXjgHinjiOeuPINlN8ccDpBEahwphZT7PTiWcSC0hTc8hqKDFXGw==
+	bh=6BWcetSl2x/gMZX+83UuTOASbQ9vpCbUwpiZJm0GgN8=;
+	b=zgGZvEPqcYOGX/z2VmcQPp4Ch+hqBdCCTAjSXPfEAQG1FKmwSNs3OWCTn4FIgvwC2si8
+	 wqaeE4J4GzHymo+1EXf6Jgzi/xyFr385GJc/NP6vG8jtiPbOkLvBcfsAYJ6Q16DQitw0l
+	 6d/IljAWDOO7lFi0j1JUFU50JYOXRswEdN0BhhgvTSTvhNjzFLvq01LwRK6BzKP0w+mBT
+	 G6zXkZm6JHCiiXkvdp2qsE/hDxzjijlJAhmAF0kK85syvVCD+4QR84ubwCcDklEnogdKY
+	 xbw8RS0PQEj7K7lqBJSUy/5AYqx1JSADDpbqIkj4RIWb0Es4mVoPoVfLWi/+KXYt7Xw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IuHaS8SA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF9Zdcdk;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6CB5607B557;
-	Sun, 13 Dec 2026 08:34:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFBA9607B56B;
+	Sun, 13 Dec 2026 08:34:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IuHaS8SA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF9Zdcdk
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150895;
-	b=FPYRXUsGOOetoN8KhzdaPNgxYz0XWJEgdUrSpFcVjEYHPGSnmc/ZBzyfk+30HglkXrsD
-	 tyPUMPN5ZfXuCIvDT1IWHU9y2fsUeqHMtPP01It0Jk6C72W9bH+ijkoyZuPEZ8Py41hDL
-	 a9l6O04m+k4xCKi3UiAO78i3KMeAVavWgyJDouUTIVsGFpcT6l4KvJyuG2tDC/SPnPvtC
-	 qsI/ImG75qRuEv2VhmcsVVplTD5PANY1XzjAhQZ/wAUqBInbm1yXzvw6/ug7Ux2Vp348k
-	 6FIKQqtB6EyjB08/bZBC2l6qdBRldwpY7KZFzeWnbaTAJY6m8B4X4R+aLMlzVZd2DPg==
+	t=1797150896;
+	b=JKu04/ylXu4bHIImvNA5hQM+8YoeNYaUQGU31DEWL2RaSai93gGb4nhuNVtHD6W2/bz4
+	 /WuUgqxBUpqPoCUO7UeUE3+lBFl+8Rx0mJmUQ+DRGF84bvKNtVQIDBFG9gWO7ffz4Gk6s
+	 rU65ZZb+OSCHTgBNkUjD5VtZJnp4kcdcaPfX9cPzcDFgYECSlb24dsQB+wFf6dCJB7oHL
+	 QKMITxTKmZkVcz5SxskpIsiTX9HovmZXKFnB6b+e/NGiDLSC4tjG7tuA0j5BixDXFdziv
+	 6PIpQCTu83XJJMFSfqpdQIl4McVLjCUS0kN20BOJXJIwOzn7SYSlnU8pkiwkLzlMDIg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150895;
+	c=relaxed/relaxed; t=1797150896;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hdw7ArvHFDkpD64W7sFCg6fivtD6jFMlQoArLzw26xs=;
-	b=V1jeq46B5ea0LjEIZt8sRRHohhFJvuWAMsJh6iseTuaezr84dsfogVZGoV9+RbYkfhXO
-	 wrImAbR8Oo0uEUF+MBc9rwKKtWVLpGI0AB2p89YJNAXwgZI7Ss1kW0O/N5KUQVPREnyjI
-	 vQWFbjeFH7GwP23BjIIx6DyWGe5UudihspvE5lslGGylORq05OVxh0MxOhR6V0Gezq/HC
-	 q74T2iVy7ZXDhFYIZJlQmnN7PLbSAt1/ETcNOqDidna+uqJiolE718+cFqBYmzM1pykEg
-	 P4NGrPWZrcnXFANotElMNNp0t0y08lTdgLFXVrF6eQAO0crL7oFdfvWo33HYuh8iocQ==
+	bh=6BWcetSl2x/gMZX+83UuTOASbQ9vpCbUwpiZJm0GgN8=;
+	b=vbc8l7Gbz97qnWzk32VamkpNWEwDpfISd2e+KJuYTprEFuUXV6T37sh8vABpRtqsHmHN
+	 h6HM/4PPXoRDd3ucustCO69bBVHvH4Hs4el3dLRiVAGbkoNJ/h+IBnqDWzZrE0x1z6TvH
+	 fzQfnhyH94zv/ViwBBYF8E+qLCYVhgQ+Za0SwaLVqmiF7d40Jo7MJdGeHs+PTJHMngZKC
+	 lQMCFIy0asAn/XQHayvNJ6VRf6NV21mcQS8OB6lRPCpp5ryqwiWmra024QLmARD8jqeUL
+	 wSwugAaAPEfaOicv02JsWUsMhNMG23ZaSy7GTjrmybOMcDsTeHAznTjdecbQ+mSSCMw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E73E21F01D6E;
-	Sun, 13 Dec 2026 08:34:48 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id AFFFE1F01816;
+	Sun, 13 Dec 2026 08:34:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150895;
-	bh=hdw7ArvHFDkpD64W7sFCg6fivtD6jFMlQoArLzw26xs=;
+	s=k20260515; t=1797150896;
+	bh=6BWcetSl2x/gMZX+83UuTOASbQ9vpCbUwpiZJm0GgN8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=IuHaS8SAe/jI35+Z8HJ7BfE+vNip83opCsGtywG+tjbOiqDOu1+usb+PlWNaEs8D1
-	 Skf6b31+ABgxj04RsSyk9FUCZ8oJ970THBeMovV1eZYiwvNGDrbyYzo8kiUNEWu4Cp
-	 jm7QMFkkmy+Dr1Ytq0G3JNdK5sOyq01H1AtSF/0tRbxUzDqgrXmAg3pIbJLGHDPuyM
-	 nsHJ4P4T5rAZVkhSVS8f8EOXZ7SNZHQZ3XGe+ThPV8GsOmLV2oszIzcEbTiSMGj+MR
-	 nSBqMexozGp/ON6TRlraWOQ1ZrgBsyJWqnaoSltKnJ64l0eVV37mI52tXXDUixGYh7
-	 +JaMG2h2+i7mw==
+	b=KF9Zdcdk4zlYnS9QcEvDo7VE9cjOz/Vtook9qy4al8DPH+01zxH3VAWongAFPk1fs
+	 2Lrx20GofDrVNkN36hc6/qC+6OyxUNOjjcsRO9AIYUef4EryfFJJr00KdDaEVhJ80L
+	 WRK8PF3ZpDkkkn8lsMyJLlZetri/79ptrBLHljTabLhfcSlUHazDFmR6wQRlFwVY6x
+	 p/tWIz8xXs2/FRYGnKK2ACtNGFD6qzjqxkLdwkApYEOud2Qah+gSwEU1GeO8fKb7ud
+	 DNXOg+zMBye3iw4ELvaHiJ7Ps9uJUrxe5vq9HHKhVlrlVwjEqpp0SvNpoMjmtC1f1k
+	 jvoNNyG5Ye2nQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 72123533BC;
-	Sun, 13 Dec 2026 08:34:48 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id BDE4E53399;
+	Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:54 +0530
-Subject: [PATCH 10/11] ASoC: codecs: Add NXP TFA9873 and TFA9874
+Date: Sun, 13 Dec 2026 14:04:43 +0530
+Subject: [PATCH 6/6] pmdomain: mediatek: mtk-mfg: Add MT6983
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -83,27 +83,37 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-audio-v1-10-686258d9d0d8@yahoo.com>
-References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
-In-Reply-To: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+Message-Id: <20261213-aries-gpu-v1-6-dce6149d3a96@yahoo.com>
+References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+In-Reply-To: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+To: Daniel Almeida <daniel.almeida@collabora.com>, 
+ Alice Ryhl <aliceryhl@google.com>, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, 
+ Chris Diamand <chris.diamand@arm.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+ Jassi Brar <jassisinghbrar@gmail.com>, 
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-pm@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150884; l=16649;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150878; l=12326;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=SVpFjcxXGTFoQhwW1FEnepCSn/FkGM13XAc2tAydoYU=;
- b=GAepd+BIS87eG+PrL8Sjkfhxe9PJLV6BbeGQWmLRSifLlXvqbXsHmEKTdIkZt8wrjFnWR5ADw
- bmXTmLAJYKFAjSUyyaq536lV7Kt8xfeoPXb/hKdl5X1hqj99yHAfsWi
+ bh=28kMQJzbhs4K7v6Op8jY3OF4sJsQ/wL6gDjGYEAL1nk=;
+ b=sjrJgSoTUD1+QsV5puqo74u9supZM7rLGEnpJ6y9lklxkaDquNeEjftcwcqfLpq4m4ZtF45nC
+ 3GBSi5O+QVoBDlHzz2JuwafHPodRM1QU7QHmNN+qicZvJtrBrKFyTaz
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -114,536 +124,376 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add a driver for the NXP TFA9873 and TFA9874 mono class-D speaker
-amplifiers. They have no on-chip DSP: speaker protection runs on a DSP
-outside of the amplifier, and isn't supported.
+Add the GPU power domain of the MT6983 (Dimensity 9000), with the older
+GPUEB firmware ABI of that SoC: the firmware only gives the number of
+OPPs in the shared memory, and the frequencies are queried one at a
+time. Only the shader stack OPPs are exposed, as the firmware scales the
+GPU top clock with them.
 
-The board settings come from the NXP container file (tfa98xx.cnt) that
-also configures the vendor driver. The settings of the device matching
-the I2C address and of its "speaker" profile are written each time the
-amplifier powers up.
+The GPUEB is always on and has no power sequence or clock of its own.
+It keeps its OPP across GPU power cycles, and sending the same OPP again
+at every power on sometimes gets no reply, which stalls the GPU: only
+send it when it changed while the GPU was off. It can also take seconds
+to answer an OPP change: wait for replies up to 10 seconds, as the vendor
+driver does.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- MAINTAINERS                |   7 +
- sound/soc/codecs/Kconfig   |  11 ++
- sound/soc/codecs/Makefile  |   2 +
- sound/soc/codecs/tfa9873.c | 440 +++++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 460 insertions(+)
+ drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 250 ++++++++++++++++++++++++++-
+ 1 file changed, 245 insertions(+), 5 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 4d22c73e7e7e..ad12801a9843 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -20723,6 +20723,13 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/sound/nxp,tfa9865.yaml
- F:	sound/soc/codecs/tfa9865.c
+diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+index 8607da69caf4..528db6463c50 100644
+--- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
++++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+@@ -125,6 +125,18 @@
+ #define GF_REG_LIMIT_TABLE		0x1d54
+ #define GF_REG_GPM3_TABLE		0x223C
  
-+NXP TFA9873 AMPLIFIER DRIVER
-+M:	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+L:	linux-sound@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/sound/nxp,tfa9873.yaml
-+F:	sound/soc/codecs/tfa9873.c
-+
- NXP TFA9879 DRIVER
- M:	Peter Rosin <peda@lysator.liu.se>
- L:	linux-sound@vger.kernel.org
-diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
-index e09d8c5d03f7..21d241d377f8 100644
---- a/sound/soc/codecs/Kconfig
-+++ b/sound/soc/codecs/Kconfig
-@@ -292,6 +292,7 @@ config SND_SOC_ALL_CODECS
- 	imply SND_SOC_TDA7419
- 	imply SND_SOC_TFA9865
- 	imply SND_SOC_TFA9879
-+	imply SND_SOC_TFA9873
- 	imply SND_SOC_TFA989X
- 	imply SND_SOC_TLV320ADC3XXX
- 	imply SND_SOC_TLV320ADCX140
-@@ -2397,6 +2398,16 @@ config SND_SOC_TFA9879
- 	tristate "NXP Semiconductors TFA9879 amplifier"
- 	depends on I2C
- 
-+config SND_SOC_TFA9873
-+	tristate "NXP TFA9873/TFA9874 speaker amplifiers"
-+	depends on I2C
-+	select REGMAP_I2C
-+	help
-+	  Enable support for the NXP TFA9873 and TFA9874 class-D speaker
-+	  amplifiers. The board settings are loaded from an NXP container
-+	  file (tfa98xx.cnt by default). Speaker protection, which runs on a
-+	  DSP outside of the amplifier, is not supported.
-+
- config SND_SOC_TFA989X
- 	tristate "NXP/Goodix TFA989X (TFA1) amplifiers"
- 	depends on I2C
-diff --git a/sound/soc/codecs/Makefile b/sound/soc/codecs/Makefile
-index 4959c70a67ff..37a11d2197d4 100644
---- a/sound/soc/codecs/Makefile
-+++ b/sound/soc/codecs/Makefile
-@@ -342,6 +342,7 @@ snd-soc-tas2781-i2c-y := tas2781-i2c.o
- snd-soc-tas2783-sdw-y := tas2783-sdw.o
- snd-soc-tfa9865-y := tfa9865.o
- snd-soc-tfa9879-y := tfa9879.o
-+snd-soc-tfa9873-y := tfa9873.o
- snd-soc-tfa989x-y := tfa989x.o
- snd-soc-tlv320adc3xxx-y := tlv320adc3xxx.o
- snd-soc-tlv320aic23-y := tlv320aic23.o
-@@ -799,6 +800,7 @@ obj-$(CONFIG_SND_SOC_TDA7419)	+= snd-soc-tda7419.o
- obj-$(CONFIG_SND_SOC_TAS2770) += snd-soc-tas2770.o
- obj-$(CONFIG_SND_SOC_TFA9865)	+= snd-soc-tfa9865.o
- obj-$(CONFIG_SND_SOC_TFA9879)	+= snd-soc-tfa9879.o
-+obj-$(CONFIG_SND_SOC_TFA9873)	+= snd-soc-tfa9873.o
- obj-$(CONFIG_SND_SOC_TFA989X)	+= snd-soc-tfa989x.o
- obj-$(CONFIG_SND_SOC_TLV320ADC3XXX)	+= snd-soc-tlv320adc3xxx.o
- obj-$(CONFIG_SND_SOC_TLV320AIC23)	+= snd-soc-tlv320aic23.o
-diff --git a/sound/soc/codecs/tfa9873.c b/sound/soc/codecs/tfa9873.c
-new file mode 100644
-index 000000000000..0924ad181406
---- /dev/null
-+++ b/sound/soc/codecs/tfa9873.c
-@@ -0,0 +1,440 @@
-+// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * NXP TFA9873 class-D speaker amplifier (no on-chip DSP).
-+ *
-+ * The board settings come from the NXP "container" file (tfa98xx.cnt) that
-+ * also drives the vendor driver: the device list matching our I2C address
-+ * holds bitfield writes (TDM slot setup, boost and protection settings) and
-+ * each profile holds bitfield writes applied when entering it (up to the
-+ * "default" marker).  Speaker protection runs on a DSP outside the amplifier
-+ * and is not supported here.
++ * Older GPUEB firmware (MT6983) uses a smaller status area at the start of the
++ * shared memory, followed by a debug area. It holds no OPP tables; those are
++ * queried one entry at a time over IPI.
 + */
++#define GF1_STATUS_SIZE			0x400
++#define GF1_REG_GPU_OPP_NUM		0x0008
++#define GF1_REG_STK_OPP_NUM		0x000c
++#define GF1_REG_FREQ_CUR_GPU		0x0010
++#define GF1_REG_FREQ_CUR_STK		0x0014
++#define GF1_REG_SHADER_PRESENT		0x0068
 +
-+#include <linux/delay.h>
-+#include <linux/firmware.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/i2c.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/unaligned.h>
-+#include <sound/pcm_params.h>
-+#include <sound/soc.h>
-+
-+#define TFA9873_SYS_CTRL0	0x00
-+#define  TFA9873_PWDN		BIT(0)
-+#define  TFA9873_I2CR		BIT(1)
-+#define  TFA9873_AMPE		BIT(3)
-+#define TFA9873_SYS_CTRL1	0x01
-+#define  TFA9873_MANSCONF	BIT(2)
-+#define TFA9873_REVISIONNUMBER	0x03
-+#define TFA9873_STATUS0		0x10
-+#define TFA9873_STATUS1		0x11
-+#define TFA9873_STATUS3		0x13
-+#define TFA9873_STATE		0x14
-+
-+#define TFA9873_REV		0x73
-+#define TFA9874_REV		0x74
-+
-+struct tfa_reg_val {
-+	u8 reg;
-+	u16 val;
+ #define MFG_MT8196_E2_ID		0x101
+ #define GPUEB_SLEEP_MAGIC		0x55667788UL
+ #define GPUEB_MEM_MAGIC			0xBABADADAUL
+@@ -163,6 +175,39 @@ enum mtk_mfg_ipi_cmd {
+ 	CMD_NUM				= 19,
+ };
+ 
++/* IPI commands of the older (MT6983) GPUEB firmware ABI. */
++enum mtk_mfg_ipi_cmd_v1 {
++	CMD_V1_INIT_SHARED_MEM		= 0,
++	CMD_V1_GET_FREQ_BY_IDX		= 1,
++	CMD_V1_POWER_CONTROL		= 6,
++	CMD_V1_COMMIT			= 7,
 +};
 +
-+/* "optimal settings" of the NXP reference driver, per full revision */
-+static const struct tfa_reg_val tfa9874_a0[] = {
-+	{ 0x02, 0x22a8 }, { 0x51, 0x0020 }, { 0x52, 0x57dc }, { 0x58, 0x16a4 },
-+	{ 0x61, 0x0110 }, { 0x66, 0x0701 }, { 0x6f, 0x00a3 }, { 0x70, 0x07f8 },
-+	{ 0x73, 0x0007 }, { 0x74, 0x5068 }, { 0x75, 0x0d28 }, { 0x83, 0x0594 },
-+	{ 0x84, 0x0001 }, { 0x85, 0x0001 }, { 0x88, 0x0000 }, { 0xc4, 0x2001 },
++/* Targets of the older (MT6983) GPUEB firmware ABI */
++#define GF1_TARGET_STACK		2
++
++/*
++ * IPI message of the older (MT6983) GPUEB firmware. Like the one below, this
++ * is part of the firmware ABI. It has no magic, and the union is 8-byte
++ * aligned in the downstream definition.
++ */
++struct __packed mtk_mfg_ipi_msg_v1 {
++	__le32 cmd;
++	__le32 target;
++	union {
++		s32 __bitwise oppidx;
++		s32 __bitwise return_value;
++		__le32 freq;
++		__le32 power_state;
++		struct {
++			__le64 status_base;
++			__le64 debug_base;
++			__le32 status_size;
++			__le32 debug_size;
++		} shared_mem;
++	} u;
 +};
 +
-+static const struct tfa_reg_val tfa9874_b0[] = {
-+	{ 0x02, 0x22a8 }, { 0x51, 0x0020 }, { 0x52, 0x57dc }, { 0x58, 0x16a4 },
-+	{ 0x61, 0x0110 }, { 0x66, 0x0701 }, { 0x6f, 0x00a3 }, { 0x70, 0x07f8 },
-+	{ 0x73, 0x0047 }, { 0x74, 0x5068 }, { 0x75, 0x0d28 }, { 0x83, 0x0595 },
-+	{ 0x84, 0x0001 }, { 0x85, 0x0001 }, { 0x88, 0x0000 }, { 0xc4, 0x2001 },
-+};
-+
-+static const struct tfa_reg_val tfa9874_c0[] = {
-+	{ 0x02, 0x22c8 }, { 0x52, 0x57dc }, { 0x53, 0x003e }, { 0x56, 0x0400 },
-+	{ 0x61, 0x0110 }, { 0x6f, 0x00a5 }, { 0x70, 0x07f8 }, { 0x73, 0x0047 },
-+	{ 0x74, 0x5098 }, { 0x75, 0x8d28 }, { 0x80, 0x0000 }, { 0x83, 0x0799 },
-+	{ 0x84, 0x0081 },
-+};
-+
-+/* container descriptor types */
-+#define DSC_PROFILE		1
-+#define DSC_DEFAULT		17
-+#define DSC_BITFIELD		16
-+
-+struct tfa_bf {
-+	u16 value;
-+	u16 field;	/* reg << 8 | pos << 4 | (len - 1) */
-+};
-+
-+struct tfa9873 {
-+	struct device *dev;
-+	struct regmap *regmap;
-+	struct gpio_desc *reset;
-+	unsigned int rev;
-+	const struct tfa_reg_val *opt;
-+	unsigned int num_opt;
-+	struct tfa_bf *init;
-+	unsigned int num_init;
-+	struct tfa_bf *prof;
-+	unsigned int num_prof;
-+};
-+
-+static int tfa9873_write_bf(struct tfa9873 *tfa, const struct tfa_bf *bf)
-+{
-+	unsigned int reg = bf->field >> 8;
-+	unsigned int pos = (bf->field >> 4) & 0xf;
-+	unsigned int len = (bf->field & 0xf) + 1;
-+	unsigned int mask = GENMASK(pos + len - 1, pos);
-+
-+	return regmap_update_bits(tfa->regmap, reg, mask, bf->value << pos);
-+}
-+
-+static void tfa9873_write_list(struct tfa9873 *tfa, const struct tfa_bf *l,
-+			       unsigned int n)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < n; i++)
-+		tfa9873_write_bf(tfa, &l[i]);
-+}
-+
-+/* Unlock the hidden registers and apply the revision specific settings. */
-+static void tfa9873_apply_optimal(struct tfa9873 *tfa)
-+{
-+	unsigned int val, i;
-+
-+	if (!tfa->num_opt)
-+		return;
-+
-+	regmap_write(tfa->regmap, 0x0f, 0x5a6b);
-+	regmap_read(tfa->regmap, 0xfb, &val);
-+	regmap_write(tfa->regmap, 0xa0, val ^ 0x005a);
-+	/* key2 */
-+	regmap_write(tfa->regmap, 0x0f, 0x5a6b);
-+	regmap_write(tfa->regmap, 0xa1, 0x5a);
-+	regmap_write(tfa->regmap, 0x0f, 0);
-+
-+	for (i = 0; i < tfa->num_opt; i++)
-+		regmap_write(tfa->regmap, tfa->opt[i].reg, tfa->opt[i].val);
-+}
-+
-+static int tfa9873_power_on(struct tfa9873 *tfa)
-+{
-+	unsigned int st[4];
-+	int ret;
-+
-+	tfa9873_apply_optimal(tfa);
-+
-+	/*
-+	 * (Re)apply the board settings. No I2CR soft reset here: the chip
-+	 * drops I2C writes for a while after it, losing part of the setup.
-+	 */
-+	tfa9873_write_list(tfa, tfa->init, tfa->num_init);
-+	tfa9873_write_list(tfa, tfa->prof, tfa->num_prof);
-+
-+	regmap_set_bits(tfa->regmap, TFA9873_SYS_CTRL1, TFA9873_MANSCONF);
-+	regmap_set_bits(tfa->regmap, TFA9873_SYS_CTRL0, TFA9873_AMPE);
-+	/* leaves power-down once the I2S clocks run */
-+	ret = regmap_clear_bits(tfa->regmap, TFA9873_SYS_CTRL0, TFA9873_PWDN);
-+
-+	regmap_read(tfa->regmap, TFA9873_STATUS0, &st[0]);
-+	regmap_read(tfa->regmap, TFA9873_STATUS1, &st[1]);
-+	regmap_read(tfa->regmap, TFA9873_STATUS3, &st[2]);
-+	regmap_read(tfa->regmap, TFA9873_STATE, &st[3]);
-+	dev_dbg(tfa->dev, "on: status %04x %04x %04x state %04x\n",
-+		st[0], st[1], st[2], st[3]);
-+	return ret;
-+}
-+
-+static int tfa9873_spk_event(struct snd_soc_dapm_widget *w,
-+			     struct snd_kcontrol *kcontrol, int event)
-+{
-+	struct snd_soc_component *c = snd_soc_dapm_to_component(w->dapm);
-+	struct tfa9873 *tfa = snd_soc_component_get_drvdata(c);
-+
-+	dev_dbg(tfa->dev, "amp event %#x\n", event);
-+	if (SND_SOC_DAPM_EVENT_ON(event))
-+		return tfa9873_power_on(tfa);
-+
-+	regmap_clear_bits(tfa->regmap, TFA9873_SYS_CTRL0, TFA9873_AMPE);
-+	return regmap_set_bits(tfa->regmap, TFA9873_SYS_CTRL0, TFA9873_PWDN);
-+}
-+
-+static const struct snd_soc_dapm_widget tfa9873_dapm_widgets[] = {
-+	SND_SOC_DAPM_SPK("Speaker", NULL),
-+	SND_SOC_DAPM_OUT_DRV_E("Amp", SND_SOC_NOPM, 0, 0, NULL, 0,
-+			       tfa9873_spk_event,
-+			       SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_PRE_PMD),
-+	SND_SOC_DAPM_AIF_IN("AIFINL", "Playback", 0, SND_SOC_NOPM, 0, 0),
-+};
-+
-+static const struct snd_soc_dapm_route tfa9873_dapm_routes[] = {
-+	{ "Amp", NULL, "AIFINL" },
-+	{ "Speaker", NULL, "Amp" },
-+};
-+
-+static int tfa9873_mute(struct snd_soc_dai *dai, int mute, int stream)
-+{
-+	struct tfa9873 *tfa = snd_soc_component_get_drvdata(dai->component);
-+	unsigned int st[4];
-+
-+	if (mute)
+ /*
+  * This struct is part of the ABI of the GPUEB firmware. Changing it, or
+  * reordering fields in it, will break things, so don't do it. Thank you.
+@@ -268,6 +313,8 @@ struct mtk_mfg {
+ 	unsigned int shared_mem_size;
+ 	u16 ghpm_en_reg;
+ 	u32 ipi_magic;
++	/* OPP index GPUEB last accepted, -1 if unknown */
++	int committed_opp;
+ 	unsigned short num_gpu_opps;
+ 	unsigned short num_stack_opps;
+ 	struct dev_pm_opp_data *gpu_opps;
+@@ -284,6 +331,8 @@ struct mtk_mfg_variant {
+ 	unsigned int num_regulators;
+ 	/** @turbo_below: opp indices below this value are considered turbo */
+ 	unsigned int turbo_below;
++	/** @eb_always_on: EB has no GHPM sequence and is never put to sleep */
++	bool eb_always_on;
+ 	/** @ipi_timeout_ms: how long to wait for a GPUEB reply */
+ 	unsigned int ipi_timeout_ms;
+ 	/** @reg_freq_gpu: shared memory offset of current GPU freq in kHz */
+@@ -358,6 +407,9 @@ static int mtk_mfg_eb_on(struct mtk_mfg *mfg)
+ 	u32 val;
+ 	int ret;
+ 
++	if (mfg->variant->eb_always_on)
 +		return 0;
 +
-+	/* the clocks run now: report where the state machine got */
-+	msleep(20);
-+	regmap_read(tfa->regmap, TFA9873_STATUS0, &st[0]);
-+	regmap_read(tfa->regmap, TFA9873_STATUS1, &st[1]);
-+	regmap_read(tfa->regmap, TFA9873_STATUS3, &st[2]);
-+	regmap_read(tfa->regmap, TFA9873_STATE, &st[3]);
-+	dev_dbg(tfa->dev, "running: status %04x %04x %04x state %04x\n",
-+		st[0], st[1], st[2], st[3]);
+ 	/*
+ 	 * If MFG is already on from e.g. the bootloader, skip doing the
+ 	 * power-on sequence, as it wouldn't work without powering it off first.
+@@ -414,6 +466,9 @@ static int mtk_mfg_eb_off(struct mtk_mfg *mfg)
+ 	u32 val;
+ 	int ret;
+ 
++	if (mfg->variant->eb_always_on)
++		return 0;
++
+ 	ret = mbox_send_message(mfg->slp_mbox->ch, &msg);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Cannot send sleep command: %pe\n", ERR_PTR(ret));
+@@ -667,6 +722,171 @@ static const struct mtk_mfg_variant mtk_mfg_mt8196_variant = {
+ 	.set_oppidx = mtk_mfg_set_oppidx,
+ };
+ 
++/**
++ * mtk_mfg_send_ipi_v1 - send an IPI in the older (MT6983) firmware ABI
++ * @mfg: pointer to this driver instance's private &struct mtk_mfg
++ * @msg: message to send
++ * @reply: if not NULL, filled with the u32 value of the reply's union
++ *
++ * Returns 0 on success, negative errno on failure.
++ */
++static int mtk_mfg_send_ipi_v1(struct mtk_mfg *mfg, struct mtk_mfg_ipi_msg_v1 *msg,
++			       u32 *reply)
++{
++	struct mtk_mfg_ipi_msg_v1 *rx;
++	int ret, tries;
++
++	ret = mtk_mfg_ipi_xfer(mfg, msg);
++	if (ret)
++		return ret;
++
++	rx = mfg->gf_mbox->rx_data;
++
++	/*
++	 * The late reply to a request that timed out can still be in flight:
++	 * drop replies to other commands and wait for the one to this one.
++	 */
++	for (tries = 0; le32_to_cpu(rx->cmd) != le32_to_cpu(msg->cmd); tries++) {
++		dev_warn(&mfg->pdev->dev, "Dropping IPI reply for command %u, expected %u\n",
++			 le32_to_cpu(rx->cmd), le32_to_cpu(msg->cmd));
++		if (tries == 2)
++			return -EPROTO;
++		reinit_completion(&mfg->gf_mbox->rx_done);
++		if (!wait_for_completion_timeout(&mfg->gf_mbox->rx_done,
++						 msecs_to_jiffies(mfg->variant->ipi_timeout_ms)))
++			return -ETIMEDOUT;
++	}
++
++	if (reply)
++		*reply = le32_to_cpu((__force __le32)rx->u.return_value);
++	else if ((__force s32)rx->u.return_value < 0)
++		return -EPROTO;
++
 +	return 0;
 +}
 +
-+static int tfa9873_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
++static int mtk_mfg_v1_init_shared_mem(struct mtk_mfg *mfg)
 +{
-+	if ((fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK) != SND_SOC_DAIFMT_CBC_CFC)
++	struct device *dev = &mfg->pdev->dev;
++	struct mtk_mfg_ipi_msg_v1 msg = {};
++	int ret;
++
++	if (mfg->shared_mem_size <= GF1_STATUS_SIZE)
++		return dev_err_probe(dev, -EINVAL, "GPUEB shared memory too small\n");
++
++	memset_io(mfg->shared_mem, 0, mfg->shared_mem_size);
++
++	msg.cmd = cpu_to_le32(CMD_V1_INIT_SHARED_MEM);
++	msg.u.shared_mem.status_base = cpu_to_le64(mfg->shared_mem_phys);
++	msg.u.shared_mem.status_size = cpu_to_le32(GF1_STATUS_SIZE);
++	msg.u.shared_mem.debug_base = cpu_to_le64(mfg->shared_mem_phys + GF1_STATUS_SIZE);
++	msg.u.shared_mem.debug_size = cpu_to_le32(mfg->shared_mem_size - GF1_STATUS_SIZE);
++
++	ret = mtk_mfg_send_ipi_v1(mfg, &msg, NULL);
++	if (ret)
++		return ret;
++
++	if (!readl(mfg->shared_mem + GF1_REG_STK_OPP_NUM)) {
++		dev_err(dev, "EB did not initialise shared memory correctly\n");
++		return -EIO;
++	}
++
++	return 0;
++}
++
++static int mtk_mfg_v1_read_opp_tables(struct mtk_mfg *mfg)
++{
++	struct device *dev = &mfg->pdev->dev;
++	struct mtk_mfg_ipi_msg_v1 msg = {};
++	unsigned int i, num;
++	u32 freq_khz;
++	int ret;
++
++	/*
++	 * The shader stack clock is what scales with load; the GPU top clock
++	 * follows it in firmware. Expose the stack OPPs only.
++	 */
++	num = readl(mfg->shared_mem + GF1_REG_STK_OPP_NUM);
++	if (num > MAX_OPP_NUM || num == 0) {
++		dev_err(dev, "Stack OPP count (%u) out of range %u >= count > 0\n",
++			num, MAX_OPP_NUM);
 +		return -EINVAL;
-+	return 0;
-+}
++	}
 +
-+static const struct snd_soc_dai_ops tfa9873_dai_ops = {
-+	.set_fmt = tfa9873_set_fmt,
-+	.mute_stream = tfa9873_mute,
-+	.no_capture_mute = 1,
-+};
-+
-+static struct snd_soc_dai_driver tfa9873_dai = {
-+	.name = "tfa9873-hifi",
-+	.playback = {
-+		.stream_name = "Playback",
-+		.channels_min = 1,
-+		.channels_max = 2,
-+		.rates = SNDRV_PCM_RATE_48000,
-+		.formats = SNDRV_PCM_FMTBIT_S16_LE | SNDRV_PCM_FMTBIT_S24_LE |
-+			   SNDRV_PCM_FMTBIT_S32_LE,
-+	},
-+	.ops = &tfa9873_dai_ops,
-+};
-+
-+static const struct snd_soc_component_driver tfa9873_component = {
-+	.dapm_widgets = tfa9873_dapm_widgets,
-+	.num_dapm_widgets = ARRAY_SIZE(tfa9873_dapm_widgets),
-+	.dapm_routes = tfa9873_dapm_routes,
-+	.num_dapm_routes = ARRAY_SIZE(tfa9873_dapm_routes),
-+	.use_pmdown_time = 1,
-+	.endianness = 1,
-+};
-+
-+static const struct regmap_config tfa9873_regmap = {
-+	.reg_bits = 8,
-+	.val_bits = 16,
-+	.max_register = 0xff,
-+	.val_format_endian = REGMAP_ENDIAN_BIG,
-+	.cache_type = REGCACHE_NONE,
-+};
-+
-+/* ---- container parsing ---- */
-+
-+static const void *cnt_ptr(const struct firmware *fw, u32 desc, u32 len)
-+{
-+	u32 ofs = desc & 0xffffff;
-+
-+	if (ofs + len > fw->size)
-+		return NULL;
-+	return fw->data + ofs;
-+}
-+
-+static const char *cnt_str(const struct firmware *fw, u32 desc)
-+{
-+	const char *s = cnt_ptr(fw, desc, 1);
-+
-+	if (!s || !strnlen(s, fw->size - (desc & 0xffffff)))
-+		return "";
-+	return s;
-+}
-+
-+/* Collect bitfield items of a list, stopping at a "default" marker. */
-+static int cnt_collect(struct tfa9873 *tfa, const struct firmware *fw,
-+		       const __le32 *items, unsigned int n,
-+		       struct tfa_bf **out, unsigned int *num)
-+{
-+	struct tfa_bf *l;
-+	unsigned int i, k = 0;
-+
-+	l = devm_kcalloc(tfa->dev, n, sizeof(*l), GFP_KERNEL);
-+	if (!l)
++	mfg->gpu_opps = devm_kzalloc_objs(dev, struct dev_pm_opp_data, num);
++	if (!mfg->gpu_opps)
 +		return -ENOMEM;
 +
-+	for (i = 0; i < n; i++) {
-+		u32 d = le32_to_cpu(items[i]);
-+		const __le16 *bf;
++	for (i = 0; i < num; i++) {
++		msg.cmd = cpu_to_le32(CMD_V1_GET_FREQ_BY_IDX);
++		msg.target = cpu_to_le32(GF1_TARGET_STACK);
++		msg.u.oppidx = (__force s32 __bitwise)cpu_to_le32(i);
 +
-+		if (d >> 24 == DSC_DEFAULT)
-+			break;
-+		if (d >> 24 != DSC_BITFIELD)
-+			continue;
-+		bf = cnt_ptr(fw, d, 4);
-+		if (!bf)
-+			return -EINVAL;
-+		l[k].value = le16_to_cpu(bf[0]);
-+		l[k].field = le16_to_cpu(bf[1]);
-+		k++;
-+	}
-+	*out = l;
-+	*num = k;
-+	return 0;
-+}
-+
-+static int tfa9873_parse_container(struct tfa9873 *tfa,
-+				   const struct firmware *fw, u8 addr,
-+				   const char *profile)
-+{
-+	const u8 *d = fw->data;
-+	unsigned int ndev, i, j;
-+
-+	/* header: id[2] ver[2] sub[2] size rev... ndev @40, index @46 */
-+	if (fw->size < 46 || memcmp(d, "PM", 2))
-+		return -EINVAL;
-+	ndev = get_unaligned_le16(d + 40);
-+
-+	for (i = 0; i < ndev; i++) {
-+		u32 desc = get_unaligned_le32(d + 46 + 4 * i);
-+		const u8 *dev = cnt_ptr(fw, desc, 12);
-+		const __le32 *items;
-+		unsigned int n;
-+		int ret;
-+
-+		if (!dev || dev[2] != addr)
-+			continue;
-+		n = dev[0];
-+		items = cnt_ptr(fw, desc + 12, 4 * n);
-+		if (!items)
-+			return -EINVAL;
-+
-+		ret = cnt_collect(tfa, fw, items, n, &tfa->init,
-+				  &tfa->num_init);
++		ret = mtk_mfg_send_ipi_v1(mfg, &msg, &freq_khz);
 +		if (ret)
 +			return ret;
 +
-+		for (j = 0; j < n; j++) {
-+			u32 p = le32_to_cpu(items[j]);
-+			const u8 *pl = cnt_ptr(fw, p, 8);
-+			unsigned int pn;
-+
-+			if (p >> 24 != DSC_PROFILE || !pl)
-+				continue;
-+			if (strcmp(cnt_str(fw, get_unaligned_le32(pl + 4)),
-+				   profile))
-+				continue;
-+			pn = pl[0] - 1;
-+			if (!cnt_ptr(fw, p + 8, 4 * pn))
-+				return -EINVAL;
-+			return cnt_collect(tfa, fw, (const __le32 *)(pl + 8),
-+					   pn, &tfa->prof, &tfa->num_prof);
++		if (!freq_khz) {
++			dev_err(dev, "ran into an empty Stack OPP at index %u\n", i);
++			return -EINVAL;
 +		}
-+		dev_warn(tfa->dev, "no profile '%s'\n", profile);
-+		return 0;
++
++		mfg->gpu_opps[i].freq = (unsigned long)freq_khz * HZ_PER_KHZ;
++		mfg->gpu_opps[i].level = i;
++		if (i < mfg->variant->turbo_below)
++			mfg->gpu_opps[i].turbo = true;
 +	}
-+	return -ENODEV;
++
++	mfg->num_gpu_opps = num;
++	mfg->num_stack_opps = 0;
++
++	return 0;
 +}
 +
-+static int tfa9873_i2c_probe(struct i2c_client *i2c)
++static int mtk_mfg_v1_power_control(struct mtk_mfg *mfg, bool enabled)
 +{
-+	struct device *dev = &i2c->dev;
-+	const char *fw_name = "tfa98xx.cnt", *profile = "speaker";
-+	const struct firmware *fw;
-+	struct tfa9873 *tfa;
-+	unsigned int rev;
++	struct mtk_mfg_ipi_msg_v1 msg = {};
++
++	msg.cmd = cpu_to_le32(CMD_V1_POWER_CONTROL);
++	msg.u.power_state = cpu_to_le32(enabled ? 1 : 0);
++
++	return mtk_mfg_send_ipi_v1(mfg, &msg, NULL);
++}
++
++static int mtk_mfg_v1_set_oppidx(struct mtk_mfg *mfg, unsigned int opp_idx)
++{
++	struct mtk_mfg_ipi_msg_v1 msg = {};
 +	int ret;
 +
-+	tfa = devm_kzalloc(dev, sizeof(*tfa), GFP_KERNEL);
-+	if (!tfa)
-+		return -ENOMEM;
-+	tfa->dev = dev;
-+	i2c_set_clientdata(i2c, tfa);
++	if (opp_idx >= mfg->num_gpu_opps)
++		return -EINVAL;
 +
-+	ret = devm_regulator_get_enable_optional(dev, "vddd");
-+	if (ret && ret != -ENODEV)
-+		return ret;
++	msg.cmd = cpu_to_le32(CMD_V1_COMMIT);
++	msg.target = cpu_to_le32(GF1_TARGET_STACK);
++	msg.u.oppidx = (__force s32 __bitwise)cpu_to_le32(opp_idx);
 +
-+	tfa->reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
-+	if (IS_ERR(tfa->reset))
-+		return PTR_ERR(tfa->reset);
-+	usleep_range(1000, 2000);
-+	gpiod_set_value_cansleep(tfa->reset, 0);
-+	usleep_range(5000, 6000);
-+
-+	tfa->regmap = devm_regmap_init_i2c(i2c, &tfa9873_regmap);
-+	if (IS_ERR(tfa->regmap))
-+		return PTR_ERR(tfa->regmap);
-+
-+	ret = regmap_read(tfa->regmap, TFA9873_REVISIONNUMBER, &rev);
++	ret = mtk_mfg_send_ipi_v1(mfg, &msg, NULL);
 +	if (ret)
-+		return dev_err_probe(dev, ret, "no response\n");
-+	if ((rev & 0xff) != (uintptr_t)of_device_get_match_data(dev))
-+		return dev_err_probe(dev, -ENODEV, "unknown revision %#x\n", rev);
-+	tfa->rev = rev;
++		dev_err(&mfg->pdev->dev, "Failed to set OPP %u: %pe\n",
++			opp_idx, ERR_PTR(ret));
 +
-+	switch (rev) {
-+	case 0x0a74:
-+		tfa->opt = tfa9874_a0;
-+		tfa->num_opt = ARRAY_SIZE(tfa9874_a0);
-+		break;
-+	case 0x0b74:
-+		tfa->opt = tfa9874_b0;
-+		tfa->num_opt = ARRAY_SIZE(tfa9874_b0);
-+		break;
-+	case 0x0c74:
-+		tfa->opt = tfa9874_c0;
-+		tfa->num_opt = ARRAY_SIZE(tfa9874_c0);
-+		break;
-+	}
-+
-+	of_property_read_string(dev->of_node, "firmware-name", &fw_name);
-+	ret = request_firmware(&fw, fw_name, dev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "container %s\n", fw_name);
-+	ret = tfa9873_parse_container(tfa, fw, i2c->addr, profile);
-+	release_firmware(fw);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "no settings for %#x in %s\n",
-+				     i2c->addr, fw_name);
-+
-+	dev_dbg(dev, "TFA98%02x rev %#x, %u init + %u '%s' settings\n",
-+		rev & 0xff, rev,
-+		tfa->num_init, tfa->num_prof, profile);
-+
-+	regmap_write(tfa->regmap, TFA9873_SYS_CTRL0, TFA9873_PWDN);
-+
-+	return devm_snd_soc_register_component(dev, &tfa9873_component,
-+					       &tfa9873_dai, 1);
++	return ret;
 +}
 +
-+static const struct of_device_id tfa9873_of_match[] = {
-+	{ .compatible = "nxp,tfa9873", .data = (void *)TFA9873_REV },
-+	{ .compatible = "nxp,tfa9874", .data = (void *)TFA9874_REV },
-+	{ }
++static const struct mtk_mfg_variant mtk_mfg_mt6983_variant = {
++	.turbo_below = 0,
++	.eb_always_on = true,
++	/* GPUEB can take seconds to answer an OPP change: the vendor driver waits 10 s */
++	.ipi_timeout_ms = 10000,
++	.reg_freq_gpu = GF1_REG_FREQ_CUR_GPU,
++	.reg_freq_stack = GF1_REG_FREQ_CUR_STK,
++	.reg_shader_present = GF1_REG_SHADER_PRESENT,
++	.init_shared_mem = mtk_mfg_v1_init_shared_mem,
++	.read_opp_tables = mtk_mfg_v1_read_opp_tables,
++	.power_control = mtk_mfg_v1_power_control,
++	.set_oppidx = mtk_mfg_v1_set_oppidx,
 +};
-+MODULE_DEVICE_TABLE(of, tfa9873_of_match);
 +
-+static struct i2c_driver tfa9873_i2c_driver = {
-+	.driver = {
-+		.name = "tfa9873",
-+		.of_match_table = tfa9873_of_match,
-+	},
-+	.probe = tfa9873_i2c_probe,
-+};
-+module_i2c_driver(tfa9873_i2c_driver);
+ static void mtk_mfg_mbox_rx_callback(struct mbox_client *cl, void *mssg)
+ {
+ 	struct mtk_mfg_mbox *mb = container_of(cl, struct mtk_mfg_mbox, cl);
+@@ -722,6 +942,16 @@ static void mtk_mfg_detach_dev(struct generic_pm_domain *pd, struct device *dev)
+ 	dev_pm_opp_remove_all_dynamic(dev);
+ }
+ 
++static int mtk_mfg_commit_opp(struct mtk_mfg *mfg, unsigned int state)
++{
++	int ret;
 +
-+MODULE_DESCRIPTION("NXP TFA9873 speaker amplifier driver");
-+MODULE_LICENSE("GPL");
++	ret = mfg->variant->set_oppidx(mfg, state);
++	mfg->committed_opp = ret ? -1 : state;
++
++	return ret;
++}
++
+ static int mtk_mfg_set_performance(struct generic_pm_domain *pd,
+ 				   unsigned int state)
+ {
+@@ -737,7 +967,7 @@ static int mtk_mfg_set_performance(struct generic_pm_domain *pd,
+ 	if (mfg->pd.status != GENPD_STATE_ON)
+ 		return 0;
+ 
+-	return mtk_mfg_set_oppidx(mfg, state);
++	return mtk_mfg_commit_opp(mfg, state);
+ }
+ 
+ static int mtk_mfg_power_on(struct generic_pm_domain *pd)
+@@ -762,16 +992,24 @@ static int mtk_mfg_power_on(struct generic_pm_domain *pd)
+ 	if (ret)
+ 		goto err_disable_clks;
+ 
+-	mfg->ipi_magic = readl(mfg->gpr + GPR_IPI_MAGIC);
++	if (!mfg->variant->eb_always_on)
++		mfg->ipi_magic = readl(mfg->gpr + GPR_IPI_MAGIC);
+ 
+ 	ret = mfg->variant->power_control(mfg, true);
+ 	if (ret)
+ 		goto err_eb_off;
+ 
+ 	/* Don't try to set a OPP in probe before OPPs have been read from EB */
+-	if (mfg->gpu_opps) {
++	/*
++	 * An always-on GPUEB keeps its OPP across GPU power cycles, and the
++	 * vendor driver doesn't commit one at power-on: only do it when the
++	 * requested OPP changed while the GPU was off. Sending it on every
++	 * power-on sometimes gets no reply at all, stalling the GPU.
++	 */
++	if (mfg->gpu_opps && !(mfg->variant->eb_always_on &&
++			       mfg->committed_opp == (int)pd->performance_state)) {
+ 		/* The aforementioned deferred setting of pmdomain's state */
+-		ret = mtk_mfg_set_oppidx(mfg, pd->performance_state);
++		ret = mtk_mfg_commit_opp(mfg, pd->performance_state);
+ 		if (ret)
+ 			dev_warn(&mfg->pdev->dev, "Failed to set oppidx in %s\n", __func__);
+ 	}
+@@ -962,6 +1200,7 @@ static int mtk_mfg_probe(struct platform_device *pdev)
+ 	mfg = devm_kzalloc_obj(dev, *mfg);
+ 	if (!mfg)
+ 		return -ENOMEM;
++	mfg->committed_opp = -1;
+ 
+ 	mfg->pdev = pdev;
+ 	mfg->variant = data;
+@@ -978,7 +1217,7 @@ static int mtk_mfg_probe(struct platform_device *pdev)
+ 		return dev_err_probe(dev, PTR_ERR(mfg->rpc),
+ 				     "Couldn't retrieve RPC MMIO registers\n");
+ 
+-	mfg->clk_eb = devm_clk_get(dev, "eb");
++	mfg->clk_eb = devm_clk_get_optional(dev, "eb");
+ 	if (IS_ERR(mfg->clk_eb))
+ 		return dev_err_probe(dev, PTR_ERR(mfg->clk_eb),
+ 				     "Couldn't get 'eb' clock\n");
+@@ -1088,6 +1327,7 @@ static int mtk_mfg_probe(struct platform_device *pdev)
+ }
+ 
+ static const struct of_device_id mtk_mfg_of_match[] = {
++	{ .compatible = "mediatek,mt6983-gpufreq", .data = &mtk_mfg_mt6983_variant },
+ 	{ .compatible = "mediatek,mt8196-gpufreq", .data = &mtk_mfg_mt8196_variant },
+ 	{}
+ };
 
 -- 
 2.56.1
