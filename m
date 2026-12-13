@@ -1,60 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.100
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797162742;
-	b=aKbxnwVVAKluzuFPVW6x0AoLBjGVlRjDUAYHGDjn80GFX8xurJ0MxSEJLquJvCagdjqd
-	 CWAS3IeEMz3tOkACgEse8y0rHNj+GGebttWx9AtZarABeQ7aes91LTVOmY72BIntHQUNH
-	 7Yc77Ug1rKno+OOFPEwul1IWyNXg7DFPBr3oBk7hWJuyY49FPahcFxS9NHbuaNssyslN5
-	 T+bJss+Q7SzA7T2xCopHMB3xikSf072airNhbEcYQa7pR1szCi1l9yR95Qj92ANtGgPUw
-	 CY0KdWZkW4NUmSlw6ISQ1EXQu1fhlTXv85ByibN0OLpYoX0dR7KQ8TX7UaPD4P17tDA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797162742;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Ej/RD6BbLFX+vIdFh5W03VHXrvjV4Jtg/Vj3Q64zCww=;
-	b=c9ok6wwJNNE5MXltk5IeoECFEWC/4ysRmQvWF5IhBZ3IrSAivk3lNsm9HhclFPmu7VEv
-	 Z4YSf84Yr3TPOQXqRCv1KjAkKgqj9kBfzRFsAgpEYMkwMD6f3oUKFB4c8cc5ycEYuKrg4
-	 MS4Fni5jQkMnqtg3+6WxiIeWi3hXq6caTVniVgRm+t9cAG4S1A0KFu9wLJMcvdDfPkMGr
-	 wJF2iKkTfZMjHWtQkeldHgtnUTEieeJ3HvzEaGW9iiB9u9Wt1oAx5ecCx6NwogeJJLCVO
-	 npK7ovpRsYSymiL1arzFl9OMA+l2B0B2F/1nxALjHo04XPfGTjbEhSG9+z58eC2p91Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=zTHv+3LU;
-	arc=none smtp.remote-ip=185.70.43.100
-Received: from mail-43100.protonmail.ch (mail-43100.protonmail.ch [185.70.43.100])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797168222;
+	b=vp0h8SabITv/fdlK26eF+YB+VvoTgiXC1ulCQy0PBxspslAV2pewJ6LVqwOk3A29qT4C
+	 21CV6EARatsa3Gebhsy8vgZsUEowX147vwGqWJDZhb8paQY003Mffj0WbAlfxWCKxNxra
+	 nlXQsbFjV1+qxrwd8c588AEicZYcVYdV10AGznypNjPd7v2um1Fh528WGPDuCVCvgMhkI
+	 geManc6LnIjGL+1jX0jRZpk07MB8e4/5W11GdAo/0Rcfvtjc1EizUzIA5SygoS5B1eD6A
+	 Je3BuiDTV6XPQTQ8aDNPPze0/tsWUeVlW7WHw4Ia3dLmgBaVwLYFMOs184JsOLtzLWQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168222;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=LBtT/bEYA3oVg1zwoQo3qi+sTbkeoX3jCNuO4wjhwAQ=;
+	b=wTqOEZDmFIkbgYNezUqG1HrmDuNKXqBHxtdJygHiLBXpoXk8FN2I15QFLR/F+8Y0NDY3
+	 q63t+vXTWa4pKe2tOR0AbLKCPGmS2GCTgvGFNjobmqUgQGATZfcY4hZHgadmLjtEpGzZk
+	 dRNGMJWLynI54oUrZlmB/XBo3lxZk784sz8Qi/X6x3K7KxYV1/j8D8QDcEtrHluOFwaMq
+	 7Mmlyrm8UdgN4PUXkeet63lmGHAF4EAvFcu2x3i7gNLK8CaTW/+opbmUlKqGeEWKM6rko
+	 uG8tx0xm/6/hNKYwHUD3dU9HEhW2/OdCj9bKJ6zK2rgKZIb7Hj/TaT1KVr1p3WECIGg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a7XkhZE6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 818B0606A329;
+	Sun, 13 Dec 2026 13:23:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a7XkhZE6
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797168222;
+	b=q5pFnJcy7r+8hHkAvKWoWkrKho90BXmwlcnN3St64nF/YcqzylFxV3gFBqagZbo5m8gG
+	 HigYtZ5oV93/a8KLK/YBXfFf4ypnFNzzD+bZPMtXnn42XwsXwJkDLWFs0cFLZPSgUr+GM
+	 n/Q35pKskAQG/gRv+nL4ntYfy9qLNo6cMSivjuUNrQUnQ3HwewGTDdvzms31iKD0SEzYa
+	 3KDOctaFFofdAAjGJPhtTCTaF4vvOE+ONZkxro134kM33X41iVQ/nHO7/g5gtanfHR2gd
+	 P8wevHBtqFP2sXxwkWdB8pF9Hk+EWYtrDx/Hi0ZBJUwBv7TelADch0ItSfLyMUse/yQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797168222;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=LBtT/bEYA3oVg1zwoQo3qi+sTbkeoX3jCNuO4wjhwAQ=;
+	b=A/7j+OOmeb+9gYfcPHYqFtJlkXTCttYDmoO44vLtjGSIZ8ijecdbjtyuN4i/Ct7TcRG9
+	 A9N77PVHk88I817dTs9/TFitzVE/xvtKYpo9EzTE039+Bi6KuAtayk+0EZmqS6T7pdD4O
+	 lk976NXSefEc8dHjNy/8icKr/CeFZpfdiv6PBQUEl3tsfhZlNQ7lygNwS2Wu4LXwq1n3D
+	 tPxGIGsSZxIYOAl8nrIS0eERIMp6E4tD5eNZuTZ1u0gYMQ+3okGf6Xi+xoNjyCS7RRa89
+	 Cm/etYBOVgAWQZXKItbjtodYCgqCTbUuZ7Wf4nHoReFRI3+HqGQALvcpG/o+6sWWXMw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB35606A329;
-	Sun, 13 Dec 2026 11:52:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDB35606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=zTHv+3LU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797162739; x=1797421939;
-	bh=Ej/RD6BbLFX+vIdFh5W03VHXrvjV4Jtg/Vj3Q64zCww=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=zTHv+3LUvvOSepcmkpDKuKbW3Xm7pCYijabPO6adjaWk3qsxnBsiOnTaBs0YMlw2q
-	 HAuIABSmhjjWMOVTo3YMV5Q0xdLGVZGlY9A6N7HzFU5ILs84CZmiw35bBFtMWpWwfE
-	 mxzTnZSbWm3CYJyo6OOgEjA1VMmrLnArTEHWi2igz2ard3utarpOHlLqX/l0gbM7aC
-	 5CN3H399zbytQWOKK2xwzATuUHGMDD8zHOBlRBYQFDR4rbZhoLIXWU2zLF4VSutJMA
-	 QU+NwkMcHkVZWyORr+m4G5tGslLaSa5/6dwUI+jICXOaogSZVekIr6ccJwwjv40a56
-	 LL+AM7DBK601g==
-Date: Sun, 13 Dec 2026 11:52:13 +0000
-To: venkat.yadlapati@yahoo.com
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Chunfeng Yun <chunfeng.yun@mediatek.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, =?utf-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Badhri Jagan Sridharan <badhri@google.com>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH 11/11] usb: typec: tcpci: Add MediaTek MT6375 driver
-Message-ID: <N2RpiPqbcNrJKTTljHv8_9FgeisZFpuMkHlUr3RqG3VUpr1kes5V4nPeeYo5FbE_3V3I_14jsr_0lN2CtLhi1RSEjeBsmpqsIM1h5DIiPSs=@protonmail.com>
-In-Reply-To: <20261213-aries-mt6375-v1-11-ec9d2d66f980@yahoo.com>
-References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com> <20261213-aries-mt6375-v1-11-ec9d2d66f980@yahoo.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 5a2896280eb74e07cd5bbb19adf6c2b546b5d03c
+	by smtp.kernel.org (Postfix) with ESMTPS id B16351F01566;
+	Sun, 13 Dec 2026 13:23:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797168222;
+	bh=LBtT/bEYA3oVg1zwoQo3qi+sTbkeoX3jCNuO4wjhwAQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=a7XkhZE6OB5Mab7UTQ2xFjwg+eH27GPT0AVlHT4MrbefhwI/1izZi1Js4bg7NHCkz
+	 3pC3VClX0iUeAr31Wk9gSm89pymD7pGoPFNaIoUX7rlG44hVz8yvGTwpONsga3t+MS
+	 utkF7tDwl0e/vSSb1us+DB4JflX9S2j+tAeqLzQmyvys2iMcVFiuFlmSj4FVku0NqH
+	 b4J3bUVhiA0xT9JHX1PT8XdLwz688+M55w51dAoXT32TZqA5mIvwfCCxdW0kJvrNpL
+	 T2hrkNJyH8FfXFMgDp/EUYZURX9VYCrKS6eqx9PEIgDsHlqH0bEVHUk8miGXqpsDyL
+	 ccnlyZkCW/6cA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3C557534B8;
+	Sun, 13 Dec 2026 13:23:41 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Subject: [PATCH v2 0/3] Link fuel gauge to a charger and resolve default
+ defconfig dependencies
+Date: Sun, 13 Dec 2026 14:23:35 +0100
+Message-Id: <20261213-oneplus-link-bq-fg-v2-0-971328fc8f8e@ixit.cz>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -64,47 +84,79 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0Jm7RjaGCquvIdhQdsBRkmBFghKe
+ ncB9y5f8v77KwTyTAFuyQqeZg7cuQ3kKQHTlK4mZLsxyFRmQgqJnaO+nQK27F6oB6xqJMqVNrl
+ V1hJsw95TxcsRfRQ/DpN+khn30m40HMbOv4/XWeze34NZoEBSWZ7J8qouVXrnhcez+UARY/wCC
+ 05tM8QAAAA=
+X-Change-ID: 20261212-oneplus-link-bq-fg-ee97bc9d7dde
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1368; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=FJ9ubDSa6TWgrDhiXrN2XW2XlrBfxU5MQYQWH0Y87Gs=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrHpxcKe3adS1NN9Owng+J96f4tzz9BPk8LaDwM
+ SDtp5maPl+JAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCax6cXAAKCRBgAj/E00kg
+ ci6kEACjm7LHu3aTVvW02+8HA/IFmSNBoRZB3XjXAhUTI3BwdaCUBSQZRcAAZdEtJKXlCxr/vjB
+ WXIMV/HSF5khKw6VvgFanA8p4P5PXMakj1fa6F92ReqnqJeDBo0c2NtCBoiNpvT1jWs8pbS5hAx
+ a0X++deSVAN0WSyDHSd/jZnYfHSgpCV6Vm7ppXg1lUXQNK7r8ExOvhNo0tTe2iK1ZhXx0FWeAb/
+ ybaNWzhtvgIvUnIkKSA5GrlS3kheXPni0iTBMn9ndcpXeyWOZ0IvbDoGBy5IhFkJIqeJOgM3B2i
+ sHhN6APk0u11rJkMTSJvMfD2jcQ132/oQcWoMpeuFFvjooo/gpuDev/XkAs/WQ92up5GXdPrqir
+ hG+QPRhJDJR9gfpNtX1QKpvHmOMqrToJbcOLizdh5zGi5UWbqs7STLK+lSt7y3WVsnSBPYvr4kh
+ MAoL0+VeysYuDfR96nLCly73CkEur5cgFwbh0S05DdNhG7dOrxpUGI4LfsTr3/oHi4eXvK0bgr6
+ 11E2Kdmc98BKLlIWRsiADpYslTo2HjeX63nioinZA4/OxY+7pa3olgYSDbKt2OVsV4YiK2om1oV
+ c9hNEr9T1Syw7zGBYba7UmSgyE8OhAWWIr9i789s8JPF57QSboj3FgTGbiUsbeTtXL8waLNn/RV
+ 7fTeEKc+GQJ+55Q==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
 
-On Sunday, December 13th, 2026 at 10:38 AM, Venkat Yadlapati via B4 Relay <=
-devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
+This patchset will leave us with fuel gauge, charger and RRADC properly
+loaded at the boot time, without need of custom (downstream)
+sdm845.config.
 
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
->=20
-> Add a driver for the TCPCI compliant USB Type-C port controller of the
-> MediaTek MT6375 SubPMIC, based on the MT6370 one, with the vendor
-> register setup of the MediaTek downstream driver.
->=20
-> It also implements the BC1.2 detection of TCPM with the detector of the
-> MT6375, during which the USB2 PHY hands it the data lines.
->=20
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Signed-off-by: David Heidelberg <david@ixit.cz>
+---
+Changes in v2:
+- Moved bq27xxx from compiled-in to module.
+- Added defconfig entries for charger and RRADC. (Sashiko)
+- Link to v1: https://patch.msgid.link/20261212-oneplus-link-bq-fg-v1-1-e76962a874f0@ixit.cz
 
-...
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: phone-devel@vger.kernel.org
 
-> +=09/*
-> +=09 * Not "vbus": i2c-mt65xx looks up a "vbus" bus supply, and the regul=
-ator
-> +=09 * core also searches its child nodes, which would make the I2C bus w=
-ait
-> +=09 * for the regulator behind itself.
-> +=09 */
-> +=09priv->vbus =3D devm_regulator_get_optional(dev, "otg-vbus");
-> +=09if (IS_ERR(priv->vbus)) {
-> +=09=09if (PTR_ERR(priv->vbus) !=3D -ENODEV)
-> +=09=09=09return dev_err_probe(dev, PTR_ERR(priv->vbus),
-> +=09=09=09=09=09     "Failed to get the OTG regulator\n");
-> +=09} else {
-> +=09=09priv->tcpci_data.set_vbus =3D mt6375_tcpc_set_vbus;
-> +=09}
+---
+David Heidelberg (3):
+      arm64: defconfig: Move bq27xxx into a module
+      arm64: defconfig: Add modules for Qualcomm charger and RRADC
+      arm64: dts: qcom: sdm845-oneplus: Link fuel gauge to charger
 
-This is i2c driver bug, not something you should work around here.
-
-You can apply my patch [1] to fix this behavior.
-
-[1] https://lore.kernel.org/linux-mediatek/20261121-6768-i2c-v1-1-98d51691f=
-d8d@protonmail.com/
+ arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi | 2 ++
+ arch/arm64/configs/defconfig                        | 4 +++-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261212-oneplus-link-bq-fg-ee97bc9d7dde
 
 Best regards,
-Roman
+--  
+David Heidelberg <david@ixit.cz>
+
+
