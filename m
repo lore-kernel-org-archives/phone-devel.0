@@ -1,88 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797223258;
-	b=YHuE6wHMTpsWUe6q/2SshD1jRE68v42OxKgp+iq70UBEOYGYuVyUE22ig9XALlWQ5K5q
-	 AxK56jRFOs0/+FFrRutIqeOlFBGolIUomE4yyEguhLJGakrVdb9J7gcHbP5jBaZCm3Iw0
-	 cfMiwPSgme1bfkMqoEAOYX9PNr1E8P6On7WyWgb2lMF5AApr/73uQ80ZKTPqzv0tObRBS
-	 9MHhPrNPNTrSycynHmUDnNqBsaoqJszhBetLcqdL8K8/6TYt080+3jsN2IpFzIIRlePKe
-	 t7S67ymI823oKPgJk1nUvVDjPaIaNa2yhkKBS0IMLXcbqMxGgImhcGNPfmojgxCzKpw==
+	t=1797231664;
+	b=26cgMwnx7aIIX6BXjg3i8GxG3k3QFrojwo2CFcLMiVT3MOw56kS9FJq4kMsdhZ+W+oAp
+	 k7Xs2NbXJsW4qpKER3FMH4H9DA/JKejrSdUuUHlKQMk9jxdUkYiHI3B+j9tFdP4Ayn9Qv
+	 lviz2h0FEGUTPKcJnSGptPoKdXVnw606TbOQzo7mvIpHvr28NoiMi8+4HY6VID+mOMMdZ
+	 uKXmQ9tatsoIDvM02nAb12By35xLFNrhUbV4iLqIBW67Y95BuXr0ULwKIP7BjJWKvsKnV
+	 RxhnEaWeR1TuxFRnda1JPAsy2uZ6QYWVvPwoWz2Rvf4biDPvEgStY0A39p/y2vEHpkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797223258;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=QdWGIt5KiC7dlKj8/2JFgormHqKvd1sK2NZlOWDNwOo=;
-	b=zYpZxyX26Osh0Z2e3yUKDIRAvNw4BIG4COYYhNrAYeIU2ERaR34tJ+KqK6Y/rlvWeLw6
-	 pXyy5CdSVcs9A/LwGDJJdZtcT+zsJ4WFsr674/KWHXmy00QZReUkbhu1qwEAMDSlUOKoF
-	 t0szGF4RZn6zRffHQ0a3XU5dCQcRfLkBkYRywpnbvERnLHAHGgQzlIBPs1qOkESSPpk9b
-	 7+jXH5SX50i3k0Tr0Gw1730C7DIxUY/bPyvV+AZgMf1UVtBpsyfIPtpxUNF1KseeQECzV
-	 miGfyG5+dnLoQgXs3pfVHfWK+J8SjK91hyoV6k4HDzN0LpElKM65Fql0TtdVuL+8rhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797231664;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=GlGxXiF83bmaSCm7MJmrBKUaxLZwsFvlVtvRebEq7jg=;
+	b=YGMQB9a6P7uQcbU/thXkWiYaed4HgjKNIdq028WUFJ0Qe6q/sq9ODX6WiMeRbcgEq5MX
+	 wHoWxxNMIcM7d8TzB5g2n8h6ZorrUMQxtsSjMur3jdH1UVugG86bZq5q0Nz67ksINbDNe
+	 XD6Ex4o+uljRmDoUcEVsh9t9dit8VCCEDVTBMqPuMGmStMMpofMO5YN8iKMIZyjOLvQWt
+	 AxC2NvWsSW9QHz8CLfzyLYnuai0+u5MovWqi+xfBMwB3mI157deS9rdAyqTEVeFnQjmak
+	 pnsPnygnR0hpjjDRkedKvurvrZ/3uJkWtUFpV6fUYdxE8OZh16C/Qv67aIg6HwRmQxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="NC/NIpXv";
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z491H25F;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E786D606A327;
-	Mon, 14 Dec 2026 04:40:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E786D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 051CA606A32C
+	for <phone-devel@vger.kernel.org>; Mon, 14 Dec 2026 07:01:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 051CA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NC/NIpXv
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z491H25F
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so30047465e9.3
+        for <phone-devel@vger.kernel.org>; Sun, 13 Dec 2026 23:01:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797223257; x=1828759257;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=QdWGIt5KiC7dlKj8/2JFgormHqKvd1sK2NZlOWDNwOo=;
-  b=NC/NIpXvrMj4ef/mhvnMf06ouAWatabiwqcld2cWk5zAiczqzhH6URIy
-   tuV4VbyHAL75oSvfxe0vStjlji0WSCIXexqgkC05+2uSIziGy6N9OEDVa
-   bzdzkXNnL9PXQUFT73U+1FGqWlW9qOZBLLkTkwxBGHb1mSQniFS1MMZQF
-   ICpTZGbCVRyT2pvvGH6XFJ6T/xfdZh5WzwmaDG/eO9oXAc2jHessgtHoJ
-   Ynhq41swdoYJEY/U6i1wnD0szgOmGJdvFW/OfykA7nONWPP9Xr+OUkraj
-   DAAtkeyLTG6tVd4vDC9hOnkd7zzfCIH0z6VvJc975M0c4deC9mZkSEg1/
-   w==;
-X-CSE-ConnectionGUID: 0jXKPGjDRG2vLMumX6CRQQ==
-X-CSE-MsgGUID: 9xLA6sVDS8mekZJepvn0Tg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6149115"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6149115"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 20:40:56 -0800
-X-CSE-ConnectionGUID: IJvSZt9KRsKJITqy53idhw==
-X-CSE-MsgGUID: dghu0cKBRrqgLM8tSO0Z2g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16668436"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa007.fm.intel.com with ESMTP; 13 Dec 2026 20:40:52 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xcxrk-00000000G0d-3qxp;
-	Mon, 14 Dec 2026 04:40:48 +0000
-Date: Mon, 14 Dec 2026 12:40:44 +0800
-From: kernel test robot <lkp@intel.com>
-To: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>,
-	Yong Wu <yong.wu@mediatek.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+        d=gmail.com; s=20260707; t=1797231662; x=1797836462; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GlGxXiF83bmaSCm7MJmrBKUaxLZwsFvlVtvRebEq7jg=;
+        b=z491H25FXcsI1tdtFfc3gw9+HIPyBZc41rrT6PzgaT7xfSyWSfXKBRHnsPlhTFVA7m
+         RnznxuTlqQ11FUTXkmoCbqS2pPZL66F/wMGimUR+hHjqcAR0uqQEK6YfVp9qR9iUHGh+
+         QKQcc2FO85D9xI4FnW7DeF+DP4RK3mEvlIrpCutw4+sOqA+cr+Di6rqnJQqpk6+0AebY
+         cB3F9WTTY4sI9URkqGfxA9Y7PfW57Ja6PcVW5g45FR6AQzxBfIERiMfSW84gog3TDu/w
+         p5zm1ovAxZ/GuV9BWF+oNnCb9z1NSewg5jMnkKrkyN4xixMwfSFn7bUGZ58Qh2BPgmaD
+         e61A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797231662; x=1797836462;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GlGxXiF83bmaSCm7MJmrBKUaxLZwsFvlVtvRebEq7jg=;
+        b=srvJkly0lZ9asIJY+TZYkr51m3cUvSxRiB9aIQMUmWpcBnDyr+Rsg+hc3xBeardg0x
+         hFIWfIzBcCVN0Fxv4tAPIik/qgjrVbFGAMKZ9lkLm/SWM18SK+tQ4gekgBMNHXjsm61w
+         nNyPfJFTbB7imsCMSYpHbRRBJBxm++txee8iUWLb6PppE2GDT4Mh7iGlCoiNKnmdtv0Q
+         lh3MKf023Mg4pRLnXlD/sUdLb+ragXjyKJpfGHXQbDg0BhM50NrAs3WycZ9lYQTjCKT2
+         pfyF/Oh9Ck2OKEUf8Rs/ghtr8SIlI8nORjrif6x82ZCZ0qwRLDzih76thhsjQIkv7rp8
+         aQ1g==
+X-Forwarded-Encrypted: i=1; AL+hErGtS7ZdsfOpdKYfZSpVTZVeeqTr7uQANBd4ShPJRQcSBUn6Dyjrk1xoOVWHWvkbT04IJKKuhJOZs0IlRg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/b20XVKIpehYGSxnPBgouWAow0oG11i6cczvjkr1aOI2RLkwI
+	2MOI8CbMC6o7ZapIYQtGCU0iKs1vEyPGA/sqna93XI/ec9ATWBhliMxc
+X-Gm-Gg: AZFdTZeLVRNRv3ZRv1XpSWoFlLlQgKYVb4qTxbHW5PtaezzZPmmIuAhmwsskICBYNbS
+	1XBwfW9pi0p1jyocCs2MrC63Vymeu8qK6AymA3Sopr3EbGI0dpF6NgUH1Lh3Xgd98Sm8yZood0P
+	35BhVEGld3pKDfKwH64V4c5Bcwrjnt8tjsN7tNjc5gQLHCSvh+OhudlGSKx1dbANViasNZbqV7r
+	nFfm9rNcRWcaBjRKzXCnpTi7uwwRAmYKrxRUZfq53PlQczJAP/QVuLGBlbpvHxrAdONfrMDeBtp
+	lglphcUn/rlo6GjI4Ao4e9ulqRZOT5UMSk/lnMLO4XdURst24/Zx4A9rLzv4/tz5FH9+YmGQVlu
+	4UpB0OEMKijkmAo2OLoJtnDCc4dEfJiQM76K2vFHK78m8ogPGQ1KeTDk091wBWGSG5d146LS5HZ
+	qK8uLnZ1PNHbJokrkw0Qg9xA6a/9UGxqdoiHnGYGFLxnEBFDo1BzutOl7WRg1EH8T2Mnogb6NZ7
+	bi2fwShCctB2tqvk0z5yIziSa2hzAVwsguocK514gkM4X10wPZR74leUEGyPxlKnTvwAg1PGsjD
+	3NjzP/w2UIJHyIFxtfFuBOgH0ej+mD5ZYe0158yyNx1FDPraXewWQuYZSE7tEud7HQ==
+X-Received: by 2002:a05:600c:3f0c:b0:4bc:2433:5213 with SMTP id 5b1f17b1804b1-4bc36784daamr99464705e9.0.1797231662177;
+        Sun, 13 Dec 2026 23:01:02 -0800 (PST)
+Received: from localhost.localdomain ([130.61.107.245])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a3f92aasm245685605e9.2.2026.12.13.23.01.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 23:01:01 -0800 (PST)
+From: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	phone-devel@vger.kernel.org,
-	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Subject: Re: [PATCH 4/4] iommu/mediatek: Add MT6983 support
-Message-ID: <20261214123133.gn4E7eZ1-lkp@intel.com>
-References: <20261213-aries-iommu-v1-4-707362ad3b10@yahoo.com>
+	crofts@kernel.org
+Subject: Re: [PATCH v4 2/2] iio: proximity: add Imagis ISG5320A SAR sensor driver
+Date: Mon, 14 Dec 2026 10:00:59 +0300
+Message-ID: <20261214070059.1261562-1-tadilhusrev@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261213233226.61bf353d@jic23-hlaptop>
+References: <20261213233226.61bf353d@jic23-hlaptop>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -92,58 +108,48 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213-aries-iommu-v1-4-707362ad3b10@yahoo.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Venkat,
+On Sun, 13 Dec 2026 23:32:26 +0000
+Jonathan Cameron <jic23@kernel.org> wrote:
 
-kernel test robot noticed the following build warnings:
+> The comment about still open rather suggests that we aren't
+> really ready to move on to v5. We are at point in the cycle where
+> nothing new is going upstream anyway until 7.6 and merge window for
+> that is about 3 months away. So plenty of time to discuss any feedback
+> before moving on.
 
-[auto build test WARNING on b9e6e52465c9671bf006314041a9f8fd5277f9b1]
+Fair, and understood. I jumped the gun. I'll hold the next respin until
+the open points are actually resolved rather than carrying them forward
+as TODOs in the cover letter.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Venkat-Yadlapati-via-B4-Relay/dt-bindings-memory-mediatek-smi-Add-MT6983/20261213-140409
-base:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
-patch link:    https://lore.kernel.org/r/20261213-aries-iommu-v1-4-707362ad3b10%40yahoo.com
-patch subject: [PATCH 4/4] iommu/mediatek: Add MT6983 support
-config: nios2-allmodconfig (https://download.01.org/0day-ci/archive/20261214/20261214123133.gn4E7eZ1-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214123133.gn4E7eZ1-lkp@intel.com/reproduce)
+> I think that was a reference to stuff that sashiko tends to focus
+> on where it points out a sequence leaves us out of sync or similar.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261214123133.gn4E7eZ1-lkp@intel.com/
+Understood. I'll let those error paths just propagate the regmap error
+and rely on the reset + initialize + mode_normal bring-up to resync,
+rather than adding compensating code to paper over a transient bus
+failure.
 
-All warnings (new ones prefixed by >>):
+> What's the purpose of having the marking? These flows are not complex
+> so it seems unlikely we are going to get obscure bugs slipping in. For
+> me that means the lockdep markings bring limited extra value.
 
->> drivers/iommu/mtk_iommu.c:2073:24: warning: conversion from 'long long unsigned int' to 'unsigned int' changes value from '4563402752' to '268435456' [-Woverflow]
-    2073 |         { .iova_base = 0x110000000ULL, .size = SZ_512M },
-         |                        ^~~~~~~~~~~~~~
-   drivers/iommu/mtk_iommu.c:2074:24: warning: conversion from 'long long unsigned int' to 'unsigned int' changes value from '5100273664' to '805306368' [-Woverflow]
-    2074 |         { .iova_base = 0x130000000ULL, .size = SZ_512M },
-         |                        ^~~~~~~~~~~~~~
-   drivers/iommu/mtk_iommu.c:2075:24: warning: conversion from 'long long unsigned int' to 'unsigned int' changes value from '5637144576' to '1342177280' [-Woverflow]
-    2075 |         { .iova_base = 0x150000000ULL, .size = SZ_256M },
-         |                        ^~~~~~~~~~~~~~
-   drivers/iommu/mtk_iommu.c:2076:24: warning: conversion from 'long long unsigned int' to 'unsigned int' changes value from '5905580032' to '1610612736' [-Woverflow]
-    2076 |         { .iova_base = 0x160000000ULL, .size = SZ_256M },
-         |                        ^~~~~~~~~~~~~~
+Agreed. I'll drop the lockdep_assert_held() checks in
+isg5320a_read_sample() and isg5320a_read_irq_status(); the locking in
+those two callers is local and obvious.
 
+> Given you plan to make that change I'd have much preferred you did
+> so before sending a new version out.
 
-vim +2073 drivers/iommu/mtk_iommu.c
+Noted, and sorry for the churn. For v6, events_on()/events_off() will
+take a single manual pm_runtime_resume_and_get() /
+pm_runtime_put_autosuspend() reference (dropping the
+PM_RUNTIME_ACQUIRE_AUTOSUSPEND() + pm_runtime_get_noresume() pair), with
+manual unlock on the error paths. That also lets me enable/disable the
+host IRQ together with the events (IRQF_NO_AUTOEN), which cleans up a
+couple of the Sashiko points at the same time.
 
-  2070	
-  2071	static const struct mtk_iommu_iova_region mt6983_mm_iova_regions[] = {
-  2072		{ .iova_base = 0, .size = MTK_IOMMU_IOVA_SZ_4G },
-> 2073		{ .iova_base = 0x110000000ULL, .size = SZ_512M },
-  2074		{ .iova_base = 0x130000000ULL, .size = SZ_512M },
-  2075		{ .iova_base = 0x150000000ULL, .size = SZ_256M },
-  2076		{ .iova_base = 0x160000000ULL, .size = SZ_256M },
-  2077		[MT6983_VDEC_REGION] = { .iova_base = 0x20000000, .size = 0x12c00000 },
-  2078	};
-  2079	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks,
+Adil
