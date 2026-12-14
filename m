@@ -1,82 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797253886;
-	b=eAvrRZqVAJCrdY1GkWgntwe7zjpHm7w+ObRc8irafCiu0jHZ031S89VScVkb5w9GG9O4
-	 V6NvhKNu/vpWsAF05sqm7ZvWD70b4FbFQlfqDCXWPSuzDjtl24id0HJ8LjPeDYLNh+uB+
-	 GEv+VODhBX/dDLvmQ4KZRUJr3drR84vPwKFOZYuUll0bvVO0gboNsd96YF0MYJ6OQGtFo
-	 kTov1Hnt97X99cboNW15KKD5IFmN1lougsgB0fddsoDRdtOCvSKSy9LyOwUx1tc/oTlYP
-	 NaxPvV/LI/aYETA+qJJHHhw2+fC8+MCh19iG3/d3FIDh5NAuc+y8DFn3ZqUR708sHKg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253886;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=K06j5XbPtwB0jOIFjTItyyx3bQD1VpyhBVwuF1uw3x0=;
-	b=ZIM0WBFD9vRFM9M6o3hK6Uu7MOyPNz8jXoulZ9FZnNUPBpMeLEq8wIgP/8ebtYQjQEcy
-	 5xTI8CgTNi4yvNp4goT5ulP+4CZaELnYPhpCo8jzBRULfMaDeQrWxwkQ3TNYTCAcN//if
-	 Vs1Anm7XdlYU9tyXksQWEZn+mxoMwgkz4b63izWFaUqpyzWGffXxBBZilszj6x30mB9bo
-	 FMcOgJ24A0/DRjGmM0sL+RJFpN30qYRUYjYG4vIQxncvGfISqvThAQ5TbeYK8Ncfr1vk/
-	 q8K+FEykh0p8zF9alZiytNIrhILv2jbKdbQ1mw1rxXzGm32grti3uLmE3iMOIyHusdQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=draS6FNm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797257524;
+	b=h3Buos8eq8namM/IhJSlic6ub1yW1RXXX9yGytmaDs8DpHdDExidzGUlwBH/2ectTz9T
+	 tcbI60C9ZrT8YI7cHSZP9v669UOGq2ot2ovhxo/viqV/w7ZDdRvM7OQcamGc9amX3mPMM
+	 oQA4CYp3vTSdEsJtkjodm0DItQnPw5CxuHuTE8J7DLsuduMhb21D5xC3yUKoWyBr/5Xv+
+	 OXid+6b/YvFdvy+WRNHk95Ok6qopbkq2R05SIcPBP7J0hvO3FjCgQrOcKvsxjCKNNb0Oj
+	 m5VpRPTaCMwh7Nb5v35NaWuCY2BzVc/mTbzgjJHopsvMPqC2NPLyO2fz+Ky2ZCp+6qA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257524;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=OqUIaZZeBiaZS49bzb6L7zdkTzKldhrxgUxme708oDA=;
+	b=btykju0ZgyzBhKtqIE8oNqIV08ahZ27JZKd8StV01CVi/ONzlB34ddxUUqE4K/Dx2+aE
+	 cxs3zSRIiSgxuexDM4DdCtCPdMP4c6BeXKs2k1yBWQH3nboGonxuloOuVZIcsDGUbHSdP
+	 kn174z/Aq0FK1GP9BXOtRB/FbIzsy8p3pUVXfw9yq885+VONVf9Kp3b7u+zz+EvhInCTs
+	 eexyem+aJtw/kiFR7GOTwpNxAER642zO+j0PsnrurUreaNH/7l1WqnXwLKtmYJPwk+cMw
+	 y6a4Dr9/2PbeuKq6s2I/E21r71md6jpfy4yTnhXYFKnPQ5hx17kKMYiIuwrVZHy+EGA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bq4V0JHS;
+	arc=none smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B10A6606A32F;
-	Mon, 14 Dec 2026 13:11:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B10A6606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49E20606A32F
+	for <phone-devel@vger.kernel.org>; Mon, 14 Dec 2026 14:12:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49E20606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=draS6FNm
-ARC-Seal: i=1; a=rsa-sha256; t=1797253854; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=bh24HRmW45wnpQFECn8tlr9EE2CnPvAMhsMBwxJwQ2B03cWgOi+LnPUnng4E7EgBcLFc2MnaShuRgVjl2htmJkyN4HJYYYfuhNYQzc7p4kCgQiO7K10m19kjW4WVvmSJbXFT27GBDhQhCaIxHabbuCY+HpNrsOT36YLHdAJdd9o=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797253854; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=K06j5XbPtwB0jOIFjTItyyx3bQD1VpyhBVwuF1uw3x0=; 
-	b=mil0OasMTd7YXK3sqyF9Dnt92xLvE1JDdmEGORVtTETB2Nha+PSkRXReEwy9AhYUwhOIDFKRHwlz6Rw1xODJ+tWYa2NlgnuY+kSOYpx9FSx/shHSCmXlIIuxRGoOCtFHFfY1vjJhr1dpsB8G+yP1SHZ42I20ikq7/1rpANUQqjs=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
-	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=draS6FNmFcUA04yqJbpFIu+5R58KjFrHhPLkMY5fUbodvG5hGNNsCOGyyBhgCjn4KtucWjzpftYjFqYZm5n+oSChzPVA8F4x5u6PP0MRzL+PzZizpdrsOUiYF2HL0d4Jx64yLB5qhp4ArdUsqVSzvDI70IPNT6kNA9F0CkuhZN8=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=K06j5XbPtwB0jOIFjTItyyx3bQD1VpyhBVwuF1uw3x0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797253850958616.3059084884214;
-	Mon, 14 Dec 2026 05:10:50 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-To: Daniel Almeida <daniel.almeida@collabora.com>,
- Alice Ryhl <aliceryhl@google.com>,
- Boris Brezillon <boris.brezillon@collabora.com>,
- Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
- Lukas Zapolskas <lukas.zapolskas@arm.com>,
- Chris Diamand <chris.diamand@arm.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Jassi Brar <jassisinghbrar@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
- venkat.yadlapati@yahoo.com
-Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- linux-pm@vger.kernel.org, phone-devel@vger.kernel.org,
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Subject:
- Re: [PATCH 2/6] dt-bindings: mailbox: mediatek,mt8196-gpueb-mbox: Add MT6983
-Date: Mon, 14 Dec 2026 14:10:41 +0100
-Message-ID: <5xepFrPMRTCs9RgiIAzyUw@collabora.com>
-In-Reply-To: <20261213-aries-gpu-v1-2-dce6149d3a96@yahoo.com>
-References:
- <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
- <20261213-aries-gpu-v1-2-dce6149d3a96@yahoo.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bq4V0JHS
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c3a76cd7f5so2166760e87.2
+        for <phone-devel@vger.kernel.org>; Mon, 14 Dec 2026 06:12:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797257522; x=1797862322; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OqUIaZZeBiaZS49bzb6L7zdkTzKldhrxgUxme708oDA=;
+        b=bq4V0JHStYhNo3NwTzB9a2Bw1jpkQBzDHXVY0npA7enBI6Qdh0yiRmJG+coTSH7xOz
+         TEA+a2AfRBBSMpEkf1o5Q2AaFCTMkt5YLNfeb0j6X4R5PlAmRWtSsbEvOM87r59YbQzm
+         0yxX/nv+U5otdX6knXTBObDzdfHpQ1KY7EKjXyfoH56J/rkYIV2jXATX19I1lb6weKj7
+         isXgfeJ+vWvGRNpGLzmoER/B+VSqJrkJvdEee5XgikD8/0XEjU8Fe+qx4BtFXiZYT28N
+         hMyNjr9PqJPEdQW04STcY/9jF4fwcSykZsUNIHhRIf8E7XkNgAk/5j14eLInZjEebDoI
+         PwLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797257522; x=1797862322;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OqUIaZZeBiaZS49bzb6L7zdkTzKldhrxgUxme708oDA=;
+        b=VeY0YUkzPz0ti/4PvqTT+g8xSg2Xntwts3JZWq2YespUYsRQyvYbRRtV/orfixncH0
+         El4o/wv+DtCdMdnwbbam1WezFBeUsa/Ti+aaLPSPfDR7WXuMaYlaBty5pZr3FmKwpvFk
+         68gya5mATIS88SVbUNNyzF5q/gs6VdXnRSEpRetk4KiIiys4ksjM2FvoFrdTLSMGyk4P
+         Ad6NoA7PngoDeLDCESewXuGzQtOpiqVmw/XcZX69CDOj/QuLvZY4WsTs/hmtWGNlVzZy
+         zrOnT7M7HnE5LDwGOazyAvOXjF+qkSVykkglfGAvOHWoTbSZ15dWc2rZKIRSWya5AuLV
+         IFVw==
+X-Forwarded-Encrypted: i=1; AL+hErFcYK1TIX8DWbnYzS7Ysw0tmCSkszgDwz8uiQvQKA800tB2rYJ2wwacSm769QO0uYSObdIf0Vconmqmvg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFEaq5MM823vpC3qxs83YOGxnnPke5INxDo1IkuKkk1tVJj1st
+	pvB2IAyRAOZcM1V7c3Sb63RFgnXIYAr/BxfoPrSo6hxZ4VEj88pnyeD2
+X-Gm-Gg: AZFdTZe3cwaQavcTgNAcwxMBO0vic1nl9+yzgMaPQm0TIob4dp/22vU03dvShTHcjIN
+	OyOYA6Qa8LzSeHFJttO6bnQj5JzCTg7lgbvID4S0ycFdzSHtgI/lCz68Bkg7ZA2a2UjXXB3m/SD
+	s4WFRkSkTpuuZuVjebbh7X06bhyQri6avoiWj1ESjwm2fv7tN2YC/9zd3Dvielj/AmvHWlDtljP
+	F/NPqrDvP6fb4lt2D3XNvQPVzvtKajl1aUzGDqFtgnyDRUY7TM4otGrIt2sVPS4Owr87tYulgSs
+	WYaKMmKjl691ofTNpB5hNs9XSN/KwHshJdTmIA/MZQb0hsVDBuYResNfuI596JYScg5JwylV9a9
+	bIFOhJELlRaBB4Ncy6OfbYKPvaGonD7SHMdbdWpudUxqzS4hqTnoXCnpyUfWXzPn43TmDjtVi/M
+	LjJXjUOIDlRf8IZd1r12aonrvRSpzEaQtTS7fiVBBwHzba9n8imA11C2OGjLiscnM32vW9Ayor2
+	8KWoUlopl7uCr1TjzHkfzvpgJSiVWHOJ+TxMf5gf9w7S0mlBJrTQkmONXPZJr1B53gOuqztEj0q
+	kYIH+CmoHhbf7j4aKza28TjReR+iHjdovup3d86qEsmCQk39q2M/TRFBV3b9E38JYUIVxXx7ejX
+	wMHqSRPZ8AJDfbYxXdCN6ADX/An8/gPIifj3X3bV8UNMlI4/cvitv/kP55yqjfNSIU38KTaJ+GQ
+	OSIb43GFNpWwPiTj86DTPXpng94VMMx9sBg13V+g4og0cZ1h+DvcUQ
+X-Received: by 2002:a05:6512:230a:b0:5c3:9e8c:3f7d with SMTP id 2adb3069b0e04-5c51897cf65mr1628405e87.55.1797257522154;
+        Mon, 14 Dec 2026 06:12:02 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b5bebf9e04sm11300801fa.6.2026.12.14.06.12.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 06:12:01 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: Alexey Minnekhanov <alexeymin@minlexx.ru>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <quic_abhinavk@quicinc.com>,
+	Douglas Anderson <dianders@chromium.org>,
+	dri-devel@lists.freedesktop.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH] drm/panel: novatek-nt36672a: Make use of prepare_prev_first
+Date: Mon, 14 Dec 2026 16:11:44 +0200
+Message-ID: <20261214141144.81485-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261214-nt36672a-prepare-prev-first-v1-1-4d9a19fa9608@minlexx.ru>
+References: <20261214-nt36672a-prepare-prev-first-v1-1-4d9a19fa9608@minlexx.ru>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -86,61 +109,21 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Sunday, 13 December 2026 09:34:39 Central European Standard Time Venkat Yadlapati via B4 Relay wrote:
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> 
-> Add the GPUEB mailbox of the MT6983 (Dimensity 9000). The GPUEB is
-> never powered down on this SoC, and its mailbox has no clock to manage: only
-> require the clock on MT8196.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
->  .../bindings/mailbox/mediatek,mt8196-gpueb-mbox.yaml      | 15 ++++++++++++++-
->  1 file changed, 14 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/mailbox/mediatek,mt8196-gpueb-mbox.yaml b/Documentation/devicetree/bindings/mailbox/mediatek,mt8196-gpueb-mbox.yaml
-> index ab5b780cb83a..a36780a769d8 100644
-> --- a/Documentation/devicetree/bindings/mailbox/mediatek,mt8196-gpueb-mbox.yaml
-> +++ b/Documentation/devicetree/bindings/mailbox/mediatek,mt8196-gpueb-mbox.yaml
-> @@ -12,6 +12,7 @@ maintainers:
->  properties:
->    compatible:
->      enum:
-> +      - mediatek,mt6983-gpueb-mbox
->        - mediatek,mt8196-gpueb-mbox
->  
->    reg:
-> @@ -41,10 +42,22 @@ required:
->    - compatible
->    - reg
->    - reg-names
-> -  - clocks
->    - interrupts
->    - "#mbox-cells"
->  
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: mediatek,mt8196-gpueb-mbox
-> +    then:
-> +      required:
-> +        - clocks
-> +    else:
-> +      properties:
-> +        clocks: false
-> +
->  additionalProperties: false
->  
->  examples:
-> 
-> 
+On Mon, 14 Dec 2026 00:46:03 +0300, Alexey Minnekhanov wrote:
+> The DSI link must be powered up to let panel driver to talk to the panel
+> during prepare() callback execution. Set the prepare_prev_first flag to
+> guarantee this. Errors without this patch look like:
+>
+> sending dcs data ff 22 failed: -22
 
-Complete nonsense as per review on driver patch
+Tested on the Lenovo S5 Pro (SDM636, Tianma NT36672A panel), with the
+driver from next-20261211 built as a module for a 7.3 kernel. The S5 Pro
+panel entry is not upstream yet; I will post it shortly.
 
+Without this patch the first init command fails as above. With it the
+panel comes up, and three screen off/on cycles went through with no DSI
+errors.
 
-
+Tested-by: Andrey Derkach <gabin278@gmail.com> # Lenovo S5 Pro
