@@ -1,47 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.85.9.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257605;
-	b=tEGlD+Dx2tILe1P43WaLB/bDj3hepTXlP4pXyr1V9U1ZY4lywI4rSxrqTMVjiADYkE0K
-	 t452gACtWgUdNEF+y8EBkzo+32nEtOO1q/21w6lGfyz2eK8QuzvqpCIqc35A8qK8YvTyM
-	 EcFB+ML2ndvhU6ajjfjWfVJG3/c/ZloQ+4zLz+YWmh/qKiMxJoUhevj4ZNmIP8xvHsnn+
-	 /aKswbhlPpJa/Idii5PAi/T3mBcadQ+agz2ibBRD4cnMk+TGNChrbIILU9RpaCl+UdBPz
-	 jp6h4JE8zU+ntQeX4aQnRvhGh1d0YTg39fCES3GH5H4SUG7vDe9f2H3jBciXMY97zjg==
+	t=1797257894;
+	b=uhRpLd9JhAc9XWvZ31BisGsyrWNmJ/kuYM4VfyTbc8XQ3QBl73wVf1rCJMzzo0EFJ3tR
+	 5pbg1HD3K0qYzuoe5Sa1yww4MAczOPGY5tUe7UdjMAXsWCjtqB3LRD2FcK76mxb4x8z+Q
+	 3kSD9JE6PEH6WOPTW5pmCX/ixHyFxpKOI+r//rFpZKWm3XlHLuVf4zUbI8ov92QpO9X2d
+	 eu9OHhthpMXY7f27saD5ZgX4pRzC8Jmd0hYtL3vbODcdFifjjvJbapYaHDev6aj5G1dYl
+	 85gb+obo07j0d6WuCfpRRN+kGS4Wx9PIjXY7DNVuJtagW58fOnVbBvrCC75LF6RzeUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257605;
-	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
-	bh=pjO4BUuD/6JhMBM9EHDjJ5/m9o6X5zAn6kNpnNLnQk4=;
-	b=wuDKmBqn811U8bG5BMH7MuEmnzclJTfoBpl4Y6fi9TBoVch9dWHqHA248XL/swwIysuD
-	 b7YQonas6oWu18Q600cVYW40vR2isDvlxCVk5Yl3k9VmtrIw/ZY3sMab1GNfkT7hcSmeV
-	 +X4PAYMrIgYSghFHV4Q4DkHwSs+0/A+mv2RDk0ZHU4bVTOE0ABz39YKFrz+EBAguU4bFB
-	 2Hy2HXM/qKIsPi9qH/mVZ8LzGr16kvn8ZJJQPPPNrGQazmLAkkPOmyAV68fXy7kLL79NU
-	 N7ZgQC1oTjbxK/PDgE8icJytCbbsQUb95FYr2ebOgQUnViNMAgwm7jcMlm+IxolUA/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257894;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mime-Autoconverted;
+	bh=H39+s0+q49TIr6TV2U4mAfCz5o4nIFAIpP78mSBc0Xw=;
+	b=NgqZww8smSi6/n7tDXIfzq+o8g38XrqB4j/7qyMF3zgPdpDR7CXuZamo3h1iSES0Hd8l
+	 qZCVbpeMLJ+COPkBazMkI/D+mc6L4m/ydEau5EhhWPjVzZhKK3eUnve1XQRYxisa/qicy
+	 BgVCVZjITmdW4RBC8ySTTK1ryOyUZ7yqj04MA46YFcyRQ9Tp4KFHeM1010vepm6GvwtoK
+	 6mXEYvQN+HJjYMzHH4WaoOVyQF/NfF16YD3DStIWzxjzyXektN8ieNiIf4kBADzrgKuhv
+	 L8vv8eI9h76scE4jckRzXZ8HH3AVSFGqlTvcgsvRg5J5p5ofPhiAzm2ZqPfUs4FhvTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VzrrhV2C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=irl.hu;
+	spf=pass smtp.mailfrom=irl.hu;
+	arc=none smtp.remote-ip=95.85.9.111
+Received: from irl.hu (irl.hu [95.85.9.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2096606A68B;
-	Mon, 14 Dec 2026 14:13:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VzrrhV2C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CE7E1F01564;
-	Mon, 14 Dec 2026 14:13:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797257605;
-	bh=pjO4BUuD/6JhMBM9EHDjJ5/m9o6X5zAn6kNpnNLnQk4=;
-	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=VzrrhV2C30q5tuSLF9sz/U7TqN2LLDJhMQu9t66BLMxbbZIHKq8Z2ErYi7tbF30+t
-	 wbr2dsrzydpn2RTbsjQgoJi+84ILyEA33MRFGQFR6XBiR+0aJJvpwfeoHgPWUrUPJz
-	 PZ4FXmLWIl34h5gYXJZJXS/ZJWetcgSFkNe9ScDJoYN36QIJ/h4XFmBR7wivxCpa47
-	 aTPXpzJ1rkt7vTlG6r7IBJrTep6ErayDd4pCTmLsMy/joNLfza+cBNnGGRUG31PGe+
-	 8TuZZCS9LXF4ZcssBfpUbymDoDHAcZ6D5gxH3y9E+9BHlZv2i9NTXORdnP8MY3Fj73
-	 Y3MxBD7a6V78g==
-Date: Mon, 14 Dec 2026 08:13:23 -0600
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 15DC5606A682;
+	Mon, 14 Dec 2026 14:18:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15DC5606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=irl.hu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=irl.hu
+Received: from fedori.lan (51b68ac1.dsl.pool.telekom.hu [::ffff:81.182.138.193])
+  (AUTH: PLAIN soyer@irl.hu, SSL: TLS1.3,256bits,ECDHE_RSA_AES_256_GCM_SHA384)
+  by irl.hu with ESMTPSA
+  id 00000000000A0087.000000006B1FFA9D.0001E91F; Mon, 14 Dec 2026 15:18:05 +0100
+From: Gergo Koteles <soyer@irl.hu>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+  Rob Herring <robh@kernel.org>,
+  Krzysztof Kozlowski <krzk+dt@kernel.org>,
+  Conor Dooley <conor+dt@kernel.org>,
+  Bjorn Andersson <andersson@kernel.org>,
+  Konrad Dybcio <konradybcio@kernel.org>,
+  Arnd Bergmann <arnd@arndb.de>, Gergo Koteles <soyer@irl.hu>,
+  Griffin Kroah-Hartman <griffin.kroah@fairphone.com>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org,
+  linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+  phone-devel@vger.kernel.org, ~postmarketos/upstreaming@lists.sr.ht
+Subject: [PATCH v3 RESEND 0/3] AW86224 haptic driver
+Date: Mon, 14 Dec 2026 15:17:39 +0100
+Message-ID: <cover.1797256849.git.soyer@irl.hu>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -50,68 +58,50 @@ List-Subscribe: <mailto:phone-devel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: linux-pm@vger.kernel.org, =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- phone-devel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
- Chunfeng Yun <chunfeng.yun@mediatek.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, linux-mediatek@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, Sebastian Reichel <sre@kernel.org>, 
- Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
- linux-iio@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, mfd@lists.linux.dev, 
- devicetree@vger.kernel.org, Matthias Brugger <matthias.bgg@gmail.com>, 
- linux-usb@vger.kernel.org, Lee Jones <lee@kernel.org>, 
- Badhri Jagan Sridharan <badhri@google.com>, linux-kernel@vger.kernel.org, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-In-Reply-To: <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com>
-References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
- <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com>
-Message-Id: <179725750951.3772266.17820698587945122517.robh@kernel.org>
-Subject: Re: [PATCH v2 04/12] dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
+Mime-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+X-Mime-Autoconverted: from 8bit to 7bit by courier 1.0
 
+Hi,
 
-On Sun, 13 Dec 2026 22:20:55 +0530, Venkat Yadlapati wrote:
-> The MediaTek MT6375 is an I2C power management IC for single cell
-> battery devices, with a battery charger, a fuel gauge, a USB Type-C port
-> controller and an ADC, found e.g. on the OnePlus Pad (MT6983).
-> 
-> Add its binding, with the ADC described inline as it has no properties
-> of its own, and the header with the ADC channel numbers.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
->  .../devicetree/bindings/mfd/mediatek,mt6375.yaml   | 148 +++++++++++++++++++++
->  include/dt-bindings/iio/adc/mediatek,mt6375-adc.h  |  25 ++++
->  2 files changed, 173 insertions(+)
-> 
+This series enables the haptics of the Motorola Edge 30.
 
-My bot found errors running 'make dt_binding_check' on your patch:
+The first patch adds the binding documentation for the AW86224, which is 
+compatible with the AW86927 haptic driver.
 
-yamllint warnings/errors:
+The second one contains the driver. The AW86224 differs from the AW86927 
+in many respects, so writing a new driver seemed the simpler approach.
 
-dtschema/dtc warnings/errors:
-Documentation/devicetree/bindings/sound/ti,tas2557.example.dtb: audio-codec@4c (ti,tas2557): reset-gpios: [[4294967295,77,1],[4294967295,78,1]] has more than 1 item
-	from schema $id: http://devicetree.org/schemas/gpio/gpio-consumer-common.yaml
+The third one enables it in the sm7325-motorola-dubai-common DTS.
 
-doc reference errors (make refcheckdocs):
+I removed Enrico from the v2 recipient list because his email address is
+not working.
 
-See https://patchwork.kernel.org/project/devicetree/patch/20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com
+Sashiko found a bug in the 3rd patch, which was fixed in v3.
 
-The base for the series is generally the latest rc1. A different dependency
-should be noted in *this* patch.
+Link to v3:
+https://lore.kernel.org/all/cover.1793308351.git.soyer@irl.hu/
 
-If you already ran 'make dt_binding_check' and didn't see the above
-error(s), then make sure 'yamllint' is installed and dt-schema is up to
-date:
+Link to v2:
+https://lore.kernel.org/all/cover.1793218514.git.soyer@irl.hu/
 
-pip3 install dtschema --upgrade
+Link to v1:
+https://lore.kernel.org/all/cover.1793135056.git.soyer@irl.hu/
 
-Please check and re-submit after running the above command yourself. Note
-that DT_SCHEMA_FILES can be set to your schema file to speed up checking
-your schema. However, it must be unset to test all examples with your schema.
+Gergo Koteles (3):
+  dt-bindings: input: Add compatibility for Awinic AW86224
+  Input: aw86224 - add driver for Awinic AW86224
+  arm64: dts: qcom: sm7325-motorola-dubai: Add vibrator support
+
+ .../bindings/input/awinic,aw86927.yaml        |   4 +-
+ .../qcom/sm7325-motorola-dubai-common.dtsi    |  11 +
+ drivers/input/misc/Kconfig                    |  12 +
+ drivers/input/misc/Makefile                   |   1 +
+ drivers/input/misc/aw86224.c                  | 582 ++++++++++++++++++
+ 5 files changed, 609 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/input/misc/aw86224.c
+
+-- 
+2.56.1
 
