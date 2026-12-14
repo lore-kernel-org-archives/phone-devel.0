@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797231676;
-	b=OlQ0eh/K9IdWW+Kc90g3J3flGlg6n+wV/eONgDbqfp2pRvX87JLO+Qh293FQQYkK37ip
-	 R89QMMXBbJL/Ogpq43I8UK9wwGKGBJkiVP+6sPWVIyxtGhI/iuEOHSY1FR/6QsFefY87e
-	 A9cTo0Oqb/Lx+yrIpFSSugG16yLg+jzfeSagyT7PCGHZNUy+yFfXuzG1OpWRSMxr5AVTZ
-	 W0vPl7mnH78L0bcRnSKYXxfhiafsH0H2KgNppJf70X3GVKhstE/thUCoZqEdv6TjTiZq6
-	 AP48Env1xjT+cSBuqM7hWlmWHNf5Xtua924ywr4Iro7bqr/itQp4w6gs/yBn8gULSjQ==
+	t=1797231678;
+	b=4Gdnnx0+wrTQ1JErZMXvPyJnOH4xwnGTdUx7ZFuOOm6yEWhfEMpwfzimmFBqtPWdReSN
+	 2r4oXtNnNmwkDKPKi81ctI+TP8rGUU/dCyClmcFZwfksBAoInt9240qSzC6oI6mhB4WRn
+	 1yOA+HNksuFscA8VZgd6wRTQNlYEqD6RRRqDWFS/YfNnH8pkRrqa/2/s4l6uvTELBW1lk
+	 W3V0ldmMk6Ya0tnZuFLjMDmC7gIIMg5eFMVk35cQIZCdJsPHipRPGU4igyb8bFQOVcLTx
+	 HefMpndUXsBQ0Ucpjeqd+kaHaLjBJDd50k0pjgbvXWT25xJ7hiLVJluebpjSkzpuaDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797231676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797231678;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=dHMNYlB3unPgzuK/09ox5cuvQqMpyKEcjJm7Llxc+MU=;
-	b=f31GYCP8+AClc38i4qe42yBWGhlGFaSHQI4xsX3mxrxps8G+iYU/lgEFy1z/h+NlDih+
-	 LLiO0rBX8gZzSfAU3k0HcoEl4inLYMVI7s6qiV3A5XctPZ6yYgol//+EjzeZ2p701EIan
-	 iPGzoeR39Z760kHZ36vNJPmOE1AGnZK3QKv0KssN4fhRfLlRsT76RT64cBzqW/DXHFrkv
-	 2Ef4sT0DKhSSnKU/DiOyL8bpRMizKfbKzwLFmFcWLy72WSR8AE/QOXpp14aGzF5PqcKbT
-	 jlQSBxbnA0+Qh1THaZEgZR/21XZA3UJY0tE4FLFkukfLXjMPSgToscYTbBV4R8BenhA==
+	bh=GxE5un3J8RVbHHwT8ko/QndYxA6H4StrNXgZ9Lz2b4E=;
+	b=TEty2tfDP3FuQjJuTOE0/MiIMQlMYif7lQYl+lrj7I5adoxC/f6Hk0J2VKTfX03PjKK9
+	 l86dE+pfNZvelVSzo+OQWPrnYWkGRbTMYI5J5xJHD5lcxZASao2cszLgXQy2F+S6tr0Re
+	 QO/YpK6LP9/xeKzmxh8fmEa+bhExvc8CEKecnaSvGhjQwRQZ62fqeOqDXLN44vok1Ktds
+	 KELJ6WDsuQJXljrk9mvy0BbVng8mvA3GgT8wHAGa12QtDl8BUt4RtEyyBkgJo9sxVUO4+
+	 jtRvJcoulv9ljMBfh+xcdCF6ezJPUL1Q65gtxXKSMCJL0sYw/sJy5pFlqB7h9YcetqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OwYKYjgI;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="llob/f+N";
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC8B606A339
-	for <phone-devel@vger.kernel.org>; Mon, 14 Dec 2026 07:01:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAC8B606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C8C606A336
+	for <phone-devel@vger.kernel.org>; Mon, 14 Dec 2026 07:01:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5C8C606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OwYKYjgI
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc28257948so27542825e9.3
-        for <phone-devel@vger.kernel.org>; Sun, 13 Dec 2026 23:01:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=llob/f+N
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-49412eb1474so1615486f8f.3
+        for <phone-devel@vger.kernel.org>; Sun, 13 Dec 2026 23:01:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797231674; x=1797836474; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797231676; x=1797836476; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=dHMNYlB3unPgzuK/09ox5cuvQqMpyKEcjJm7Llxc+MU=;
-        b=OwYKYjgIKJ8X9fqBLvS3S/B8r7JF7v40+j91yD8cZeVYwTWyLBasyPCtTIDnSahPT2
-         5ZW3Gl3ZOwJdaAmnyQRA7cIhszj808mR/1+hIjDLkAa8O9XzL7Lk0maWBxOQXAoc2mn2
-         Tj6/Z73cCAtDHHPznf6AttPCm/K17v6Xv3Kv+dOvmSYXsX+VGz+MA2PeNqvq1q/XAK1L
-         SjA8/Zmfdzgm8vmLk/pifHJ0NMVW6Vp3jZjSK1rVgEi16k8ZcwiblQizHhNw3114dNwk
-         6k+Wemj29uwwOBpS1GraJKjsJ+ypU7AU3YCCgKLor2b4d8+LtUXYEvtkGWhyj4dzeyeF
-         UopA==
+        bh=GxE5un3J8RVbHHwT8ko/QndYxA6H4StrNXgZ9Lz2b4E=;
+        b=llob/f+N3o9TYIWwOT47Cu6UbHJ28x4hSIZjYeP6a4z1RsQE5tvc5OVfmrhpdNviiU
+         D8CrrcruSrb6Xjlt0V48AdCsHrq+HRC4Zpjnfh5L3naN1BF5IGacn58pjdfANVK1BsP1
+         +vUlzr89DpcYHONUxhcLBSXB9BsPzcw2pasz18ypYXzXgaFHfxFCPpWEWJ4YHdg6lJNo
+         npOsw9V3wDXPclRtSnO4LxkqgcbMKWhVfBd0wY8EW/QeFM+eyM/9cD4kCa/uiKpyhyN3
+         WkeIR+apBX0o7a0iOtxE7RErTkaIOLhldrQ3y4/TWzF18OcMGMPqZqj3hF+4stg3atIu
+         H5ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797231674; x=1797836474;
+        d=1e100.net; s=20260707; t=1797231676; x=1797836476;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dHMNYlB3unPgzuK/09ox5cuvQqMpyKEcjJm7Llxc+MU=;
-        b=jpA3jg22S88eP3IFqmk+o4HCY8cQBnQNacUUkHAZql/5TwXumLaP0KLUC7uSmoSJug
-         VRwUKngxiV/925EzXTkax2snvY9dtLfQ4qdbHHdS4y+yUUGebBqH0NDYUcnWltgEy15M
-         HJJTYfy2/nDqh4afrrjCMoKpaM1M8MoiWy77bKfCtiw4ApoeiIQbe/IeBa6hbWvOWjxM
-         jBuPGDn+OvEvXELi23RAGXv5sNKKKTc4SPDNqu08JU1LYALcy35f3FufK7WZZK9s2V4v
-         cjgSNHT8xZMNpRzNl0caxU0aplxloT3/mp8IhplVJbXMPMxHjUxPgqCOsyjGCL7Yu4lo
-         Tt2w==
-X-Forwarded-Encrypted: i=1; AL+hErHxOVazCXD7P3rGB6+U79VzCHlgfZAx0aKqY+EIEmt4Ojp17G1Grc2m0JOlebpLNC5w8JIC8QaRBtV5yQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+vokxQxBXCQPxUulbJ1zGRzqb2t48WN0gDTXp1i0QfiZaWbeT+
-	PcG85zAcgATdyx9xcp4o15DN8EEe/yyZOTXg018KQpOk5w1Me2r91xC7
-X-Gm-Gg: AZFdTZec7+nYerDCDROmA8Hh7DPOiKDNbRsG5CAQgXO5/7m4BNDAuWAwsuK6xKnzCmU
-	KFepNfFP6ZbNNJW9c7DUQHLdSFj0o30cUTPzy3X3sOx5X0VXH2/6e3s5gYD3wXvY1WPakb/IZwG
-	ZoXSPMuuGVN+RmHSPj7yeAC2CRoBMJ8cwVUATmZA5OQaLG8xeX/CxzSASu+4lyrjrZluF7Xd6r2
-	cucEePsPCrZKAKKu66HdCnfzKrLDM95HUqpXtHDVVeOwRug3jkgP0pQW1cDDOZdkumpd8YpMMGJ
-	QAi+PhwHl0NAS11E6fMDIlxrRq0sOcLqAV7AJqGceB7jAo3Zn0jH9xaNLBvg5it7Co6jrYpgP2E
-	PA/I/e2Du3ndSaICLJg6gjdKLCRZbsQrRrR9y8VEwrAGFB/mWGwYEpVgqTZrg/QWrDf4Rvmxl+k
-	vzsvoZjnQ1ULVAL5dAGh4h64PTEobWID/acs4mNC5ASRaTEHzb1pfq6pknIb9NeyrJEi+LTulNY
-	c9wwsy50D2lED2XT3AZSeSvzy33v+1u7uYQsnI6fgRsTyHkQfI42MtfUR9QrxeuIrTFWX1L1K62
-	yrJ0yy7PCip1b/T93qBpjXX0xTHF5WXedUvCWzuksrUg
-X-Received: by 2002:a05:600c:468a:b0:4bc:2ae7:6dad with SMTP id 5b1f17b1804b1-4bc34d7c74fmr105036495e9.23.1797231671294;
-        Sun, 13 Dec 2026 23:01:11 -0800 (PST)
+        bh=GxE5un3J8RVbHHwT8ko/QndYxA6H4StrNXgZ9Lz2b4E=;
+        b=SAd4AiPN96PWGeIY2cUH9bfUCGJDgDu8wAqYGORp9jPHMfVcheUBCy+LIxTNe2DQdP
+         T5M5pnp9cX0Xs+rlOAdk+mt1pYARLiXWD8K2HEsh5X8p1uC6qbRmzT4HNtIJoQIR/iaz
+         AwWglANK+9VJxsJfpyB/3NxTk7sCbh7f1Zv55a1JtKhvmPyOOlqKj6nB8tJ6t/QoC+P9
+         u3P/TcT1eJbSks+VxJN4eerA/9RnMFtKlg150bvqh2kQEQeo8+SB45eYuQEjo8kZfCRr
+         XgWB1V59SUQ185rlgwUKfXvKmy05yfjxd55Gmyab/LGGj4VNT3QDNuVjaiMOYwLnEvNB
+         4Viw==
+X-Forwarded-Encrypted: i=1; AL+hErGwmLwh9EPZr0Bjkhg1sPriT6hC4AGHEDpFF4HVj3TNHGMEqdW7d7iPVhUpQ/MGCHNCFXgHJ3ksx/V/CA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0LLCCAqiBqxr5s65HdPxe7qqL3YtYDBSxG5xTv4R3unujmP8l
+	E4ly5u9VYDdn9H7Bx//9V26s3VY4WzQuFHCeVKuGg4W2pILDqi8B2EQ3
+X-Gm-Gg: AZFdTZe+GL7V46IeoL2X8TbOjFga5a8jnojL+xWTANEJjrFu5vAnFXDdjCBugdznuL1
+	MPaa96q4fHtsnRdDh/ZjBQCkE1sTh19PQDzYybyXe2mfptLXOd+l+R3beJZiN0Z+7M4KSKQtqiN
+	nYyyVgLzPvKEjDYHKQ1/haAbRJQeYa/1rqyLyMxQk3zwCb3SX+FeJp1DEyHSyc+pzDIeYjOpe1O
+	vrIF+N1KLvCE7LtIW6CIOZF1NdV2l9ma614Q6GXNQEiVruKLQWV+Am7RDHC+z4sVNwbrj/tk39S
+	SmrFuZsjRhPFXVwrpx8y8snGNH3QZWDcHdgDKD8l4qJnc/e+pPl2vngWnsguhJGny4AFfuKxTFe
+	V0qm8f+vgVgJNsO9ZJofue5XfkcvPNqnHpHPuhfReonVXCJcDpYMp53hKgrHQlIzt7LhvvbZwlG
+	lSmiGeP+fC03QmNSnkXwn8Buted2m51xYCOXsaAXK693x9UV1LMg0rrNE1kGn1qvnLhz10dYy/o
+	4HZLAXmSkI/SOJ0PdIdO+0tq+sPxEL/vrZ5FdI3u56bIOtg3YJ+NcHitd5VKesQTzV0eliPDWST
+	cCw9j1IEy/W29DhzfGj6z+xhp9PHq/Nsybb8s4BC1t4e
+X-Received: by 2002:adf:e013:0:10b0:492:a72:9303 with SMTP id ffacd0b85a97d-4e4e4bf3e13mr6840715f8f.22.1797231675944;
+        Sun, 13 Dec 2026 23:01:15 -0800 (PST)
 Received: from localhost.localdomain ([130.61.107.245])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd815efcf1sm69909475e9.4.2026.12.13.23.01.09
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d9157sm8002447f8f.26.2026.12.13.23.01.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 23:01:10 -0800 (PST)
+        Sun, 13 Dec 2026 23:01:14 -0800 (PST)
 From: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>,
@@ -92,14 +92,13 @@ Cc: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	phone-devel@vger.kernel.org,
-	crofts@kernel.org,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/2] iio: proximity: add Imagis ISG5320A SAR sensor driver
-Date: Mon, 14 Dec 2026 10:01:08 +0300
-Message-ID: <20261214070108.1262207-1-tadilhusrev@gmail.com>
+	crofts@kernel.org
+Subject: Re: [PATCH v5 0/2] iio: proximity: add Imagis ISG5320A (Samsung Galaxy XCover5)
+Date: Mon, 14 Dec 2026 10:01:11 +0300
+Message-ID: <20261214070112.1262511-1-tadilhusrev@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-267334@kernel.org>
-References: <20261214-isg5320a-v5-2-de5c0b012d65@gmail.com> <sashiko-outbox-267334@kernel.org>
+In-Reply-To: <20261213233612.183712f6@jic23-hlaptop>
+References: <20261213233612.183712f6@jic23-hlaptop>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -112,77 +111,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Going through the seven:
+On Sun, 13 Dec 2026 23:36:12 +0000
+Jonathan Cameron <jic23@kernel.org> wrote:
 
-1) [Medium] pm_ops omits system sleep and IRQ suspend callbacks
+> Take a look at what Sashiko has called out.
+> I haven't looked into any of them, but there is a fair bit there.
+> If they are wrong, then just reply to the thread to say why:
 
-This one is deliberate. The driver is runtime-PM only on purpose: on
-system sleep the chip is left in whatever runtime state it is in, which
-matches the vendor driver (its suspend/resume only stop and restart its
-work items; they don't sleep the chip).
-
-The concrete failure modes don't seem to apply here:
- - The IRQ is not a wakeup source, so suspend_device_irqs() masks it for
-   the whole suspend. The threaded handler therefore cannot run while
-   the parent I2C adapter is suspended, so the __i2c_check_suspended() /
-   -ESHUTDOWN path isn't reachable.
- - A grip transition during suspend latches INT low; on resume
-   resume_device_irqs() re-enables the line and genirq resends the
-   pending edge (check_irq_resend()), so the handler runs, reads IRQSRC
-   and resyncs data->close. It does not stay wedged.
-I've verified an s2idle (freeze) suspend/resume cycle on the hardware; I
-have not verified a full mem suspend.
-
-The one case I can't dismiss is hibernation with actual power loss,
-where the setup table and IRQFUNC state would be lost. If the
-belt-and-braces form is preferred I'm happy to go back to
-DEFINE_RUNTIME_DEV_PM_OPS() so the chip is force-suspended/resumed
-across system sleep (that was in an earlier revision). I'll defer to
-Jonathan on which he'd rather see.
-
-2) [Medium] read_sample() can mix sentinel/uninitialised values
-
-Correct, real bug. cdc and base start at zero with no validity flag, so
-an initial read where one register is a sentinel subtracts against zero,
-and after a recalibration a sentinel in one register mixes values from
-two calibration cycles. v6: read_sample() will treat a sentinel in
-either register as "no valid sample" and read_raw() will return -EAGAIN
-rather than compute from a stale/zero half.
-
-3) [Medium] auto-enabled IRQ + handler ignores ev_enabled
-
-Correct. I'll request the IRQ with IRQF_NO_AUTOEN and enable/disable it
-in events_on()/events_off() alongside the chip-level IRQFUNC, and check
-data->ev_enabled under data->lock in isg5320a_irq_thread(). That stops
-unsolicited events while events are disabled and closes the probe-error
-race against iio_device_register_eventset() unwinding, since the IRQ is
-never enabled before registration completes.
-
-4) [Low] v4 changelog vs submitted diff
-
-Fair - the changelog wording is stale relative to the final code.
-be16_to_cpu() on the aligned __be16 buffers is intentional and correct
-(no need for get_unaligned_be16()), and events_off() keeps its
-synchronize_irq() on purpose. I'll fix the changelog text.
-
-5) [Low] events_on() reads IRQSTS before IRQSRC
-
-Correct; it should match isg5320a_read_irq_status() and read IRQSRC
-first. I'll reorder it (this code moves anyway with the PM/IRQ rework in
-item 3).
-
-6) [Low] events_off_action() misses synchronize_irq()
-
-Right. This folds into the events_on()/events_off() PM rework Jonathan
-and I discussed on v4: with the single manual reference and the host IRQ
-disabled together with the events, the teardown action drains the
-handler before dropping the PM reference.
-
-7) [Low] double runtime PM get
-
-Yes - already agreed with Jonathan; events_on() will take a single
-manual pm_runtime_resume_and_get() reference instead of the
-ACQUIRE_AUTOSUSPEND + get_noresume pair.
+Done - I've replied point by point on the 2/2 thread. Short version:
+five are real and I'll fix them in v6 (the uninitialised cdc/base
+subtraction, the auto-enabled IRQ not gated on ev_enabled, the
+IRQSTS-before-IRQSRC order in events_on(), the missing synchronize_irq()
+on the teardown path, and the double runtime PM get). One is just stale
+changelog wording I'll correct. The last - pm_ops omitting system-sleep
+callbacks - is deliberate; I've laid out the reasoning there and offered
+to switch to force_suspend/resume if you'd prefer it.
 
 Thanks,
 Adil
