@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797209926;
-	b=CKooOtlxtkfiZiMRGDkX2sRTWqtbj9bt4jWSTr4iTcYZ9RHXoAwSK9FGMwg2j0EwJN0J
-	 pA+RvTYoqjtzas3+uBcZHHsAzhsL1ZIoF+vtO3VGKgr4nVmrRLsUzOSSDkEwyuzvXXozW
-	 A+n34CxDc9m/7L/J+cMFnNgXhrScFyRD97J3QthJizChn50dsBp5KucAD++Lke/i7nMjF
-	 k5OKZfhvqu0dFV6vAm2kn8rwN9bWkUZSsH35WNRkdxn2UTthjuXtRVyILsXVsoBAaovu+
-	 gbP4RLKa67HecKZsjwD2HRLvQta2rvOgG9bUlAlhGwGBsuNVOuuuYmUvC3w5KLGdFnA==
+	t=1797212455;
+	b=s4/jqVUmwvQh1Fj17QcOArPCONmkXaKGEllvtEBAvVXhYvjDCZi/fmqJiqcrpfW9GKzj
+	 oOu31Rqhu/JDvyLjMZSpczffr00muQvxSgxpltnuFnVmDZvxVlIVi2gElboZS8ssLp0n+
+	 WoC4qTaayad2jc6j/i9OqVu6DIsQjvyHrqHVgks2X55+S3kP4z8Ffv2UicT1nGS50E8y9
+	 6GyX0EIxVCnNnlf7AUQ8ekmgx3wMezvxoorr52SuLgDB0c8pNMDfvvGK7eUs2UIkU6Emi
+	 A+ELzOlE/aduHoBVMrbQ2wCnr0ckfS+QlB8ox5iyedwEQ5JoVuRMIIwxzz0In6Ye/rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797209926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797212455;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=FxmGtQ04D67cyfvl946C1Cy9rL83coCQqZS6YX9jDv4=;
-	b=jkivtjVRaPaQasfUHRMXjC20ogY2nro08Zw0KnnR+Y0ezwTUnyi9cLfmSYM1BdGGdyb0
-	 TOv1JDFicz7gljBIUVbWA3H7I1n9p4eJfEPt0GOJujgi0mx4XpulG9ourQW3Aj3jcrV0n
-	 /j1oY/sRi+8d3XrTZ1CzS0O7uPM432mqZllzRP6Y73ca+VFWdMbsqI/JXG1QRWq0A0UAF
-	 OqGsI0dPoI0UkaLvwMOTWlqqsgWGqLaRvI9v0tRbETZXCUB70gT0JLdN2/At2WRDum3Vn
-	 oC0m4UubdKEAnu0R/y4Z9Cub89xvFcZzRCP81tJeu9LWcKbJtSGVDxwhrXPVgdlBF4A==
+	bh=RsKdRnpaduubiOp71eHpd66lBXnKfeB+g+XL2MyZp3s=;
+	b=KMRk2gRLoochqWjBVHvoGn6Ih3iQXzC8X63m8DbKos9oCJ5/NbmDmxcjM1UTX62eBQDL
+	 nTUkid3JSW7wtbEP1C3GtIyPJzI2t7sd0ON85FDUUTRbJZK20ZrjltW54SYjr/bYQcmYU
+	 8wRydJK0I11722i8kszmlWqkMQMmqScUmk443JJCPg5qSXT7UzM3lbrR2wJ6EzkAAo1E9
+	 ONRVMSZrg1T77kqQqYEjCDWtPjo/a94Xi7sQOsg0l8WbVm0169YeWkwLx0VnXu+WwP9yZ
+	 L0/otuFqwPSNa8+lwrgsgUmvLNB2XkBZmWszlN/dKl4vYm9y9GHCT2jwuXGRxR2K6WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbRqOHcv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWYiiVo9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD1F606A31D;
-	Mon, 14 Dec 2026 00:58:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6371606A31D;
+	Mon, 14 Dec 2026 01:40:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbRqOHcv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED5CB1F00936;
-	Mon, 14 Dec 2026 00:58:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWYiiVo9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 385161F00936;
+	Mon, 14 Dec 2026 01:40:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797209926;
-	bh=FxmGtQ04D67cyfvl946C1Cy9rL83coCQqZS6YX9jDv4=;
+	s=k20260515; t=1797212455;
+	bh=RsKdRnpaduubiOp71eHpd66lBXnKfeB+g+XL2MyZp3s=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=MbRqOHcvSC6bW/AO3Oct5oQsILvHfjefNgRUVCXp1c3zsuWbzleJ4h69yKcc4Y9Wt
-	 t6ED6G0136LpMf7haQnaDonfxhZLR6IyXj9qcy7rA23EJMyqG0GHfNLQbhZ7IX4y1x
-	 uvUHZTeGoAe3LrGwSTUotp7frrqMFUFeWHv6xzeED9r+lbVjR9FNzFKD3ICPfQAv1w
-	 DfMUWgHKwAL6e0UZJ8u3S+ZlhRLpSdognuizhJOoE5+NSqhJ25S2Hmb9+vw1o0SnJ9
-	 N63HMmwZRYYCNsJ2DrNjzweEFTXlH+2tQ9lc/RP7fd1XBZUYtlIrRFEErqjflPPRiM
-	 YMSEKRHj/5cTw==
-Date: Mon, 14 Dec 2026 00:58:40 +0000
+	b=fWYiiVo9BP0ygvwTyLJHuSVqnMIRlZ89wWVrle/+LH/36YdQO4bL7Qox9k5VHKIgB
+	 6PFRU93iBmmVtZPK8AcD5xbv0uyK/eeYCqphH6ep2wiDmFo5e2ybJLFhkYqy3SC+23
+	 60KRAX0n7jswlEYpLDpQtuwyECdqnqik9fPAcrUIhLrUAZ60NgemldHm2rwHk7suQ/
+	 xCVp5XCGe0bitoIcN4ZBzkc/BYUeJBscDbbbu9P+h0dD51iWXH/f0X1VYEmVB2hqvY
+	 A52WVqdLIv1xEZ3VC6xRBo8BhdgMfsrQw2Ir076nsK5Y/EQhB2R6CpRKuCk1Zuxj+I
+	 ZfCM1E0/O6czg==
+Date: Mon, 14 Dec 2026 01:40:48 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Venkat Yadlapati via B4 Relay
  <devnull+venkat.yadlapati.yahoo.com@kernel.org>
@@ -53,11 +53,11 @@ Cc: venkat.yadlapati@yahoo.com, Jassi Brar <jassisinghbrar@gmail.com>, Rob
  linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
  linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH 3/6] soc: mediatek: Add the MT6983 tinysys SCP driver
-Message-ID: <20261214005840.7e591309@jic23-hlaptop>
-In-Reply-To: <20261213-aries-scp-v1-3-c971ecd4f07f@yahoo.com>
+Subject: Re: [PATCH 6/6] iio: common: Add the MediaTek SCP sensor hub
+Message-ID: <20261214014048.07284f94@jic23-hlaptop>
+In-Reply-To: <20261213-aries-scp-v1-6-c971ecd4f07f@yahoo.com>
 References: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
-	<20261213-aries-scp-v1-3-c971ecd4f07f@yahoo.com>
+	<20261213-aries-scp-v1-6-c971ecd4f07f@yahoo.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
@@ -71,443 +71,877 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 13 Dec 2026 14:04:55 +0530
+On Sun, 13 Dec 2026 14:04:58 +0530
 Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
 
 > From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 > 
-> Add a driver for the System Companion Processor of the MT6983 (Dimensity
-> 9000). Its firmware is installed by the bootloader: release the core,
-> and provide the IPI service of the firmware, over its mailboxes and
-> shared SRAM, to the drivers of the child nodes.
+> On MediaTek phone SoCs such as the MT6983 (Dimensity 9000), the sensors
+> are connected to the SCP, and its firmware reads them. The samples come
+> through rings in memory shared with the AP, and the sensors are
+> configured with IPI messages.
 > 
-> The SCP must be told to stay awake while the AP accesses it, through a
-> request in infracfg that it acknowledges.
+> Add an IIO driver for the accelerometer, gyroscope, magnetometer, light,
+> pressure, proximity and color sensors the firmware reports, with their
+> mount matrices from the device tree.
+
+Any datasheets, or vendor driver references would be good to add
+as Datasheet / Link tags.
+
 > 
 > Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-A few small comments inline.
+> ---
+>  MAINTAINERS                                        |    6 +
+>  drivers/iio/common/Kconfig                         |    1 +
+>  drivers/iio/common/Makefile                        |    1 +
+>  drivers/iio/common/mtk_scp_sensorhub/Kconfig       |   15 +
+>  drivers/iio/common/mtk_scp_sensorhub/Makefile      |    1 +
+>  .../common/mtk_scp_sensorhub/mtk_scp_sensorhub.c   | 1048 ++++++++++++++++++++
+>  6 files changed, 1072 insertions(+)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 66693527f57c..250033b07168 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -17462,6 +17462,12 @@ M:	Sean Wang <sean.wang@mediatek.com>
+>  S:	Maintained
+>  F:	drivers/char/hw_random/mtk-rng.c
+>  
+> +MEDIATEK SCP SENSOR HUB DRIVER
+> +M:	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> +L:	linux-iio@vger.kernel.org
 
-Thanks,
+Drop the list entry. We've recently decided that the top level
+IIO one is good enough to fill in the list.  There is a patch on list
+removing all existing L entries. I'll pick it up soon.
 
-Jonathan
 
-> diff --git a/drivers/soc/mediatek/mtk-tinysys-scp.c b/drivers/soc/mediatek/mtk-tinysys-scp.c
+> +S:	Maintained
+> +F:	drivers/iio/common/mtk_scp_sensorhub/
+
+> diff --git a/drivers/iio/common/mtk_scp_sensorhub/Makefile b/drivers/iio/common/mtk_scp_sensorhub/Makefile
 > new file mode 100644
-> index 000000000000..655072d869c8
+> index 000000000000..be96667f6ebf
 > --- /dev/null
-> +++ b/drivers/soc/mediatek/mtk-tinysys-scp.c
-> @@ -0,0 +1,502 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * MediaTek Tinysys SCP driver.
-> + *
-> + * On these SoCs the bootloader (LK) loads the SCP firmware into a secure
-> + * carve-out; the kernel only asks the secure monitor to release the core from
-> + * reset.  Communication uses the tinysys mailboxes (mtk-vcp-mailbox): every
-> + * mailbox carries a fixed set of "pins", each with its own interrupt bit and
-> + * slot range, laid out by a table that must match the firmware.
-> + */
+> +++ b/drivers/iio/common/mtk_scp_sensorhub/Makefile
+> @@ -0,0 +1 @@
+> +obj-$(CONFIG_MTK_SCP_SENSORHUB) += mtk_scp_sensorhub.o
+> diff --git a/drivers/iio/common/mtk_scp_sensorhub/mtk_scp_sensorhub.c b/drivers/iio/common/mtk_scp_sensorhub/mtk_scp_sensorhub.c
+> new file mode 100644
+> index 000000000000..c5814a6b1af5
+> --- /dev/null
+> +++ b/drivers/iio/common/mtk_scp_sensorhub/mtk_scp_sensorhub.c
+> @@ -0,0 +1,1048 @@
 
 > +
-> +static const struct scp_pin_desc mt6983_scp_send[] = {
-> +	{ 0, 0, 9 }, { 14, 0, 1 }, { 15, 0, 2 }, { 16, 0, 1 },
-> +	{ 17, 1, 6 }, { 18, 1, 2 },
-> +	{ 4, 2, 1 }, { 5, 2, 2 }, { 6, 2, 1 }, { 33, 2, 16 },
-> +	{ 3, 3, 2 }, { 37, 3, 1 }, { 26, 3, 9 }, { 35, 3, 2 },
-> +	{ 29, 4, 16 }, { 31, 4, 7 },
+> +/* Android sensor types */
+> +#define SHUB_TYPE_ACCEL		1
+> +#define SHUB_TYPE_MAGN		2
+> +#define SHUB_TYPE_GYRO		4
+> +#define SHUB_TYPE_LIGHT		5
+> +#define SHUB_TYPE_PRESSURE	6
+> +#define SHUB_TYPE_PROXIMITY	8
+
+Makes me wonder what is in the holes :)
+I assume other sensor types not present on this particular
+device.
+
+> +#define SHUB_TYPE_FRONT_CCT	95
+> +#define SHUB_TYPE_COUNT		(U8_MAX + 1)
+
+
+> +/* Placement of the shared buffers inside the scp_share carve-out */
+> +struct shub_layout {
+> +	u32 ofs[SHUB_SHM_NUM];
+> +	u32 size[SHUB_SHM_NUM];
+
+Can we name the various shared buffers so it is clear what each one is for?
+
 > +};
 > +
-> +static const struct scp_pin_desc mt6983_scp_recv[] = {
-> +	{ 1, 0, 2 }, { 2, 0, 26 }, { 36, 0, 1 }, { 15, 0, 1, 1 },
-> +	{ 20, 1, 10 }, { 21, 1, 6 }, { 22, 1, 1 },
-> +	{ 5, 2, 1, 1 }, { 8, 2, 10 }, { 34, 2, 16 },
-> +	{ 7, 3, 2 }, { 38, 3, 1 }, { 28, 3, 5 }, { 27, 3, 2 },
-> +	{ 35, 3, 4, 1 }, { 30, 4, 2 }, { 32, 4, 7 },
+> +static const struct shub_layout mt6983_layout = {
+> +	.ofs  = { 0x44a700, 0x706700, 0x716700, 0x717700, 0x719700, 0x719800 },
+> +	.size = { 0x100000, 0x10000,  0x1000,   0x2000,   0x100,    0x100 },
+> +};
+> +
+> +static const u32 shub_item_size[SHUB_SHM_NUM] = {
+> +	sizeof(struct shub_data), sizeof(struct shub_super_data),
+> +	sizeof(struct shub_info), sizeof(struct shub_debug),
+> +	sizeof(struct shub_cmd), sizeof(struct shub_cmd),
+> +};
+> +
+> +struct shub;
+> +
+> +struct shub_sensor {
+> +	struct shub *hub;
+> +	struct iio_dev *indio;
 
-Why these particular line breaks?
-If nothing special pad things to 4 per line with various elements
-aligned. IF there is meaning then add comments etc to say why.
+See below. This wants to go away.
 
+> +	u8 type;
+> +	u32 gain;
+> +	char name[17];
+> +	char vendor[17];
+> +	struct mutex lock;	/* enable state */
+> +	bool buffer_on;
+> +	bool raw_on;
+> +	u32 period_us;
+> +	s32 last[6];
+> +	bool have_sample;
+> +	struct completion sample;
+> +	struct delayed_work idle_work;
+> +	struct iio_mount_matrix mount;
+> +};
+> +
+> +struct shub {
+> +	const struct shub_layout *layout;
+> +	struct device *dev;
+> +	struct mtk_tinysys_scp *scp;
+> +	void *shm;
+> +	phys_addr_t shm_phys;
+> +	resource_size_t shm_size;
+> +	struct shub_ring ring[SHUB_SHM_NUM];
+> +
+> +	struct mutex comm_lock;	/* one control transaction at a time */
+> +	u8 seq;
+
+I suspect someone will suggest you run pahole on this.
+It may not matter in practice, but nice to know if there are easy
+ways to save on size.
+
+> +	struct completion ack_done;
+> +	struct shub_ack ack;
+> +	struct completion ready_done;
+> +	struct completion list_done;
+> +	u32 list_wp;
+> +
+> +	struct notifier_block nb;
+> +	struct work_struct boot_work;
+> +	struct work_struct data_work;
+> +	DECLARE_KFIFO(wp_fifo, struct shub_data_pos, 64);
+
+Why that size?
+
+> +	spinlock_t fifo_lock;	/* WP FIFO and data_ready */
+> +	bool data_ready;
+> +	bool booted;
+> +
+> +	struct shub_sensor *sensor[SHUB_TYPE_COUNT];
+As below. I'd make this
+	struct iio_dev *sensor[];
 
 > +};
-
-> +/*
-> + * Pins of one mailbox are numbered send pins first, then receive pins.  With
-> + * 64-bit slots each pin takes DIV_ROUND_UP(size, 2) interrupt bits/slots.
-> + */
-> +static void scp_setup_pins(struct mtk_tinysys_scp *scp)
+> +
+> +static u8 shub_crc8(const u8 *p, unsigned int len)
 > +{
-> +	const struct mtk_tinysys_scp_data *d = scp->data;
-> +	unsigned int mbox, i, idx;
+> +	static const u8 tbl[32] = {
+> +		0x00, 0x5e, 0xbc, 0xe2, 0x61, 0x3f, 0xdd, 0x83,
+> +		0xc2, 0x9c, 0x7e, 0x20, 0xa3, 0xfd, 0x1f, 0x41,
+> +		0x00, 0x9d, 0x23, 0xbe, 0x46, 0xdb, 0x65, 0xf8,
+> +		0x8c, 0x11, 0xaf, 0x32, 0xca, 0x57, 0xe9, 0x74,
+> +	};
+> +	u8 crc = 0;
 > +
-> +	for (mbox = 0; mbox < d->num_mbox; mbox++) {
-
-as below. I'll stop commenting on this (notd I'm review backwards).
-
-> +		idx = 0;
-
-		unsigned int idx = 0;
-Makes scope obvious.
-
-> +		for (i = 0; i < d->num_send; i++) {
-Even here I'd declare in the loop declaration to make it
-clear the scope is local.
-> +			if (d->send[i].mbox != mbox)
-> +				continue;
-> +			scp->send[i].desc = &d->send[i];
-> +			scp->send[i].index = idx;
-> +			scp->send[i].offset = idx * 2;
-> +			idx += DIV_ROUND_UP(d->send[i].size, 2);
-> +		}
-> +		for (i = 0; i < d->num_recv; i++) {
-> +			if (d->recv[i].mbox != mbox)
-> +				continue;
-> +			scp->recv[i].desc = &d->recv[i];
-> +			scp->recv[i].index = idx;
-> +			scp->recv[i].offset = idx * 2;
-> +			idx += DIV_ROUND_UP(d->recv[i].size, 2);
-> +		}
-> +		WARN_ON(idx > 32);
+> +	while (len--) {
+> +		crc ^= *p++;
+> +		crc = tbl[crc & 0xf] ^ tbl[16 + (crc >> 4)];
 > +	}
+> +	return crc;
+
+I got lazy and asked an LLM which crc table this is...
+Answer (which may be correct :) is:
+
+DECLARE_CRC8_TABLE(shub_crc8_table);
+
+/* once, e.g. in probe() or module init */
+crc8_populate_lsb(shub_crc8_table, 0x8c);
+
+/* call sites */
+crc = crc8(shub_crc8_table, buf, len, 0);
+
+It is pretty unusual to need to spin your own crc in the
+kernel!
+
 > +}
 > +
-> +static struct scp_pin *scp_find_send(struct mtk_tinysys_scp *scp,
-> +				     unsigned int id)
+> +static int shub_notify(struct shub *hub, u8 type, u8 cmd, s32 value,
+> +		       u8 length)
 > +{
-> +	unsigned int i;
-> +
-> +	for (i = 0; i < scp->data->num_send; i++)
-
-	as below.
-
-> +		if (scp->send[i].desc->id == id)
-> +			return &scp->send[i];
-> +	return NULL;
-> +}
-> +
-> +static struct scp_pin *scp_find_recv(struct mtk_tinysys_scp *scp,
-> +				     unsigned int id)
-> +{
-> +	unsigned int i;
-> +
-> +	for (i = 0; i < scp->data->num_recv; i++)
-
-	for (unsigned int i = 0; ...
-
-> +		if (scp->recv[i].desc->id == id && !scp->recv[i].desc->resp)
-> +			return &scp->recv[i];
-> +	return NULL;
-> +}
-
-> +int mtk_tinysys_scp_ipi_send(struct mtk_tinysys_scp *scp, unsigned int id,
-> +			     const void *data, unsigned int len)
-> +{
-> +	struct scp_pin *pin = scp_find_send(scp, id);
-> +	u32 buf[MTK_VCP_MBOX_SLOT_MAX_SIZE / 4] = {};
-> +	struct mtk_ipi_info info;
-> +	struct scp_mbox *mb;
+> +	struct shub_notify n = {
+> +		.sensor_type = type,
+> +		.command = cmd,
+> +		.length = length,
+> +		.value[0] = value,
+> +	};
 > +	int ret;
 > +
-> +	if (!pin)
-> +		return -ENOENT;
-> +	if (len > pin->desc->size * SCP_SLOT_SIZE)
-> +		return -EMSGSIZE;
-> +	if (!READ_ONCE(scp->ready))
-> +		return -ENODEV;
-> +
-> +	memcpy(buf, data, len);
-> +	info.msg = buf;
-> +	/* mtk-vcp-mailbox copies @len 32-bit words */
-> +	info.len = pin->desc->size;
-> +	info.id = id;
-> +	info.index = pin->index;
-> +	info.slot_ofs = pin->offset * SCP_SLOT_SIZE;
-
-Minor but this leave irq_status undefined which seems unwise if not
-a bug as such. I'd do
-	info = (struct mtk_ipi_info) {
-		.msg = buf,
-		.len = pin->desc->size,
-		.id = id,
-		index = pin->index,
-		slot_offs = pin->offset * SCP_SLOT_SIZE,
+> +	mutex_lock(&hub->comm_lock);
+guard() 
+> +	n.sequence = hub->seq;
+> +	n.crc8 = shub_crc8((u8 *)&n, 4);
+I'd be tempted to initialize whole thing here
+	n = (struct shub_notify) {
 	};
 
-as then anything else is celeared adn in general it is more readable.
+Slightly more work under the lock, but cleaner code and I doubt the
+perf difference matters.
 
-> +
-> +	mb = &scp->mbox[pin->desc->mbox];
-> +	mutex_lock(&mb->lock);
-> +	scp_awake(scp, true);
-
-Might be worth DEFINE_GUARD() for that then use guard
-for the mutex_lock as well.
-
-> +	ret = mbox_send_message(mb->chan, &info);
-> +	scp_awake(scp, false);
-> +	mutex_unlock(&mb->lock);
-> +
-> +	return ret < 0 ? ret : 0;
-> +}
-> +EXPORT_SYMBOL_GPL(mtk_tinysys_scp_ipi_send);
-> +
-> +unsigned int mtk_tinysys_scp_ipi_size(struct mtk_tinysys_scp *scp,
-> +				      unsigned int id)
-> +{
-> +	struct scp_pin *pin = scp_find_send(scp, id);
-I'd split declaration and assignment so the assignment is paired
-with the check.
-
-	struct scp_pin *pin
-
-	pin = ...
-	if (!pin)
-		pin = ..
-
-> +
-> +	if (!pin)
-> +		pin = scp_find_recv(scp, id);
-> +	return pin ? pin->desc->size * SCP_SLOT_SIZE : 0;
-> +}
-> +EXPORT_SYMBOL_GPL(mtk_tinysys_scp_ipi_size);
-> +
-> +int mtk_tinysys_scp_ipi_register(struct mtk_tinysys_scp *scp, unsigned int id,
-> +				 mtk_tinysys_scp_ipi_handler_t fn, void *priv)
-> +{
-> +	if (id >= MTK_SCP_IPI_COUNT || !scp_find_recv(scp, id))
-> +		return -ENOENT;
-> +
-> +	mutex_lock(&scp->handler_lock);
-	guard() perhaps. Minor gain on this one.
-
-
-> +	scp->handler[id].fn = fn;
-> +	scp->handler[id].priv = priv;
-> +	mutex_unlock(&scp->handler_lock);
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_GPL(mtk_tinysys_scp_ipi_register);
-
-> +int mtk_tinysys_scp_register_notifier(struct mtk_tinysys_scp *scp,
-> +				      struct notifier_block *nb)
-> +{
-> +	int ret;
-> +
-> +	mutex_lock(&scp->notifier_lock);
-
-guard()
-
-> +	ret = blocking_notifier_chain_register(&scp->notifier, nb);
-> +	if (!ret && READ_ONCE(scp->ready))
+> +	ret = mtk_tinysys_scp_ipi_send(hub->scp, MTK_SCP_IPI_OUT_SENSOR_NOTIFY,
+> +				       &n, sizeof(n));
 
 	if (ret)
 		return ret;
 
-	if (READ_ONCE())
-		nb->notifier_call();
-/* Perhaps say why */
+	hub->sec++;
 
 	return 0;
 
-
-> +		nb->notifier_call(nb, MTK_SCP_EVENT_READY, NULL);
-> +	mutex_unlock(&scp->notifier_lock);
+> +	if (!ret)
+> +		hub->seq++;
+> +	mutex_unlock(&hub->comm_lock);
 > +	return ret;
 > +}
-> +EXPORT_SYMBOL_GPL(mtk_tinysys_scp_register_notifier);
-
-> +struct mtk_tinysys_scp *mtk_tinysys_scp_get(struct device *dev)
+> +
+> +static int shub_ctrl(struct shub *hub, u8 type, u8 cmd, const void *data,
+> +		     u8 length)
 > +{
-> +	struct mtk_tinysys_scp *scp = NULL;
-> +	struct platform_device *pdev;
-> +	struct device_node *np;
+> +	struct shub_ctrl c = {
+> +		.sensor_type = type,
+> +		.command = cmd,
+> +		.length = length,
+> +	};
+> +	int ret, retry;
 > +
-> +	np = of_parse_phandle(dev->of_node, "mediatek,scp", 0);
-> +	if (!np)
-> +		np = of_node_get(dev->parent ? dev->parent->of_node : NULL);
-> +	if (!np)
-> +		return ERR_PTR(-ENODEV);
+> +	if (length > sizeof(c.data))
+> +		return -EINVAL;
+> +	memcpy(c.data, data, length);
 > +
-> +	pdev = of_find_device_by_node(np);
-> +	of_node_put(np);
-> +	if (!pdev)
-> +		return ERR_PTR(-EPROBE_DEFER);
+> +	mutex_lock(&hub->comm_lock);
+
+guard();
+
+> +	for (retry = 0; retry < 3; retry++) {
+
+Why the retries?  Why this number?
+
+> +		c.sequence = hub->seq++;
+> +		c.crc8 = shub_crc8((u8 *)&c, 4);
+> +		reinit_completion(&hub->ack_done);
+> +		ret = mtk_tinysys_scp_ipi_send(hub->scp,
+> +					       MTK_SCP_IPI_OUT_SENSOR_CTRL,
+> +					       &c, 8 + length);
+
+Where did magic 8 come from?
+
+> +		if (ret)
+> +			continue;
+> +		if (!wait_for_completion_timeout(&hub->ack_done,
+> +						 msecs_to_jiffies(200))) {
+> +			ret = -ETIMEDOUT;
+> +			continue;
+> +		}
+> +		if (hub->ack.sequence != c.sequence ||
+> +		    hub->ack.sensor_type != type || hub->ack.command != cmd) {
+> +			ret = -EPROTO;
+> +			continue;
+> +		}
+> +		ret = hub->ack.ret_val < 0 ? -EREMOTEIO : 0;
+> +		break;
+> +	}
+> +	mutex_unlock(&hub->comm_lock);
 > +
-> +	scp = platform_get_drvdata(pdev);
-> +	put_device(&pdev->dev);
-> +	return scp ?: ERR_PTR(-EPROBE_DEFER);
+> +	if (ret)
+> +		dev_err(hub->dev, "ctrl type %u cmd %u failed: %d\n",
+> +			type, cmd, ret);
+> +	return ret;
 > +}
-> +EXPORT_SYMBOL_GPL(mtk_tinysys_scp_get);
 > +
-> +static void scp_ready_work(struct work_struct *work)
+> +static void shub_ring_init(struct shub *hub, struct shub_ring *r, u32 ofs,
+> +			   u32 size, u32 item_size)
 > +{
-> +	struct mtk_tinysys_scp *scp =
-> +		container_of(work, struct mtk_tinysys_scp, ready_work);
-> +
-> +	mutex_lock(&scp->notifier_lock);
-> +	blocking_notifier_call_chain(&scp->notifier, MTK_SCP_EVENT_READY, NULL);
-> +	mutex_unlock(&scp->notifier_lock);
+> +	r->base = hub->shm + ofs;
+> +	r->phys = hub->shm_phys + ofs;
+> +	r->size = size;
+> +	r->item_size = item_size;
+> +	r->wp = 0;
+	*r = (struct shub_ring) {
+		.base = ...
 
-Could use guard() here but small gain only.
+	};
+Avoids need to think about whether anything was left unintialized.
 
+> +	WRITE_ONCE(r->base->wp, 0);
+> +	WRITE_ONCE(r->base->rp, 0);
+> +	WRITE_ONCE(r->base->item_size, item_size);
+> +	WRITE_ONCE(r->base->buffer_size,
+> +		   (size - sizeof(*r->base)) / item_size * item_size);
+> +	/* Publish the empty ring before the SCP is told where it is */
+> +	wmb();
 > +}
-
 > +
-> +static void scp_mbox_rx(struct mbox_client *cl, void *mssg)
+> +static bool shub_rings_configured(struct shub *hub)
 > +{
-> +	struct scp_mbox *mb = container_of(cl, struct scp_mbox, cl);
-> +	struct mtk_tinysys_scp *scp = mb->scp;
-> +	struct mtk_ipi_info *info = mssg;
+> +	const struct shub_layout *layout = hub->layout;
 > +	unsigned int i;
 > +
-> +	for (i = 0; i < scp->data->num_recv; i++) {
-> +		struct scp_pin *pin = &scp->recv[i];
-> +		unsigned int id = pin->desc->id;
-> +		const struct scp_ipi_handler *h = &scp->handler[id];
+> +	for (i = 0; i < SHUB_SHM_NUM; i++) {
+
+	for (unsigned...
+
+> +		struct shub_shm_base *base = hub->shm + layout->ofs[i];
+> +		u32 item_size = shub_item_size[i];
+> +		u32 capacity = rounddown(layout->size[i] - sizeof(*base), item_size);
 > +
-> +		if (pin->desc->mbox != mb->id || pin->desc->resp ||
-> +		    !(info->irq_status & BIT(pin->index)))
-> +			continue;
+> +		if (READ_ONCE(base->item_size) != item_size ||
+> +		    READ_ONCE(base->buffer_size) != capacity)
+> +			return false;
+> +	}
+> +	return true;
+> +}
+
 > +
-> +		mutex_lock(&scp->handler_lock);
+> +static void shub_report(struct shub *hub, const struct shub_data *d)
+> +{
+> +	struct shub_sensor *s;
+> +	struct {
+> +		s32 v[ARRAY_SIZE(d->value)];
+> +		aligned_s64 ts;
+> +	} scan = {};
+> +	int n;
+> +
+> +	if (d->action != SHUB_ACTION_DATA)
+> +		return;
+> +	s = hub->sensor[d->sensor_type];
 
-		guard(mutex)(...)
+As below, this can be the iio_dev and then we get to s via
+s = iio_priv() on that.
 
-perhaps though not a huge gain here.
+> +	if (!s)
+> +		return;
+> +
+> +	memcpy(s->last, d->value, sizeof(s->last));
+> +	WRITE_ONCE(s->have_sample, true);
+> +	complete_all(&s->sample);
+> +
+> +	if (READ_ONCE(s->buffer_on)) {
 
+I haven't look closely, but bit surprised you can't use
+iio_buffer_enabled(); rather than a local tracking of that.
 
-+		if (h->fn)
-> +			h->fn(h->priv, (u8 *)info->msg + pin->offset * SCP_SLOT_SIZE,
-> +			      pin->desc->size * SCP_SLOT_SIZE);
-> +		else
-> +			dev_dbg(scp->dev, "mbox%u: unhandled ipi %u\n",
-> +				mb->id, id);
-> +		mutex_unlock(&scp->handler_lock);
+> +		n = s->indio->num_channels - 1;
+> +		memcpy(scan.v, d->value, n * sizeof(s32));
+> +		iio_push_to_buffers_with_ts(s->indio, &scan, sizeof(scan),
+> +					    iio_get_time_ns(s->indio));
 > +	}
 > +}
 
+
 > +
-> +static void scp_release_channels(void *data)
+> +static int shub_read_sample(struct shub_sensor *s, int index, int *val)
 > +{
-> +	struct mtk_tinysys_scp *scp = data;
-> +	unsigned int i;
+> +	int ret = 0;
 > +
-> +	for (i = 0; i < scp->data->num_mbox; i++)
-> +		if (!IS_ERR_OR_NULL(scp->mbox[i].chan))
-> +			mbox_free_channel(scp->mbox[i].chan);
-> +	cancel_work_sync(&scp->ready_work);
+> +	mutex_lock(&s->lock);
 
-See below. I'd break this up into each element a separate cleanup
-as then it is more obvious what is coming from where.
+scope_guard() is perhaps useful her.
 
+> +	if (!s->raw_on && !s->buffer_on) {
+> +		WRITE_ONCE(s->have_sample, false);
+> +		ret = shub_sensor_set(s, true);
+> +		if (ret)
+> +			goto out;
+> +		s->raw_on = true;
+> +	}
+> +	s->raw_on = true;
+> +	mod_delayed_work(system_dfl_wq, &s->idle_work, msecs_to_jiffies(5000));
+> +	mutex_unlock(&s->lock);
+> +
+> +	if (!READ_ONCE(s->have_sample) &&
+> +	    !wait_for_completion_timeout(&s->sample, msecs_to_jiffies(1500)))
+> +		return -ETIMEDOUT;
+> +	*val = s->last[index];
+> +	return IIO_VAL_INT;
+> +out:
+> +	mutex_unlock(&s->lock);
+> +	return ret;
+> +}
+
+> +
+> +static int shub_write_raw(struct iio_dev *indio, struct iio_chan_spec const *ch,
+> +			  int val, int val2, long mask)
+> +{
+> +	struct shub_sensor *s = iio_priv(indio);
+> +	int ret = 0;
+> +
+> +	if (mask != IIO_CHAN_INFO_SAMP_FREQ || val <= 0 || val > 500)
+> +		return -EINVAL;
+> +
+> +	mutex_lock(&s->lock);
+> +	s->period_us = USEC_PER_SEC / val;
+> +	if (s->raw_on || s->buffer_on)
+> +		ret = shub_sensor_set(s, true);
+> +	mutex_unlock(&s->lock);
+
+Similar to cases below. Use guard and look for simplifications that
+become possible.
+
+> +	return ret;
 > +}
 > +
-> +static int mtk_tinysys_scp_probe(struct platform_device *pdev)
+> +static const struct iio_info shub_iio_info = {
+> +	.read_raw = shub_read_raw,
+> +	.write_raw = shub_write_raw,
+> +};
+> +
+> +static int shub_buffer_postenable(struct iio_dev *indio)
 > +{
-> +	struct device *dev = &pdev->dev;
-> +	struct mtk_tinysys_scp *scp;
-> +	struct clk *clk;
+> +	struct shub_sensor *s = iio_priv(indio);
+> +	int ret = 0;
+> +
+> +	mutex_lock(&s->lock);
+> +	if (!s->raw_on)
+> +		ret = shub_sensor_set(s, true);
+> +	if (!ret)
+
+Handler errors out of line, not good values.
+
+> +		WRITE_ONCE(s->buffer_on, true);
+> +	mutex_unlock(&s->lock);
+Similar to below. Can be simplified once you have guard in place.
+> +	return ret;
+> +}
+> +
+> +static int shub_buffer_predisable(struct iio_dev *indio)
+> +{
+> +	struct shub_sensor *s = iio_priv(indio);
+> +	int ret = 0;
+> +
+> +	mutex_lock(&s->lock);
+
+guard()
+
+> +	WRITE_ONCE(s->buffer_on, false);
+	if (s->raw_on);
+		return 0;
+
+	return shub_sensor_set();
+> +	if (!s->raw_on)
+> +		ret = shub_sensor_set(s, false);
+> +	mutex_unlock(&s->lock);
+> +	return ret;
+> +}
+
+> +/*
+> + * Under-display light sensor: the firmware subtracts the panel's own light
+> + * given the backlight level and the colour of the pixels above the sensor
+> + * (vendor kernel: every 440 ms). Write "<brightness> <r> <g> <b>".
+
+If the firmware is subtracting it, can the firmware not get it directly?
+Feels very odd to route this via a custom userspace ABI.
+
+> + */
+> +struct shub_als_param {
+> +	s16 brightness;
+> +	u8 pad[2];
+> +	s16 rgb[3];
+> +	u8 pad2[2];
+> +} __packed;
+> +
+> +static ssize_t shub_write_display(struct iio_dev *indio, uintptr_t priv,
+> +				  const struct iio_chan_spec *chan,
+> +				  const char *buf, size_t len)
+> +{
+> +	struct shub_sensor *s = iio_priv(indio);
+> +	struct shub_als_param p = {};
+> +	int b, r, g, bl, ret;
+> +
+> +	if (sscanf(buf, "%d %d %d %d", &bl, &r, &g, &b) != 4)
+That doesn't seem like a very 'sysfs' style ABI. Which tends to
+be on thing per channel.
+
+Anyhow as asked below, need docs.
+
+> +		return -EINVAL;
+> +	p.brightness = bl;
+> +	p.rgb[0] = r;
+> +	p.rgb[1] = g;
+> +	p.rgb[2] = b;
+> +	ret = shub_ctrl(s->hub, s->type, SHUB_CTRL_SET_ALS_PARAM, &p,
+> +			sizeof(p));
+> +	return ret ?: len;
+> +}
+> +
+> +static const struct iio_chan_spec_ext_info shub_light_ext_info[] = {
+> +	{
+> +		.name = "display",
+This seems to be custom ABI.  Add an ABI doc so we can discuss whether
+it makes sense or if something else fits better.
+
+Documentation/ABI/testing/sysfs-bus-iio-mtk-scp if we have
+to do something custom. Key thing is custom ABI is somewhat
+useless to typical userspace so where possible we avoid it.
+
+> +		.shared = IIO_SEPARATE,
+> +		.write = shub_write_display,
+> +	},
+> +	{ }
+> +};
+> +
+> +#define SHUB_CHAN(_type, _mod, _idx) {					\
+> +	.type = _type,							\
+> +	.modified = (_mod) != 0,					\
+> +	.channel2 = _mod,						\
+> +	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),			\
+> +	.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE),		\
+> +	.info_mask_shared_by_all = BIT(IIO_CHAN_INFO_SAMP_FREQ),	\
+> +	.scan_index = _idx,						\
+> +	.ext_info = (_mod) ? shub_ext_info :				\
+> +		    (_type) == IIO_LIGHT ? shub_light_ext_info : NULL,	\
+> +	.scan_type = {							\
+> +		.sign = 's',						\
+> +		.realbits = 32,						\
+> +		.storagebits = 32,					\
+> +		.endianness = IIO_CPU,					\
+> +	},								\
+> +}
+> +
+> +#define SHUB_XYZ(_type) {						\
+> +	SHUB_CHAN(_type, IIO_MOD_X, 0),					\
+> +	SHUB_CHAN(_type, IIO_MOD_Y, 1),					\
+> +	SHUB_CHAN(_type, IIO_MOD_Z, 2),					\
+> +	IIO_CHAN_SOFT_TIMESTAMP(3),					\
+> +}
+> +
+> +static const struct iio_chan_spec shub_accel_chans[] = SHUB_XYZ(IIO_ACCEL);
+> +static const struct iio_chan_spec shub_gyro_chans[] = SHUB_XYZ(IIO_ANGL_VEL);
+> +static const struct iio_chan_spec shub_magn_chans[] = SHUB_XYZ(IIO_MAGN);
+> +static const struct iio_chan_spec shub_light_chans[] = {
+> +	SHUB_CHAN(IIO_LIGHT, 0, 0), IIO_CHAN_SOFT_TIMESTAMP(1),
+> +};
+> +
+> +static const struct iio_chan_spec shub_pressure_chans[] = {
+> +	SHUB_CHAN(IIO_PRESSURE, 0, 0), IIO_CHAN_SOFT_TIMESTAMP(1),
+
+Put these on separate lines, just so all the different sensors
+follow similar style.
+
+> +};
+> +
+> +static const struct iio_chan_spec shub_prox_chans[] = {
+> +	SHUB_CHAN(IIO_PROXIMITY, 0, 0), IIO_CHAN_SOFT_TIMESTAMP(1),
+> +};
+> +
+> +/* The TCS3408 color data contains red, green, blue, clear and wideband counts. */
+> +static const struct iio_chan_spec shub_color_chans[] = {
+> +	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_RED, 0),
+> +	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_GREEN, 1),
+> +	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_BLUE, 2),
+> +	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_CLEAR, 3),
+> +	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_BOTH, 4),
+> +	IIO_CHAN_SOFT_TIMESTAMP(5),
+> +};
+
+> +static int shub_add_sensor(struct shub *hub, const struct shub_info *info)
+> +{
+> +	struct iio_dev *indio;
+> +	struct shub_sensor *s;
 > +	unsigned int i;
 > +	int ret;
 > +
-> +	scp = devm_kzalloc(dev, sizeof(*scp), GFP_KERNEL);
+> +	for (i = 0; i < ARRAY_SIZE(shub_types); i++)
+> +		if (shub_types[i].type == info->sensor_type)
+> +			break;
+> +	if (i == ARRAY_SIZE(shub_types) || hub->sensor[info->sensor_type])
 
-The whole kernel tree has now moved to.
+The second condition seems unrelated to the loop. Lift it before it?
 
-	scp = devm_kzalloc_obj();
-
-> +	if (!scp)
+> +		return 0;
+> +
+> +	indio = devm_iio_device_alloc(hub->dev, sizeof(*s));
+> +	if (!indio)
 > +		return -ENOMEM;
 > +
-> +	scp->dev = dev;
-> +	scp->data = of_device_get_match_data(dev);
-> +	mutex_init(&scp->handler_lock);
-> +	mutex_init(&scp->awake_lock);
-> +	mutex_init(&scp->notifier_lock);
-Whilst the gain is minor, I'd use
-	ret = devm_mutex_init();
-	if (ret)
-		return ret;
-for these.  Enables a small amount of locking debug. Limited
-gain but simple to do so why not.
+> +	s = iio_priv(indio);
+> +	s->hub = hub;
+> +	s->indio = indio;
+That's normally an alarm bell. Generally we keep all references flowing
+from the iio_dev to the iio_priv() space and not the reverse.
 
-> +	BLOCKING_INIT_NOTIFIER_HEAD(&scp->notifier);
-> +	INIT_WORK(&scp->ready_work, scp_ready_work);
+I think it just means making hub->sensors[] an array of the struct
+iio_dev objects rather than pointers deep inside them.
+
+
+> +	s->type = info->sensor_type;
+> +	s->gain = info->gain ?: 1;
+> +	s->period_us = shub_types[i].period_us;
+> +	strscpy(s->name, info->name, sizeof(s->name));
+> +	strscpy(s->vendor, info->vendor, sizeof(s->vendor));
+> +	mutex_init(&s->lock);
+> +	init_completion(&s->sample);
+> +	INIT_DELAYED_WORK(&s->idle_work, shub_idle_work);
 > +
-> +	clk = devm_clk_get_optional_enabled(dev, NULL);
-> +	if (IS_ERR(clk))
-> +		return dev_err_probe(dev, PTR_ERR(clk), "SCP clock\n");
+> +	/*
+> +	 * "<suffix>-mount-matrix" on the sensor hub node; the firmware reports
+> +	 * in the Android frame, which needs a rotation for Linux userspace.
+> +	 */
+> +	{
+> +		char prop[32];
 > +
-> +	scp->core0 = devm_platform_ioremap_resource_byname(pdev, "core0");
-> +	if (IS_ERR(scp->core0))
-> +		return PTR_ERR(scp->core0);
+> +		snprintf(prop, sizeof(prop), "%s-mount-matrix",
+> +			 shub_types[i].suffix);
+> +		ret = device_property_read_string_array(hub->dev, prop,
+> +							s->mount.rotation,
+> +							ARRAY_SIZE(s->mount.rotation));
+> +		if (ret != ARRAY_SIZE(s->mount.rotation)) {
+> +			static const char * const id[] = {
+> +				"1", "0", "0", "0", "1", "0", "0", "0", "1" };
 > +
-> +	scp->infracfg = syscon_regmap_lookup_by_phandle(dev->of_node,
-> +							"mediatek,infracfg");
-> +	if (IS_ERR(scp->infracfg)) {
-> +		dev_warn(dev, "no infracfg, no awake handshake\n");
-> +		scp->infracfg = NULL;
+> +			memcpy(s->mount.rotation, id, sizeof(id));
+> +		}
 > +	}
 > +
-> +	scp->send = devm_kcalloc(dev, scp->data->num_send, sizeof(*scp->send),
-> +				 GFP_KERNEL);
+> +	indio->name = devm_kasprintf(hub->dev, GFP_KERNEL, "scp-%s",
+> +				     shub_types[i].suffix);
+> +	indio->label = devm_kasprintf(hub->dev, GFP_KERNEL, "%s %s",
+> +				      s->vendor, s->name);
 
-devm_kzalloc_objs() probably appropriate hre.
+Both those could fail, so need checking.
 
-> +	scp->recv = devm_kcalloc(dev, scp->data->num_recv, sizeof(*scp->recv),
-> +				 GFP_KERNEL);
-> +	if (!scp->send || !scp->recv)
-> +		return -ENOMEM;
-> +	scp_setup_pins(scp);
+> +	indio->info = &shub_iio_info;
+> +	indio->channels = shub_types[i].chans;
+> +	indio->num_channels = shub_types[i].num;
+> +	indio->modes = INDIO_DIRECT_MODE;
+> +	indio->available_scan_masks = shub_scan_masks[indio->num_channels - 1];
 > +
-> +	ret = devm_add_action_or_reset(dev, scp_release_channels, scp);
-I would avoid registering cleanup ahead of where you actually set things
-up. Fairly sure the _or_reset() on this one is pointless with it here.
-
-I would split it up, and register the mbox cleanup separately for
-each channel. Or propose devm_mbox_request_channel() 
-
-Then have separate code to do the cancel_work_sync. That should have
-an explanation of why it is needed and why at a specific point in the
-unwind flow.
-
-
+> +	ret = devm_iio_kfifo_buffer_setup(hub->dev, indio, &shub_buffer_ops);
 > +	if (ret)
 > +		return ret;
 > +
-> +	mtk_tinysys_scp_ipi_register(scp, MTK_SCP_IPI_IN_SCP_READY_1,
-> +				     scp_handle_ready, scp);
-> +	mtk_tinysys_scp_ipi_register(scp, MTK_SCP_IPI_IN_SCP_ERROR_INFO_1,
-> +				     scp_handle_error, scp);
-> +
-> +	for (i = 0; i < scp->data->num_mbox; i++) {
-
-For modern kernel code it is fine to do
-
-	for (unsigned int i = 0; 
-to make the scope explicit.
-
-> +		struct scp_mbox *mb = &scp->mbox[i];
-> +
-> +		mb->scp = scp;
-> +		mb->id = i;
-> +		mutex_init(&mb->lock);
-> +		mb->cl.dev = dev;
-> +		mb->cl.rx_callback = scp_mbox_rx;
-> +		mb->cl.tx_block = true;
-> +		mb->cl.tx_tout = 100;
-> +		mb->chan = mbox_request_channel(&mb->cl, i);
-> +		if (IS_ERR(mb->chan))
-> +			return dev_err_probe(dev, PTR_ERR(mb->chan), "mbox%u\n", i);
-> +	}
-> +
-> +	platform_set_drvdata(pdev, scp);
-> +
-> +	ret = scp_boot(scp);
+> +	ret = devm_iio_device_register(hub->dev, indio);
 > +	if (ret)
 > +		return ret;
 > +
-> +	return devm_of_platform_populate(dev);
+> +	hub->sensor[s->type] = s;
+> +	return 0;
+> +}
+> +
+> +static int shub_get_list(struct shub *hub)
+> +{
+> +	struct shub_info info;
+> +	int ret, n = 0;
+
+> +
+> +	WRITE_ONCE(hub->ring[SHUB_SHM_LIST].base->rp, 0);
+> +	reinit_completion(&hub->list_done);
+> +	ret = shub_notify(hub, 0, SHUB_NOTIFY_LIST, 0, 0);
+> +	if (ret)
+> +		return ret;
+> +	if (!wait_for_completion_timeout(&hub->list_done,
+> +					 msecs_to_jiffies(500)))
+> +		return -ETIMEDOUT;
+> +
+> +	hub->ring[SHUB_SHM_LIST].wp = hub->list_wp;
+
+Initialize n here. Makes it more obvious what it is for than doing it at the top.
+
+
+> +	while (shub_ring_read(&hub->ring[SHUB_SHM_LIST], &info, sizeof(info)) == sizeof(info)) {
+> +		if (!info.sensor_type || !info.gain)
+> +			continue;
+> +		info.name[15] = 0;
+> +		info.vendor[15] = 0;
+> +		dev_dbg(hub->dev, "sensor type %u: %s %s gain %u\n",
+> +			info.sensor_type, info.vendor, info.name, info.gain);
+> +		ret = shub_add_sensor(hub, &info);
+> +		if (ret)
+> +			dev_err(hub->dev, "type %u: %d\n", info.sensor_type, ret);
+
+Carry on anyway?  Add a comment on why.
+
+> +		n++;
+> +	}
+> +	return n;
 > +}
 
+> +static void shub_boot_work(struct work_struct *work)
+> +{
+> +	struct shub *hub = container_of(work, struct shub, boot_work);
+> +	const struct shub_layout *l = hub->layout;
+> +	unsigned long flags;
+> +	unsigned int i;
+> +	int ret, try;
+> +
+> +	/* The SCP can still send data notifications while the AP rebinds. */
+> +	spin_lock_irqsave(&hub->fifo_lock, flags);
+> +	hub->data_ready = false;
+> +	kfifo_reset(&hub->wp_fifo);
+> +	spin_unlock_irqrestore(&hub->fifo_lock, flags);
+> +	cancel_work_sync(&hub->data_work);
+> +
+> +	for (try = 0; try < 10; try++) {
+
+Add a comment on why this many retries, even if that is just say that
+tests show this works.
+
+	for (unsigned int try = 0;...
+
+> +		reinit_completion(&hub->ready_done);
+> +		ret = shub_notify(hub, 0, SHUB_NOTIFY_READY, 0, 0);
+> +		if (!ret && wait_for_completion_timeout(&hub->ready_done,
+> +							msecs_to_jiffies(500)))
+> +			break;
+> +		ret = ret ?: -ETIMEDOUT;
+> +	}
+> +	if (ret && !(ret == -ETIMEDOUT && shub_rings_configured(hub))) {
+> +		dev_err(hub->dev, "no ready reply from sensor hub: %d\n", ret);
+> +		return;
+> +	}
+> +	if (ret)
+> +		dev_dbg(hub->dev, "reconnecting to the running sensor hub\n");
+> +
+> +	for (i = 0; i < SHUB_SHM_NUM; i++)
+
+	as above.
+
+> +		shub_ring_init(hub, &hub->ring[i], l->ofs[i], l->size[i],
+> +			       shub_item_size[i]);
+> +
+> +	ret = shub_send_shm_config(hub);
+> +	if (ret)
+> +		return;
+> +
+> +	if (!hub->booted) {
+> +		ret = shub_get_list(hub);
+> +		if (ret < 0) {
+> +			dev_err(hub->dev, "sensor list: %d\n", ret);
+> +			return;
+> +		}
+> +		dev_dbg(hub->dev, "%d sensors\n", ret);
+> +		hub->booted = true;
+> +	}
+> +
+> +	spin_lock_irqsave(&hub->fifo_lock, flags);
+> +	hub->data_ready = true;
+> +	spin_unlock_irqrestore(&hub->fifo_lock, flags);
+> +}
+
+> +
+> +static int shub_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	const struct shub_layout *l = device_get_match_data(dev);
+> +	struct resource res;
+> +	struct shub *hub;
+> +	int ret;
+> +
+> +	hub = devm_kzalloc(dev, sizeof(*hub), GFP_KERNEL);
+
+devm_kzalloc_obj();
+
+> +	if (!hub)
+> +		return -ENOMEM;
+> +	hub->dev = dev;
+> +	hub->layout = l;
+> +
+> +	hub->scp = mtk_tinysys_scp_get(dev);
+> +	if (IS_ERR(hub->scp))
+> +		return dev_err_probe(dev, PTR_ERR(hub->scp), "no SCP\n");
+> +
+> +	ret = of_reserved_mem_region_to_resource(dev->of_node, 0, &res);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "no memory-region\n");
+> +	hub->shm_phys = res.start;
+> +	hub->shm_size = resource_size(&res);
+> +	if (hub->shm_size < l->ofs[SHUB_SHM_NUM - 1] + l->size[SHUB_SHM_NUM - 1])
+> +		return dev_err_probe(dev, -EINVAL, "memory-region too small\n");
+
+Use a little more white space to help readability. I'd put a blank line here.
+
+> +	hub->shm = devm_memremap(dev, res.start, hub->shm_size, MEMREMAP_WC);
+> +	if (IS_ERR(hub->shm))
+> +		return PTR_ERR(hub->shm);
+> +
+> +	mutex_init(&hub->comm_lock);
+	ret = devm_mutex_init(dev, &hub->comm_lock);
+
+If the lifetime matches. I haven't figured that out yet.
+
+> +	init_completion(&hub->ack_done);
+> +	init_completion(&hub->ready_done);
+> +	init_completion(&hub->list_done);
+> +	spin_lock_init(&hub->fifo_lock);
+> +	INIT_KFIFO(hub->wp_fifo);
+> +	INIT_WORK(&hub->boot_work, shub_boot_work);
+> +	INIT_WORK(&hub->data_work, shub_data_work);
+> +	platform_set_drvdata(pdev, hub);
+> +
+> +	ret = mtk_tinysys_scp_ipi_register(hub->scp, MTK_SCP_IPI_IN_SENSOR_CTRL,
+> +					   shub_handle_ack, hub);
+> +	if (ret)
+> +		return ret;
+> +	ret = mtk_tinysys_scp_ipi_register(hub->scp,
+> +					   MTK_SCP_IPI_IN_SENSOR_NOTIFY,
+> +					   shub_handle_notify, hub);
+> +	if (ret)
+> +		goto unregister_ctrl;
+> +
+> +	hub->nb.notifier_call = shub_scp_event;
+> +	ret = mtk_tinysys_scp_register_notifier(hub->scp, &hub->nb);
+> +	if (!ret)
+> +		return 0;
+
+Keep the error path as the out of line one.
+
+	if (ret)
+		goto unregister...
+	
+	return 0;
+
+unregister_...
+
+> +
+> +	mtk_tinysys_scp_ipi_unregister(hub->scp, MTK_SCP_IPI_IN_SENSOR_NOTIFY);
+> +unregister_ctrl:
+> +	mtk_tinysys_scp_ipi_unregister(hub->scp, MTK_SCP_IPI_IN_SENSOR_CTRL);
+> +	cancel_work_sync(&hub->data_work);
+> +	return ret;
+> +}
+> +
+> +static void shub_remove(struct platform_device *pdev)
+> +{
+> +	struct shub *hub = platform_get_drvdata(pdev);
+> +	unsigned int i;
+> +
+> +	mtk_tinysys_scp_unregister_notifier(hub->scp, &hub->nb);
+> +	mtk_tinysys_scp_ipi_unregister(hub->scp, MTK_SCP_IPI_IN_SENSOR_NOTIFY);
+> +	mtk_tinysys_scp_ipi_unregister(hub->scp, MTK_SCP_IPI_IN_SENSOR_CTRL);
+> +	cancel_work_sync(&hub->boot_work);
+> +	cancel_work_sync(&hub->data_work);
+> +	for (i = 0; i < SHUB_TYPE_COUNT; i++)
+> +		if (hub->sensor[i])
+> +			cancel_delayed_work_sync(&hub->sensor[i]->idle_work);
+	for (unsigned int i = 0;
+
+	
+> +}
+> +
+> +static const struct of_device_id shub_of_match[] = {
+> +	{ .compatible = "mediatek,mt6983-scp-sensorhub", .data = &mt6983_layout },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, shub_of_match);
+> +
+> +static struct platform_driver shub_driver = {
+> +	.probe = shub_probe,
+> +	.remove = shub_remove,
+> +	.driver = {
+> +		.name = "mtk-scp-sensorhub",
+> +		.of_match_table = shub_of_match,
+> +	},
+> +};
+> +module_platform_driver(shub_driver);
+> +
+> +MODULE_DESCRIPTION("MediaTek SCP sensor hub IIO driver");
+> +MODULE_LICENSE("GPL");
+> 
 
