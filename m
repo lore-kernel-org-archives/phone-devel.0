@@ -1,106 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.168
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797259943;
-	b=K15fYoFrNSCwcDraLT1MOINSte5VtXvlcH0m8uIu0ccY0wt+ZKvb4t/7IM10SGFBzK0S
-	 fmcgNWsE9og5y9cE4/ttslZWZVwImpJCywghGLVm8lHYbZQ94bhHS+qe+Dk638LfALTfT
-	 7J9urCHSIn9wOho3wmGCXpX75xKSDRlXy2Tk52oy/zt22Pcz3drNTPYavIYCCT+1GoLhY
-	 /RU2Uj5MvgGlSE5+EjjpdVXKs/aeM8bCpQWWB7yNdGmi/1Oxtg/MurVoVjQHlSwrOLg/+
-	 Qe+E0oNyaEKHpuqfWGho3ms/dzlZiTc38sLIvHdpEXiqND1W+3eB2Px+Wt1B491haTA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259943;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=JFOveC5dsaDqPH98tRlJqYys54k533eLrRz6Gnq8gv0=;
-	b=EOmNXqXJWTiSnxnmFiFiwwhezTfTHl8c1BUyU886whvvrG1Ml0B7Vw6O5Tu12mS/vrDz
-	 NwJN1h8ucxs3b5M/+my36+ED3fBfR36dKNoS3l+IMq2JPTLwNW+LsrJlmh6xeOEQ6Tij0
-	 5tEVKcjMgyXbHxqdI0/OYHD0a6/pwzwTWC8w7kkoAEdfgReH1QWfu3Jn3/dVm1/XpSkPV
-	 PAf0NXJchRjrz/G+f4anx26sTW+YSEeIQM8YwpFuiinFTnozsmBBQ6OgZ/TFW8iBPE9JW
-	 8mBS3Fw9XciRysofhYMjYh2P3sE4tDA8WP7/AnwNjR1KhNSQzfhoXN8BudHyC2eTvIA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ommer.net;
-	spf=fail smtp.mailfrom=ommer.net;
-	dkim=pass header.d=ommer.net header.i=@ommer.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b="LkgL+H/e";
-	dkim=pass header.d=ommer.net header.i=@ommer.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b="/0JgnLqQ";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.168
-Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [81.169.146.168])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797260803;
+	b=MOKytuCIhiEYFARt2ob0KrxY8yMD1FVP4YipKOvn6ggfX9ErQUpAqoI+Ny6aYUEA3F8S
+	 M6fkBEmGkda7WXRDbr7Pc0Sl1bCAmhS/J2d8gXYEkjRjwg/CK4HL55pLyN8yY79bc9fXV
+	 m+mzDlwaa1V1b+Q4lagHcf5s1sEp0/fJc74UONF5gaNhUh5D7q5jP0BRjL2H/kXK/KEfm
+	 RLzGAX7CZhC+L1lHC2qGh1R41faymgIz+3ZWX07qWkku/nqO03oSvjqKhl3r07rPKq4Kh
+	 MHQFlRSowU7/JuwFNdQPQRoYWyMgDAKqKI7//mDTyu8JbYugsBmgbtjpnRHCmnMPbEg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260803;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HjLOiwk0ie6M8+w2un3xIPklJSrSY1hfHtamDhfUqQk=;
+	b=AOOQmWBBsJVrsF788pLV9bxhX/+MXBC/BjKAZINLj5E6Gz9eOCKELeh6HUWNNKDd/AWY
+	 n1ovyKW6peCWnW7JeilMf+0wcUN+E4kXRHeAWrSJUe1Fum1PycN4/el+2MoLK2HMRK9aY
+	 BPbTz2EszbfA/v3f2KHqypeHhnnhF5hMKMvGy11T6z7ICj5UzZ1a7kyfSVLm0HNlT6Ky9
+	 m4X6VmkgSbyyj3zKT3tIhar0Yempgp6SY5wGsWVqA9j7FRoxkWSQM81gPThDbqkfILarZ
+	 6ydCZyXcztgT6FNZYU9riZMKqlB5LhWPeA/LSGnutH70VchqxA6RgAtCLJmRHJDFViA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gLpJgjdx;
+	arc=none smtp.remote-ip=209.85.167.44
+Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A7B606ADA4;
-	Mon, 14 Dec 2026 14:52:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1A7B606ADA4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ommer.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=ommer.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9527606A329
+	for <phone-devel@vger.kernel.org>; Mon, 14 Dec 2026 15:06:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9527606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ommer.net header.i=@ommer.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=LkgL+H/e;
-	dkim=pass header.d=ommer.net header.i=@ommer.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=/0JgnLqQ
-ARC-Seal: i=1; a=rsa-sha256; t=1797259935; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=dT7bfkmX5MmGyeX2cH4VO6mrIoq5bp/EUP5mGzUjZPbOYFx2W7Yn7Hm28b1m/3Ltrq
-    1auVYCQWbPY2lIsNl1IQKLqDIDqCqQKHaT3CcqxcawKaS9DPrxULi/EKJvGWCNAMr7+A
-    SalTeiJhibbd2hZL1kWLJDZcQilqeS4J8bpy7yvD7TnSrXFkS/fCEsvadGzceerE75Fr
-    ClxTt1zQNGq5P7zCpe1JZxuCCBmipdKpkAwqiS89qV/06Qe4UQHxkCoZxeo3EwhZdun2
-    YkrlFHwDemxggnUUodbS4OaK4o64RKKwcqeAEVApYQOoZEcDWn3007RuYuhOIKgpN5aX
-    fRSg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797259935;
-    s=strato-dkim-0002; d=strato.com;
-    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
-    From:Subject:Sender;
-    bh=JFOveC5dsaDqPH98tRlJqYys54k533eLrRz6Gnq8gv0=;
-    b=PnE1I9pC60fvQG3WuLHiTKkmhskPHxVtZ4wA9FqnLCnK0ywZqIo3O2f4AUKtIlD6Yy
-    jTO2HD4xZgttrFrKFQ6AKXyRj5afgItIXtYEvUqGBRzD/8msDwpbYx+Kizzkl1RbDcdG
-    +obb6/i6To9evi4ocmjV396ZpRNzx3VNeFcegHlXbosk5UZ52Xzl2DJC1pNXuxdu/dev
-    OYPL/J6SZ7EBRP7YD8BY1lB6eJ7hJajF4QLLBlp7hmjKPMquozV5pSHVoXTYfxja2ubm
-    R2VpRcC265iDwLKyEquMPyRUCbU0eW7YGKAlf4wuj9CWILZdeuvQGYI+cpcJ0AGgKON0
-    dCyA==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo02
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797259935;
-    s=strato-dkim-0002; d=ommer.net;
-    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
-    From:Subject:Sender;
-    bh=JFOveC5dsaDqPH98tRlJqYys54k533eLrRz6Gnq8gv0=;
-    b=LkgL+H/eLI6EoxXhQaWgvrfvlc+k8WfPjyL/GL547hE+Ik57T7uERKEna2n7l5iKA7
-    AdAQDAzCtF1s2mVTf2ewqqANN+rOpmGmzn5CSy5b+kuhKCEmMl+Nja2/sX3ce2QJmqs7
-    o5urSBO2Vn05mBQDyAY+7vT2eUnaqu+5D+Rq0Sl+hjvHb9Rj4vPKJj1D8WVe4oJ8psS2
-    Kjo8ZSFfQX4DIWx2ojn0gA8sG3OgjPMRWNv1/MsuGrJk86yBdJB6A+pokZh8A2Qx5ZG2
-    WBKw07wqL6Vfsp7qBZuf/Ru9HUZN7OBNKapl/OYdhrqjtDNYrFm74CbwM5zlOrV0/Sm6
-    /1Xg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797259935;
-    s=strato-dkim-0003; d=ommer.net;
-    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
-    From:Subject:Sender;
-    bh=JFOveC5dsaDqPH98tRlJqYys54k533eLrRz6Gnq8gv0=;
-    b=/0JgnLqQJT9c+I0sbz5Ipet5dndZksCWJhHpum39mbVQmbec4bGE+jH5Z6IeR+/y/5
-    c2cDAfAbiUt1R7679XBA==
-X-RZG-AUTH: ":JGkKZ0mIdPJLfj3rk5MOrv6kH/tvwFubxUqMvsWOyVXJkOABZnPqvKUss3I8QV91KLjBa47ZlsRjeCgMjo/lM7i3mRhdRA=="
-Received: from localhost.localdomain
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id n2f42d2BEEqFPyD
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Mon, 14 Dec 2026 15:52:15 +0100 (CET)
-From: Henri Ommer <henri@ommer.net>
-To: dmitry.torokhov@gmail.com,
-	job@noorman.info
-Cc: Frank.Li@nxp.com,
-	conor+dt@kernel.org,
-	krzk+dt@kernel.org,
-	robh@kernel.org,
-	linux-input@vger.kernel.org,
-	phone-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gLpJgjdx
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c39f13dde3so2816214e87.1
+        for <phone-devel@vger.kernel.org>; Mon, 14 Dec 2026 07:06:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797260801; x=1797865601; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HjLOiwk0ie6M8+w2un3xIPklJSrSY1hfHtamDhfUqQk=;
+        b=gLpJgjdxsa6UfFZdGLnBojJoyS9O1LuI1fEDzS/E3ujcZzPHcWjYTspmtqYvEa6Jka
+         zmOMizgzgehXP3cS/W2sXTTVH1HkSG3brcqkO9cGlys++sUnb6RYZTq+PQwbQW0JJe/V
+         jfeG8CIk6eTg1GJtD4BbbNlWRnUhow7TxaDCWY4S33AV7mAvqh3Nm1H72YLaySR+R1wN
+         DJSNsZrE47kkeNYhyBDqmQ0iXCe5y2d5YF7TnBovwpak2700yGztL4hKk5RL7OiJn587
+         QSOYYsN65LUk9ayiDexhog8eXRrdf2nTH9UCpx3hB4THrK+OM2r9N4fEyzHcnyGVjNGF
+         0iDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797260801; x=1797865601;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HjLOiwk0ie6M8+w2un3xIPklJSrSY1hfHtamDhfUqQk=;
+        b=p47r/tH5RsIDXE0j3pbz+Qv7Kqajd3zhmPrQpQzB/Glqb17Lb4dH4vqTrk9ZpXIiKn
+         etd+zpjuzN2fP4YAXWFaPcuGWiZw6yS1z7AS8Dhrvxd8/jO0hGQzhQnLqBKX4FyVozIi
+         QNOe8l01eM3RYl09oqX89cGaju22FwTfW/UKRzaGGSXA3OrT5S1SUh6ZFal/Fp8XHOoU
+         idw0CcNRpEyZH19ANM+eY97Dv0sFHnPwlbBFyfWA55jHFuus4BDcJOAxi7+8V6uHqb1I
+         hWTjP98Fr0vuQyXsqRdebEXeqL/IEqyQJDsCKzOEOfTXpnjol9bPF4axC5rSbMlOBsXp
+         0PuA==
+X-Forwarded-Encrypted: i=1; AL+hErHWzYcQ20bTUT1VaUVKXlY0qFD6XizUJvhFX5FCZ9FJg3nVE9pEDrJ/5xhzVTPWKRZAlSXd0W6kpl9Law==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQBRs3rXDEwBUYwXpOSxXMeGNQ0ss5hblHUv1YeFskCTMpPS3j
+	pQOtdSPxsE/v+xTCuYg61/vy9x5IWF++ylAK9ZzCcZDJyBF6VVacRL5j
+X-Gm-Gg: AZFdTZdjpuz2pmhg57VaTVtqfc55dPnaU6V7qrJ0u2pol6U3e+G/oKV+dDdsVFLuFBP
+	hJYlYB3jjbxzukPqEKLWuntYaKCjNHXzz551b4JTNom0QvfXWb46jEga7r8oKAWlnORXtfPkZ7/
+	7vX0EpdarONWmQn9jub4pYoE6tpqsEsak2nZcTf6bWYs9qW5SSxbOusw6Qpls7TSN5zFDgz8BA4
+	sZArN1gnuraafzz4wOaqBWswi5OvTLt4oIaau+JczikTA7pfz+PT7ZENsTLNsIeq48UzZ+3VObD
+	F02NMMEV/e0KQLoQFIVFvHdFYFdUa2LfrPIL+iVl+MLqJnWYradejk2yKWzyowq2Fc4sdNxK4I4
+	YApl3Y2rH+4if39r1PTinuXzOcPJZSAd5onnK9l+8ET/alR0LwboqKqacUw9YvWN2OK92bMGZiL
+	ZAjeOhxqmlc/3IFUTSsOmaBPT+a4KrPExWUDeTR2BM3WkTy69KmGVKckvIytT1wjYQFQK8zAmK0
+	L6+ZrpeCJClhvXixVifFO7ESu+vbqm6uSP6qEawU+1nWts0rNu7LrCr2YCNDzHNq7h6iO20UzK+
+	NXpS5JqZOuvmLcRDsjd4BFPHtr1U/eCk5XKr+BYdcRxPqMMCJEomSje72u2fk/MIVhEXqUyEepC
+	6TjO0xS1PaaApy8IfN6U6Op1Ye1ZlM1L2b0kuaKCSf9h85bGGyMPhPZZk+2VLy17kazYiUJURCt
+	fqHwexDBxhh8ww75nGN0eSOuBP8unmtWyFjVaDFZjmbAxTEDieB6A6
+X-Received: by 2002:ac2:5691:0:b0:5c1:4beb:c7df with SMTP id 2adb3069b0e04-5c5160fbc05mr1736980e87.62.1797260800693;
+        Mon, 14 Dec 2026 07:06:40 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51af8a2efsm1429174e87.20.2026.12.14.07.06.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 07:06:40 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Alexey Minnekhanov <alexeymin@minlexx.ru>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
-	Henri Ommer <henri@ommer.net>
-Subject: [PATCH v4 3/3] input: himax_hx83112b: Add hx83102d support
-Date: Mon, 14 Dec 2026 15:52:07 +0100
-Message-ID: <20261214145207.7626-4-henri@ommer.net>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214145207.7626-1-henri@ommer.net>
-References: <20261214145207.7626-1-henri@ommer.net>
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 2/2] drm/panel: novatek-nt36672a: Add Tianma panel for Lenovo S5 Pro
+Date: Mon, 14 Dec 2026 17:06:20 +0200
+Message-ID: <20261214150620.107790-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-268735@kernel.org>
+References: <20261214143351.94173-1-gabin278@gmail.com> <20261214143351.94173-3-gabin278@gmail.com> <sashiko-outbox-268735@kernel.org>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -111,51 +106,17 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="us-ascii"
 
-The hx83102d is software-compatible with the hx83112b but it needs its
-own compatible for the model ID check.
+On Mon, 14 Dec 2026 14:42:02 +0000, sashiko-bot@kernel.org wrote:
+> Should mipi_dsi_dcs_exit_sleep_mode_multi() and the 70 ms delay come
+> before mipi_dsi_dcs_set_display_on_multi()?
 
-Tested on: Samsung Galaxy A20e (SM-A202F)
+No, this order is the vendor's. The stock on-command for this panel
+(qcom,mdss_dsi_nt36672a_tianma_fhd_video) ends with display on (0x29,
+no delay) and then exit sleep (0x11, 70 ms), and the driver sends the
+same. The panel works with it: it comes up on every boot, and the
+picture was right after three screen off/on cycles.
+panel-jdi-fhd-r63452.c uses the same order.
 
-Signed-off-by: Henri Ommer <henri@ommer.net>
----
- drivers/input/touchscreen/himax_hx83112b.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/drivers/input/touchscreen/himax_hx83112b.c b/drivers/input/touchscreen/himax_hx83112b.c
-index edf651976f2e..102a15b46805 100644
---- a/drivers/input/touchscreen/himax_hx83112b.c
-+++ b/drivers/input/touchscreen/himax_hx83112b.c
-@@ -402,6 +402,12 @@ static const struct himax_chip hx83100a_chip = {
- 	.read_events = hx83100a_read_events,
- };
- 
-+static const struct himax_chip hx83102d_chip = {
-+	.id = 0x83102d,
-+	.check_id = himax_check_product_id,
-+	.read_events = himax_read_events,
-+};
-+
- static const struct himax_chip hx83112b_chip = {
- 	.id = 0x83112b,
- 	.check_id = himax_check_product_id,
-@@ -410,6 +416,7 @@ static const struct himax_chip hx83112b_chip = {
- 
- static const struct i2c_device_id himax_ts_id[] = {
- 	{ .name = "hx83100a", .driver_data = (kernel_ulong_t)&hx83100a_chip },
-+	{ .name = "hx83102d", .driver_data = (kernel_ulong_t)&hx83102d_chip },
- 	{ .name = "hx83112b", .driver_data = (kernel_ulong_t)&hx83112b_chip },
- 	{ /* sentinel */ }
- };
-@@ -418,6 +425,7 @@ MODULE_DEVICE_TABLE(i2c, himax_ts_id);
- #ifdef CONFIG_OF
- static const struct of_device_id himax_of_match[] = {
- 	{ .compatible = "himax,hx83100a", .data = &hx83100a_chip },
-+	{ .compatible = "himax,hx83102d", .data = &hx83102d_chip },
- 	{ .compatible = "himax,hx83112b", .data = &hx83112b_chip },
- 	{ /* sentinel */ }
- };
--- 
-2.56.1
-
+If there is a v2, I will add a comment saying the order comes from the
+vendor sequence.
