@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240498;
-	b=eRG6dRLTnJwFuM/xtbJsQiRNx4dtD3vgU7SMTFbitaSUkt8cOLVnPbAOee9eG/ZKCQD5
-	 9yDGUvwQ5Ic+O3/b3auNgX+vKr/NUjM9iEXTSvv0kmHxaWjz29E/yU1lHPEri2uADagq+
-	 v4A3j6TvRolhegI2BvfQbdWg9zXsfaS/OFQfWlQxxJ1iljcQAvEqnr3PZKkVFLTRUgtii
-	 41S01Y9vSY4/Hsnpak063bq/Y8v5yuDWFsJo+oB+QrtzvqdVVXRhBQX+WfXonGTVm+dpG
-	 7m8A/q2cB5Dg0JAo2YrtjdVz6xaFnXRsukaKufXv/OBrMzeBcjbRs/hUilIAUXl79Jg==
+	t=1797240617;
+	b=dAXrsHh6clHJXyQJG0Kg7c+XXrP2eKBiqxhI3uYHYmHLJslNTlttz3tBrX+d0cwXsY/0
+	 mj7+aK8X+2jXgOXYJFCZXch+aT/AhRymiJpBR8903crl7slM4JLcuVM0v77C3DHmeCFa4
+	 SToQf8CGCWMsl+TWj5KvJjHyI+m/MiDssZxg8S2kVWk1yCyO+2YwzAAKJOIj/H+U2WBxe
+	 imiVqCAP7hnoy0OQrccUJa69Ez/JxOV08eXGYmuI4wwZPkkO3ycPIHlY1ODFjSe+R22sD
+	 25eXn/iFhR6MEuvSyS3c3RyUJrskaZCiWoPPdy49gUiDuK//AhJQp3iHeZy3wR9yqNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240498;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240617;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=we3kxjakFKsdOZ3fF7zFjdR2G4oFLitoyaJUsWWk+nM=;
-	b=2iyfjvnCRpxuGEEe8VToHLjrEYG5HBLDvNJeyC6aH4Akh7fSQIJxoF17WLezey8hr6I7
-	 EWfLr45MokiEKFHBfrNQbFofl3tOUrcjwR66qTeQdAASWyjEraaFIF2Ei9CUDV7vQ8kgy
-	 P6WDbTAdWuQJEulf30Mwa9zVGnj0OZbhBhe2c+tw30kSHyjJVDfKH95wrWVOgC4dpesKo
-	 ZjJEQdrlDWqIeHKyneQziuAwnA73wu/TWcSjIpO+ftlEOjadJLWtV9P2x++ccTqWxdW6U
-	 j4ivpf/Y4Mc0v4Eh5HsmxwlWP45mgjnAU7KoFaAmsuEe8LwhRrx2H232rFm2Iz9rWAQ==
+	bh=bGOVNol4IVjCr3pYxyTvdTriXJlsKN8lTqsT7s4878A=;
+	b=F9J+3P6OLUuMNUGNx4Va8MzzjwN5Eu9XxcywGS7lRYUPeQ8wGCa9L5n0wko3maUntjYo
+	 y3U+yP8GeL/B+QC2rtn+K11h/gieHH8VmFq62tEDMOSFpbzAuC85zpQarw4FOXsVqvT07
+	 p4Je/oJVWhKySfye+GaUA3b1eU43ZhF6siCSiz/l3+uJX0Vb3kColG0oGV1ojrxkNLs+g
+	 wakkWoY6mp+GIQ9D5E4e2KEBs0MbUFk/3qdDCmGQuOJpqXduk5Hi4FtXhuUtslRAdXD3T
+	 enza6gXSIBhrYZRL0BQAQsF5DhPX1LSUDep/BmpLh7dr2O2q+93ZYxCXkGk2OTeZF0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLJWcJwI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPQ5dyNj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D267A606A31D;
-	Mon, 14 Dec 2026 09:28:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C05606A329;
+	Mon, 14 Dec 2026 09:30:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLJWcJwI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDDC21F01563;
-	Mon, 14 Dec 2026 09:28:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPQ5dyNj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1315E1F00936;
+	Mon, 14 Dec 2026 09:30:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797240498;
-	bh=we3kxjakFKsdOZ3fF7zFjdR2G4oFLitoyaJUsWWk+nM=;
+	s=k20260515; t=1797240616;
+	bh=bGOVNol4IVjCr3pYxyTvdTriXJlsKN8lTqsT7s4878A=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dLJWcJwIRbl7BA1qZ2EjYBORftPVFLdrov/pN07KP6Uc3NUdGdiHA2e3+T9EMCzv+
-	 1MU913ruiKsPh9cxjbqFxOiTaEgVtAEck/X1NZ5NzvBZzkc5Yw7kdhxR4y37Bjo6u/
-	 leHZMUpf6L22DFFdqiqNsMU1jQ9pzC9FLnhOkYcOXRfIbgeDIgsygNDElvtZQ4MSB8
-	 uSbxQSIcvRVhw8XPQXwe5WYwUvrEZDCO2jhd0kYo4FZMUlC3x20J+qczVpTZ/q4uDX
-	 Vjhv79I29gHJn4XK0KZ/l40xmTrOfEXG9H6M9hPtojWdM8b5nS51pLHi6Z3Uf/17pc
-	 TXbPUKIR++QiA==
-Date: Mon, 14 Dec 2026 10:28:15 +0100
+	b=cPQ5dyNjOyvQda49SCSXHqR65l/k8KcettsThf6GYsdwtGjH6zFwuh91W7vMz1psm
+	 fzROXoHV2g0FVsuiNkipyLg+dqmQuesZ+6o/De38RK/wC9bKYbXaZeJ6t74KLL4dg0
+	 fTnayx1c3Vw3HCP0bnpEebpJhhxvnRc4ZQ/KLHMUnVsyLoHaLt/7JenZPdwFRtYYuE
+	 Qxr/eM0jTwpSv/7qesLSVA0nuz5KiiyPLJNBJ63Pes5VTDbgrvxt0vJ/j5pu4eb3gp
+	 1BTGJcqQFLqk6xb597nlEIm9iq4ieAJXhhnbAAtx/f4Y9F5A5dClSCjsItjhkfs/Rn
+	 n1gPhRAAtF4bw==
+Date: Mon, 14 Dec 2026 10:30:13 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -50,10 +50,10 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
 	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
 	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH 04/11] dt-bindings: sound: Add MediaTek MT6983 sound card
-Message-ID: <20261214-incredible-steadfast-bonobo-b9ac43@quoll>
+Subject: Re: [PATCH 01/11] dt-bindings: sound: mt8192-afe-pcm: Add MT6983
+Message-ID: <20261214-slick-hidden-sambar-afdde0@quoll>
 References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
- <20261213-aries-audio-v1-4-686258d9d0d8@yahoo.com>
+ <20261213-aries-audio-v1-1-686258d9d0d8@yahoo.com>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -65,28 +65,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213-aries-audio-v1-4-686258d9d0d8@yahoo.com>
+In-Reply-To: <20261213-aries-audio-v1-1-686258d9d0d8@yahoo.com>
 
-On Sun, Dec 13, 2026 at 02:04:48PM +0530, Venkat Yadlapati wrote:
-> Add the sound card of MT6983 (Dimensity 9000) boards with speaker
-> amplifiers on the enhanced TDM output and analog microphones on an
-> MT6338 codec.
+On Sun, Dec 13, 2026 at 02:04:45PM +0530, Venkat Yadlapati wrote:
+> +            - description: APLL1 and APLL2 divider for I2S port 9
+> +            - description: Top mux for audio subsystem
+> +            - description: 26MHz clock for audio subsystem
+> +
+> +        clock-names:
+> +          items:
+> +            - const: aud_afe_clk
+> +            - const: aud_dac_clk
+> +            - const: aud_dac_predis_clk
+> +            - const: aud_adc_clk
+> +            - const: aud_adda6_adc_clk
+> +            - const: aud_apll22m_clk
+> +            - const: aud_apll24m_clk
+> +            - const: aud_apll1_tuner_clk
+> +            - const: aud_apll2_tuner_clk
+> +            - const: aud_tdm_clk
+> +            - const: aud_tml_clk
+> +            - const: aud_nle
+> +            - const: aud_dac_hires_clk
+> +            - const: aud_adc_hires_clk
+> +            - const: aud_adc_hires_tml
+> +            - const: aud_adda6_adc_hires_clk
+> +            - const: aud_3rd_dac_clk
+> +            - const: aud_3rd_dac_predis_clk
+> +            - const: aud_3rd_dac_tml
+> +            - const: aud_3rd_dac_hires_clk
+> +            - const: aud_infra_clk
 
-Please use subject prefixes matching the subsystem. You can get them for
-example with 'git log --oneline -- DIRECTORY_OR_FILE' on the directory
-your patch is touching. For bindings, the preferred subjects are
-explained here:
-https://www.kernel.org/doc/html/latest/devicetree/bindings/submitting-patches.html#i-for-patch-submitters
+New clocks are going to the end and then the list is the same as old
+one, no?
 
-
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
->  .../bindings/sound/mediatek,mt6983-sound.yaml      | 108 +++++++++++++++++++++
->  1 file changed, 108 insertions(+)
-
-Oddly this triggered bot's errors, but I don't see any suspicious code
-here, so to be sure: did you run dt_binding_check?
+> +            - const: aud_infra_26m_clk
+> +            - const: top_mux_audio
+> +            - const: top_mux_audio_int
+> +            - const: top_mainpll_d4_d4
 
 Best regards,
 Krzysztof
