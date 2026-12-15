@@ -1,107 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376288;
-	b=QAQWbAHVCWnCYgw7XUUp9DoGlbTWsGDZMNzE9irF6DVBTzuG3DHt5hsQBvuJ8JZ6sNf8
-	 51UoNxDqeGYaF00W3GiLTP/gT04AlKssobRG7UE+26Q+3Ce/v7dKvNZDpmjqHl41hGp95
-	 Kod0uzwvDcOMcBgGuU/QBSMV0AwxVJ5ROoIgStfJrf7al1uCkqUg0EXfl5UYLqgjsWsFU
-	 RyrzFTPpO/ieU9g6hc9BMu/ZmIvlg0tRygpjFD4q/lp00shnpULjaOWYmzEAAH0uu29W/
-	 DEqh+0UGj1zZXzo45nkyr7h2zGOwheoPy/1gaszB2KLXxYICeJmFkaGPUJHDVqBK9Pw==
+	t=1797377343;
+	b=Sniqr6lqZjmHMeooHalg4KgJTeJGFkCRWfmTI13fyBlONOG14IBNT31Uv915HnFZulpx
+	 eX72YEuj27Zb47PgNVc6VOeXHia69JoACtug8WMuUIjjZtJ7tQWTNnDBmIlJ53T/o13Hz
+	 k09B6pRhnCH/QDJ9qvM0t6Mxo2Ke6O8MPnC2eDchGMGmKbn7fa57/nPOyrLtxi5ZGVkYK
+	 8jrHfCIfXxRwtVQgktJOh0EsjYZ/FmDtuGkTGYn2mHlOdSb8QSQQC3855AY7/iepHltYT
+	 o5jOrpY357agI2J+kctak/7nu/AW9GN+AgF43fEwl8vKUxsg+mjAIfU3JyXr1JK6lzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376288;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bK81yWafd7Jrmcb0azsU/Z7QsZmXxnykWojOfn8WVEA=;
-	b=PZXgC0ZUMu6r/Cn+NtXqjpKQPWM7ngZwzD2CtGEc6IuuZj5HSP5VyEdlFP7Vax5pyYAx
-	 ChNIbM5epneioKRQyTrmIaJN25I4zCvcI0nRBZ0Ug5UE3zfOSSEYPOi+BVVSVL+n+nR+t
-	 wWigHENE+x+ags/MuLQK+4AaVqNrTPAlOV6bCKtkFEedBYydYk/bMS/rX5Y1E5BrA6Q05
-	 5Bv+tOF0B4eZ7ze9TncqzM4y2wBbOuLyKd+13VBb2hguELIrBZGEEQsiVoSV6Rdzw/Av2
-	 5o7KXvFv3WFFaU0Lz5mOSEhL+6+jW55pwRAZp2P8qWdi29YtrWDcbMZsJlr5LczOi8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377343;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=nxlqVybiCCHgPledtQ4ziZcymQhYnN1J0lUAUuBUsps=;
+	b=NNmxmYXMt3HH8dfichgGm/K3kMGK2l+ENHEHVqiyForEOBVlvnOljltzD90Nsx26oBjt
+	 AUv7BJG7pUNqUgNSqRO/a5v9YdvFR3c7Uk/cU0mlXkntZdXjve+JMKI30X1rg0lkuaXvN
+	 YuFcIj/er0xCCKtHbe5zmAS3XjQKmkGhjix9iZhrxkfXxKG+YibEB+oV4mkeb7iqHTE2z
+	 VKz10M1R/6q2B3TY8IFUEyZ1zl8qyYZuvQVQuNTD1bDlouQWV8oG+n6e3OWJ1mJiiXnjb
+	 vovwadcClN+7sLCBKOGwtsindCqE8MuX6JxMkESE8AqHvUYHEsgLJdaohf6DxZQrZcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Vr1oBM/b";
-	arc=none smtp.remote-ip=209.85.208.170
-Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=k14uKTFz;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63174606A321
-	for <phone-devel@vger.kernel.org>; Tue, 15 Dec 2026 23:11:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63174606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C216E606A31D;
+	Tue, 15 Dec 2026 23:29:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C216E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vr1oBM/b
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3ae7d1ce1bfso13337921fa.1
-        for <phone-devel@vger.kernel.org>; Tue, 15 Dec 2026 15:11:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797376287; x=1797981087; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bK81yWafd7Jrmcb0azsU/Z7QsZmXxnykWojOfn8WVEA=;
-        b=Vr1oBM/bxbSTZlp2tHaLKIpZQjGCmw1wjpLPfax87GJaiwMCJSwZs3pSkdntFDeuVe
-         VKLEu77L/VtGY6MuE4Is+DaXDKfE8XUdb0u1Xw0t0Q0tiADx43CmYJAntesjjGgd52Sj
-         EsAf2AWKKG01V9/kbY0TUvnAe6i9Sll+mIft1+zZx0wVgCsmMEyhut+RO8wzut0QjuiW
-         ErptLiIe2N3ALpZ3oMdVv59EUlef0dR9m0CItMPCopRUJCdyQD2pRZcd9842qxywXjsf
-         UbyXZJNGbVeg3SrKj/NAwqrQxZAJ+38J9q1jYIQ3sR0QF+nWKYDKJGvwPfpplJDBFrMS
-         uhUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797376287; x=1797981087;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bK81yWafd7Jrmcb0azsU/Z7QsZmXxnykWojOfn8WVEA=;
-        b=zLY1gDfzDpq3sgxh8a58dhh36GA4rtrZlkVBlPZw6Et1RiwJlbRBs+zxnCC4/q2AwP
-         zYtNGOX+kHSL6okAed3rcpMURR3MrZFT6Q4gVXv17xJJTE4FeLLt8IsGVGK4Dw8ewIEn
-         YIULI/cvhdwPSsl8X57UlFR3GmqWazBaKlGjXdKJOaLBgaDdimPHH3EJnnFQuibSALus
-         oY3Zt8b51P6pNws7ML8B0tE0iIRgyDow53KLrrvJLM0M+0doJI364Zec1opsyOke2UZx
-         DPnSPvaLr91rchz8PJTWcRmOc2FMvXblNZglBPeDRAYXh0Gt9LbDEksBQtYjOIUlJytq
-         3vAw==
-X-Forwarded-Encrypted: i=1; AL+hErEInFh2btEbnlcL3+Y9eAO47aGEM/js4Soz8KOgeKl3QM2B6MTaC4+be3BbBlydkZZCoykgn857nkZ4Sw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6WpRRBkT29APqoJe0rZHLOkqpwgL5+U4rQ3zH+34Tvmjf+qY0
-	CyhubvaNIZxsQIiTHKRb8RPmM1z0C9IaBU5c2KD8FPjtMkOjZ7AqYqzh
-X-Gm-Gg: AZFdTZfC8zGSseJmkNQKNNRRg0DsTlF94bJQLPaT55UPRNsjec1D8lMx231vgb53ghk
-	wtwm3sar3EDPNLN9///GwPHrbmEdNj+xb+NzKcBifZEinL61uOUUVgR3SohmprUGicBrTPjPZdM
-	6p4VhPGPC99mZJ59elZSMGXHGDvY6Hff9ZUjF489IIFllxKESbhg9o+/Ahkcl1xgnkrAayFByla
-	7uWaOk2nWA8w+EFkYVarNiXej7xZWahMAS/0KwTDsNoRZpMRTxrcrroONS8I+bEd1n+LlAPa2A8
-	dCxQDuu5vfOcM7Gl3St1y1c+j8qcsXFMa0VbgVHtUEtaox9KAiGYgfWIn5skQTuavuecvXCDEEG
-	5YChXE+zBbMDYEcfnqfIbETLj5y1CFyneiw/lTVny92D6C49SbhjNiUI1vRqaUaKwsEjbCF/9U2
-	82CFMc+wJ+JHZOSQUsEWcTfld7/rcEacVmc92xsxUH+fyDyuZbwvq5TsNQQ5I3BvrVZeoPp0lXZ
-	h7cNvsiE8PWiI03Ib39K0NJwcO2I2MRf6thwNssNjyrtXHOtzPgnJl5ql7cAXZ90W2+galy+kLN
-	eYxcqvyrTpG/ifwLPf+yR1x0k3+zEwbjmnJH5HkxGhKxVTZ3x/fB1lt5AWMih7/kaid7grunfvd
-	ZN7fo6IgCP4EkMhVCG/HXp6kKL45WPzpY7HvrtUsUzfq+smWoRIlM5GIWBapvigwd/KPkwQMDdq
-	RpKYe1AVLp/oLt+RzgcQ5iriaSnU2tZW4XPMt09IWhx7svvO1wsHqJ
-X-Received: by 2002:a05:651c:b10:b0:3b0:40af:b701 with SMTP id 38308e7fff4ca-3ba052847demr873291fa.1.1797376286535;
-        Tue, 15 Dec 2026 15:11:26 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9dee80fc3sm1746431fa.30.2026.12.15.15.11.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:11:26 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: Alexey Minnekhanov <alexeymin@minlexx.ru>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: David Heidelberg <david@ixit.cz>,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	phone-devel@vger.kernel.org
-Subject: [PATCH v2 2/2] drm/panel: novatek-nt36672a: Add Tianma panel for Lenovo S5 Pro
-Date: Wed, 16 Dec 2026 01:10:18 +0200
-Message-ID: <20261215231018.168707-3-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215231018.168707-1-gabin278@gmail.com>
-References: <20261215231018.168707-1-gabin278@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=k14uKTFz
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 602735340521;
+	Wed, 16 Dec 2026 00:29:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797377340;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=nxlqVybiCCHgPledtQ4ziZcymQhYnN1J0lUAUuBUsps=;
+	b=k14uKTFz+0LRBe9F5m/i+QDdsBY9nMMwT+S31kDpwIZe+Z/jsRT4k8Fgryl263TOyWz37N
+	EAbTlmEE55kirjvyKsFCXTyZPotPfKj5AirRm9wh1VZMc5A8gYBmNGLchGTItDlfgO5D10
+	urAkI1u/lkp0GorQJPpNAtlySEksQMs=
+Message-ID: <bba4e609-9d04-4df1-9970-b5d815fb10c5@ixit.cz>
+Date: Wed, 16 Dec 2026 00:29:00 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -111,235 +60,105 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] drm/panel: novatek-nt36672a: Add Tianma panel for
+ Lenovo S5 Pro
+To: Andrey Derkach <gabin278@gmail.com>,
+ Alexey Minnekhanov <alexeymin@minlexx.ru>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ phone-devel@vger.kernel.org
+References: <20261215231018.168707-1-gabin278@gmail.com>
+ <20261215231018.168707-3-gabin278@gmail.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ xsFNBF5v1x4BEADS3EddwsNsvVAI1XF8uQKbdYPY/GhjaSLziwVnbwv5BGwqB1tfXoHnccoA
+ 9kTgKAbiXG/CiZFhD6l4WCIskQDKzyQN3JhCUIxh16Xyw0lECI7iqoW9LmMoN1dNKcUmCO9g
+ lZxQaOl+1bY/7ttd7DapLh9rmBXJ2lKiMEaIpUwb/Nw0d7Enp4Jy2TpkhPywIpUn8CoJCv3/
+ 61qbvI9y5utB/UhfMAUXsaAgwEJyGPAqHlC0YZjaTwOu+YQUE3AFzhCbksq95CwDz4U4gdls
+ dmv9tkATfu2OmzERZQ6vJTehK0Pu4l5KmCAzYg42I9Dy4E6b17x6NncKbcByQFOXMtG0qVUk
+ F1yeeOQUHwu+8t3ZDMBUhCkRL/juuoqLmyDWKMc0hKNNeZ9BNXgB8fXkRLWEUfgDXsFyEkKp
+ NxUy5bDRlivf6XfExnikk5kj9l2gGlNQwqROti/46bfbmlmc/a2GM4k8ZyalHNEAdwtXYSpP
+ 8JJmlbQ7hNTLkc3HQLRsIocN5th/ur7pPMz1Beyp0gbE9GcOceqmdZQB80vJ01XDyCAihf6l
+ AMnzwpXZsjqIqH9r7T7tM6tVEVbPSwPt4eZYXSoJijEBC/43TBbmxDX+5+3txRaSCRQrG9dY
+ k3mMGM3xJLCps2KnaqMcgUnvb1KdTgEFUZQaItw7HyRd6RppewARAQABzSBEYXZpZCBIZWlk
+ ZWxiZXJnIDxkYXZpZEBpeGl0LmN6PsLBlAQTAQgAPgIbAwULCQgHAgYVCgkICwIEFgIDAQIe
+ AQIXgBYhBNd6Cc/u3Cu9U6cEdGACP8TTSSByBQJl+KksBQkPDaAOAAoJEGACP8TTSSBy6IAQ
+ AMqFqVi9LLxCEcUWBn82ssQGiVSDniKpFE/tp7lMXflwhjD5xoftoWOmMYkiWE86t5x5Fsp7
+ afALx7SEDz599F1K1bLnaga+budu55JEAYGudD2WwpLJ0kPzRhqBwGFIx8k6F+goZJzxPDsf
+ loAtXQE62UvEKa4KRRcZmF0GGoRsgA7vE7OnV8LMeocdD3eb2CuXLzauHAfdvqF50IfPH/sE
+ jbzROiAZU+WgrwU946aOzrN8jVU+Cy8XAccGAZxsmPBfhTY5f2VN1IqvfaRdkKKlmWVJWGw+
+ ycFpAEJKFRdfcc5PSjUJcALn5C+hxzL2hBpIZJdfdfStn+DWHXNgBeRDiZj1x6vvyaC43RAb
+ VXvRzOQfG4EaMVMIOvBjBA/FtIpb1gtXA42ewhvPnd5RVCqD9YYUxsVpJ9d+XsAy7uib3BsV
+ W2idAEsPtoqhVhq8bCUs/G4sC2DdyGZK8MRFDJqciJSUbqA+5z1ZCuE8UOPDpZKiW6H/OuOM
+ zDcjh0lOzr4p+/1TSg1PbUh7fQ+nbMuiT044sC1lLtJK0+Zyn0GwhR82oNM4fldNsaHRW42w
+ QGD35+eNo5Pvb3We5XRMlBdhFnj7Siggp4J8/PJ6MJvRyC+RIJPGtbdMB2/RxWunFLn87e5w
+ UgwR9jPMHAstuTR1yR23c4SIYoQ2fzkrRzuazsFNBF5v1x4BEADnlrbta2WL87BlEOotZUh0
+ zXANMrNV15WxexsirLetfqbs0AGCaTRNj+uWlTUDJRXOVIwzmF76Us3I2796+Od2ocNpLheZ
+ 7EIkq8budtLVd1c06qJ+GMraz51zfgSIazVInNMPk9T6fz0lembji5yEcNPNNBA4sHiFmXfo
+ IhepHFOBApjS0CiOPqowYxSTPe/DLcJ/LDwWpTi37doKPhBwlHev1BwVCbrLEIFjY0MLM0aT
+ jiBBlyLJaTqvE48gblonu2SGaNmGtkC3VoQUQFcVYDXtlL9CVbNo7BAt5gwPcNqEqkUL60Jh
+ FtvVSKyQh6gn7HHsyMtgltjZ3NKjv8S3yQd7zxvCn79tCKwoeNevsvoMq/bzlKxc9QiKaRPO
+ aDj3FtW7R/3XoKJBY8Hckyug6uc2qYWRpnuXc0as6S0wfek6gauExUttBKrtSbPPHiuTeNHt
+ NsT4+dyvaJtQKPBTbPHkXpTO8e1+YAg7kPj3aKFToE/dakIh8iqUHLNxywDAamRVn8Ha67WO
+ AEAA3iklJ49QQk2ZyS1RJ2Ul28ePFDZ3QSr9LoJiOBZv9XkbhXS164iRB7rBZk6ZRVgCz3V6
+ hhhjkipYvpJ/fpjXNsVL8jvel1mYNf0a46T4QQDQx4KQj0zXJbC2fFikAtu1AULktF4iEXEI
+ rSjFoqhd4euZ+QARAQABwsF8BBgBCAAmAhsMFiEE13oJz+7cK71TpwR0YAI/xNNJIHIFAmX4
+ qVAFCQ8NoDIACgkQYAI/xNNJIHKN4A/+Ine2Ii7JiuGITjJkcV6pgKlfwYdEs4eFD1pTRb/K
+ 5dprUz3QSLP41u9OJQ23HnESMvn31UENk9ffebNoW7WxZ/8cTQY0JY/cgTTrlNXtyAlGbR3/
+ 3Q/VBJptf04Er7I6TaKAmqWzdVeKTw33LljpkHp02vrbOdylb4JQG/SginLV9purGAFptYRO
+ 8JNa2J4FAQtQTrfOUjulOWMxy7XRkqK3QqLcPW79/CFn7q1yxamPkpoXUJq9/fVjlhk7P+da
+ NYQpe4WQQnktBY29SkFnvfIAwqIVU8ix5Oz8rghuCcAdR7lEJ7hCX9bR0EE05FOXdZy5FWL9
+ GHvFa/Opkq3DPmFl/0nt4HJqq1Nwrr+WR6d0414oo1n2hPEllge/6iD3ZYwptTvOFKEw/v0A
+ yqOoYSiKX9F7Ko7QO+VnYeVDsDDevKic2T/4GDpcSVd9ipiKxCQvUAzKUH7RUpqDTa+rYurm
+ zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
+ fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
+ ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
+In-Reply-To: <20261215231018.168707-3-gabin278@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Add support for the Tianma TL062FVMC32-01, a 1080x2246 video mode panel
-based on Novatek NT36672A, used in the Lenovo S5 Pro smartphone
-(lenovo-sprout).
+On 16/12/2026 00:10, Andrey Derkach wrote:
+> Add support for the Tianma TL062FVMC32-01, a 1080x2246 video mode panel
+> based on Novatek NT36672A, used in the Lenovo S5 Pro smartphone
+> (lenovo-sprout).
+> 
+> The init and power-off sequences and the timings come from the vendor
+> device tree (qcom,mdss_dsi_nt36672a_tianma_fhd_video). It looks like the
+> Poco F1 Tianma panel but uses different values, so it gets its own
+> sequence.
+> 
+> Add page switch helpers like the ones in panel-novatek-nt36672e.c and
+> use them in the new sequence. The sequences of the other panels are not
+> changed.
+> 
+> Reviewed-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
+> Signed-off-by: Andrey Derkach <gabin278@gmail.com>
+> ---
+> Changes in v2:
+> - Add page switch helpers and name the pages (David)
+> - Comment on the display on / exit sleep order
+> - Same commands as v1, kept Alexey's Reviewed-by
+> 
+>   .../gpu/drm/panel/panel-novatek-nt36672a.c    | 171 ++++++++++++++++++
+>   1 file changed, 171 insertions(+)
+> 
+Good start to get things at least somehow readable.
 
-The init and power-off sequences and the timings come from the vendor
-device tree (qcom,mdss_dsi_nt36672a_tianma_fhd_video). It looks like the
-Poco F1 Tianma panel but uses different values, so it gets its own
-sequence.
+Reviewed-by: David Heidelberg <david@ixit.cz>
 
-Add page switch helpers like the ones in panel-novatek-nt36672e.c and
-use them in the new sequence. The sequences of the other panels are not
-changed.
+if possible sync with Alexey or others and if you manage to demystify the driver 
+a bit, it would be amazing when we'll know what the driver set, and we could at 
+some point do adjustments as the userspace needs.
 
-Reviewed-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
-Signed-off-by: Andrey Derkach <gabin278@gmail.com>
----
-Changes in v2:
-- Add page switch helpers and name the pages (David)
-- Comment on the display on / exit sleep order
-- Same commands as v1, kept Alexey's Reviewed-by
+Thank you
+David
 
- .../gpu/drm/panel/panel-novatek-nt36672a.c    | 171 ++++++++++++++++++
- 1 file changed, 171 insertions(+)
-
-diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36672a.c b/drivers/gpu/drm/panel/panel-novatek-nt36672a.c
-index a5c1b1b8113b..2bdc5fb27371 100644
---- a/drivers/gpu/drm/panel/panel-novatek-nt36672a.c
-+++ b/drivers/gpu/drm/panel/panel-novatek-nt36672a.c
-@@ -28,6 +28,21 @@
- 
- #include <video/mipi_display.h>
- 
-+#define NT36672A_DCS_SWITCH_PAGE	0xff
-+
-+/* Command set pages */
-+#define NT36672A_PAGE_CMD1		0x10 /* User command set */
-+#define NT36672A_PAGE_CMD2_P2		0x22 /* Image enhancement */
-+#define NT36672A_PAGE_CMD2_P5		0x25
-+
-+#define nt36672a_switch_page(ctx, page) \
-+	mipi_dsi_dcs_write_seq_multi(ctx, NT36672A_DCS_SWITCH_PAGE, (page))
-+
-+static void nt36672a_enable_reload_cmds(struct mipi_dsi_multi_context *ctx)
-+{
-+	mipi_dsi_dcs_write_seq_multi(ctx, 0xfb, 0x01);
-+}
-+
- static const char * const nt36672a_regulator_names[] = {
- 	"vddio",
- 	"vddpos",
-@@ -710,6 +725,128 @@ static void txd_x00td_deinit_cmds(struct mipi_dsi_multi_context *dsi_ctx)
- 	mipi_dsi_msleep(dsi_ctx, 120);
- }
- 
-+static void tianma_sprout_init_cmds(struct mipi_dsi_multi_context *dsi_ctx)
-+{
-+	u8 reg;
-+
-+	nt36672a_switch_page(dsi_ctx, NT36672A_PAGE_CMD2_P2);
-+	nt36672a_enable_reload_cmds(dsi_ctx);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x00, 0x40);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x01, 0x54);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x02, 0x5a);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x03, 0x60);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x04, 0x66);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x05, 0x6a);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x06, 0x6c);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x07, 0x6c);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x08, 0x68);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x09, 0x62);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0a, 0x5b);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0b, 0x53);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0c, 0x4d);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0d, 0x48);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0e, 0x44);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0f, 0x41);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x10, 0x40);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x11, 0x50);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x12, 0x60);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x13, 0x70);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x14, 0x58);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x15, 0x68);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x16, 0x78);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x17, 0x77);
-+	for (reg = 0x18; reg <= 0x20; reg++)
-+		mipi_dsi_dcs_write_var_seq_multi(dsi_ctx, reg, 0x40);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x21, 0x45);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x22, 0x49);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x23, 0x50);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x24, 0x55);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x25, 0x5b);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x26, 0x5e);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x27, 0x5c);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x28, 0x4e);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x2d, 0x00);
-+	for (reg = 0x2f; reg <= 0x3b; reg++)
-+		mipi_dsi_dcs_write_var_seq_multi(dsi_ctx, reg, 0x40);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x3d, 0x40);
-+	for (reg = 0x3f; reg <= 0x52; reg++)
-+		mipi_dsi_dcs_write_var_seq_multi(dsi_ctx, reg, 0x40);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x53, 0x01);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x54, 0x01);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x55, 0xff);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x56, 0x77);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x58, 0x5d);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x59, 0x63);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x5a, 0x5d);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x5b, 0x56);
-+	for (reg = 0x5c; reg <= 0x6e; reg++)
-+		mipi_dsi_dcs_write_var_seq_multi(dsi_ctx, reg, 0x50);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x6f, 0x56);
-+	for (reg = 0x70; reg <= 0x73; reg++)
-+		mipi_dsi_dcs_write_var_seq_multi(dsi_ctx, reg, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x74, 0x06);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x75, 0x0c);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x76, 0x03);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x77, 0x09);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x78, 0x0f);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x79, 0x68);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x7a, 0x88);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x7f, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x80, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x81, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x83, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb7, 0x76);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb8, 0x76);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb9, 0x05);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xba, 0x0d);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbb, 0x14);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbc, 0x0f);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbd, 0x18);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbe, 0x1f);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbf, 0x05);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc0, 0x0d);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc1, 0x14);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc2, 0x03);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc3, 0x07);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc4, 0x0a);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc5, 0xa0);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc6, 0x55);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc7, 0xff);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc8, 0x39);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc9, 0x44);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xca, 0x12);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xcd, 0x80);
-+	for (reg = 0xe5; reg <= 0xf6; reg++)
-+		mipi_dsi_dcs_write_var_seq_multi(dsi_ctx, reg, 0x40);
-+
-+	nt36672a_switch_page(dsi_ctx, NT36672A_PAGE_CMD1);
-+	nt36672a_enable_reload_cmds(dsi_ctx);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_WRITE_POWER_SAVE, 0x81);
-+
-+	nt36672a_switch_page(dsi_ctx, NT36672A_PAGE_CMD2_P5);
-+	nt36672a_enable_reload_cmds(dsi_ctx);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x18, 0x96);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x19, 0x0b);
-+
-+	nt36672a_switch_page(dsi_ctx, NT36672A_PAGE_CMD1);
-+	nt36672a_enable_reload_cmds(dsi_ctx);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb0, 0x01);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_SET_DISPLAY_BRIGHTNESS, 0xff);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_WRITE_CONTROL_DISPLAY, 0x24);
-+	/* The vendor sequence turns the display on before exit sleep */
-+	mipi_dsi_dcs_set_display_on_multi(dsi_ctx);
-+	mipi_dsi_dcs_exit_sleep_mode_multi(dsi_ctx);
-+	mipi_dsi_msleep(dsi_ctx, 70);
-+}
-+
-+static void tianma_sprout_deinit_cmds(struct mipi_dsi_multi_context *dsi_ctx)
-+{
-+	mipi_dsi_dcs_set_display_off_multi(dsi_ctx);
-+	mipi_dsi_msleep(dsi_ctx, 20);
-+	mipi_dsi_dcs_enter_sleep_mode_multi(dsi_ctx);
-+	mipi_dsi_msleep(dsi_ctx, 120);
-+}
-+
- static const struct drm_display_mode tianma_fhd_video_panel_default_mode = {
- 	.clock		= 161331,
- 
-@@ -888,6 +1025,39 @@ static const struct nt36672a_panel_desc txd_x00td_panel_desc = {
- 	.send_deinit_cmds = txd_x00td_deinit_cmds,
- };
- 
-+static const struct drm_display_mode tianma_sprout_mode = {
-+	.clock		= (1080 + 133 + 20 + 22) * (2246 + 10 + 2 + 8) * 60 / 1000,
-+
-+	.hdisplay	= 1080,
-+	.hsync_start	= 1080 + 133,
-+	.hsync_end	= 1080 + 133 + 20,
-+	.htotal		= 1080 + 133 + 20 + 22,
-+
-+	.vdisplay	= 2246,
-+	.vsync_start	= 2246 + 10,
-+	.vsync_end	= 2246 + 10 + 2,
-+	.vtotal		= 2246 + 10 + 2 + 8,
-+
-+	.width_mm	= 68,
-+	.height_mm	= 142,
-+
-+	.type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED,
-+};
-+
-+static const struct nt36672a_panel_desc tianma_sprout_panel_desc = {
-+	.display_mode = &tianma_sprout_mode,
-+
-+	.width_mm = 68,
-+	.height_mm = 142,
-+
-+	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
-+		      MIPI_DSI_CLOCK_NON_CONTINUOUS | MIPI_DSI_MODE_LPM,
-+	.format = MIPI_DSI_FMT_RGB888,
-+	.lanes = 4,
-+	.send_init_cmds = tianma_sprout_init_cmds,
-+	.send_deinit_cmds = tianma_sprout_deinit_cmds,
-+};
-+
- static int nt36672a_panel_add(struct nt36672a_panel *pinfo)
- {
- 	struct device *dev = &pinfo->link->dev;
-@@ -947,6 +1117,7 @@ static const struct of_device_id panel_nt36672a_match[] = {
- 	{ .compatible = "shenchao,fhdplus-video", .data = &shenchao_lavender_panel_desc },
- 	{ .compatible = "tianma,fhd-video", .data = &tianma_fhd_video_panel_desc },
- 	{ .compatible = "tianma,tl060fvxs16-00", .data = &tianma_jasmine_panel_desc },
-+	{ .compatible = "tianma,tl062fvmc32-01", .data = &tianma_sprout_panel_desc },
- 	{ .compatible = "tianma,tl063fvmc43-02", .data = &tianmaplus_e7t_tulip_panel_desc },
- 	{ .compatible = "tianma,tl063fvmca01-00", .data = &tianma_lavender_panel_desc },
- 	{ .compatible = "txdkj,txdi600yanpa-43v3", .data = &txd_x00td_panel_desc },
--- 
-2.53.0
-
+[...]
