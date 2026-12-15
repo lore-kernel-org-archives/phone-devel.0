@@ -1,69 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355402;
-	b=B8YtUJYzZEsVv2UcDsMGSS9vT5DwOpKkD8s0kNopqdR/LXwLQhx15qjJOhMJJdapScCx
-	 +m670TJ6DfoGY4Q96tMEK20dXZjGOKj/QCwTO9VsXF9u1hLbICJv7o9bw+zRXFFktJSW2
-	 zMjt9/iCletVlHD8K1oiWBDbgyUCtUWglWpkUHB12Cy0n3HPUUTRIRcjxWAP5fkWiDgS4
-	 +QlBWULGZ7w/HtBNH/lzxy9+26GOD8pFp4Epi2boSC7dz5Sq9tl0X9CS+eU3+dh2jwujF
-	 8JsQz8w+2hjWAfNSvEvjCxSKimbjNdVgTPyKbwndNvT+fbDbJPbEztrpfAl3z5345DQ==
+	t=1797358206;
+	b=LNyLHMBrsNwUy6oHNhuw6SMLdHbaS9Cj1Zyvg27hk8BgFOYX7ozHilrTjltTvfLjzTpN
+	 wsxfkcXwj/W8AGs5olkDRb02JgCyYDGP8POsmA0kFAEPsw1AhMmZ2oNkdODfZanEd2ooe
+	 Qi88J2ueu44y5izUrnZLPdJqfS7/KGLn5cPviv06rDb8U8CtRl+eH9oy1o8bkFBvypXdb
+	 vhFUdR+itTKcadl53wmQTxjm+vDkjwqK4OIUZo+zJjJJBqTzJxEUo/3pQqBX4J4+xKzKQ
+	 scV+mNwu2I/aETeLT8Gj5twklsaHLKA4dREf/V33Hs9tOi/RkzBqGy0n8Gc6ZJRAkaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355402;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=m5SeB/fweQftN2+K9s99y4VOf1Fzt3I7FONukV3nwvw=;
-	b=2VuqW73DuWVotGponQHgS5j2Kixq+qk5SYnl5485OPF0dWxP//uLA58mdCgEyDu1vtsB
-	 PY5r+kBXssWkf0Acy2PZ1q78JMMW803jfFjq+nAkaZ2yskC8QgTr83O1EgszolbkpzOw/
-	 VoArma2qVwReTiIhAeR/6dr1SjfuRzqVIGwBD/SkxH9ICcBVMaBzXpWKPZ81oFxFtiPa0
-	 l9dHeYunw3iAyuJGfDrQRPYmPTjuwF9zaxa4SDs8Jhp6HcQnXWUSb+0ufrzmRf7ratd24
-	 a7E/avQ+jKXKyFBRbcEztIfJOEG7ojyiLXBnOTMZNzsyo6d/+a2eAbW8ftxZ4C04gog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358206;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=WRPdwV06c0XEQgSOM+ZUq4jzWMg7Va7M+mhJIFXmRro=;
+	b=RSwKYvmrYoxHq3mneJKJbaLK5KY3iryIyHMEp/1faVu0zpi/llYPZyiWV1EPqUTopfjr
+	 1wrwrqZCUKImsBodjZIVHWw6cOvzHk7WRUU1PFXhu5Q/5K3JPmGARY4Q80gDp4Bik616T
+	 Kbn8gx3aW62nn7UeXeGriX/dhZ4mZCQYwJ4iaVdkFhuyile8AGyA/8NDips0xkfiB0Z7k
+	 rQsSTxyIvdMduizg2z1hBmybxq/KHlqmMU/I0HsEwG/0Ubr1xdyOu+j6RkQl+dMZw/rPd
+	 BlHoYOdQY/A4IddJ3p3fJzKLHoT7gsaC7qQ+OdY5SdYuzDcUDv7D6KDcJUWyUVWKDlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WCaY9Ib/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PVjmHmM7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 982C7606A327;
-	Tue, 15 Dec 2026 17:23:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDFA7606A31D;
+	Tue, 15 Dec 2026 18:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WCaY9Ib/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC0011F00936;
-	Tue, 15 Dec 2026 17:23:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PVjmHmM7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 629B41F01565;
+	Tue, 15 Dec 2026 18:10:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797355402;
-	bh=m5SeB/fweQftN2+K9s99y4VOf1Fzt3I7FONukV3nwvw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WCaY9Ib/fjDGDRCFbqXJXACY1gpcEsu7tE92xp0nm94iAD3cmhNBISeBCWJkv11/b
-	 o/jfgqZxKuiic+p8x5DlOiXxUt20bIDWcNwDEJLVRdEy44Bby1i0v1JjyIJ55nSl8z
-	 OcqBD2PZCILah/ZsJUFhh5nfeTSCCg1trj9Wsd5XOXs/gbDKrSHrOTz/gBWqd3iQP3
-	 dqpAzENcZXFQ61f2EqjLHSnMUYE4f6acWxylyfrgprC9OKLjKa8QCm7iQFuZCniCwW
-	 8c3TrRgUvPUQF87nB0qU90zEYt/rJj7rmUCUoK6NbQqN2VXjjGWiTlcCWA3+T54yPi
-	 VF2uw1ywBRmqg==
-Date: Tue, 15 Dec 2026 17:23:15 +0000
-From: Lee Jones <lee@kernel.org>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: David Heidelberg <david@ixit.cz>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
-	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-	Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
-	Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org,
-	linux-input@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
-	phone-devel@vger.kernel.org, Andrey Derkach <gabin278@gmail.com>,
-	Alexey Minnekhanov <alexeymin@minlexx.ru>
-Subject: Re: [PATCH v9 02/10] dt-bindings: mfd: qcom,spmi-pmic: Allow the
- PMI8998 haptics child node
-Message-ID: <20261215172315.GB87716@kernel.org>
-References: <20261207-qcom-pmi8998-haptics-v9-0-96f5d7ab4ee9@ixit.cz>
- <20261207-qcom-pmi8998-haptics-v9-2-96f5d7ab4ee9@ixit.cz>
- <20261207-proud-valiant-mamba-12ef61@quoll>
+	s=k20260515; t=1797358206;
+	bh=WRPdwV06c0XEQgSOM+ZUq4jzWMg7Va7M+mhJIFXmRro=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=PVjmHmM77V7L5GVLG7k4DwjlexlfEgFw9z/53Pb8UxTqbGMaXCy8ZN7yJGJBnQU4D
+	 ictvbp9evpYpIRh1sdro9M6/0gsklYSbrcHoKfRgNX6AGCJEEye2n3haV4eNdlTldq
+	 AP5hPwsiBeKPiSosyXJpbnwxwIGBEjSyBhck6MMIdqA9D+slSEGTNAF9B/LdwiBm5Y
+	 r17pYi72/bcRudAo4y87p8jKHL7BfZC6pjNwukcYbJwnE1d1lXseLG0EwcRDu5/v/c
+	 R43lU8PYUBR1LvHlzx0uUqo3ZhzsbtBCoAg2ZFYdQvSp8E7cSv72PWFE2a2/9qzKX9
+	 rYV14RSvb2WxA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B96392ED10;
+	Tue, 15 Dec 2026 18:10:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -73,24 +53,42 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-proud-valiant-mamba-12ef61@quoll>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH] Bluetooth: hci_sync: Check the command support of Read
+ Sync Train Params
+From: patchwork-bot+bluetooth@kernel.org
+Message-Id: 
+ <179735820515.581697.11678729459105680224.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 18:10:05 +0000
+References: <20261213-aries-hci-sync-v1-1-1f5db1ab4b48@yahoo.com>
+In-Reply-To: <20261213-aries-hci-sync-v1-1-1f5db1ab4b48@yahoo.com>
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: marcel@holtmann.org, luiz.dentz@gmail.com,
+ linux-bluetooth@vger.kernel.org, phone-devel@vger.kernel.org
 
-On Mon, 07 Dec 2026, Krzysztof Kozlowski wrote:
+Hello:
 
-> On Mon, Dec 07, 2026 at 12:12:53AM +0100, David Heidelberg wrote:
-> > The haptics child node currently validates only against the
-> > qcom,spmi-haptics schema. Let it also match qcom,pmi8998-haptics.yaml,
-> > which describes the older haptics module in PMI8998 with a different
-> > register layout.
-> > 
-> > Signed-off-by: David Heidelberg <david@ixit.cz>
+This patch was applied to bluetooth/bluetooth-next.git (master)
+by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+
+On Sun, 13 Dec 2026 14:03:13 +0530 you wrote:
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 > 
-> Probably the Same comment as before - this depends on the previous patch
-> so your cover letter, or better this changelog, must clearly state that.
+> HCI_OP_READ_SYNC_TRAIN_PARAMS is sent whenever the controller reports
+> the Synchronization Train LMP feature. Some controllers, such as the
+> one of the MediaTek MT6983 connectivity subsystem, report the feature
+> but not the command, and fail it: the initialization then fails and the
+> controller can't be used.
+> 
+> [...]
 
-So am I taking this yet, or holding out for something?
+Here is the summary with links:
+  - Bluetooth: hci_sync: Check the command support of Read Sync Train Params
+    https://git.kernel.org/bluetooth/bluetooth-next/c/8aed4b84fd8b
 
+You are awesome, thank you!
 -- 
-Lee Jones
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
