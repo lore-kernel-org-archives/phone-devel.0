@@ -1,54 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797301691;
-	b=q3dgCQjmoILkhugzzjLoNwPWk9CukB3T0dj+9N2W77NkeRRP8bXpT7dq2DMU5fMLRVNz
-	 spqxxq8fTdDm41B4o3vEsJvy3ipNlQ4GKZ8KavuNDsluTLwqNPGbsTcmZXKSWZ1GDBZDk
-	 jslwSG4w8Ym80IkBR/rG0897zGEmooiHiy5xVF8SUuADgJsPgND7vuuGLAhhg9ezLuvOk
-	 lJ0c9/eD4qvqtDE5BkxSJYq4l/NDl3dnNhxrSTraP6yRIhdx/xNIIZZZ3Swn4M6wcZZWJ
-	 hfuHlDGTf71c3mtmbtZ1QNGgUQc+t4Ftr14tw1mMRnwcBXUllZhrcDe+vOKZzU8x3FA==
+	t=1797301978;
+	b=gEadtTam5bsRjW6tS5C6wm2MbU9EaSyCdHIFsLPXB/XydF4RLZN3Tlr+dmN65twu+gP9
+	 JS3rKBoCpcpyYxKk/8+c2zN2B7KRZLatuD7w9jM684RsBkviUpR+P5DTJiL7EMcjjaJl/
+	 j2DhSgrLtFdTvG2M8VNDwmtsCT5fYPlEV4+w2vrEQqTVesF92Wu2ujWJP/C5YeqQ6+tQf
+	 6ajn+C3wfa7i5RxNS/kHCPS9ae8mKt5o3aZKw/8DuADqgDjyRmSvDaBVnxVzNEek3NM4e
+	 LZxiLdYcCrJEBPCcGFtHQSp//Q5QkGwsyd1p1gMgFQwZEkFWuPj8hWPb1hXvwldtldA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797301691;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797301978;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=TDdWuLVpFkRXMK9NcvybRcUkXgyK4b/2Jp5ZZ501b4E=;
-	b=OjVmEV/c1IrCsskTY56eGFifrN0QgJIr9TOsYw+8VF7QjyyAzq2VbZnqBHC8HuCf4CyD
-	 6/dyfd+8PVX+luU4z/7V1uLBRhaj7YcY4kqmb6JUeonRoQuxMxh7N6vMMgDwmsQXIWLd8
-	 F8A/SrVL/3Pa0QEcA1kgAipeMWYfPIn+oFmJ3wM/bk7Dvk5yRmW6A6NOnGukC+SKN8PmS
-	 54PdJKV2579nRYn1aNn0R3WHx8cY2Y1beddhnzKg47yGXTqY/GTGCx1L77Y8Y1xl3neZM
-	 9U4+nl8k63viG8czH6Xse+VQF/zRkS/RKQkySWyqsks2GKPIY2XQGsKXQpmEgThnsUQ==
+	bh=u7tylyQky4qZW2svZBL5cgR3U7DnAy11PlU/i6f/kQo=;
+	b=fmWFyBOHk8yJShMMGikrqtnmmh2FVJXhf2A+m4M4XiHCW++hLLR4snpFMdt9ltOovjba
+	 sTgcW1ODIF8v4Ac6ttdjI6PvB5EPa+J3ffvDtpTegA99bfrhol1LqVt6r2yurbWMBugde
+	 7avww9VWDYm4RLZ1m2GP4biDYxaVF+GjUFrei386vCa36dXYIaFbMyMUuhYfjEJt9Sza2
+	 uVACxEFuPQfYuoRIwvhRVqSBz1N+OkBPs+SGrpl7I/ebt81ZizRJe12ahf5O/liyWZSGB
+	 M5RlNbGGtjauQLhawrFezd+LiOaA9HRtiLAmnXhM+npgMPXrp6CY5+cQBxqm1awFaXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=minlexx.ru;
-	spf=none smtp.mailfrom=minlexx.ru;
-	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=jwnPDvDE;
-	arc=none smtp.remote-ip=31.31.198.150
-Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsZoJ84w;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47FF5606A68E;
-	Tue, 15 Dec 2026 02:28:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47FF5606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD738606A31D;
+	Tue, 15 Dec 2026 02:32:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=jwnPDvDE
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
-	s=dkim; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:
-	Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=TDdWuLVpFkRXMK9NcvybRcUkXgyK4b/2Jp5ZZ501b4E=; b=jwnPDvDE7Gvq97uFwpQ70xqKfT
-	jdydiUqkMbhxwyIBPldtCKWCxEwfD02W6G80ggYllwgDzMrgh1dzbdRiFGPcrn8PwR5uNF27Z5Ti8
-	9fzgSoI2pbksVk/QZn4sDPEZhCTQoWxM2OORNn17FPwjAgxdciLzXmkh8M2m3Em0gT/8=;
-Received: 
-	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(envelope-from <alexeymin@minlexx.ru>)
-	id 1xdIGi-0000000GC9g-0hWp;
-	Tue, 15 Dec 2026 05:27:56 +0300
-Message-ID: <46e0e811-1ed2-49e0-b3a0-4c7408f820c0@minlexx.ru>
-Date: Tue, 15 Dec 2026 05:27:55 +0300
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsZoJ84w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65FB71F01564;
+	Tue, 15 Dec 2026 02:32:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797301978;
+	bh=u7tylyQky4qZW2svZBL5cgR3U7DnAy11PlU/i6f/kQo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=QsZoJ84wED0xUUdu12biXX0Tz/VMtfJlsJvh18UviQF+m1iWhyJ+lSToda8+OVGGQ
+	 +urcRdvhc1h31kQCplNgDSjy1+6GpPOPIZjaGIoetAnKlvrhwbq3zAOGKGtnUHavmd
+	 60nnIEZ7Qozu0myb7fDY+H9GxdOARmVn7ZPh643Or+abf9xVixeYZz+MFlIJNqVjPa
+	 ajmil7m2Gd1s6FoCCvx3HuNscPf7gFBb54kHemOnLG1mTLYyaueOuiunNlCd/Of6s1
+	 oC95cPZo6kSBBuRqtmq41h1wvn9GL2vEzUHWW6kmvrLVJxfixueuhzYLv3UOBXQHV/
+	 P8JkYN0+2AGuA==
+Message-ID: <4b8b7544-7dc1-4b4e-95c4-f42574293ab1@kernel.org>
+Date: Tue, 15 Dec 2026 03:32:48 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -59,44 +52,92 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] drm/panel: novatek-nt36672a: Add Tianma panel for
- Lenovo S5 Pro
-To: Andrey Derkach <gabin278@gmail.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: Sumit Semwal <sumits@kernel.org>, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, phone-devel@vger.kernel.org
-References: <20261214143351.94173-1-gabin278@gmail.com>
- <20261214143351.94173-3-gabin278@gmail.com>
+Subject: Re: [PATCH 2/7] dt-bindings: media: Add the MediaTek MT6983 video
+ decoder engines
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Sumit Semwal <sumits@kernel.org>, =?UTF-8?Q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>,
+ Tiffany Lin <tiffany.lin@mediatek.com>,
+ Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
+ Yunfei Dong <yunfei.dong@mediatek.com>
+Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, dri-devel@lists.freedesktop.org,
+ linaro-mm-sig@lists.linaro.org, phone-devel@vger.kernel.org
+References: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
+ <20261213-aries-vcp-v1-2-29d691be3039@yahoo.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
-From: Alexey Minnekhanov <alexeymin@minlexx.ru>
-In-Reply-To: <20261214143351.94173-3-gabin278@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261213-aries-vcp-v1-2-29d691be3039@yahoo.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/14/26 17:33, Andrey Derkach wrote:
-> Add support for the Tianma TL062FVMC32-01, a 1080x2246 video mode panel
-> based on Novatek NT36672A, used in the Lenovo S5 Pro smartphone
-> (lenovo-sprout).
-> 
-> The init and power-off sequences and the timings come from the vendor
-> device tree (qcom,mdss_dsi_nt36672a_tianma_fhd_video). It looks like the
-> Poco F1 Tianma panel but uses different values, so it gets its own
-> sequence.
-> 
-> Signed-off-by: Andrey Derkach <gabin278@gmail.com>
-> ---
->   .../gpu/drm/panel/panel-novatek-nt36672a.c    | 152 ++++++++++++++++++
->   1 file changed, 152 insertions(+)
+On 13/12/2026 09:35, Venkat Yadlapati wrote:
+> +    else:
+> +      properties:
+> +        reg:
+> +          minItems: 2
+> +        reg-names:
+> +          minItems: 2
+> +        clocks:
+> +          items:
+> +            - description: Decoder clock
+> +            - description: Latency subsystem clock
+> +            - description: Latency engine clock
+> +        iommus:
+> +          maxItems: 9
+> +
+> +additionalProperties: false
 > 
 
-Reviewed-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
+How did you validate this binding without an example?
 
---
-Regards,
-Alexey Minnekhanov
+Best regards,
+Krzysztof
