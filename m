@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797301978;
-	b=gEadtTam5bsRjW6tS5C6wm2MbU9EaSyCdHIFsLPXB/XydF4RLZN3Tlr+dmN65twu+gP9
-	 JS3rKBoCpcpyYxKk/8+c2zN2B7KRZLatuD7w9jM684RsBkviUpR+P5DTJiL7EMcjjaJl/
-	 j2DhSgrLtFdTvG2M8VNDwmtsCT5fYPlEV4+w2vrEQqTVesF92Wu2ujWJP/C5YeqQ6+tQf
-	 6ajn+C3wfa7i5RxNS/kHCPS9ae8mKt5o3aZKw/8DuADqgDjyRmSvDaBVnxVzNEek3NM4e
-	 LZxiLdYcCrJEBPCcGFtHQSp//Q5QkGwsyd1p1gMgFQwZEkFWuPj8hWPb1hXvwldtldA==
+	t=1797302336;
+	b=bMfGt+cPL94THZhwP8lhWsCrNPib8SOpGAWJEseL+wIeCOiDuX5piuOEnbUa6Wyz9btL
+	 QAzonNz6jiiOG6zX/RJeWrSjp+T68FCIAt/dpjihr5XMSRZ8kJ9vq4qk2F5DuLlSNW1c/
+	 wKBoIff+GX8Dey8XXtPVNyGE7xMSa/hShWG8fYBmfVFwCAyV1iYfWMkNba4S9EyIFwTVz
+	 GhueBoWLUl9Ft7jbRkhP9YCA0fEJCi7xwWtvPfInXsjsNuEuTVRPxLYLBn2Chb997+Fvz
+	 nJTH5eQm3IKyH+TXKiTl0H20yZ5jOvuDYqDMS6S9GkwkqX3vNHosL6cizPel4xYuNCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797301978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797302336;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=u7tylyQky4qZW2svZBL5cgR3U7DnAy11PlU/i6f/kQo=;
-	b=fmWFyBOHk8yJShMMGikrqtnmmh2FVJXhf2A+m4M4XiHCW++hLLR4snpFMdt9ltOovjba
-	 sTgcW1ODIF8v4Ac6ttdjI6PvB5EPa+J3ffvDtpTegA99bfrhol1LqVt6r2yurbWMBugde
-	 7avww9VWDYm4RLZ1m2GP4biDYxaVF+GjUFrei386vCa36dXYIaFbMyMUuhYfjEJt9Sza2
-	 uVACxEFuPQfYuoRIwvhRVqSBz1N+OkBPs+SGrpl7I/ebt81ZizRJe12ahf5O/liyWZSGB
-	 M5RlNbGGtjauQLhawrFezd+LiOaA9HRtiLAmnXhM+npgMPXrp6CY5+cQBxqm1awFaXg==
+	bh=ogcRCtC/EkKM1e5Yh2mzeC7RqK0crycGgjcwPTyFlCQ=;
+	b=zWR6HrqFoFdlVkLGS0KnNi+t6JIHe14et3mkVQzTYQ1y6HecULWzAaK33oYnp6OXWq/f
+	 vuzPl7bPCD79zCS0uAvC0VZegvOoeasN2+z2SpSr9FoEuVnu0Hwbgp8CH3kVeth7dKb5D
+	 LIGPD59/JGRSEyK+gln6tYAvIRUu77cVY4wc3MQnIg3+R2Q2AJg7L2pT8KURqRbDgAEcv
+	 ZYKRdfgzukmJGR1mVa2bB9aZNHF+7z+JG89eoDDORzck1nqzXxOtedqE3pVBmZlmHp9cz
+	 CxS81UHrSxnnJwcdX+C92cE2dJW/yRuMdPni289LEHUghoXobuiY9BkBg8mgruGUrNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsZoJ84w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTtBWAsw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD738606A31D;
-	Tue, 15 Dec 2026 02:32:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D995606A31D;
+	Tue, 15 Dec 2026 02:38:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsZoJ84w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65FB71F01564;
-	Tue, 15 Dec 2026 02:32:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTtBWAsw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04C4E1F01564;
+	Tue, 15 Dec 2026 02:38:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797301978;
-	bh=u7tylyQky4qZW2svZBL5cgR3U7DnAy11PlU/i6f/kQo=;
+	s=k20260515; t=1797302335;
+	bh=ogcRCtC/EkKM1e5Yh2mzeC7RqK0crycGgjcwPTyFlCQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=QsZoJ84wED0xUUdu12biXX0Tz/VMtfJlsJvh18UviQF+m1iWhyJ+lSToda8+OVGGQ
-	 +urcRdvhc1h31kQCplNgDSjy1+6GpPOPIZjaGIoetAnKlvrhwbq3zAOGKGtnUHavmd
-	 60nnIEZ7Qozu0myb7fDY+H9GxdOARmVn7ZPh643Or+abf9xVixeYZz+MFlIJNqVjPa
-	 ajmil7m2Gd1s6FoCCvx3HuNscPf7gFBb54kHemOnLG1mTLYyaueOuiunNlCd/Of6s1
-	 oC95cPZo6kSBBuRqtmq41h1wvn9GL2vEzUHWW6kmvrLVJxfixueuhzYLv3UOBXQHV/
-	 P8JkYN0+2AGuA==
-Message-ID: <4b8b7544-7dc1-4b4e-95c4-f42574293ab1@kernel.org>
-Date: Tue, 15 Dec 2026 03:32:48 +0100
+	b=RTtBWAsw1aWzXdZqOxW3B46srz0mZVpP87TfL1zFcRrKqI7bF7fNNIkNIUG0UZpUu
+	 9ZIg3FXkQvXJCmw7qCYaS5PM+2jSphlWXJOnML4AM0CdMKnNG66+aoXoZlZoNl2Qo3
+	 NilOERrsMAP5qWX3HtAJsQ67xmXM7x7zX1KDfRlT/Eu76MfT10bqHgNM7aPN2Vftxf
+	 vddpJAXcioT5Kjg4tCmkJ6HKBiMWKSsgUJ792WYVolKbr5S53mHvepWNb7MPgj32h2
+	 aYRrmrM/8u3hPbY+maxkt0+xjvQCSIj8PSvfTE2BB4swhPgT7VckNy3i9FLtE4Iuus
+	 BC6L0DdraJtBQ==
+Message-ID: <a6e5eefc-478c-4524-95b5-6d07bcebf9a5@kernel.org>
+Date: Tue, 15 Dec 2026 03:38:46 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -52,8 +52,7 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/7] dt-bindings: media: Add the MediaTek MT6983 video
- decoder engines
+Subject: Re: [PATCH 5/7] soc: mediatek: Add the MT6983 VCP driver
 To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>,
  Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
@@ -69,7 +68,7 @@ Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org,
  linux-mediatek@lists.infradead.org, dri-devel@lists.freedesktop.org,
  linaro-mm-sig@lists.linaro.org, phone-devel@vger.kernel.org
 References: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
- <20261213-aries-vcp-v1-2-29d691be3039@yahoo.com>
+ <20261213-aries-vcp-v1-5-29d691be3039@yahoo.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -115,29 +114,207 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261213-aries-vcp-v1-2-29d691be3039@yahoo.com>
+In-Reply-To: <20261213-aries-vcp-v1-5-29d691be3039@yahoo.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 13/12/2026 09:35, Venkat Yadlapati wrote:
-> +    else:
-> +      properties:
-> +        reg:
-> +          minItems: 2
-> +        reg-names:
-> +          minItems: 2
-> +        clocks:
-> +          items:
-> +            - description: Decoder clock
-> +            - description: Latency subsystem clock
-> +            - description: Latency engine clock
-> +        iommus:
-> +          maxItems: 9
+> Add a driver for the Video Companion Processor of the MT6983 (Dimensity
+> 9000). The firmware is started through the secure monitor, and the
+> driver provides its video decoder and encoder IPI services, over the VCP
+> mailboxes and shared memory, to the V4L2 drivers. It also powers the
+> decoder and encoder engines, and handles their interrupts for the
+> firmware.
+> 
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+>  MAINTAINERS                              |    8 +
+>  drivers/soc/mediatek/Kconfig             |   10 +
+>  drivers/soc/mediatek/Makefile            |    1 +
+>  drivers/soc/mediatek/mtk-vcp.c           | 2862 ++++++++++++++++++++++++++++++
+>  include/linux/soc/mediatek/mtk-vcp.h     |  120 ++
+>  include/linux/soc/mediatek/mtk_sip_svc.h |    4 +
+>  6 files changed, 3005 insertions(+)
+
+You stuck SoC patches in the middle of media patches. Don't. Why would
+media driver (patch 6 and 7) depend on this? It cannot, as soc goes
+different tree. If answer is in soc header, then this does not look
+right. Why media code needs some interfaces from soc? Soc should not
+expose interfaces to other systems, except some standard SoC-related
+comunication channel, like MMIO access wrappers. Nothing in commit msg
+explains that. Actually, commit msg CLEARLY says mailboxes which
+obviously are not in the drivers/soc/!
+
+Do not mix independent subsystems.
+
+This CANNOT be merged via media tree.
+
+> +static struct platform_driver * const mtk_vcp_drivers[] = {
+> +	&mtk_vcp_vdec_engine_driver,
+> +	&mtk_vcp_venc_engine_driver,
+> +	&mtk_vcp_driver,
+> +};
 > +
-> +additionalProperties: false
+> +static int __init mtk_vcp_init(void)
+> +{
+> +	return platform_register_drivers(mtk_vcp_drivers, ARRAY_SIZE(mtk_vcp_drivers));
+> +}
+> +module_init(mtk_vcp_init);
+> +
+> +static void __exit mtk_vcp_exit(void)
+> +{
+> +	platform_unregister_drivers(mtk_vcp_drivers, ARRAY_SIZE(mtk_vcp_drivers));
+> +}
+> +module_exit(mtk_vcp_exit);
+
+Please do not come with own way of registering drivers. Why would a SoC
+driver register some other drivers instead of their own initcalls?
+
+> +
+> +MODULE_DESCRIPTION("MediaTek MT6983 Video Control Processor");
+> +MODULE_LICENSE("GPL");
+> +MODULE_IMPORT_NS("DMA_BUF");
+> diff --git a/include/linux/soc/mediatek/mtk-vcp.h b/include/linux/soc/mediatek/mtk-vcp.h
+> new file mode 100644
+> index 000000000000..5ec58be968f5
+> --- /dev/null
+> +++ b/include/linux/soc/mediatek/mtk-vcp.h
+> @@ -0,0 +1,120 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +#ifndef __LINUX_SOC_MEDIATEK_MTK_VCP_H
+> +#define __LINUX_SOC_MEDIATEK_MTK_VCP_H
+> +
+> +#include <linux/bits.h>
+> +#include <linux/types.h>
+> +#include <linux/videodev2.h>
+> +
+> +struct device;
+> +struct dma_buf;
+> +struct mtk_vcp_vdec_session;
+> +struct mtk_vcp_venc_session;
+> +
+> +#define MTK_VCP_VDEC_DEVICE_NAME	"mtk-vcp-vdec"
+> +#define MTK_VCP_VENC_DEVICE_NAME	"mtk-vcp-venc"
+> +#define MTK_VCP_VDEC_MAX_BUFFERS	32
+> +
+> +#define MTK_VCP_VDEC_RES_CHANGE		BIT(0)
+> +#define MTK_VCP_VDEC_NEED_HEADER	BIT(3)
+> +#define MTK_VCP_VDEC_NEED_BUFFER	BIT(4)
+> +#define MTK_VCP_VDEC_CROP_CHANGE	BIT(5)
+> +#define MTK_VCP_VDEC_NO_OUTPUT		BIT(6)
+> +
+> +struct mtk_vcp_vdec_picture {
+> +	u32 width;
+> +	u32 height;
+> +	u32 stride;
+> +	u32 buffer_height;
+> +	u32 size;
+> +	u32 min_buffers;
+> +	struct v4l2_rect crop;
+> +	u32 colorspace;
+> +	u32 ycbcr_enc;
+> +	u32 xfer_func;
+> +	u32 quantization;
+> +};
+> +
+> +struct mtk_vcp_vdec_packet_info {
+> +	dma_addr_t dma;
+> +	u32 length;
+> +	u32 capacity;
+> +	u32 flags;
+> +	u32 queued_frames;
+> +	u32 index;
+> +	u64 token;
+> +	u64 timestamp;
+> +	bool header;
+> +};
+> +
+> +struct mtk_vcp_vdec_result {
+> +	u32 changes;
+> +	u32 error_map;
+> +	bool latency_started;
+> +};
+> +
+> +enum mtk_vcp_vdec_event_type {
+> +	MTK_VCP_VDEC_STREAM_FREE,
+> +	MTK_VCP_VDEC_FRAME_DISPLAY,
+> +	MTK_VCP_VDEC_FRAME_FREE,
+> +};
+> +
+> +struct mtk_vcp_vdec_ops {
+> +	void (*wake)(void *data);
+> +	void (*picture_done)(void *data);
+> +	struct dma_buf *(*pin_buffer)(void *data, bool capture, u32 index);
+> +	void (*buffer)(void *data, enum mtk_vcp_vdec_event_type type,
+> +		       u64 token, u64 timestamp, u32 flags);
+> +};
+> +
+> +/* The caller serializes all session operations. The wake callback runs in IRQ context. */
+> +struct mtk_vcp_vdec_session *
+> +mtk_vcp_vdec_open(struct device *dev, u32 fourcc,
+> +		  const struct mtk_vcp_vdec_ops *ops, void *data);
+> +void mtk_vcp_vdec_close(struct mtk_vcp_vdec_session *session);
+> +int mtk_vcp_vdec_process(struct mtk_vcp_vdec_session *session);
+> +int mtk_vcp_vdec_configure(struct mtk_vcp_vdec_session *session, u32 width, u32 height);
+> +int mtk_vcp_vdec_frame_count(struct mtk_vcp_vdec_session *session, u32 count);
+> +int mtk_vcp_vdec_push_stream(struct mtk_vcp_vdec_session *session,
+> +			     const struct mtk_vcp_vdec_packet_info *packet,
+> +			     struct mtk_vcp_vdec_result *result);
+> +int mtk_vcp_vdec_picture(struct mtk_vcp_vdec_session *session,
+> +			 struct mtk_vcp_vdec_picture *picture);
+> +void mtk_vcp_vdec_color(struct mtk_vcp_vdec_picture *picture, u32 primaries,
+> +			u32 transfer, u32 matrix, bool full_range);
+> +int mtk_vcp_vdec_push_frame(struct mtk_vcp_vdec_session *session,
+> +			    dma_addr_t dma, u64 token, u32 index);
+> +int mtk_vcp_vdec_flush(struct mtk_vcp_vdec_session *session, bool drain);
+> +struct device *mtk_vcp_vdec_get_core(struct device *dev);
+> +
+> +struct mtk_vcp_venc_settings {
+> +	u32 format;
+> +	u32 width;
+> +	u32 height;
+> +	u32 buffer_width;
+> +	u32 buffer_height;
+> +	u32 bitrate;
+> +	u32 framerate;
+> +	u32 gop_size;
+> +	u32 intra_period;
+> +	u32 profile;
+> +	u32 level;
+> +};
+> +
+> +struct device *mtk_vcp_venc_get_dma_dev(struct device *dev);
+> +struct mtk_vcp_venc_session *mtk_vcp_venc_open(struct device *dev);
+> +void mtk_vcp_venc_close(struct mtk_vcp_venc_session *session);
+> +int mtk_vcp_venc_setup(struct mtk_vcp_venc_session *session,
+> +		       const struct mtk_vcp_venc_settings *settings);
+> +int mtk_vcp_venc_update(struct mtk_vcp_venc_session *session, u32 id, u32 value,
+> +			bool has_value);
+> +int mtk_vcp_venc_encode(struct mtk_vcp_venc_session *session, const dma_addr_t *input,
+> +			const u32 *sizes, unsigned int planes, dma_addr_t output,
+> +			u32 capacity, u32 *bytes, bool *keyframe);
+> +/* The caller serializes session operations. The header is valid until the
+> + * next header command, session reset or close.
+> + */
+> +int mtk_vcp_venc_encode_header(struct mtk_vcp_venc_session *session, const void **header,
+> +			       u32 *bytes);
+> +
+> +#endif
+> diff --git a/include/linux/soc/mediatek/mtk_sip_svc.h b/include/linux/soc/mediatek/mtk_sip_svc.h
+> index 6c95a29b79fa..73f071b1a028 100644
+> --- a/include/linux/soc/mediatek/mtk_sip_svc.h
+> +++ b/include/linux/soc/mediatek/mtk_sip_svc.h
+> @@ -31,4 +31,8 @@
+>  /* IOMMU related SMC call */
+>  #define MTK_SIP_KERNEL_IOMMU_CONTROL	MTK_SIP_SMC_CMD(0x514)
+>  
+> +/* Video Control Processor */
+> +#define MTK_SIP_TINYSYS_VCP_CONTROL	MTK_SIP_SMC_CMD(0x52c)
+> +#define MTK_SIP_KERNEL_DAPC_MMUP_CONTROL	MTK_SIP_SMC_CMD(0x52e)
+> +
+>  #endif
 > 
 
-How did you validate this binding without an example?
 
 Best regards,
 Krzysztof
