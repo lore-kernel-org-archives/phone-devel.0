@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797310949;
-	b=WUJYK4M0kQjYQhrqZZ965Tx39Y3SeSUqHarPDfpXgo/9/h6PqRmEB+8TaqHyvozrxvaL
-	 WjL9IxG834kHETTcZBWPD6+myUhKBLLRd0DCSD0pQhGZYH8X75bATjKYpe+9CrLsTs+SL
-	 qRdzt/iPDal5luaYl4J2nuUx3/++PEsao4qkEqaoERe+MT2zMG2aJKdPWM/I0bAtSgpfM
-	 20Zymlqhj5uFFwdztOxReQSyCA0DCHjrNHEmRSkoQgR8VmfYBuRisLgHEO5tTjZkZFEdw
-	 DfYeLIc1xi7zkUHD02ReScT1tqMxRFtI34eqjaZ9sVuNpn8UbSbTe/x1XyFrZYq8Z8g==
+	t=1797319173;
+	b=QKAA/XGZFYoIOdtDuF3RPVI4AHvLoX1bx7UDfk53VLoZjwVft57KduxgunZWoS/XP3H4
+	 ylgqlnZTyWCI2KJtChPwBUXQWqYHnKjYpssJiTqaaLVE5F5GjeiyGNLcG4uzrxc6xHWVe
+	 h38yosDFKsLzoMA4sIHFHBXkuJ/3QJOhXOaQ9ghu+MWGqn+AvDpN7l7hvUwhiA1SRQmf5
+	 fQ/J8oe26bTmvqINu4tBALfxdSn6DNUgzKAXadS+0NKZ1/6vp8WeuRHHrxOf3n6M5XNYB
+	 Jy1VD/UvdY9bBlyHv7u13iAO7kXPM9y3WaeyDcRL8P1q8fL+fGQ3YLm2kByXl6Mw8DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797310949;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=T+bMcdoHZWxzx9ndHoPfIl9yym737m+sKMf+sf3psRA=;
-	b=4cI9xyp7et1dvwzc8l+doW49udZ9KNBY/Tug4McoCgGwv6KyF2tiYemka+oha0MY+hwR
-	 V/3ykVwhQdfCVG89COzWav5q1ONDw42S2AWdIYlzniPmOu9asmdBxYz9yw5MNax02Hhiy
-	 zWe4QCPQL42Wu2BoHC5pT6STodsWjXG+1JhAtW8q8bSe0eGT505Ha7l5lMbwUMZnKMFx+
-	 pE/04MKEGt559eZbcMfwIknfjYWBkDGjGYTuYoWXpflOkch2z3hILkJLQ84nqNYBNM+p5
-	 rAwvYp5QrBrQNBPYPng+Z6Ralg7TLhbCL4/n2UvkkNTe58Nv/3vF0M1PSsUSKa0D+kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797319173;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ZPU4zBAJp73eoMOlTiUR6q4zb+rG/ZGaXGT4KvH7LDQ=;
+	b=xNHBl8OZem9paPMBkHNATUwIIH1v2L3QTRuNV7EdrwLicHRrGR872oEamR4pOhyO81Xu
+	 vVDV5Z93MyaUReEyLL0zoHGNiGP3tvkeZSyn7Y2XjFFN1gYQWSjSfjpzSGS/yJzMcReV1
+	 ek53/GDFFQkuAwJ8gSdyWSaVkQ+wu/0Si9UiJSrkUuoSDW7jPRuiS3CBqxKMHy53d1lHQ
+	 O5oMX3fKqNu6kx+I9hdvrvSAv/vbaA9xf67QW0OtYeOKhhjlW1A/Z0tUM5eYo4+FF8A82
+	 ZZJoaKxwYqLEb8Bo+XsRnOS23fthGlTodthX1wlY9UBQ7gyjRyUeYbCwWd+scAD0XCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dymFGu82;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=bp15eQMA;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5472F606A31D;
-	Tue, 15 Dec 2026 05:02:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19F88606A31D;
+	Tue, 15 Dec 2026 07:19:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19F88606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dymFGu82
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 766D61F00936;
-	Tue, 15 Dec 2026 05:02:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797310949;
-	bh=T+bMcdoHZWxzx9ndHoPfIl9yym737m+sKMf+sf3psRA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dymFGu82cV9WEsrhM/mHKGFzWzPEZXvnjhSI6jNWaeBBd4KhJ6dhRwlM8SG4bpooZ
-	 +yHXKB7188M6i19ZyrQ4cfspLqe1sBhOti5rOsAn1bRC6B4HuzAotydlArA3gVv8QS
-	 M8268N13U5EuZJU7hbemJ5iyottL7B1WcQTT/KUZ34ykyXCGSCVTztjKWk8xozRIxs
-	 t6I4KhHjLL/4iojupNB8iuYYNQ0w/aV5r3Te8nGjAEGuyYkfVnr0e7qPHDVT4svzSd
-	 rfdRWa3c6cTVokrJMbfzBkZ/NDLu7EKBb1hi07xC5MmXpF2619kdcAIlrB4Uv/IVf/
-	 KygGxE03mjUNA==
-Date: Tue, 15 Dec 2026 06:02:25 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Henri Ommer <henri@ommer.net>
-Cc: dmitry.torokhov@gmail.com, job@noorman.info, Frank.Li@nxp.com, 
-	conor+dt@kernel.org, krzk+dt@kernel.org, robh@kernel.org, linux-input@vger.kernel.org, 
-	phone-devel@vger.kernel.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v4 1/3] dt-bindings: touchscreen: trivial-touch: Add
- hx83102d
-Message-ID: <20261215-flashy-chachalaca-of-development-cdcf63@quoll>
-References: <20261214145207.7626-1-henri@ommer.net>
- <20261214145207.7626-2-henri@ommer.net>
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=bp15eQMA
+Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 9CFDA53402F5;
+	Tue, 15 Dec 2026 08:19:29 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797319169;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=ZPU4zBAJp73eoMOlTiUR6q4zb+rG/ZGaXGT4KvH7LDQ=;
+	b=bp15eQMAtiL6jEbj3Eufy4huwS2qvp9X79qo6soVMGorYexqMZhaWqKaNsLuosgJ+Wj8Jx
+	2qnRmfXqcYOp01Es4w0/vEGthx1TVS8HCOEhpRiRFE/J3Szpuiu5tWdT6uOA7lyt1DgdDS
+	lhNNbXhHANqHWZ9KkIqs0w4nwFbUBpM=
+Message-ID: <3acfaf3f-3d99-478e-be00-3b2dc4227efa@ixit.cz>
+Date: Tue, 15 Dec 2026 08:19:29 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -59,43 +60,147 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261214145207.7626-2-henri@ommer.net>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] drm/panel: novatek-nt36672a: Add Tianma panel for
+ Lenovo S5 Pro
+To: Alexey Minnekhanov <alexeymin@minlexx.ru>,
+ Andrey Derkach <gabin278@gmail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Sumit Semwal <sumits@kernel.org>, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, phone-devel@vger.kernel.org
+References: <20261214143351.94173-1-gabin278@gmail.com>
+ <20261214143351.94173-3-gabin278@gmail.com>
+ <1c716f5d-68c2-456a-b791-7437f498362f@ixit.cz>
+ <6da489e6-76fd-4910-8f88-94f5e313a029@minlexx.ru>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <6da489e6-76fd-4910-8f88-94f5e313a029@minlexx.ru>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 03:52:05PM +0100, Henri Ommer wrote:
-> Adds the Himax hx83102d touchscreen chip compatible string. It is mostly
-> software-compatible with the hx83112b but needs its own compatible to
-> verify the model ID.
+On 15/12/2026 04:05, Alexey Minnekhanov wrote:
+> On 12/15/26 03:48, David Heidelberg wrote:
+>> On 14/12/2026 15:33, Andrey Derkach wrote:
+>>> Add support for the Tianma TL062FVMC32-01, a 1080x2246 video mode panel
+>>> based on Novatek NT36672A, used in the Lenovo S5 Pro smartphone
+>>> (lenovo-sprout).
+>>>
+>>> The init and power-off sequences and the timings come from the vendor
+>>> device tree (qcom,mdss_dsi_nt36672a_tianma_fhd_video). It looks like the
+>>> Poco F1 Tianma panel but uses different values, so it gets its own
+>>> sequence.
+>>>
+>>> Signed-off-by: Andrey Derkach <gabin278@gmail.com>
+>>> ---
+>>>   .../gpu/drm/panel/panel-novatek-nt36672a.c    | 152 ++++++++++++++++++
+>>>   1 file changed, 152 insertions(+)
+>>>
+>>> diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36672a.c b/drivers/ gpu/ 
+>>> drm/panel/panel-novatek-nt36672a.c
+>>> index a5c1b1b8113b..7550810be019 100644
+>>> --- a/drivers/gpu/drm/panel/panel-novatek-nt36672a.c
+>>> +++ b/drivers/gpu/drm/panel/panel-novatek-nt36672a.c
+>>> @@ -710,6 +710,124 @@ static void txd_x00td_deinit_cmds(struct 
+>>> mipi_dsi_multi_context *dsi_ctx)
+>>>       mipi_dsi_msleep(dsi_ctx, 120);
+>>>   }
+>>> +static void tianma_sprout_init_cmds(struct mipi_dsi_multi_context *dsi_ctx)
+>>> +{
+>>> +    u8 reg;
+>>> +
+>>> +    mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xff, 0x22); 
+>> (dsi_ctx, Manufacture Command Set, CMD2_P2) // Image Enhancement
+>>
+>> Please introduce functions and defines, look at other drivers how they do and 
+>> use datasheet which explains these.
+>>
+>> David
+>>
+>> [...]
+>>
+>>> +    for (reg = 0xe5; reg <= 0xf6; reg++)
+>>> +        mipi_dsi_dcs_write_var_seq_multi(dsi_ctx, reg, 0x40);
+>>> +    mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xff, 0x10);
+>>
+>> (dsi_ctx, Manufacture Command Set, User Command Set (CMD1)) // Basic Display 
+>> Control Setting
+>>
+>>> +    mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xfb, 0x01);
+>>> +    mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_WRITE_POWER_SAVE, 0x81);
+>> [...]
 > 
-> Signed-off-by: Henri Ommer <henri@ommer.net>
-> ---
->  .../devicetree/bindings/input/touchscreen/trivial-touch.yaml    | 2 ++
+> Hi David,
+> explaining all these "magical" sequences is on my TODO list for the
+> future, but that's next year's problem. Need to wait until the dust
+> settles a bit, otherwise it will be in state of eternal conflict with
+> the changes like this...
 
-So the first version properly addressed... Please use b4 for sending
-patches.
+Unless the future is already existing branch based on this commit, it's in a 
+future that has been already promised last time.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+What I pointed is a minimal few lines effort to at least decode the pages with 
+the data supplied.
 
-<form letter>
-This is an automated instruction, just in case, because many review
-tags are being ignored. If you know the process, just skip it entirely
-(please do not feel offended by me posting it here - no bad intentions
-intended, no patronizing, I just want to avoid wasted efforts). If you
-do not know the process, here is a short explanation:
+If it's not ready, then the close-to-mainline should prepare the changes. I 
+kinda hoped this TODO would happen before another contribution.
 
-Please add Acked-by/Reviewed-by/Tested-by tags when posting new
-versions of patchset, under or above your Signed-off-by tag, unless
-patch changed significantly (e.g. new properties added to the DT
-bindings). Tag is "received", when provided in a message replied to you
-on the mailing list. Tools like b4 can help here ('b4 trailers -u ...').
-However, there's no need to repost patches *only* to add the tags. The
-upstream maintainer will do that for tags received on the version they
-apply.
+I guess LLM with a datasheet from web/storage would still produce better 
+readable patch, thus I don't see why to downgrade to binary dump (maybe worse 
+than vendor kernel has?)
 
-https://elixir.bootlin.com/linux/v6.15/source/Documentation/process/submitting-patches.rst#L591
-</form letter>
+David
 
-Best regards,
-Krzysztof
+> 
+> -- 
+> Regards,
+> Alexey Minnekhanov
 
