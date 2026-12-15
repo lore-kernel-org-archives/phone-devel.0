@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377343;
-	b=Sniqr6lqZjmHMeooHalg4KgJTeJGFkCRWfmTI13fyBlONOG14IBNT31Uv915HnFZulpx
-	 eX72YEuj27Zb47PgNVc6VOeXHia69JoACtug8WMuUIjjZtJ7tQWTNnDBmIlJ53T/o13Hz
-	 k09B6pRhnCH/QDJ9qvM0t6Mxo2Ke6O8MPnC2eDchGMGmKbn7fa57/nPOyrLtxi5ZGVkYK
-	 8jrHfCIfXxRwtVQgktJOh0EsjYZ/FmDtuGkTGYn2mHlOdSb8QSQQC3855AY7/iepHltYT
-	 o5jOrpY357agI2J+kctak/7nu/AW9GN+AgF43fEwl8vKUxsg+mjAIfU3JyXr1JK6lzA==
+	t=1797377392;
+	b=JyLvgOaNCdtk6IMs0d/OP4yyg/xpYPhlX/viGpKtEDPW6KBW0MUgDa+GclOq746u+Am8
+	 5RcqYIAFEWP+QH44c1eVbkjzrFk2HVRWe3Zp+WV9XqmhRKtx7jG3flqK19FM02NWAaSIT
+	 huobyi9N1+vCgNyAdDsw52QWmBa7XMXcmR9BYtjYF+4EYH3wQe7cQ89d1qoTt8bh9QGxz
+	 V4VQGsYzuWLnISSszYY0PViQt3TC3w53LFrdP6hN2P/qI1tPigBV2Uvl1JC6tRGedBdAX
+	 YNus26Wk4NLhBEEf7lwQzcil9Zc+h/6X/zBI1rrkSVYWMkS7u8517wxAXyXaaS33knw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377343;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377392;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=nxlqVybiCCHgPledtQ4ziZcymQhYnN1J0lUAUuBUsps=;
-	b=NNmxmYXMt3HH8dfichgGm/K3kMGK2l+ENHEHVqiyForEOBVlvnOljltzD90Nsx26oBjt
-	 AUv7BJG7pUNqUgNSqRO/a5v9YdvFR3c7Uk/cU0mlXkntZdXjve+JMKI30X1rg0lkuaXvN
-	 YuFcIj/er0xCCKtHbe5zmAS3XjQKmkGhjix9iZhrxkfXxKG+YibEB+oV4mkeb7iqHTE2z
-	 VKz10M1R/6q2B3TY8IFUEyZ1zl8qyYZuvQVQuNTD1bDlouQWV8oG+n6e3OWJ1mJiiXnjb
-	 vovwadcClN+7sLCBKOGwtsindCqE8MuX6JxMkESE8AqHvUYHEsgLJdaohf6DxZQrZcQ==
+	bh=0/OWknSmbcISS+hAQZJ6+P2kNtgXmCTtEFSZ5NNKdZA=;
+	b=V+WFllHb2bIFewhbHInpPVDmJGPWD0PkWlSqB6fy9l5vLr5oy5XIq3BN1z6v1QsMDgIm
+	 wn5XxrfsuLsQh8NA3Ib6cbxIdiHoEcUZxE/Z4HL5zoZUJTiFQgieAPRqzxtBmnigytLnw
+	 5/cyQ7QUim3DTrtx2jHuj8qG587CjC7Qf09E8CGhu8VzNnTIJYz8f/AJr73azv0kQwh2H
+	 8m+BkUIUMlbGaZSfA7GaKXRskScPaaBTSuoaykzPmL55mYithM1uqiYPMjxS8YT8ggir7
+	 0B68G/ZJ2VszVYUWvd2SLYILSTNvWtRALW3VVMd1oZOj7nNk4QAy49mxNllzsnKzQYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ixit.cz;
 	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=k14uKTFz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=ecEhYXL3;
 	arc=none smtp.remote-ip=84.42.129.46
 Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C216E606A31D;
-	Tue, 15 Dec 2026 23:29:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C216E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB3FC606A322;
+	Tue, 15 Dec 2026 23:29:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB3FC606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=k14uKTFz
+	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=ecEhYXL3
 Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 602735340521;
-	Wed, 16 Dec 2026 00:29:00 +0100 (CET)
+	by ixit.cz (Postfix) with ESMTPSA id 5048F5340521;
+	Wed, 16 Dec 2026 00:29:37 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797377340;
+	t=1797377377;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=nxlqVybiCCHgPledtQ4ziZcymQhYnN1J0lUAUuBUsps=;
-	b=k14uKTFz+0LRBe9F5m/i+QDdsBY9nMMwT+S31kDpwIZe+Z/jsRT4k8Fgryl263TOyWz37N
-	EAbTlmEE55kirjvyKsFCXTyZPotPfKj5AirRm9wh1VZMc5A8gYBmNGLchGTItDlfgO5D10
-	urAkI1u/lkp0GorQJPpNAtlySEksQMs=
-Message-ID: <bba4e609-9d04-4df1-9970-b5d815fb10c5@ixit.cz>
-Date: Wed, 16 Dec 2026 00:29:00 +0100
+	bh=0/OWknSmbcISS+hAQZJ6+P2kNtgXmCTtEFSZ5NNKdZA=;
+	b=ecEhYXL3G2JE9K6ByVhVdqicgUfpFoWDxBk6y9iipB22BC6QJFvw032Dpi3Htbl8s92MEP
+	Tucpf8sthbuuyxvMaRZxZJqwVJpTt1ccosK+97V0H3aDTCurSiqYrlvKh2xy4fhvut18NZ
+	1glgqPCGJe9Lk8RFzyYONxtgoxQupSQ=
+Message-ID: <f5082a89-e521-406e-823a-bf68c057694d@ixit.cz>
+Date: Wed, 16 Dec 2026 00:29:37 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -61,8 +61,8 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] drm/panel: novatek-nt36672a: Add Tianma panel for
- Lenovo S5 Pro
+Subject: Re: [PATCH v2 1/2] dt-bindings: display: novatek,nt36672a: Add Tianma
+ TL062FVMC32-01
 To: Andrey Derkach <gabin278@gmail.com>,
  Alexey Minnekhanov <alexeymin@minlexx.ru>,
  Neil Armstrong <neil.armstrong@linaro.org>,
@@ -75,7 +75,7 @@ To: Andrey Derkach <gabin278@gmail.com>,
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  phone-devel@vger.kernel.org
 References: <20261215231018.168707-1-gabin278@gmail.com>
- <20261215231018.168707-3-gabin278@gmail.com>
+ <20261215231018.168707-2-gabin278@gmail.com>
 Content-Language: en-US, cs-CZ
 From: David Heidelberg <david@ixit.cz>
 Autocrypt: addr=david@ixit.cz; keydata=
@@ -121,44 +121,19 @@ Autocrypt: addr=david@ixit.cz; keydata=
  zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
  fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
  ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
-In-Reply-To: <20261215231018.168707-3-gabin278@gmail.com>
+In-Reply-To: <20261215231018.168707-2-gabin278@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 16/12/2026 00:10, Andrey Derkach wrote:
-> Add support for the Tianma TL062FVMC32-01, a 1080x2246 video mode panel
-> based on Novatek NT36672A, used in the Lenovo S5 Pro smartphone
+> Add the Tianma TL062FVMC32-01 panel, used in the Lenovo S5 Pro
 > (lenovo-sprout).
 > 
-> The init and power-off sequences and the timings come from the vendor
-> device tree (qcom,mdss_dsi_nt36672a_tianma_fhd_video). It looks like the
-> Poco F1 Tianma panel but uses different values, so it gets its own
-> sequence.
-> 
-> Add page switch helpers like the ones in panel-novatek-nt36672e.c and
-> use them in the new sequence. The sequences of the other panels are not
-> changed.
-> 
-> Reviewed-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
 > Signed-off-by: Andrey Derkach <gabin278@gmail.com>
 > ---
-> Changes in v2:
-> - Add page switch helpers and name the pages (David)
-> - Comment on the display on / exit sleep order
-> - Same commands as v1, kept Alexey's Reviewed-by
+>   .../devicetree/bindings/display/panel/novatek,nt36672a.yaml      | 1 +
+>   1 file changed, 1 insertion(+)
 > 
->   .../gpu/drm/panel/panel-novatek-nt36672a.c    | 171 ++++++++++++++++++
->   1 file changed, 171 insertions(+)
-> 
-Good start to get things at least somehow readable.
-
 Reviewed-by: David Heidelberg <david@ixit.cz>
-
-if possible sync with Alexey or others and if you manage to demystify the driver 
-a bit, it would be amazing when we'll know what the driver set, and we could at 
-some point do adjustments as the userspace needs.
-
-Thank you
-David
 
 [...]
