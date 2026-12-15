@@ -1,59 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797305472;
-	b=obBzUcYSnm3XrjOFStAj2RrndXtekQwSZAyMbygdj/M+PcNfd5w72K8YK0a+ktSa77+l
-	 HH0RS8aQDrn7RXjR1KLXPkxBUOEnXdjKlV0dR3+o0SiYByqcqz0os8nn6XRuMD3lUkRw1
-	 3c0TUTQPgehf4hyzBcVAQPGSLEzBSiKFYoJBHVd+uBX5sx5vCinnfwkCccL5V+n/Qc6zf
-	 OMmLQaqhNaebweUfJHzv+ByATBY/NCj108Vd3onDfudFm6nOs/QehYVrfW959Rn4fodO6
-	 jwm/NIUR46+QtDMRF/U7uYIr5xbPmpsmcGqXB1xk+bST5s8wEQb6tdzmpMeFGjEUksg==
+	t=1797308051;
+	b=AyT2tc9H86ejBTYOBrIpHvk3jR8SPfrq+HwOEdrSz1+cA8yHdEt7wo4tVIXhrxqj8qG4
+	 u6KruncWpDCzigH9FDuZdadzCYIkJvjPozXNAhaDUSWfXbjxrmIQjrcvNBRKUk25ZhGiX
+	 3Xsf9/9PNnqY3+/fWclTgDYvPcs294S7nLQa4Jddje9C8T9hznhJ3DP6vlPVJ//eWI/fX
+	 6QWVWpl0y0NGyWTAP1ElzeVMkMTNXordtohKHGU+pNRaR3bkUtGysoNZu8bnqd1g/b/NY
+	 YeHBOcd1RoUs4PV9ZxfJo6uahQfxzQfaS6vQZZAsP+PUnXoBJVyjbK3lJED8RTtnlOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797305472;
-	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
-	 References:Date:MIME-Version:Content-Type;
-	bh=BAuLnfQLQ4RhTyu7CbnHimPcaxRJx6rzjV8VAhAVodY=;
-	b=WOSLzwmS4PK370iGUiGf0wQW02JCXEUVlk/VOWEqq2BHbmuHAYVl30xutczpa3MLqZaD
-	 pGkXRSP7T2tevEe/ILZe8ZR1F98dBt2/km6Qyt6HP2kBiNCLHRd3jaSf2e9unXtBphCyN
-	 DmKJELgpWMhds+TK6B7cxN8f+z2TepysqGyLypR/KJc7qeSedbQhJ6BpKsyuy/ZVROe82
-	 IsirM4StypxdySThvLJ7RSGMkwvAcd4U3te2tK2wxVJTyMPkl5n3G8HD+xNVwbcFXAF1H
-	 vcypk8g1S3iDCHQA9VF5yTVu64HZwdDoHzrGnfUQs2Yus4jIAZtF3/fjfaGvqmcIcLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308051;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2RgZvrDRrh/HcgGtv9Vy2e3M0F/8r7RauMQXoa26VPo=;
+	b=n5tINpp05lcAhsdtVpbd++7CS7Kw7twvsR9qFnz7A+FJtoDwRmk+/y2P3VklugSJObNz
+	 gX4tPMyd05395EShHjviq8Dr3NBmMTUR2SuNYHbFgGEKMmqPTXRKc+y2oZsbxdMcjAk7G
+	 McfUqRt78Bw7/83eaauok1jyLQhb98UV1SW/ljunwAudt4SXaRkGsgzx6BaHdm3xP8y3f
+	 4JwCY2wtM6/1aejN4TMS55xY/c5gClGKB3cS1XFTofsxb/wqBZQJ7gujyXyLRvA7BFjJg
+	 d/Q/B1qAC1jShyY0wsMvs8HZWcFBvDVdjTV4y7/TWwbCET4oW7vbJtIya8Drh0qXXqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gkRLCf5g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2HSnJvl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 420E9606A31D;
-	Tue, 15 Dec 2026 03:31:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAF36606A324;
+	Tue, 15 Dec 2026 04:14:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gkRLCf5g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC8B71F00936;
-	Tue, 15 Dec 2026 03:31:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2HSnJvl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87FCB1F01566;
+	Tue, 15 Dec 2026 04:14:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797305472;
-	bh=BAuLnfQLQ4RhTyu7CbnHimPcaxRJx6rzjV8VAhAVodY=;
-	h=To:Cc:Subject:From:In-Reply-To:References:Date;
-	b=gkRLCf5grqxxVyACLKBMYbtJRZGoNVGQNsF9Us6RRbhVSrq1oGFET3czjTiENH07q
-	 GrdxjWikFDESISdEGcH7zyRmlFJJ8hVYsPWDZly3/eq7GjqgV6OmJMKgW9WHPqGBtO
-	 Xo0/QqoElWfRsUTOOo+Siw2xmnc1qFJnc9VIv7jTu5Y9EHCmwBoJOEighgAY6WEhx6
-	 FnqLQguI1ezdVcF4qM8eJem/Gh0q+Q2u0BTs/R6KaGwvugpyWfbRvaxIrCdFOenoUa
-	 u5gG0WZgKHPqD6EJ0ro2OWhJKln9oVQYRY5ikCXuEcdZ5CcdMQ/CtDqAtVRQHT9qRB
-	 oct7iyOQ1GgzQ==
-To: iasnezhkov@gmail.com
-Cc: peter.wang@mediatek.com,  martin.petersen@oracle.com,
-  James.Bottomley@HansenPartnership.com,  chu.stanley@gmail.com,
-  matthias.bgg@gmail.com,  angelogioacchino.delregno@collabora.com,
-  louisalexis.eyraud@collabora.com,  linux-scsi@vger.kernel.org,
-  linux-mediatek@lists.infradead.org,  phone-devel@vger.kernel.org,
-  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 3/3] scsi: ufs: mediatek: round scalable clock bounds
- to clk_round_rate()
-From: "Martin K. Petersen" <mkp@kernel.org>
-In-Reply-To: <20261207060537.91526-4-iasnezhkov@gmail.com>
-Message-ID: <yq1tskf5ifk.fsf@mail.kernel.org>
-References: <20261207060537.91526-1-iasnezhkov@gmail.com>
-	<20261207060537.91526-4-iasnezhkov@gmail.com>
-Date: Mon, 14 Dec 2026 22:31:10 -0500
+	s=k20260515; t=1797308050;
+	bh=2RgZvrDRrh/HcgGtv9Vy2e3M0F/8r7RauMQXoa26VPo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=D2HSnJvluzb6P4rF6A3XZEvk//vyT7OJ6Azlgr0sIOl87eY8xZGGRPcikjpkhmmDN
+	 p5f4EgThOAPSjR8c3cJcyTavEKRD33tFjXlAYHALVh2BdGEg/NOt5+Fgm5l/8peWE1
+	 x6K8MiWoSH3JwOYwqN/31vPu/4c5dDOXdKZxzMKpA+bY1zv7yuKMZcJKiKm+GhvunQ
+	 jgA9GDrwDFAtVvKKed19YlkJjeYZ+XjsvaPA9Q5KwGsnniDbVn9mFzkoatAbXR8+2k
+	 PQQ/miEWLVYbdCYL2lSuzBgDWsNuh7cRKH7F8z3DSqUdSTyWiU72hGGc89jCnIzp8G
+	 Z0qiz1oPtXgUw==
+From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
+To: peter.wang@mediatek.com,
+	stanley.chu@mediatek.com,
+	James.Bottomley@HansenPartnership.com,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Ilia Snezhkov <iasnezhkov@gmail.com>
+Cc: matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com,
+	louisalexis.eyraud@collabora.com,
+	linux-scsi@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	phone-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/3] scsi: ufs: mediatek: pre-UniPro-1.8 adapt and clock scaling fixes
+Date: Mon, 14 Dec 2026 23:13:50 -0500
+Message-ID: <179730176523.1442515.10431805620374420417.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130103406.96018-1-iasnezhkov@gmail.com>
+References: <20261130103406.96018-1-iasnezhkov@gmail.com>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -63,18 +68,33 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
+On Mon, 30 Nov 2026 10:34:06 +0000, Ilia Snezhkov wrote:
 
-> ufshcd_devfreq_target() determines scale_up via an exact equality
-> check against clki->max_freq after rounding the target frequency. When
-> a DT freq-table-hz lists a nominal value that a PLL-derived clock
-> cannot hit exactly (for example, msdcpll_d2 on MT6789 delivers
-> 191999939 Hz for a 192000000 Hz DT maximum), clk_round_rate() produces
-> a rate that never equals clki->max_freq, so devfreq scales down once
-> and can never scale back up.
+> This series fixes three bugs in the MediaTek UFS host driver:
+> 
+> 1. Skip ufshcd_dme_configure_adapt() when host->hw_ver.major < 3 so
+>    pre-UniPro-1.8 hosts do not fail DME-SET on PA_TXHSADAPTTYPE (0x15d4)
+>    on every power-mode change.
+> 2. Allow _ufs_mtk_clk_scale() to switch ufs_sel when the optional
+>    ufs_fde clock is absent, matching ufs_mtk_is_clk_scale_ready() and
+>    removing the need for dummy identical ufs_fde_min_src/ufs_fde_max_src
+>    DT entries.
+> 3. Round clki->max_freq and clki->min_freq with clk_round_rate() during
+>    ufs_mtk_init_clocks() so PLL-derived clocks whose rounded rate
+>    differs from the nominal DT frequency can scale back up in
+>    ufshcd_devfreq_target().
+> 
+> [...]
 
-Applied to 7.5/scsi-staging, thanks!
+Applied to 7.5/scsi-queue, thanks!
+
+[1/3] scsi: ufs: mediatek: skip PA_TXHSADAPTTYPE on pre-UniPro-1.8 hosts
+      https://git.kernel.org/mkp/scsi/c/9a1067d18319
+[2/3] scsi: ufs: mediatek: allow clock scaling when ufs_fde is absent
+      https://git.kernel.org/mkp/scsi/c/0f1689a9631c
 
 -- 
 Martin K. Petersen
