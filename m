@@ -1,103 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430119;
-	b=1pkiecEzfRbDD71tuZe6Th92ny76kIK7QuSZvHW+UTdPnTTUDo4pd0j/+XepYFdg65Vb
-	 9s1+2BWpDcpi1hKcGYvqg7vls+rNEYoBIncezAOuJ4DuYOtJrOFc6xtgpHMNHGwl2WSFN
-	 ipkFoD9eNLv5knEVqFbJ9gcY8kXdK81KTNByWmEkxW8Ql55RoQyCtNA5TwUKncgFfh12H
-	 DT4E26GtFIVCKX6UA5SV+HXBgAd0cQ+egW5c6/Bz55CFzeMIy0ua9F5JQ+T+FYycL0Qo5
-	 s/5YP2lezrx23SXMRuEh4s6yvvy7Jz9YotVAblNPaBc58dheyGalnXCu3RSi7vAgBmg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430119;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=qCdanTa8mJTp74BGHh3U42vPyc5iNX3ziA10aEK987M=;
-	b=uJM+x4OHGu9uxl8LhYRRXU8WrCewUUjwMPyyIyEMKTZOeXLCC7wwC9d/ErUZNRtn9sBj
-	 wINT/wBlYagrY210s0dNohJMdP0zELFqoQnT9AVI23eKnsdIj3e6E6Ki91eqRBioOyI9L
-	 K/ZbksltftUKGO61yUWx9v+4eL1/DXOSmQinTSYFWP3YFRQ/RtHOUqId8TG+Z/ve5Edjs
-	 //LvVwa0qnwJaPdQcX54eBca1W3cHXN+GPLYse3wenEa6vPlYbfjuo7onlaHM6MAi98d0
-	 M74kC47sItVNEFhA+ttCTcIBr6s4Hag37bYMtBZPVp7yEgLUbsuqmxGrqFQW0Ed9J0w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fqQ6FzZu;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797436965;
+	b=NZ1GhuUcT6gH9+RFjKDDc+k3IofFue86++2BYBSmipgPmsxEquAkIeasS4jsVVltkinw
+	 SJeLt5uDvav3OhpokxT9Ltt2MurT0FcsryitA/brhpiUuUukgpca6BqMvgeasbtr+kT5i
+	 kDDTPYahev7a+mbzlEmbAEUsA4vohxN3PHrs1DA3bTU0TouhPpG5wo4g3kALAamiGR+Gl
+	 /B5ujZc1iC4n62yIv5S30hAbRAkr8GEnEQLvbSwSkq4YlVeZuM/YFoVv2yVgGVJpCC4tV
+	 KRRYxdFAMmkX5w02t+tpHoyN26mEMr6/4n92O5yEyQHsaX6u1T9HSie+jhiRJFI/oUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436965;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=G9B+QO786f43YGU8P2c5QyNUBS9xruxpifV/GkHR+3E=;
+	b=Ewv/3DCGP2ZBF6ojIkvVKFXbz/S5Nd1Z1FllXy/0TTwF7lOzXmAO72E9alB2J6WHY7fn
+	 c37uGCWnNwoNTe4G5NkJcM1BLmnrshxRPRQJQvqnMNdbOqMdB33J3JpIhL2940Kc1Gqrd
+	 21CWU5SeY7+brIO3j/pXrjfOfroFXasaZXdONkWnenuRwRcRi/0rpkDi+TB0qVgTVGYtP
+	 hk+fMpQcS94ZouyTqz3RyLqBDo3Q9P+mUkmh+n6GmftNEkMCnYo5qEm9t6C3I9ld6/z6s
+	 uuxVe81JbeSWXU5N0sLTXrYtxhhi04ZMCWwCQblIo/BbZds+6S9i80GdWyLcwBf7S8Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UCYTMunm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1DD1606A31D;
+	Wed, 16 Dec 2026 16:02:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UCYTMunm
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797436964;
+	b=wc90JYWQm92tg+iEqvGZBjcWQECBL/SNFKHlAzgj9RuMuQjyF2TvRNbqmrUqm54koGif
+	 i38wBSt/eITXURe6GoXQ3Vey7xY30TOpZnEs31sBR4uYFfrWTogIO7ze2ccNDkD+9u4Wq
+	 e+o0ERVTZlPHtbaa0Q/lVwNyBE2BfHTcd25uwM6Edf4ZlbY6B7jXgr5utLgAZ9uKM0ngL
+	 lHsNRj/M2OntJVr43p9uPN5lwcD3Sb6RmKOy5s2dTODMVR7aQC/8harqnd+dCeLy1qYex
+	 LU5OuFFPmVScyw2VQElSiule1S29h0cwONa8/OyIKAPrlaeQzng5Z6kAhF9jPStcfcA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797436964;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=G9B+QO786f43YGU8P2c5QyNUBS9xruxpifV/GkHR+3E=;
+	b=b8b61sUHj53AoWFN1DF5swly+EaIaarYz7YhBlKvfaLFxtvGr1QVUzl9PvcsTsEJdyzz
+	 weWIGGzoT5ig2VuaU2woZaV1H8LKsffprfwICYaWmBbN/PMu60oGtD84WXrtpUiqajqyx
+	 Ew66VUcuXiXlbWBr5yi99mbXfTGc9UU3LutQaRr4h8ZTyeTg9s6TUlg1D0DmDui/v9cYr
+	 spn3Gp45UP4judx6FvOjlMEDg/Gb7V6XMkKaBFE8MNthX5DP4Zto6iUeAS8IEAnXXF7dw
+	 lmVDbPssnAbiSJE/UR1Vvp38+TV8VCF7blURErDWS6U8Wi/8XlvUh/0Dh59SCbljkmQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82462606A321
-	for <phone-devel@vger.kernel.org>; Wed, 16 Dec 2026 14:08:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82462606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fqQ6FzZu
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b5f0fe6f68so416545a91.2
-        for <phone-devel@vger.kernel.org>; Wed, 16 Dec 2026 06:08:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797430119; x=1798034919; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qCdanTa8mJTp74BGHh3U42vPyc5iNX3ziA10aEK987M=;
-        b=fqQ6FzZuw4K3cOTYQaKw+2wteOrqie0Rr6Lodfvk3MbELPkNzQKrxRjUbUz2XQ3258
-         GksLE1cEGl/Mj5DvO4en67pA6Ust61TchBZp40uZKnspwHCiHhg3PlMQ5xHEiVtSNnch
-         bXAgnPIqDboAvFZkeKAjxp9vn47PN9OrCLDJ/hXWJunWlEPmP+LJKRsUG78XinbJ34cx
-         tAyxqKerdE7jXN7BpD+MhWZVsLe/Skw7ga5srKfDuZFINiqeUrcFx4XaDh7K7Zo16LCT
-         lwHcjk0DNB4puAYv7ZQUAamwd2AFGxykcegpBDNHB4XbmJyj8FT6aHkRN/yU9pk6cPao
-         USlg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797430119; x=1798034919;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qCdanTa8mJTp74BGHh3U42vPyc5iNX3ziA10aEK987M=;
-        b=zMWyR+WHs4nVgFQgtzh0k1dH6XBGP1hzSuu3GqXe3kiORqa5Jx3GHxV812o3ZLOOrc
-         IzlYUhPzSVND1J72c5me058zYYHcV+lzt5q6DJG8ZOlZ25HHTIH5i9rIXL+fMfrX9UfA
-         guwpAO+DWx+a5iSYLNQfdTOga50MGLk+fO2g1t05EusMHEVk/rnIITfxcBpSvwJCXvN7
-         tF2euZVl5GBwUHYSrMjIwLnpCbUHzyZAC/U7KpuQLIuNycf6T7YRWfEF3XrGSnvu0X7d
-         T1ooRlPnAL5FQ0Fy+E13+hJprk7HGUDECFXDNrr8lbaOzL3qrvHGqvLKlPdtLb28oTm2
-         Tk5w==
-X-Forwarded-Encrypted: i=1; AL+hErHqyIoE7SZyYkb8oaZx3EctkkKN5CXFkO7SHR2lwvvZKdseOogwpiZrjKAGf6FXqum5nnG+WteyjkaUkA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGdw4BjA3GUHKj+sX1wP8Qe9gBmDhRYWtZwQLWgxk0x25fMOYf+
-	VD+qmg5WXWoPKs+uwZtomkUBqoR9dxDj91d9AOmR+0Fn7cxNnYW3T8tF
-X-Gm-Gg: AZFdTZdAamem6igFubAT0NpSDizPEYJCStY/N+8Wg5QFaExftvvI+pQfBYQeIzP4chM
-	l4Q4uNrjFBB1b5JfwR9Y6cTVvqp1Inn4Ew/w0t36uIhwX7Xtpru1f8p7dXxn/Gj2IpEpruUxkQZ
-	5CsDz2w8WrdjGqIyh6CCOb1CIERI85hNQM1rEOboX2+tF3UD/3O3NE5mNsLX5CNU5+Jd2b6lU58
-	sa1dxFZ9f1SJ6aWRQoL7mRhb8toHTzsg6JzLXUOB2R8HQrgqobs6EbcNvC8tttqYqMESwlZW3fw
-	Y1pUov8vp/q/4CqHJE7uSWD4hqd192cJiBmuK7xn0jiAf1YmYwwUmvW2skFMhWzrB1dFL0oywTo
-	UBE91P/V+lkB4mDvrgF2Aa1xMOLxcKzch8GL7dwyFhNXwoWEsMNfAsA9/bNhHlkfu9cHKnGzzo0
-	sI/CURmajq+zLHTp5Z649v5y3+Sv+WhwY9RNoQ4eHb2lOhhChvNZELrzMQF6EdCHTLKu8WWnPVk
-	f98fn066SYFoEMv+iH9Vj/Ncs+9YObrFunvFA7r/y0xMsAzXDv2AUBsMdVirpp8QExwBYds2w0J
-	UkOi6aeYCUMB8wcUrC8vQHNEGkEWlXMZm10rJum/SVDbtTKZBPV/QQ==
-X-Received: by 2002:a17:90b:35cb:b0:3b4:9d6:5be1 with SMTP id 98e67ed59e1d1-3b9461c6e2amr4669072a91.4.1797430118773;
-        Wed, 16 Dec 2026 06:08:38 -0800 (PST)
-Received: from localhost.localdomain ([240e:36d:b0b:7850::a60])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef797055f3sm5324638b3a.16.2026.12.16.06.08.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 06:08:38 -0800 (PST)
-From: Jianfeng Liu <liujianfeng1994@gmail.com>
-To: git@fhannenheim.net
-Cc: andersson@kernel.org,
-	casey.connolly@linaro.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	drgitx@gmail.com,
-	jf.bobier@gmail.com,
-	konradybcio@kernel.org,
-	krzk+dt@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	phone-devel@vger.kernel.org,
-	robh@kernel.org
-Subject: Re: [PATCH RESEND v6 2/3] arm64: dts: qcom: Add sm8250-oneplus-common.dtsi
-Date: Wed, 16 Dec 2026 22:08:29 +0800
-Message-ID: <20261216140829.3579858-1-liujianfeng1994@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207-kebab_dts-v6-2-94aecc0b5bc5@fhannenheim.net>
-References: <20261207-kebab_dts-v6-2-94aecc0b5bc5@fhannenheim.net>
+	by smtp.kernel.org (Postfix) with ESMTPS id D7DD91F01562;
+	Wed, 16 Dec 2026 16:02:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797436964;
+	bh=G9B+QO786f43YGU8P2c5QyNUBS9xruxpifV/GkHR+3E=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=UCYTMunmuoPS7BfOXViUtZsZSLxPmLN0PIaWZytoryxIUbnr0RKC3VrEMvzgTRlo/
+	 pdX7lb6RDP6lUSnRR+qlj0TaVdSp1a5v6KO21hEMduYCvvgfMubUNpSBUyjYea1Dkv
+	 yv8pBwGjAW2Ryz0TW0FWXrcsdrUUaw68eoNnj/hmL6fOrq2Ml/zDzH7/O5I5umJvER
+	 3APs9ZZbp9dquLoAwTtdcGCuah2ssodA1fiK49S37UrDGewseHwLuBMzDktb3EZzqr
+	 JhzNtKj9P9zsYMg2ODMrOIEQxVExJzofjNfR2BmDGelW3FIJRnRtKPt2A+2QnjNFBp
+	 0kEnx1kKuTspA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 38E1A547C5;
+	Wed, 16 Dec 2026 16:02:43 +0000 (UTC)
+From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Subject: [PATCH v2 00/14] ASoC: mediatek: Add MT6983 audio
+Date: Wed, 16 Dec 2026 21:32:40 +0530
+Message-Id: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -107,53 +83,142 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ7CIBQFr9L8tRiglqIr72G6QKDyTSwGWmLTc
+ Hehbl1OMm/eBtEGtBEuzQbBJozopwL80IB2anpYgqYwcMoF46wlqupELQY9MS3tRypUf2o7KIt
+ 3sCN+9tpt+HFc7k+r55qohsM4+7Dud4lV7385MUKJkIJ30pwNNfK6Kuf9UfsXDDnnL4vRKK24A
+ AAA
+X-Change-ID: 20261213-aries-audio-d307f06a7435
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ bui duc phuc <phucduc.bui@gmail.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+ David Heidelberg <david@ixit.cz>, Stephan Gerhold <stephan@gerhold.net>, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436961; l=5606;
+ i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
+ bh=tkJV1NqkB/eOcfiJBiiVDvyJV/MPw/rZNeS4DzT3F2Q=;
+ b=29TW9MeYidgyxd/+6RD+RcK2Rc/VByCI4r4D9QwkVuznWzCdjIILT1TFeoX1sotB2xPrV1xfE
+ mTX4mLVdFCIBbxcEhMsIzqk+4OU5efTK6TyzeViXNZ4LEuD6e6ivoPV
+X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
+ pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
+X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
+ with auth_id=1303
+X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Reply-To: venkat.yadlapati@yahoo.com
 
-Hi Frieder,
+Audio for the MediaTek MT6983 (Dimensity 9000), on the OnePlus Pad: four
+TFA9874 speaker amplifiers on the enhanced TDM output, and the analog
+microphone through the MT6338 codec over MTKAIF.
 
-> +			clocks = <&dispcc DISP_CC_MDSS_AHB_CLK>,
+The MT6983 AFE is close to the MT8192 one and is added to that driver,
+after making its SoC differences data. The TFA9873 and TFA9874 are added
+to the TFA9865 driver: they have its control registers and no DSP, so
+they don't fit the DSP bypass of the TFA2 driver RFC [1]. Their board
+settings come from the NXP container file of the device.
 
-I hit an intermittent boot hang on a OnePlus 8T (kebab) running
-Armbian's 7.3.8 kernel. The image combines this framebuffer node
-with native MSM DSI support. Armbian carries a port of Caleb
-Connolly's out-of-tree Samsung AMB655X panel driver from the
-June 2024 OnePlus 8T series on dri-devel [1].
+The first two patches are MT8192 fixes that can be applied on their
+own: the ADDA events fail since v7.4-rc1 on boards that set the audio
+pins up with their default pinctrl state, like the MT6983 one, and a
+stream open across system suspend doesn't resume.
 
-The hung-task stacks suggest a deadlock. While preparing a display
-clock, simpledrm held the clock prepare mutex and waited in runtime
-resume via clk_pm_runtime_get(). At the same time, the MDSS runtime
-suspend worker was waiting for that mutex in clk_unprepare(). On
-some successful boots, msm registered first and simpledrm registered
-later, leaving both DRM cards present after boot.
+The MT6338 needs the 26 MHz audio clock from the MT6685 PMIC clock
+buffer. That driver depends on the MediaTek SPMI PMIC MFD, which isn't
+merged yet, and will follow once it is.
 
-I rebuilt and flashed an image with the clocks and MDSS_GDSC
-power-domains properties removed from /chosen/framebuffer-0. The
-image booted with the native display driver enabled and exposed one
-DRM card.
+Tested on the OnePlus Pad with PipeWire, on next-20261211 with these
+patches: speaker playback on each amplifier, microphone capture (speaker
+to microphone loopback), and suspend and resume during playback.
 
-The framebuffer's clock list includes the DSI pixel and byte
-clocks. Those references let simpledrm prepare clocks in the same
-display pipeline that msm is trying to runtime-suspend. Could we
-omit the framebuffer's clocks property in this series if scanout
-survives unused-clock cleanup with only the firmware framebuffer?
-If that setup needs the clocks, could the follow-up that enables
-the native DSI panel also drop the framebuffer clock references?
+I used an LLM-based coding assistant to help write and split these
+patches. I reviewed every change and tested them on the OnePlus Pad.
 
-The upstream Elish and Samsung SM8250 device trees omit clocks and
-power-domains from their simple-framebuffer nodes [2][3]. The Sony
-Xperia Edo device tree carries the same clock list and documents why
-it needs it to survive unused-clock cleanup without a panel driver
-[4].
+[1] https://lore.kernel.org/all/20260802-tfa98xx-upstream-v1-0-4dd55cdd658a@ixit.cz/
 
-The cover letter mentions follow-up series for additional hardware.
-Are there plans to pick up Caleb's AMB655X panel series again and
-enable the Adreno 650 GPU on kebab? Armbian also carries the board
-DT changes to enable the GPU.
+Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+---
+Changes in v2:
+- Rebased on broonie/sound for-next: v1 didn't apply (MAINTAINERS
+  context from linux-next) (Mark)
+- Binding subjects use "ASoC: dt-bindings:" (Mark, Krzysztof)
+- MT6983 AFE in its own schema, mediatek,mt6983-audio.yaml, instead of
+  in the MT8192 one: its clock list is the MT8192 list without the two
+  infracfg clocks in the middle, so it can't be the same list with new
+  clocks at the end (Krzysztof); the example no longer includes headers
+  from other trees. All bindings pass dt_binding_check (Krzysztof).
+- TFA9873/TFA9874 added to the TFA9865 driver and binding instead of a
+  new driver: same register interface; the container parser now checks
+  every offset and field against the file. Cc David and Stephan for the
+  TFA2 RFC and the TFA989x driver.
+- New patch: skip the MT8192 audio pin states a board doesn't define
+  (the ADDA events failed with -EIO since v7.4-rc1, breaking capture)
+- New patch: restore the MT8192 AFE registers and buffer addresses after
+  system sleep (a stream open across suspend didn't resume)
+- Sound card: the speaker link no longer ignores suspend, so the
+  amplifiers are powered down during system sleep
+- Review fixes from the automated review of v1: no unclocked AFE
+  register reads after resume, AUDIO_TOP_CON updated through the audsys
+  syscon regmap, match data checked, ETDM format from set_fmt() and no
+  64 kHz, VUL12 capture in audio SRAM only, SRAM buffer cleared before
+  use, card requires audio-routing, MT6338 MICBIAS voltage from DT
+- Dropped linux/mod_devicetable.h and the code comments referring to
+  the vendor driver; the file headers keep their attribution
+- Link to v1: https://patch.msgid.link/20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com
 
-Thanks,
-Jianfeng
+---
+Venkat Yadlapati (14):
+      ASoC: mediatek: mt8192: Skip audio pin states a board doesn't define
+      ASoC: mediatek: mt8192: Restore the AFE registers after system sleep
+      ASoC: dt-bindings: Add MediaTek MT6983 AFE
+      ASoC: dt-bindings: Add MediaTek MT6338
+      ASoC: dt-bindings: nxp,tfa9865: Add TFA9873 and TFA9874
+      ASoC: dt-bindings: Add MediaTek MT6983 sound card
+      ASoC: mediatek: mt8192: Add SoC specific data
+      ASoC: mediatek: mt8192: Allow a private regmap
+      ASoC: mediatek: mt8192: Add the enhanced TDM output
+      ASoC: mediatek: mt8192: Add MT6983
+      ASoC: codecs: Add MediaTek MT6338
+      ASoC: codecs: tfa9865: Get the chip data from the match table
+      ASoC: codecs: tfa9865: Add TFA9873 and TFA9874
+      ASoC: mediatek: Add MT6983 sound card
 
-[1] https://marc.info/?l=dri-devel&m=171977260119406&w=2
-[2] https://github.com/torvalds/linux/blob/v7.3/arch/arm64/boot/dts/qcom/sm8250-xiaomi-elish-common.dtsi#L43-L50
-[3] https://github.com/torvalds/linux/blob/v7.3/arch/arm64/boot/dts/qcom/sm8250-samsung-common.dtsi#L15-L22
-[4] https://github.com/torvalds/linux/blob/v7.3/arch/arm64/boot/dts/qcom/sm8250-sony-xperia-edo.dtsi#L39-L52
+ .../devicetree/bindings/sound/mediatek,mt6338.yaml |  61 +++
+ .../bindings/sound/mediatek,mt6983-audio.yaml      | 287 +++++++++++
+ .../bindings/sound/mediatek,mt6983-sound.yaml      | 109 +++++
+ .../devicetree/bindings/sound/nxp,tfa9865.yaml     |  29 +-
+ MAINTAINERS                                        |   7 +
+ sound/soc/codecs/Kconfig                           |  24 +-
+ sound/soc/codecs/Makefile                          |   2 +
+ sound/soc/codecs/mt6338.c                          | 284 +++++++++++
+ sound/soc/codecs/tfa9865.c                         | 531 +++++++++++++++++++--
+ sound/soc/mediatek/Kconfig                         |  11 +
+ sound/soc/mediatek/mt8192/Makefile                 |   4 +-
+ sound/soc/mediatek/mt8192/mt6983-sound.c           | 227 +++++++++
+ sound/soc/mediatek/mt8192/mt8192-afe-clk.c         |   3 +
+ sound/soc/mediatek/mt8192/mt8192-afe-common.h      |  26 +
+ sound/soc/mediatek/mt8192/mt8192-afe-gpio.c        |  10 +-
+ sound/soc/mediatek/mt8192/mt8192-afe-pcm.c         | 208 +++++++-
+ sound/soc/mediatek/mt8192/mt8192-dai-adda.c        |  65 ++-
+ sound/soc/mediatek/mt8192/mt8192-dai-etdm.c        | 324 +++++++++++++
+ sound/soc/mediatek/mt8192/mt8192-dai-tdm.c         |   2 +-
+ sound/soc/mediatek/mt8192/mt8192-reg.h             |  52 ++
+ 20 files changed, 2200 insertions(+), 66 deletions(-)
+---
+base-commit: 8612adb574a470c02553310f8f5dd399010bfc83
+change-id: 20261213-aries-audio-d307f06a7435
+
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+
+
