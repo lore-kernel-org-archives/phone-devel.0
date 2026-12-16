@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797454814;
-	b=vQw2jSctyyIGoi5a8o9q8XFjDyIF6e7A22pxUdsnE/gVYcaiFPzGaZHBpKvzbmhQDpgE
-	 PMA6JapJ+UCRwQeyyxmLoWhFyPRcV8PmDvV5YhCq4t+7CnqX1eEzVJ/jLBx5siWVp6czj
-	 wcelYhFdmzwR65CwWlLRDUX5bcF9pBNEdqv/SB8Hi4EewvnqR+OSbu26khzOfNDHIHBMS
-	 dhblg4REeR3oQg3KSOw4ObsVM25Cs/OtJS4wIF8KZGxwb1AvbvvLJ1HFdbZPnCJnNDFMB
-	 TO3/xuAXeW3HAOa/mAyViN3qTLVN+VW6DG5rq6MXgDjKwGMKnBRlx0W1vXoEwfkwKfg==
+	b=qHEjU8hIIkBu0rwUMZ2nwI1bPyQ6uCFIkuaCxEjO+k9pLmAJMyqY/SJqt25HCBNe5APe
+	 sfa8DIL/xApStp2uuTRQUA2pcs42nv9fhwBD43hDVO6HvqkCVjzp8Br/3XJAAq/J4EXRm
+	 akfT9RMzJkBdlH13PswQH7PbYaiAmQAuVmv5szTrD6vvdRJ+FViLq2IvETXQD/8bGTaNi
+	 4F31H/MnX86tpUUgtHs1apv9zgLlh+7jk9Nu8T/g+PDjoweh4rD8ksyfWEFaQszJ9tmuU
+	 WhCs5a6POEmVU3nKvK/JvnDeDt46bMoezfES5V71kz3hTc6PE+7uyHEUflVpFMSpd7A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797454814;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=w0xglgMuFdn1A+WE3opuZ+E8RsBXFS3HOAsXFSbnbVc=;
-	b=NDXWFoGfZhlGMoLAGynG0wzKZqHFb3KLo8HaKWH9XmFJTUDbbLgz+QJzeT7geJiABQm2
-	 hQ/WgBjFnzJ0gre/ZnfSs4sGfKqJZnmK8+fzibr5t1NgdRoMLY5i2FFmbuxw0Lsr9pTsv
-	 BlIFfiepinmX4OBYvupA0/8UCNa7VTjaJzrWgeTtbFJCJjjNRjq5M/Ub9KaQglfc1OkeC
-	 DUa6bynH4HNUYxZh7B3gfOK8UrRdGWaym3CmLJ4SkVQJDpHW7m+Y7mVmOAzsbJWVCMFjK
-	 Z0EkPmmZ79ukwDtV2lWtJthqu2gdcBjIaDGhiwrfI6Qq3pKyylBlon5NJzrYMnLQS+w==
+	bh=mv7RX1RgyjPiCYXpzLTxRpvCaAp3IRTFlggkI08aFE0=;
+	b=fvCLprMVAtN6D9MW250Hmur72x4aivQ07xGr/sTQZmhUTHuFWMz8j849c7OEVKmh/I7+
+	 Vm9cQruHM8Ru0o8QioyCQmTS/VgdJzlq59Ayd9hPrZBLZVvGnlCz/ZA9cOqEljB3mdewe
+	 DlPjuUk2XQKSFUyCu3L/2Hb1rcb6vzKAtUzIyzOCue4Y3QxETJyz/7qVY27NwHxXMXcAu
+	 bxJ9XVO3lrgHAyeMVovyCZ6aOcZbtueQZ+tZb/XVaZpWxGu32t8ubH5npuhtBQkefeGWp
+	 BeEhf0pXkPw+PKUJ8IjkCfisr/NIsFZXtD3W/kEz5OSCpw8K3yNPRKPJFaFGTOQb5rQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iptskA/X";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h/aPEgDj";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68886606A33A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8409606A680;
 	Wed, 16 Dec 2026 21:00:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iptskA/X
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h/aPEgDj
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797454814;
-	b=npJGzUwQtEMt3nCe/5VaHyteTGq8iUi9GCArvyR+2XdWm2sxL69j03ZTH2PdZzUy5RDg
-	 AEFthSMBK7xcUGbZ4JhFfNeYx5xq9L/S+JKWPR/gkGMAQUadOTAbBl0ZqP1e1bFWs+Jnq
-	 oI7qJMgsacyduNUGY4sidCE6fKAphK113CUuuAMHE+1NFS1sj16x2JFXNamkn9/bJPcGE
-	 dl9GwcoDNQxTR/eEOAjNiJHCGbbcRrAjLmHNwS/iF4yXlDvYjy9GHLl9a+SRjucAFjoAM
-	 DfFAM9GiHyyBPGTNTnrQc2U5LTHQDdCNQp6gjzhYC1RgT5HdtBA5y053JusLweFKpUw==
+	b=cgcV8U6K2WPJaPEOCHtuLJjvIv+u9XbTEKGUNljGlGXqqpPS9SYN9TkCjKB8LMCiEjpg
+	 rvU+Q66EBtRFEnggrSZ4ryv/YKqG9bELfE518b7xGiDbBJjQPbNlGm7eVSh+1AdB+aKsX
+	 s3Up7bksT7yDdcN5O7hPmWBU0afPt+IEw9G8ne/zn3PetRKDN3AZ4l1SyjdcxmfFp7Sc/
+	 JR3VFiu8olzhtSofvwrwZTqQP8Dhp2u6SSaadq0IjCrBS0DI75/vfNOm+HOFZ+spaq7Nr
+	 5jxALkjn882yw9HZL2zNAyr1fvoooE8ETg6pqVWvYPpN0OjsmpK6IyefWb1beQnowEQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797454814;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=w0xglgMuFdn1A+WE3opuZ+E8RsBXFS3HOAsXFSbnbVc=;
-	b=gSFo8AcriuY4MI1JTjNwHqKWto1IHC70ElDETRl5k4OunAiXK9ghin1gABI09yfrnBiF
-	 SAlNTHCBct/djSgch33w+vH4RmV1rpIkhO13JRhchPHxO5BSlZAEXLzSWgqf6nTyrJTrq
-	 ROCsdZAfOCudgbPr4jh7MUcwYslo1QNg1mI5u98h0/cHCTHfM8I74iMg57I8r7dgajaFT
-	 GpR0Fa50eoyjRF56/YwTGXbJuhDSUXWkJL4ct7/z762ydN6totes/ZdvjT19bb7Urgz7E
-	 o01Wik1sKI+YbPiXKczg3kknH3e2NsT8cx3npYWUQy21VarjRX468qngnGrqVv0ixUg==
+	bh=mv7RX1RgyjPiCYXpzLTxRpvCaAp3IRTFlggkI08aFE0=;
+	b=CQMfse19heR4FTvWewq78tCLuXdHPNfbIvMQN09EEX7If/gou8alH9R1hgACp9NTXLjk
+	 kELWUCAS8FyEC27VYHKL5sBqpO+Wh6mKQLD9CR+C+dnYYBhiTQcdL2NguXPeedXG9rT6z
+	 xtfyDpPCwXNH+G5Z6stvg//86XM33PfPg8hc75YQ67HmJbWu59wbWi6106v4zDk/uHBfJ
+	 lltRA5Y4RW5qeuaGA8glbBHQnQZIBHjz/FvBkKPDVVNXCkcIOnStaAMUd029DSRnboGwT
+	 NazXIX3BbkL0Q4ZwxoB+UlPbVMpMhvQ1Jga5nlVJBu+jJFkyXzeKq07b6XqRZ0eKN/Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7A78B1F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id E598E1F0156D;
 	Wed, 16 Dec 2026 21:00:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797454814;
-	bh=w0xglgMuFdn1A+WE3opuZ+E8RsBXFS3HOAsXFSbnbVc=;
+	bh=mv7RX1RgyjPiCYXpzLTxRpvCaAp3IRTFlggkI08aFE0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=iptskA/XNh/6FQuOQCsIfWLSVueuXil7nkE+pdCzg3DRa9DuDr01zsLnZ4AjtP3+X
-	 UxXR1Vtp8HWys52hyB7uXzsdUBIhbW/AVCJ7j/sTvxUs1OjT+RHcz1UmH6nbB4U6gd
-	 ILFCccJ6p53oc27mLWpbdyKEOMwxEkrwV5SmEhnqYSWtNDtIJ3XDLPkawrCvMtn99n
-	 N59TzmhGSzQAHhjyIp8LcF1VoiUiEwm0+bEL13tE71/S9ctFBjGuoI8qLDQOQI0bEO
-	 6Rwcx8IjXqs3i2bD5ygbqemfLiKUGUgBnU++ZQ1MF5HOVAxrWC+OM9YNGbWhY2hw+Q
-	 ULW74n4I6zW2g==
+	b=h/aPEgDjtzZpmzQ4PjNovQ0sYCeAeJxUsJECLAQU2S0FoTdDOF8ocV1inJPSfVwXs
+	 L7p40CBn+UrL3U5n1Z6trGdqWjchh1gVctB00hg7SjOFRQM+5t4HJ2OPQGfO8WEh8K
+	 KmQiDCem/6Zb+KQS28fYrYCxqoWsQPjZlnt/xScUK9lbbjyySdKdafwqzw++lzxMgB
+	 UM3ioMTBkqhSU4BPLc/3NZi08KJ8a7rpwx0jmDy7CKGL3W23YJ0MY1KAUrtMYGoTJy
+	 GN3XEmitGU33FcZlqi5VGE2G+GlKonu1QV2SDa0BPdsFm3He415B9erxV3Gv5bybll
+	 LISeNDpf+rICA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0588A548F7;
+	by lkml.kernel.org (Postfix) with ESMTP id 71D47548FF;
 	Wed, 16 Dec 2026 21:00:13 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Thu, 17 Dec 2026 02:30:11 +0530
-Subject: [PATCH v3 02/16] ASoC: mediatek: mt8192: Fix the AFE unbind and
- rebind
+Date: Thu, 17 Dec 2026 02:30:13 +0530
+Subject: [PATCH v3 04/16] ALSA: memalloc: Look up the SRAM pool by the
+ generic sram property
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-aries-audio-v3-2-d756b6ec56c3@yahoo.com>
+Message-Id: <20261217-aries-audio-v3-4-d756b6ec56c3@yahoo.com>
 References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
 In-Reply-To: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -102,11 +102,11 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  David Heidelberg <david@ixit.cz>, Stephan Gerhold <stephan@gerhold.net>, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=1821;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=1109;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=HHSVX6jBJFj7Z8ZMcosQ9zd72Xf28vTa8H47rR/NHL0=;
- b=7zqA67ZgkvQyHL7titCXHAnsQRqgiN0ki52km4EcvBbuHpLXQHLbC+5l+Bxa+T3GYRyl0DszC
- o/RPXZ46Tn6CPoLhFr4XKghmwbGzMu1+niv7zeHRfT2F7kQgWgIAEpq
+ bh=fvhlFec+l+mye8PyaOo3K8y4nJ3a+6rkokea/a3voiA=;
+ b=wPBuw5dopxRl4DJt8WcAgAsm4MsjKpnjgzrRUqIE+WEyFGY4kJVY8UYEW0b4QW0+/jO7pDEOA
+ 3qp7Axvjw/WAe/iecRooFtZTzrNdEG+0Yf3Ft/4ta8SaxDAK7S78KzL
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -117,49 +117,35 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The probe enables runtime PM with devm_pm_runtime_enable(), but the
-remove callback still disables it as well. Runtime PM ends up disabled
-twice, and the next probe of the device, after a module reload or an
-unbind and bind through sysfs, fails:
+The SRAM buffer allocator gets its pool from an "iram" property. That
+was never documented as a generic property, while "sram" is the one
+in the dtschema SRAM consumer binding.
 
-  mt8192-audio ...: error -EACCES: failed to resume device
+Look up "sram" first and keep "iram" as a fallback, so that new
+bindings can use the generic property and existing device trees still
+work.
 
-The remove callback also disables the AFE clocks after suspending the
-device. The clocks are only enabled while the device is runtime active,
-so this disables them once more than they were enabled:
-
-  aud_afe already disabled
-  WARNING: drivers/clk/clk.c:1258 at clk_core_disable+0xa4/0xc0
-
-Suspend the device in the remove callback if it is active, and leave the
-rest to the runtime PM core, like the MT8195 AFE driver does.
-
-Fixes: 125ab5d588b0 ("ASoC: mediatek: mt8192: add platform driver")
-Fixes: 7aaaa22de56c ("ASoC: mediatek: mt8192-afe-pcm: Convert to devm_pm_runtime_enable()")
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- sound/soc/mediatek/mt8192/mt8192-afe-pcm.c | 6 ------
- 1 file changed, 6 deletions(-)
+ sound/core/memalloc.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-index d8d75b0b8bdc..c3ff1567bcb6 100644
---- a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-@@ -2306,14 +2306,8 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
+diff --git a/sound/core/memalloc.c b/sound/core/memalloc.c
+index 8fec4a8fd219..8eeeba123494 100644
+--- a/sound/core/memalloc.c
++++ b/sound/core/memalloc.c
+@@ -430,7 +430,10 @@ static void *snd_dma_iram_alloc(struct snd_dma_buffer *dmab, size_t size)
+ 	void *p;
  
- static void mt8192_afe_pcm_dev_remove(struct platform_device *pdev)
- {
--	struct mtk_base_afe *afe = platform_get_drvdata(pdev);
--
--	pm_runtime_disable(&pdev->dev);
- 	if (!pm_runtime_status_suspended(&pdev->dev))
- 		mt8192_afe_runtime_suspend(&pdev->dev);
--
--	/* disable afe clock */
--	mt8192_afe_disable_clock(afe);
- }
+ 	if (dev->of_node) {
+-		pool = of_gen_pool_get(dev->of_node, "iram", 0);
++		/* "sram" is the generic property, "iram" the older one */
++		pool = of_gen_pool_get(dev->of_node, "sram", 0);
++		if (!pool)
++			pool = of_gen_pool_get(dev->of_node, "iram", 0);
+ 		/* Assign the pool into private_data field */
+ 		dmab->private_data = pool;
  
- static const struct of_device_id mt8192_afe_pcm_dt_match[] = {
 
 -- 
 2.56.1
