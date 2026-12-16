@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797454824;
-	b=QYRlirxCb/Z/D1yvrUX543pknp2WSVFrREOm0AS11SbJkaBjQ2R0IVPo7s4BJY6K+7tT
-	 dDBqh8U+DN6Po8vCRFNnCLHXBiX2M7g6FXvQ5Ot91HXTiVy6vJdA4T/q3cK+aBd8xJ65a
-	 RrRZ5nx36abWpXbjF/NhYuefOJg23NOE3ME73j32KwCSlYD7YELdf3PpDjAJCxkLyn79s
-	 3ryF5CS8DSY6G4qpOtFBFMQjc6lRp3baDQlTcXpSHuNERwJF/cgzImUoL0YIcaQyq4hh9
-	 aYyLb3+FSnVKVnQSxzXJwM/6ME/bnq2ekD4lTAmrbQebZmenrOt8YW2yf1dTWhJQuKw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454824;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xn8ST2U6c1YiWjYPNPn1GzFbhJAHbftw7u2i3EKEkC8=;
-	b=KiT8aadxk67Uss8GPS/KOqP1ig0r7MaNnmYxx4wAkyrHzQgFhzNEcxZ/PvOkaNRhHRhs
-	 khzci86/sChoyE2uS7d5A7J87G+9dYoMar+KI+v2iTE/UPttYmCDqgYXWKjjBpDPuq+ad
-	 zVtjEC2zhWfOTsgxiyKLOx1eqQBUDlGokdNwmbEl1DWbKTWyrwoHi3h4Jd118i3RVAzTB
-	 6xfHzMziNHpUvrlFBc4xY5cmpmdWhrJVY9mhmSZZCb+dbQ46yGCPA7j8E7VF/KaJKqS+G
-	 HnmP3h6S0GuG++5GwexhQBRoJSzF0aTu2mJkc8T7WTWFA3Y3JzG+ebE2XRtcqdxpXpg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIDXN2XS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95DB560A3812;
-	Wed, 16 Dec 2026 21:00:24 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIDXN2XS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797454824;
-	b=kiVKKq5MI0L1pNx1Jxr4VRJyGcf1JoYaJGZWyVcM33OTgNWt1FKaOXK0Z7/vMC9bATsB
-	 ns/az+GQfiuJph2wu2xlsOQV+L+K5+HEJPYcnh8gtsjGe06ycn2bq9yXhf5doZTtpYBA/
-	 2qxuzd4ZKM2z35Q2DE5Ftl77WNSjedEoTCA30BY7UO4YoHSRtOFx2vuXz+6+Mzh6zUQ3Y
-	 QI16lk/VUOGWPOYpzogTBXvY7cQ2QAopO0J1z2JA/KcwO2c+tkrh5KKNi9oUf3TKsnQsV
-	 jfV3AlxtVfyPjOPrYQVpjB6zcRosiLxmEu2nOyLFTXtfJuEBhPgvxoA9y7pDDYOgxvw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797454824;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xn8ST2U6c1YiWjYPNPn1GzFbhJAHbftw7u2i3EKEkC8=;
-	b=N6lKLxWj+eEf5gRTQWPeIevAkMztD2saRb+Jg+rLjijOmDGc+R1r67v1sWM83j1M2VgA
-	 pRKZQwhXx5Z9TbxC0NDfU7M+5dNI7ifeoXuKXMQtCudCRq/Qvz5UFPe57wxsK2k21SHJa
-	 rYMgpqv/MdpJlq5VF/IleDMr9L5loB04udrdDCMrX9YhMd9/QRnpWBMBBmLnocF8yS68+
-	 aN/2rAHRrvZATIK5wrRmNelzDU54oTonIYXvxj3H3UF7Ex5ghm6g8DnBa8J1BXoCoA6im
-	 VmgNsO4iLVTuLNeunQKmrg//g8ggU/0TU1HFNqMd5puMwH+O/GkeUy02JkmEIPjeG0w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797455068;
+	b=uJGAMDZaC4cimvmQ0j9pV/GiknL8d4z1CZ6X0oRT/qLHwWjgYVpKkEPeippZARnO9P/t
+	 1XUlQfCBj8q6SvCZ/lvSp3K/H5+/fw2ngssSGLENWM12HE/9Kz1VG0p8tS3R7YqMqtEGL
+	 8uV7KMyRXGnbtvP6Q1yEWKNWZXPROBY7MEG49AxluOZ/pLSyRjGbl13HRBRaZrikuug/U
+	 MRRLCoO6RfZ2g4dqEhd7i/eoUE4h50ENRa4IlXFoE0a1l/GLRUrhyuxgbT1VwFP97lWK6
+	 TIheKYIrVQ654gjIbDDf7yQpXkr+gfryKAbzGdCyjxXLFnyL/rJcA4lXxw0iXq2JzAg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455068;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=QHXztrQfZ7+tqDSb2rZPs+6lAbRF+jOuRfkTu4aDoco=;
+	b=WOI++GJucxT3l4L0tCZTs118bKvDmHPSNEtqZfabYuPED7uL5uGZZCdkfzckMM1mA5Pv
+	 ED3hKPaxAPwOXFQ5TjOn+n5lQ8vr3g0wAT9q4SMUF2F1V51Tfinee7WYdErTg4U+LspYt
+	 Znc2POboe2al+gIaB0neLc0ikcToKdZx1wT+4kYGhmog9r4HUks4zDKuL1IYUKBlMSMXo
+	 oKaAANNtPbAd5PIF86JWpp8l5BBikNrmtWm1Xr1LQ4/QXY6Ms0ADzikDA5NUAF0AljMQY
+	 U6BeKhKCsh4p5OXZWXQ1rqZNJTDjh7WaUp6f0Z/ty4PH7NPp7rpeiFHzXrHNjAkqiig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=wlh3Nt8t;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EDAE91F0156F;
-	Wed, 16 Dec 2026 21:00:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454824;
-	bh=xn8ST2U6c1YiWjYPNPn1GzFbhJAHbftw7u2i3EKEkC8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZIDXN2XSkg/M5/iasXuNAtTDh9AAbO7qGHdjorYoA29nunrrvBwA9yx9M/TNGBlFB
-	 996TyTzei0gfRyxQwzYBoSqYQhhHR5mPyeZhaOq37nByw1LZrFGnLYror6GD6zROQ/
-	 SeCDfuYJWebOJDoNhyh1L4L2wHMtdM5YgJiVpA8fM51DEPnnyAllLqlI37Xg+YFaVW
-	 i3vTc3gGtdu19qaE0lwGoc82LnqtsrL89WpHSePJ1Jd/YghfsFLG1fXORNQ30ANznV
-	 aKonGpmKcllzoFz6e5mxRPjJ/ZvxM2/geQIDmYJFWO8BVofx4gxLwwCb64SqCmkETb
-	 wD9k88zBsCxKw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7C4F65491E;
-	Wed, 16 Dec 2026 21:00:15 +0000 (UTC)
-From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Thu, 17 Dec 2026 02:30:22 +0530
-Subject: [PATCH v3 13/16] ASoC: codecs: Add MediaTek MT6338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ED3160787F9;
+	Wed, 16 Dec 2026 21:04:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ED3160787F9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=wlh3Nt8t
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 86D1E53404F0;
+	Wed, 16 Dec 2026 22:04:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797455063;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=QHXztrQfZ7+tqDSb2rZPs+6lAbRF+jOuRfkTu4aDoco=;
+	b=wlh3Nt8tcV9rPkXPFrDrvPpIgAGpx2VadUl7EjmlmirgOQdQQgx3SqIfXu7MOhKsCnAstP
+	Erup4R6HkshmwWapFjiY2f6HQKj3RoM1eifg+3OjsIk7DRTdaLqTS+Fb+vnJhr6eIh2qgt
+	+WUm9Lbq7zOYji5uwOR86fJkfdAxrRA=
+Message-ID: <558b4d7b-5b46-4219-8606-d28af8d76ad3@ixit.cz>
+Date: Wed, 16 Dec 2026 22:04:23 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -82,423 +60,123 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-aries-audio-v3-13-d756b6ec56c3@yahoo.com>
-References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
-In-Reply-To: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
- Chen-Yu Tsai <wenst@chromium.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, bui duc phuc <phucduc.bui@gmail.com>, 
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 15/16] ASoC: codecs: tfa9865: Add TFA9873 and TFA9874
+To: venkat.yadlapati@yahoo.com, Liam Girdwood <lgirdwood@gmail.com>,
+ Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>,
+ Chen-Yu Tsai <wenst@chromium.org>, Jaroslav Kysela <perex@perex.cz>,
+ Takashi Iwai <tiwai@suse.com>, bui duc phuc <phucduc.bui@gmail.com>,
  Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
- David Heidelberg <david@ixit.cz>, Stephan Gerhold <stephan@gerhold.net>, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=12727;
- i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=BM1okxlwSRnFx4wfNjtPlpZhWuVAeOzfCB2kuuVKBnA=;
- b=FUSBeoTmCdZD++xgDu+ioW0Na03T80DUervFvsxV8Tu4PAaeZzyI9bQOtt6vM0nRwY3qBBVDc
- fEluEMMWzGNCkmL+gFaG2btn+G/HvkxXpdPpJseVp0ZuC8GQqKnZl4Z
-X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
- pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
-X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
- with auth_id=1303
-X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Reply-To: venkat.yadlapati@yahoo.com
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org,
+ Stephan Gerhold <stephan@gerhold.net>
+References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
+ <20261217-aries-audio-v3-15-d756b6ec56c3@yahoo.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261217-aries-audio-v3-15-d756b6ec56c3@yahoo.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+On 16/12/2026 22:00, Venkat Yadlapati via B4 Relay wrote:
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> 
+> The TFA9873 and TFA9874 are of the same family as the TFA9865 and share
+> its control registers, but have no fixed initialization sequence. The
+> revision specific settings of the NXP driver are written with the keys
+> open, and the board settings (TDM slot setup, boost and protection) come
+> from the NXP container file: the bitfield writes of the device at the
+> I2C address and of its "speaker" profile.
+> 
+> The container holds the board tuning of the amplifiers and is shipped
+> with the vendor software of the device. Its format isn't documented, so
+> only the bitfield write lists are read from it, each offset checked
+> against the file. A board can name its own file with firmware-name.
+> 
+> The amplifiers of a board can share a reset line, so write all of them
+> each time the amplifier powers up and don't cache the registers.
+> 
+> Speaker protection runs on a DSP outside of the amplifier and isn't
+> supported. Unlike the TFA9894 of the TFA2 driver RFC [1], these chips
+> have no CoolFlux DSP to bypass, and they use the TFA9865 control
+> registers, so they are added here.
+> 
+> [1] https://lore.kernel.org/all/20260802-tfa98xx-upstream-v1-0-4dd55cdd658a@ixit.cz/
+> 
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+>   sound/soc/codecs/Kconfig   |  13 +-
+>   sound/soc/codecs/tfa9865.c | 478 ++++++++++++++++++++++++++++++++++++++++++++-
+>   2 files changed, 480 insertions(+), 11 deletions(-)
+> 
+> diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
+> index 14cfa00e6b58..fbd6e9b57b98 100644
+> --- a/sound/soc/codecs/Kconfig
+> +++ b/sound/soc/codecs/Kconfig
+> @@ -2382,14 +2382,17 @@ config SND_SOC_TDA7419
+>   	select REGMAP_I2C
+>   
+>   config SND_SOC_TFA9865
+> -	tristate "NXP/Goodix TFA9865 amplifier"
+> +	tristate "NXP/Goodix TFA9865, TFA9873 and TFA9874 amplifiers"
 
-Add a driver for the MT6338 audio codec found on MT6983 (Dimensity 9000)
-boards, controlled over I2C. Only analog microphone capture on AIN0 is
-supported: the codec returns it to the AFE of the SoC over MTKAIF.
+Please don't send another revision:
 
-The power sequence and MTKAIF setup are based on the MediaTek downstream
-driver.
+1. when you didn't addressed or replied to the comments (case of this patch)
+2. when there wasn't enough time for a developers to review your code - please 
+read [1].
 
-Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
----
- MAINTAINERS               |   7 ++
- sound/soc/codecs/Kconfig  |  11 ++
- sound/soc/codecs/Makefile |   2 +
- sound/soc/codecs/mt6338.c | 293 ++++++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 313 insertions(+)
+David
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 54665d88d0e9..ca4c4e2ba244 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17127,6 +17127,13 @@ M:	Roman Vivchar <rva333@protonmail.com>
- S:	Maintained
- F:	drivers/nvmem/mt6323-efuse.c
- 
-+MEDIATEK MT6338 AUDIO CODEC DRIVER
-+M:	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+L:	linux-sound@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/sound/mediatek,mt6338.yaml
-+F:	sound/soc/codecs/mt6338.c
-+
- MEDIATEK MT6735 CLOCK & RESET DRIVERS
- M:	Yassine Oudjana <y.oudjana@protonmail.com>
- L:	linux-clk@vger.kernel.org
-diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
-index 9060f4a213af..14cfa00e6b58 100644
---- a/sound/soc/codecs/Kconfig
-+++ b/sound/soc/codecs/Kconfig
-@@ -171,6 +171,7 @@ config SND_SOC_ALL_CODECS
- 	imply SND_SOC_MAX9877
- 	imply SND_SOC_MC13783
- 	imply SND_SOC_ML26124
-+	imply SND_SOC_MT6338
- 	imply SND_SOC_MT6351
- 	imply SND_SOC_MT6357
- 	imply SND_SOC_MT6358
-@@ -2951,6 +2952,16 @@ config SND_SOC_ML26124
- 	tristate
- 	depends on I2C
- 
-+config SND_SOC_MT6338
-+	tristate "MediaTek MT6338 analog microphone codec"
-+	depends on I2C
-+	select REGMAP_I2C
-+	help
-+	  Enable support for the MediaTek MT6338 audio codec, found on
-+	  boards with the MediaTek Dimensity 9000 (MT6983). Only analog
-+	  microphone capture is supported: the codec returns it to the AFE
-+	  of the SoC over the MTKAIF interface.
-+
- config SND_SOC_MT6351
- 	tristate "MediaTek MT6351 Codec"
- 
-diff --git a/sound/soc/codecs/Makefile b/sound/soc/codecs/Makefile
-index a8a7fd6598c6..69d272949b82 100644
---- a/sound/soc/codecs/Makefile
-+++ b/sound/soc/codecs/Makefile
-@@ -195,6 +195,7 @@ snd-soc-mc13783-y := mc13783.o
- snd-soc-ml26124-y := ml26124.o
- snd-soc-msm8916-analog-y := msm8916-wcd-analog.o
- snd-soc-msm8916-digital-y := msm8916-wcd-digital.o
-+snd-soc-mt6338-y := mt6338.o
- snd-soc-mt6351-y := mt6351.o
- snd-soc-mt6357-y := mt6357.o
- snd-soc-mt6358-y := mt6358.o
-@@ -645,6 +646,7 @@ obj-$(CONFIG_SND_SOC_MC13783)	+= snd-soc-mc13783.o
- obj-$(CONFIG_SND_SOC_ML26124)	+= snd-soc-ml26124.o
- obj-$(CONFIG_SND_SOC_MSM8916_WCD_ANALOG) +=snd-soc-msm8916-analog.o
- obj-$(CONFIG_SND_SOC_MSM8916_WCD_DIGITAL) +=snd-soc-msm8916-digital.o
-+obj-$(CONFIG_SND_SOC_MT6338)	+= snd-soc-mt6338.o
- obj-$(CONFIG_SND_SOC_MT6351)	+= snd-soc-mt6351.o
- obj-$(CONFIG_SND_SOC_MT6357)	+= snd-soc-mt6357.o
- obj-$(CONFIG_SND_SOC_MT6358)	+= snd-soc-mt6358.o
-diff --git a/sound/soc/codecs/mt6338.c b/sound/soc/codecs/mt6338.c
-new file mode 100644
-index 000000000000..ba0e1d504c1c
---- /dev/null
-+++ b/sound/soc/codecs/mt6338.c
-@@ -0,0 +1,293 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * MediaTek MT6338 analog microphone capture.
-+ *
-+ * The AIN0 power sequence and MTKAIF setup are based on the MediaTek
-+ * downstream codec driver, Copyright (c) 2020 MediaTek Inc.
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/i2c.h>
-+#include <linux/module.h>
-+#include <linux/property.h>
-+#include <linux/regmap.h>
-+#include <sound/soc.h>
-+
-+#define MT6338_SWCID_H		0x000b
-+#define MT6338_SWCID		0x38
-+#define MT6338_GPIO_MODE3	0x00b2
-+#define MT6338_CLKSQ_CON0	0x098f
-+#define MT6338_AUD_CKPDN	0x230b
-+#define MT6338_AUD_PAD_TOP	0x232b
-+#define MT6338_AUD_SRAM		0x2331
-+#define MT6338_DCCLK1_CFG0	0x2332
-+#define MT6338_DCCLK1_CFG1	0x2333
-+#define MT6338_DCCLK1_CFG2	0x2334
-+#define MT6338_AUDIO_TOP_CON0	0x2387
-+#define MT6338_AFE_TOP_CON0	0x238b
-+#define MT6338_MTKAIF_MUX	0x238f
-+#define MT6338_AFE_UL_DL_CON0	0x2509
-+#define MT6338_UL_SRC_CON2	0x250b
-+#define MT6338_UL_SRC_CON1	0x250c
-+#define MT6338_UL_SRC_CON0	0x250d
-+#define MT6338_MTKAIF_TX0	0x2c87
-+#define MT6338_MTKAIF_TX1	0x2c88
-+#define MT6338_MTKAIF_TX_CFG	0x2c89
-+#define MT6338_LEFT_PGA		0x2e88
-+#define MT6338_LEFT_ADC		0x2e89
-+#define MT6338_AUDENC_MODE	0x2e94
-+#define MT6338_AUDADC_MODE	0x2e96
-+#define MT6338_ADC_L_CLK	0x2e9a
-+#define MT6338_MICBIAS0_CFG	0x2ebd
-+#define MT6338_MICBIAS0		0x2ec3
-+#define MT6338_MICBIAS_PULL	0x2ecc
-+#define MT6338_ADC_CLKMODE	0x2ed9
-+#define MT6338_AUD_GLOBAL_BIAS	0x2f2a
-+
-+#define MT6338_PGA_ENABLE	BIT(0)
-+#define MT6338_PGA_DCC		BIT(1)
-+#define MT6338_PGA_PRECHARGE	BIT(2)
-+#define MT6338_ADC_ENABLE	BIT(4)
-+#define MT6338_LEFT_ADC_CLKMODE	BIT(0)
-+#define MT6338_MTKAIF_48K	(5 << 3)
-+#define MT6338_MTKAIF_4CH	BIT(1)
-+#define MT6338_MTKAIF_ENABLE	BIT(0)
-+#define MT6338_MICBIAS0_ENABLE	BIT(0)
-+#define MT6338_MICBIAS0_VREF	GENMASK(6, 4)
-+
-+/**
-+ * struct mt6338_setting - one step of the AIN0 power up sequence
-+ * @reg: register
-+ * @mask: bits to update
-+ * @value: value of the bits
-+ * @delay_us: time to wait after the update
-+ * @no_restore: transient step, which power down doesn't undo
-+ */
-+struct mt6338_setting {
-+	u16 reg;
-+	u8 mask;
-+	u8 value;
-+	u16 delay_us;
-+	bool no_restore;
-+};
-+
-+static const struct mt6338_setting mt6338_ain0_settings[] = {
-+	/* MISO0 and MOSI clock pins, 26 MHz audio clock and ADC gates. */
-+	{ MT6338_GPIO_MODE3, 0x7f, 0x11 },
-+	{ MT6338_AUD_GLOBAL_BIAS, BIT(4), 0 },
-+	{ MT6338_CLKSQ_CON0, 0x0e, 0x0e, 250 },
-+	{ MT6338_AUD_CKPDN, BIT(1) | BIT(2), 0 },
-+	{ MT6338_AUD_SRAM, 0x06, 0 },
-+	{ MT6338_AUDIO_TOP_CON0, BIT(7) | BIT(5) | BIT(4) | BIT(2), 0 },
-+	{ MT6338_AFE_TOP_CON0, BIT(0), BIT(0) },
-+
-+	/* 50 kHz DCC clock and the microphone bias, voltage set at probe. */
-+	{ MT6338_DCCLK1_CFG1, 0xff, 0x20 },
-+	{ MT6338_DCCLK1_CFG0, 0xef, 0x61 },
-+	{ MT6338_DCCLK1_CFG2, BIT(4), BIT(4) },
-+	{ MT6338_MICBIAS_PULL, BIT(0), BIT(0) },
-+	{ MT6338_MICBIAS0_CFG, 0xff, 0x10 },
-+	{ MT6338_MICBIAS0, 0x7d, MT6338_MICBIAS0_ENABLE, 1000 },
-+
-+	/* AIN0 to left PGA, 12 dB gain, then left ADC. */
-+	{ MT6338_LEFT_PGA, 0xc7, MT6338_PGA_ENABLE | MT6338_PGA_DCC |
-+				 MT6338_PGA_PRECHARGE, 1000 },
-+	{ MT6338_AUDENC_MODE, 0x07, 0x02 },
-+	{ MT6338_ADC_L_CLK, 0x7e, 0x2e },
-+	{ MT6338_ADC_CLKMODE, MT6338_LEFT_ADC_CLKMODE, MT6338_LEFT_ADC_CLKMODE },
-+	{ MT6338_AUDADC_MODE, 0x07, 0x02 },
-+	{ MT6338_LEFT_ADC, 0x7f, 0x46 | MT6338_ADC_ENABLE, 500 },
-+	/* end of the precharge, not to be set again on power down */
-+	{ MT6338_LEFT_PGA, MT6338_PGA_PRECHARGE, 0, 0, true },
-+
-+	/* Send UL1 CH1 over both slots of MTKAIF v4 at 48 kHz. */
-+	{ MT6338_MTKAIF_MUX, 0x0f, 0 },
-+	{ MT6338_AFE_UL_DL_CON0, BIT(0), BIT(0) },
-+	{ MT6338_UL_SRC_CON2, 0x07, 0x03 },
-+	{ MT6338_UL_SRC_CON1, 0x0f, 0x08 },
-+	{ MT6338_UL_SRC_CON0, BIT(0) | BIT(1), BIT(0) },
-+	{ MT6338_AUD_PAD_TOP, 0xff, 0x39 },
-+	{ MT6338_MTKAIF_TX_CFG, BIT(2), BIT(2) },
-+	{ MT6338_MTKAIF_TX0, 0xff, MT6338_MTKAIF_48K | MT6338_MTKAIF_4CH |
-+				  MT6338_MTKAIF_ENABLE },
-+	{ MT6338_MTKAIF_TX1, 0xff, MT6338_MTKAIF_48K | MT6338_MTKAIF_4CH |
-+				  MT6338_MTKAIF_ENABLE },
-+};
-+
-+struct mt6338 {
-+	struct regmap *regmap;
-+	struct clk *clock;
-+	u8 micbias0_vref;
-+	unsigned int saved[ARRAY_SIZE(mt6338_ain0_settings)];
-+	unsigned int num_saved;
-+	unsigned int applied;
-+};
-+
-+static int mt6338_capture_power(struct snd_soc_dapm_widget *widget,
-+				struct snd_kcontrol *control, int event)
-+{
-+	struct snd_soc_component *component = snd_soc_dapm_to_component(widget->dapm);
-+	struct mt6338 *codec = snd_soc_component_get_drvdata(component);
-+	int ret = 0;
-+
-+	if (event == SND_SOC_DAPM_PRE_PMU) {
-+		if (codec->applied)
-+			return 0;
-+
-+		ret = clk_prepare_enable(codec->clock);
-+		if (ret)
-+			return ret;
-+
-+		while (codec->applied < ARRAY_SIZE(mt6338_ain0_settings)) {
-+			unsigned int index = codec->applied;
-+			const struct mt6338_setting *setting = &mt6338_ain0_settings[index];
-+			unsigned int value = setting->value;
-+
-+			if (setting->reg == MT6338_MICBIAS0)
-+				value |= FIELD_PREP(MT6338_MICBIAS0_VREF, codec->micbias0_vref);
-+
-+			/*
-+			 * Read the values to restore only once, so that a failed
-+			 * power down can't make the powered state the one to restore.
-+			 */
-+			if (index == codec->num_saved) {
-+				ret = regmap_read(codec->regmap, setting->reg,
-+						  &codec->saved[index]);
-+				if (ret)
-+					break;
-+				++codec->num_saved;
-+			}
-+			++codec->applied;
-+			ret = regmap_update_bits(codec->regmap, setting->reg,
-+						 setting->mask, value);
-+			if (ret)
-+				break;
-+			if (setting->delay_us)
-+				fsleep(setting->delay_us);
-+		}
-+		if (!ret)
-+			return 0;
-+	} else if (!codec->applied) {
-+		return 0;
-+	}
-+
-+	while (codec->applied) {
-+		unsigned int index = --codec->applied;
-+		const struct mt6338_setting *setting = &mt6338_ain0_settings[index];
-+		int restore;
-+
-+		if (setting->no_restore)
-+			continue;
-+		restore = regmap_update_bits(codec->regmap, setting->reg,
-+					     setting->mask, codec->saved[index]);
-+		if (!ret)
-+			ret = restore;
-+	}
-+
-+	clk_disable_unprepare(codec->clock);
-+	return ret;
-+}
-+
-+static const struct snd_soc_dapm_widget mt6338_widgets[] = {
-+	SND_SOC_DAPM_INPUT("AIN0"),
-+	SND_SOC_DAPM_AIF_OUT("AIF1TX", "MT6338 Capture", 0, SND_SOC_NOPM, 0, 0),
-+	SND_SOC_DAPM_SUPPLY("Microphone Power", SND_SOC_NOPM, 0, 0,
-+			    mt6338_capture_power, SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
-+};
-+
-+static const struct snd_soc_dapm_route mt6338_routes[] = {
-+	{ "AIF1TX", NULL, "AIN0" },
-+	{ "AIF1TX", NULL, "Microphone Power" },
-+};
-+
-+static const struct snd_soc_component_driver mt6338_component = {
-+	.dapm_widgets = mt6338_widgets,
-+	.num_dapm_widgets = ARRAY_SIZE(mt6338_widgets),
-+	.dapm_routes = mt6338_routes,
-+	.num_dapm_routes = ARRAY_SIZE(mt6338_routes),
-+	.endianness = 1,
-+};
-+
-+static struct snd_soc_dai_driver mt6338_dai = {
-+	.name = "mt6338-mtkaif",
-+	.capture = {
-+		.stream_name = "MT6338 Capture",
-+		.channels_min = 1,
-+		.channels_max = 2,
-+		.rates = SNDRV_PCM_RATE_48000,
-+		.formats = SNDRV_PCM_FMTBIT_S16_LE | SNDRV_PCM_FMTBIT_S24_LE |
-+			   SNDRV_PCM_FMTBIT_S32_LE,
-+	},
-+};
-+
-+static const struct regmap_config mt6338_regmap = {
-+	.reg_bits = 16,
-+	.val_bits = 8,
-+	.reg_format_endian = REGMAP_ENDIAN_BIG,
-+	.max_register = MT6338_AUD_GLOBAL_BIAS,
-+};
-+
-+/* MICBIAS0 voltages, in the order of their register values */
-+static const u32 mt6338_micbias_uv[] = {
-+	1700000, 1800000, 1900000, 2000000, 2100000, 2500000, 2600000, 2700000,
-+};
-+
-+static int mt6338_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	u32 micbias_uv = 1700000;
-+	struct mt6338 *codec;
-+	unsigned int id, i;
-+	int ret;
-+
-+	codec = devm_kzalloc_obj(dev, *codec);
-+	if (!codec)
-+		return -ENOMEM;
-+
-+	codec->regmap = devm_regmap_init_i2c(client, &mt6338_regmap);
-+	if (IS_ERR(codec->regmap))
-+		return dev_err_probe(dev, PTR_ERR(codec->regmap), "regmap setup failed\n");
-+
-+	ret = regmap_read(codec->regmap, MT6338_SWCID_H, &id);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "cannot read chip ID\n");
-+	if (id != MT6338_SWCID)
-+		return dev_err_probe(dev, -ENODEV, "unexpected chip ID %#x\n", id);
-+
-+	device_property_read_u32(dev, "mediatek,micbias0-microvolt", &micbias_uv);
-+	for (i = 0; i < ARRAY_SIZE(mt6338_micbias_uv); i++)
-+		if (mt6338_micbias_uv[i] == micbias_uv)
-+			break;
-+	if (i == ARRAY_SIZE(mt6338_micbias_uv))
-+		return dev_err_probe(dev, -EINVAL, "unsupported MICBIAS0 voltage %u uV\n",
-+				     micbias_uv);
-+	codec->micbias0_vref = i;
-+
-+	codec->clock = devm_clk_get(dev, NULL);
-+	if (IS_ERR(codec->clock))
-+		return dev_err_probe(dev, PTR_ERR(codec->clock), "cannot get audio oscillator\n");
-+
-+	i2c_set_clientdata(client, codec);
-+	return devm_snd_soc_register_component(dev, &mt6338_component, &mt6338_dai, 1);
-+}
-+
-+static const struct of_device_id mt6338_of_match[] = {
-+	{ .compatible = "mediatek,mt6338" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, mt6338_of_match);
-+
-+static struct i2c_driver mt6338_driver = {
-+	.driver = {
-+		.name = "mt6338",
-+		.of_match_table = mt6338_of_match,
-+	},
-+	.probe = mt6338_probe,
-+};
-+module_i2c_driver(mt6338_driver);
-+
-+MODULE_DESCRIPTION("MediaTek MT6338 analog microphone codec");
-+MODULE_LICENSE("GPL");
+[1] 
+https://docs.kernel.org/process/submitting-patches.html#don-t-get-discouraged-or-impatient
 
--- 
-2.56.1
-
-
+[...]
