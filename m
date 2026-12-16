@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797454822;
-	b=ZgBHnG2unC63SP4FSpJS8RTFgT2OrmhoyBOBiHi52lqulYW01PQ3oUVY6SsbLLhkyYST
-	 trHLTjm1Oca4k+MQGBU3l5MBKJ+LkB2o6oUwJqfK1D99cNphmAeDWZN5MijWisAMyZItb
-	 dlAp69zqmhcyQ9JDq6ofdMeNatrpsD/Owti/7Wu+9cs5PTP5YihEFQdBqmjpPovWTu5kV
-	 ZYXabgJmzC6kFKDc9yRR9nMAfjdKB4EFXE88yZb9yN5N+t0c2Gn+j9t6Ud16syObf5zLi
-	 tOJIFJywDZ4RTHZd3LkhrEYShiRx7Ud7yKCPD0VANvpqL0WDCd/ylUS9/vPi24DETqw==
+	t=1797454823;
+	b=1kRuyp2+p69mPH96I8QKNIXIU7eyPAjPQwRdyr5YwNPDX8keSdO2Q6dDRm5M7hk3dwwI
+	 4vkRjIjgkpr3Y5dTVBipjlpxQDQ5BTZu6S0C7I+OJd9Uqb3f88MU/DoxvEevJf4orPPLy
+	 fvp9xuK7u4VQ1AZTz7OAB2bXpqDKNdZ4AB/5Tfa8XFxhB1Hqqx0falCoPuhlbVvr8l2jv
+	 xz0qMO/vHa8ywWES/XcvF2stYEmMOF3vm93Yw6oWas/7neTXpKNOwc7gNYr4G6Kzv5IFc
+	 9yeulAJVRNiHxzUszTyb8A1yZ5BYd3QRaupDLZfxRQF8QWffGaTgqpMeQFUgfYuC0CQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454823;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bWWHchUewIJcMfdq7cnMMpCP2Gx9nT9uB8p81KhOOUo=;
-	b=sVmvO86ngbrm8IDQs6U1w7f+MBAGTN8NfeHkitKxRrp9BJoLdMs/B+PR+UadsmUiTMQz
-	 COWy6kw3hPPdETcNN/ij1XdGP7DP4CTlWbcwxxgVwGbFvNmPftt/jEovjjFbvwsmklh6H
-	 ZClDLh3CpKilVIVpxOwnZT5Npq3piposr6zBiEdGFUoesb1ybSNrR0eNrUPhTjW4xH0Lt
-	 B0sywBnRdlqt77QFSRyqfUrp6vk2xQiygrU7fxt/7ZU3UHb6L0VhoH+uQc12ZpEH0jk6W
-	 S55P29mgMJLZvJ3jNLwSkBwQAGxZlO4O/d9UdgGn6/MUqQfMyemj5RfeJzmCr07XxJA==
+	bh=+e0I64D8XoO5AwjQfhOV09v0n49AejBl+ozzI2hEckI=;
+	b=NSvrcrsp1bq+mEii1TzofY1bwMEHcFRNlCzfG8vh6zbiKawUtNCRUiv1N+pj5t9fCGl+
+	 tjkC2UzWtirYAQ3PeXe18iILDxRLJZItp9h/adVnjcbTmEdbESG+4iEhDufz9N6MtjTFC
+	 /+sxVMrZr2hCDspCDgQ534F7Gi6+olgdPylcwHD2+BegxT9NSayoSW/eaJ4DuUs86z+a7
+	 jzNIwtIyFCjcA9xbRnMBrILuN6mVF0OcS56JoV33HTkGrk7yO5GzTIHTf1Sh1NgxpUbd1
+	 rNlCC5J6qfSnZ7WNy3sXixQJpVPAT37bhderLLzIFQqBGeUjv/mXKhQ5zV/xjv5nAog==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qg9UbTEo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GusCOKvg;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C54F460A263E;
-	Wed, 16 Dec 2026 21:00:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2136960A3809;
+	Wed, 16 Dec 2026 21:00:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qg9UbTEo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GusCOKvg
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797454822;
-	b=dulGduQAV6rI69ynqpf1ZAfGNnrqLv5fmTvykrzCaKogxo2SMyZBrlvLoOeyjLx6pkEH
-	 gl0oqIM/nKCH4wiG8uWUtxq0D8LBVEBRrWzInZidlMX60L9FZpELh8R4/l2OMf7NQgjLt
-	 yUE2x6rtnry0hwPmeYAQYspu2pCI1v8yySsy3CInhZSSQ9iekL3LzIGgnw1DydMUpWNiV
-	 eNbFAImt9eX7b55eUqksRwuo3rJGMbOW3zTDScp3vJ7s6SQgPWkLOR22CMVlsg/TeM7tl
-	 vbE0FSKUMq1XJSRQFyQeNtroijpWVANiVEmOO8k1T4hK7/5tw6HQWNtMZfrQySFKmyA==
+	t=1797454823;
+	b=SZ8QOxHyv01x7CZPxnG5hCdbcDxVS3V9vDaK9On6xhicNC3Xte/i8oNc89rSEaVVVfDY
+	 iEeq4KVLcP6xY21dfZCzfjYs/J0T6Xaevs5nd/+2kEqGSZynVZelx3wWYu4RQebc5lGUf
+	 8BZ0OmIFIsEt87ZXRCf8xgD3jGZUGvt9HRjqgoPz+WQuI79tLFD7Ujj0ROfyXJ51CXctE
+	 FZ/lCQIp9rI/4aIbia3lQvEzpoTv2fkBo5wtpPQdtqT58SQg9o2AptakQQlXftDastynh
+	 O8Yz2m+lhD4tL8xq+DvEOj9wv1bhhZx+WnIg4YBB3LPPMhyNQ+iKtSyO2uPBqO1qQEA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797454822;
+	c=relaxed/relaxed; t=1797454823;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bWWHchUewIJcMfdq7cnMMpCP2Gx9nT9uB8p81KhOOUo=;
-	b=20HIfvaGXmAsfWnTb+Ho0j0KNuaij/p9XRDhamCtf7+jtUlD4R7hdlkXMzyhGw4mWAP+
-	 S1Y3BOB+0vU821jxFq+X7ekjO7afT6N5iyEp7RG+O9WMQGy7zZJXqZNRdiYFvrWrOsUKC
-	 rLgS3aBq1vlAZCSe0brb/mBfjCqXzV7dSSI3qYqItMQVgnimI+KVhuMxks7BRMhw2XiEZ
-	 /WhGalEWUH7XWw0ybiPYr0DHhGno2EaadMmJ1QF8LXd4FsIl4hLBIuEKzdM27bqyAw0Zj
-	 SXfggXMFlZrZudBzp35tjwjGcEmpgft2BJkNLlvyQaGTXh1oZTr/ymwev1JyekaT9uQ==
+	bh=+e0I64D8XoO5AwjQfhOV09v0n49AejBl+ozzI2hEckI=;
+	b=l4XxrU+lNiEIZ2Mg3bOCDx4sqUCNZIbQ0M1ERmSxEGsaoVWWvDLBSuq8bE8a9Dhxsy1v
+	 KaDtbESohXSI/Ve4sPpMXKOxQzCDweVSmsEoajW/5pzkML16cub/FWlrA8Tojn62/fEOx
+	 yrp0cEFor4w9N6NnCQHKtC0WyDFWxGO9cun3Ar91/qZFx8zhMjLXb0wQX+Tw7rd6bkG+0
+	 0QNrTRJz7utbJiiAEpFBJkLHmsih7UWT+XNcZLtTx6DlEibFuvcCV6GztOQeP5fb835XP
+	 AJUAYjJ6lSKh8C6418h22zISYcvPvTKiusO1hiM7vfbhUG0UJb+1JsTE7EO6lRTX7xg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 82FF91F01570;
-	Wed, 16 Dec 2026 21:00:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 667541F0156C;
+	Wed, 16 Dec 2026 21:00:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797454822;
-	bh=bWWHchUewIJcMfdq7cnMMpCP2Gx9nT9uB8p81KhOOUo=;
+	bh=+e0I64D8XoO5AwjQfhOV09v0n49AejBl+ozzI2hEckI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Qg9UbTEoPhsusEj+02rier3R+OGgK1TJ+pQihQPzFqHGI/19MRl7SnCHziNS9CNWz
-	 +eJqoXIVD16NmWVk3ZsX0D1ITuLbjSNGEJrUkJRuhDcn6dwcegwsZ7UmMVA/VgTi2D
-	 rE5s7w37DkRk7S9x5PfVQSZSDhBhBBBcgKw0g6YHEs7sBtu4CdEI4ktzc8H8aimxan
-	 BA5Ms+u8KRTaVfwYD8pxha7yjWPh9Dwp3YtB39vhsqlRk6boVpxAaKCTcvM1gMuTs1
-	 N9eOtjvNPPKxoiN7PcrLZbO8EWrTZXVrENw7HiqY7ljemaUcBM2mNw4I8qkSHA0eps
-	 YP9qRfMgyYbmA==
+	b=GusCOKvgY5wC1AmH5lUKf1l4wJ/+S83qTDuIi/UN63hdMOLmzI/7QgBPCWlh82QxN
+	 SCwdPcd2p+OAWgIg/mCiJTu6hSH2BgpiCgVMVNZLXA0qbS76wNoKnp4YD7Kb4At8K2
+	 uUamLXyc8bgIhFjTlemh2gEglc499u8A8hbxohMeNzzzzYM+OKtmTpj0CKx0LM14YC
+	 BsFB8ix2HGW5vY909tvP1EHXx30DrgU0g1yiMr/X/3EH6+lDMfNZWPlNh2+7PY+xpy
+	 NBRA0Sb20l6b5x1y10zufY5E0byZJTjgeAzUfkCXI9AliJ9GA6VU2I57FTXlDgOFLT
+	 cch8+D5NMb0SA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1228654916;
+	by lkml.kernel.org (Postfix) with ESMTP id E671854924;
 	Wed, 16 Dec 2026 21:00:15 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Thu, 17 Dec 2026 02:30:20 +0530
-Subject: [PATCH v3 11/16] ASoC: mediatek: mt8192: Add the enhanced TDM
- output
+Date: Thu, 17 Dec 2026 02:30:24 +0530
+Subject: [PATCH v3 15/16] ASoC: codecs: tfa9865: Add TFA9873 and TFA9874
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-aries-audio-v3-11-d756b6ec56c3@yahoo.com>
+Message-Id: <20261217-aries-audio-v3-15-d756b6ec56c3@yahoo.com>
 References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
 In-Reply-To: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -102,11 +101,11 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  David Heidelberg <david@ixit.cz>, Stephan Gerhold <stephan@gerhold.net>, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=19061;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=20853;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=mp8LQEC3+YccQ1GJcPaHjxTxPwXJIYzms5eSogdLLyA=;
- b=op3ZYA4rl+528DiGKomqAvwsJW9Zhfa0EMQhGiYFVJM1HRcPvVQaj1s6V56gFt/WBGyQ88n09
- +Q8MlDAbWQ7Cx/wtgwXN6e/mapAp8zgQi9WaX29KrbGm+tCZ4HnhzYt
+ bh=s0u+o9+TgbkADfJva5xnb0kaj4M1N1vxd4Hrn72H76o=;
+ b=WfI8+L1LjHXybo4i+9Y5fa35A3zlNibn3USQEzXE6TloqjP7y4OVba98HJnN0i1NMzDTUow9o
+ 6fQBpXgvsPvAdHvAtDIJaY7tUXlyEl5GcQWoKDd/DTHWEmXWu7vEjky
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -117,516 +116,630 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The MT6983 AFE has an enhanced TDM (ETDM) output that the MT8192 one
-doesn't, which drives the speaker amplifiers of MT6983 boards.
+The TFA9873 and TFA9874 are of the same family as the TFA9865 and share
+its control registers, but have no fixed initialization sequence. The
+revision specific settings of the NXP driver are written with the keys
+open, and the board settings (TDM slot setup, boost and protection) come
+from the NXP container file: the bitfield writes of the device at the
+I2C address and of its "speaker" profile.
 
-Add a DAI for its first output, with its interconnect, and register it
-on SoCs that have it.
+The container holds the board tuning of the amplifiers and is shipped
+with the vendor software of the device. Its format isn't documented, so
+only the bitfield write lists are read from it, each offset checked
+against the file. A board can name its own file with firmware-name.
 
-The DAI is a clock provider. It takes the format set by the machine
-driver, DSP A when none is set, as in the MediaTek driver.
+The amplifiers of a board can share a reset line, so write all of them
+each time the amplifier powers up and don't cache the registers.
 
-The output is enabled on trigger, once it is set up, and its O64 and
-O65 interconnect outputs use the 24 bit mode, like the other outputs.
+Speaker protection runs on a DSP outside of the amplifier and isn't
+supported. Unlike the TFA9894 of the TFA2 driver RFC [1], these chips
+have no CoolFlux DSP to bypass, and they use the TFA9865 control
+registers, so they are added here.
+
+[1] https://lore.kernel.org/all/20260802-tfa98xx-upstream-v1-0-4dd55cdd658a@ixit.cz/
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- sound/soc/mediatek/mt8192/Makefile            |   3 +-
- sound/soc/mediatek/mt8192/mt8192-afe-common.h |   4 +
- sound/soc/mediatek/mt8192/mt8192-afe-pcm.c    |  14 ++
- sound/soc/mediatek/mt8192/mt8192-dai-etdm.c   | 339 ++++++++++++++++++++++++++
- sound/soc/mediatek/mt8192/mt8192-reg.h        |  51 ++++
- 5 files changed, 410 insertions(+), 1 deletion(-)
+ sound/soc/codecs/Kconfig   |  13 +-
+ sound/soc/codecs/tfa9865.c | 478 ++++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 480 insertions(+), 11 deletions(-)
 
-diff --git a/sound/soc/mediatek/mt8192/Makefile b/sound/soc/mediatek/mt8192/Makefile
-index d60c36bcdcce..242fd7e5b580 100644
---- a/sound/soc/mediatek/mt8192/Makefile
-+++ b/sound/soc/mediatek/mt8192/Makefile
-@@ -9,7 +9,8 @@ snd-soc-mt8192-afe-y := \
- 	mt8192-afe-control.o \
- 	mt8192-dai-i2s.o \
- 	mt8192-dai-pcm.o \
--	mt8192-dai-tdm.o
-+	mt8192-dai-tdm.o \
-+	mt8192-dai-etdm.o
+diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
+index 14cfa00e6b58..fbd6e9b57b98 100644
+--- a/sound/soc/codecs/Kconfig
++++ b/sound/soc/codecs/Kconfig
+@@ -2382,14 +2382,17 @@ config SND_SOC_TDA7419
+ 	select REGMAP_I2C
  
- obj-$(CONFIG_SND_SOC_MT8192) += snd-soc-mt8192-afe.o
- obj-$(CONFIG_SND_SOC_MT8192_MT6359_RT1015_RT5682) += \
-diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-common.h b/sound/soc/mediatek/mt8192/mt8192-afe-common.h
-index 6ccb739d7f28..8e045f0f0565 100644
---- a/sound/soc/mediatek/mt8192/mt8192-afe-common.h
-+++ b/sound/soc/mediatek/mt8192/mt8192-afe-common.h
-@@ -62,6 +62,7 @@ enum {
- 	MT8192_DAI_PCM_1,
- 	MT8192_DAI_PCM_2,
- 	MT8192_DAI_TDM,
-+	MT8192_DAI_ETDM_OUT,
- 	MT8192_DAI_NUM,
- };
+ config SND_SOC_TFA9865
+-	tristate "NXP/Goodix TFA9865 amplifier"
++	tristate "NXP/Goodix TFA9865, TFA9873 and TFA9874 amplifiers"
+ 	depends on I2C
+ 	select REGMAP_I2C
++	select FW_LOADER
+ 	help
+-	  Enable support for the NXP (now Goodix) TFA9865 mono class-D
+-	  speaker amplifier with boost converter. The amplifier has no DSP,
+-	  speaker protection is left to the host. The driver supports the
+-	  B0 revision of the chip with 32-bit I2S slots.
++	  Enable support for the NXP (now Goodix) TFA9865, TFA9873 and
++	  TFA9874 mono class-D speaker amplifiers with boost converter. The
++	  amplifiers have no DSP, speaker protection is left to the host.
++	  The driver supports the B0 revision of the TFA9865 with 32-bit I2S
++	  slots. The TFA9873 and TFA9874 board settings are loaded from an
++	  NXP container file (tfa98xx.cnt by default).
  
-@@ -133,6 +134,7 @@ struct clk;
-  * @max_register: highest AFE register
-  * @has_audiosys_reset: the AFE has an "audiosys" reset
-  * @has_infra_dcm: the bus DCM of the AFE is controlled in infracfg
-+ * @has_etdm: the AFE has the enhanced TDM interfaces (MT6983)
-  * @own_regmap: the AFE has its own MMIO regmap, not the one of its parent
-  */
- struct mt8192_afe_data {
-@@ -140,6 +142,7 @@ struct mt8192_afe_data {
- 	unsigned int max_register;
- 	bool has_audiosys_reset;
- 	bool has_infra_dcm;
-+	bool has_etdm;
- 	bool own_regmap;
- };
- 
-@@ -174,6 +177,7 @@ int mt8192_dai_adda_register(struct mtk_base_afe *afe);
- int mt8192_dai_i2s_register(struct mtk_base_afe *afe);
- int mt8192_dai_pcm_register(struct mtk_base_afe *afe);
- int mt8192_dai_tdm_register(struct mtk_base_afe *afe);
-+int mt8192_dai_etdm_register(struct mtk_base_afe *afe);
- 
- int mt8192_dai_i2s_set_share(struct mtk_base_afe *afe, const char *main_i2s_name,
- 			     const char *secondary_i2s_name);
-diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-index 46afaf29c5e2..89b6403311a6 100644
---- a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-@@ -2124,6 +2124,9 @@ static int mt8192_afe_runtime_resume(struct device *dev)
- 	/* set all output port to 24bit */
- 	regmap_write(afe->regmap, AFE_CONN_24BIT, 0xffffffff);
- 	regmap_write(afe->regmap, AFE_CONN_24BIT_1, 0xffffffff);
-+	if (afe_priv->data->has_etdm)
-+		regmap_set_bits(afe->regmap, AFE_CONN_24BIT_2,
-+				AFE_CONN_24BIT_O64 | AFE_CONN_24BIT_O65);
- 
- 	/* enable AFE */
- 	regmap_update_bits(afe->regmap, AFE_DAC_CON0, AFE_ON_MASK_SFT, 0x1);
-@@ -2367,6 +2370,17 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
- 	/* init sub_dais */
- 	INIT_LIST_HEAD(&afe->sub_dais);
- 
-+	/*
-+	 * Sub DAIs are prepended to the list and the memory interface DAIs
-+	 * must come first: DL1 has ID 0, which ASoC replaces by the index of
-+	 * the DAI.
-+	 */
-+	if (afe_priv->data->has_etdm) {
-+		ret = mt8192_dai_etdm_register(afe);
-+		if (ret)
-+			return dev_err_probe(afe->dev, ret, "etdm register fail");
-+	}
-+
- 	for (i = 0; i < ARRAY_SIZE(dai_register_cbs); i++) {
- 		ret = dai_register_cbs[i](afe);
- 		if (ret)
-diff --git a/sound/soc/mediatek/mt8192/mt8192-dai-etdm.c b/sound/soc/mediatek/mt8192/mt8192-dai-etdm.c
-new file mode 100644
-index 000000000000..2f03bd84be45
---- /dev/null
-+++ b/sound/soc/mediatek/mt8192/mt8192-dai-etdm.c
-@@ -0,0 +1,339 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * MediaTek ALSA SoC Audio DAI ETDM (enhanced TDM) control of MT6983,
-+ * an MT8192 compatible AFE.
+ 	  To compile this driver as a module, choose M here: the module
+ 	  will be called snd-soc-tfa9865.
+diff --git a/sound/soc/codecs/tfa9865.c b/sound/soc/codecs/tfa9865.c
+index d86ba7873d8a..738d11e07c44 100644
+--- a/sound/soc/codecs/tfa9865.c
++++ b/sound/soc/codecs/tfa9865.c
+@@ -1,23 +1,32 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ /*
+- * Driver for the NXP TFA9865 mono class-D speaker amplifier
++ * Driver for the NXP TFA98xx mono class-D speaker amplifiers without a DSP
+  *
+- * The TFA9865 has no DSP of its own, speaker protection (if any) is done by
+- * the host. Register definitions and the initialization sequence are taken
+- * from the NXP tfa98xx kernel driver:
++ * Speaker protection (if any) is done by the host. Register definitions and
++ * the initialization sequences are taken from the NXP tfa98xx kernel driver:
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+  *
++ * The TFA9873 and TFA9874 board settings come from the NXP "container" file:
++ * the entry of the device at the I2C address holds bitfield writes (TDM slot
++ * setup, boost and protection settings) and each profile holds bitfield
++ * writes applied when entering it (up to the "default" marker).
 + *
-+ * Based on the MediaTek MT6983 vendor driver.
+  * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+  */
+ 
+ #include <linux/bitfield.h>
+ #include <linux/delay.h>
++#include <linux/firmware.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/i2c.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
++#include <linux/overflow.h>
++#include <linux/property.h>
+ #include <linux/regmap.h>
+ #include <linux/regulator/consumer.h>
++#include <linux/string.h>
++#include <linux/unaligned.h>
+ #include <sound/pcm_params.h>
+ #include <sound/soc.h>
+ 
+@@ -38,6 +47,7 @@
+ #define TFA9865_DEVICE_INFO		0x06
+ #define TFA9865_DEVICE_INFO_DEVREV	GENMASK(15, 8)
+ #define TFA9865_HIDE_UNHIDE_KEY		0x0f
++#define TFA9865_HIDE_UNHIDE_KEY_UNHIDE	0x5a6b
+ #define TFA9865_STATUS_FLAGS2		0x12
+ #define TFA9865_STATUS_FLAGS2_MANSTATE	GENMASK(3, 0)	/* device manager state */
+ #define TFA9865_TDM_CFG1		0x21
+@@ -55,13 +65,35 @@
+ #define TFA9865_MANSTATE_POWERDOWN	0
+ #define TFA9865_MANSTATE_WAIT_SRC	1
+ 
++#define TFA9873_REVISIONNUMBER_REV	GENMASK(7, 0)
++#define TFA9873_REVISIONNUMBER_MTP	GENMASK(15, 8)	/* A0, B0, C0 */
++#define TFA9873_REVISION		0x73
++#define TFA9874_REVISION		0x74
++
++/* A bitfield write of the container */
++struct tfa9873_bf {
++	u16 value;
++	u16 field;	/* reg << 8 | pos << 4 | (len - 1) */
++};
++
++struct tfa9865_data;
++
+ struct tfa9865 {
++	const struct tfa9865_data *data;
+ 	struct regmap *regmap;
+ 	struct gpio_desc *reset_gpiod;
+ 	/* Protects powered and unmuted */
+ 	struct mutex lock;
+ 	bool powered;
+ 	bool unmuted;
++
++	/* TFA9873 and TFA9874 settings, written on every power up */
++	const struct reg_sequence *opt;
++	unsigned int num_opt;
++	struct tfa9873_bf *cnt_init;
++	unsigned int num_cnt_init;
++	struct tfa9873_bf *cnt_prof;
++	unsigned int num_cnt_prof;
+ };
+ 
+ struct tfa9865_data {
+@@ -70,6 +102,8 @@ struct tfa9865_data {
+ 	struct snd_soc_dai_driver *dai;
+ 	/* identifies the chip and brings it to its initial state */
+ 	int (*init)(struct tfa9865 *tfa9865, struct device *dev);
++	unsigned int reset_settle_us;
++	u8 revision;
+ };
+ 
+ /*
+@@ -364,6 +398,433 @@ static const struct tfa9865_data tfa9865_data = {
+ 	.component = &tfa9865_component,
+ 	.dai = &tfa9865_dai,
+ 	.init = tfa9865_b0_setup,
++	.reset_settle_us = 1000,
++};
++
++/* "optimal settings" of the NXP driver, per TFA9874 revision */
++static const struct reg_sequence tfa9874_a0_opt[] = {
++	{ 0x02, 0x22a8 }, { 0x51, 0x0020 }, { 0x52, 0x57dc }, { 0x58, 0x16a4 },
++	{ 0x61, 0x0110 }, { 0x66, 0x0701 }, { 0x6f, 0x00a3 }, { 0x70, 0x07f8 },
++	{ 0x73, 0x0007 }, { 0x74, 0x5068 }, { 0x75, 0x0d28 }, { 0x83, 0x0594 },
++	{ 0x84, 0x0001 }, { 0x85, 0x0001 }, { 0x88, 0x0000 }, { 0xc4, 0x2001 },
++};
++
++static const struct reg_sequence tfa9874_b0_opt[] = {
++	{ 0x02, 0x22a8 }, { 0x51, 0x0020 }, { 0x52, 0x57dc }, { 0x58, 0x16a4 },
++	{ 0x61, 0x0110 }, { 0x66, 0x0701 }, { 0x6f, 0x00a3 }, { 0x70, 0x07f8 },
++	{ 0x73, 0x0047 }, { 0x74, 0x5068 }, { 0x75, 0x0d28 }, { 0x83, 0x0595 },
++	{ 0x84, 0x0001 }, { 0x85, 0x0001 }, { 0x88, 0x0000 }, { 0xc4, 0x2001 },
++};
++
++static const struct reg_sequence tfa9874_c0_opt[] = {
++	{ 0x02, 0x22c8 }, { 0x52, 0x57dc }, { 0x53, 0x003e }, { 0x56, 0x0400 },
++	{ 0x61, 0x0110 }, { 0x6f, 0x00a5 }, { 0x70, 0x07f8 }, { 0x73, 0x0047 },
++	{ 0x74, 0x5098 }, { 0x75, 0x8d28 }, { 0x80, 0x0000 }, { 0x83, 0x0799 },
++	{ 0x84, 0x0081 },
++};
++
++static int tfa9873_write_bf_list(struct tfa9865 *tfa9865,
++				 const struct tfa9873_bf *list, unsigned int n)
++{
++	int ret;
++
++	for (unsigned int i = 0; i < n; i++) {
++		unsigned int reg = list[i].field >> 8;
++		unsigned int pos = (list[i].field >> 4) & 0xf;
++		unsigned int len = (list[i].field & 0xf) + 1;
++
++		ret = regmap_update_bits(tfa9865->regmap, reg,
++					 GENMASK(pos + len - 1, pos),
++					 (unsigned int)list[i].value << pos);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
++}
++
++/*
++ * Write the revision specific settings. As in the NXP driver, they are
++ * protected by key 2 rather than by the hide/unhide key, which is closed
++ * again once the keys are written. Both keys are locked afterwards.
 + */
-+
-+#include <linux/regmap.h>
-+#include <sound/pcm_params.h>
-+
-+#include "mt8192-afe-clk.h"
-+#include "mt8192-afe-common.h"
-+#include "mt8192-interconnection.h"
-+
-+enum {
-+	ETDM_CLK_SOURCE_H26M = 0,
-+	ETDM_CLK_SOURCE_APLL = 1,
-+};
-+
-+enum {
-+	ETDM_RELATCH_SEL_H26M = 0,
-+	ETDM_RELATCH_SEL_APLL = 1,
-+};
-+
-+enum {
-+	ETDM_FMT_I2S = 0,
-+	ETDM_FMT_LJ = 1,
-+	ETDM_FMT_RJ = 2,
-+	ETDM_FMT_EIAJ = 3,
-+	ETDM_FMT_DSP_A = 4,
-+	ETDM_FMT_DSP_B = 5,
-+};
-+
-+enum {
-+	ETDM_WLEN_16_BIT = 0xf,
-+	ETDM_WLEN_32_BIT = 0x1f,
-+};
-+
-+#define ETDM_SLAVE_SEL_ETDMIN0_MASTER	0
-+#define ETDM_SLAVE_SEL_ETDMIN1_MASTER	2
-+
-+struct mtk_afe_etdm_priv {
-+	unsigned int rate;	/* read by the DAPM APLL routes, under the DAPM mutex */
-+	unsigned int fmt;	/* ETDM_FMT_* */
-+};
-+
-+static unsigned int etdm_fs_timing(unsigned int rate)
++static int tfa9873_write_opt(struct tfa9865 *tfa9865)
 +{
-+	switch (rate) {
-+	case 8000: return 0;
-+	case 12000: return 1;
-+	case 16000: return 2;
-+	case 24000: return 3;
-+	case 32000: return 4;
-+	case 48000: return 5;
-+	case 96000: return 7;
-+	case 192000: return 9;
-+	case 384000: return 11;
-+	case 11025: return 16;
-+	case 22050: return 17;
-+	case 44100: return 18;
-+	case 88200: return 19;
-+	case 176400: return 20;
-+	case 352800: return 21;
-+	default: return 5;
++	struct regmap *regmap = tfa9865->regmap;
++	unsigned int seed;
++	int ret, err;
++
++	if (!tfa9865->num_opt)
++		return 0;
++
++	ret = regmap_write(regmap, TFA9865_HIDE_UNHIDE_KEY, TFA9865_HIDE_UNHIDE_KEY_UNHIDE);
++	if (ret)
++		return ret;
++	ret = regmap_read(regmap, TFA9865_KEY1_SEED, &seed);
++	if (!ret)
++		ret = regmap_write(regmap, TFA9865_KEY1, seed ^ 0x005a);
++	if (!ret)
++		ret = regmap_write(regmap, TFA9865_KEY2, 0x005a);
++	err = regmap_write(regmap, TFA9865_HIDE_UNHIDE_KEY, 0);
++	if (!ret)
++		ret = err;
++	if (!ret)
++		ret = regmap_multi_reg_write(regmap, tfa9865->opt, tfa9865->num_opt);
++
++	err = regmap_write(regmap, TFA9865_HIDE_UNHIDE_KEY, TFA9865_HIDE_UNHIDE_KEY_UNHIDE);
++	if (!err)
++		err = regmap_write(regmap, TFA9865_KEY2, 0);
++	if (!err)
++		err = regmap_write(regmap, TFA9865_KEY1, 0);
++	if (!err)
++		err = regmap_write(regmap, TFA9865_HIDE_UNHIDE_KEY, 0);
++
++	return ret ?: err;
++}
++
++static int tfa9873_power_up(struct tfa9865 *tfa9865)
++{
++	int ret;
++
++	ret = tfa9873_write_opt(tfa9865);
++	if (ret)
++		return ret;
++
++	/*
++	 * (Re)write the board settings, the amplifiers can share a reset
++	 * line. No I2CR soft reset here: the chip drops I2C writes for a
++	 * while after it, losing part of the settings.
++	 */
++	ret = tfa9873_write_bf_list(tfa9865, tfa9865->cnt_init, tfa9865->num_cnt_init);
++	if (ret)
++		return ret;
++	ret = tfa9873_write_bf_list(tfa9865, tfa9865->cnt_prof, tfa9865->num_cnt_prof);
++	if (ret)
++		return ret;
++
++	ret = regmap_set_bits(tfa9865->regmap, TFA9865_SYS_CTRL1, TFA9865_SYS_CTRL1_MANSCONF);
++	if (ret)
++		return ret;
++
++	/* The amplifier is enabled after power up, on unmute */
++	ret = regmap_clear_bits(tfa9865->regmap, TFA9865_SYS_CTRL0,
++				BIT(TFA9865_SYS_CTRL0_AMPE));
++	if (ret)
++		return ret;
++
++	/* Leaves power down once the I2S clocks run */
++	return regmap_clear_bits(tfa9865->regmap, TFA9865_SYS_CTRL0,
++				 BIT(TFA9865_SYS_CTRL0_PWDN));
++}
++
++static int tfa9873_amp_event(struct snd_soc_dapm_widget *w,
++			     struct snd_kcontrol *kcontrol, int event)
++{
++	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
++	struct tfa9865 *tfa9865 = snd_soc_component_get_drvdata(component);
++	int ret;
++
++	guard(mutex)(&tfa9865->lock);
++
++	if (SND_SOC_DAPM_EVENT_ON(event)) {
++		ret = tfa9873_power_up(tfa9865);
++		if (ret)
++			return ret;
++		tfa9865->powered = true;
++		return tfa9865_update_ampe(tfa9865);
 +	}
++
++	tfa9865->powered = false;
++	ret = tfa9865_update_ampe(tfa9865);
++	if (ret)
++		return ret;
++
++	return regmap_set_bits(tfa9865->regmap, TFA9865_SYS_CTRL0,
++			       BIT(TFA9865_SYS_CTRL0_PWDN));
 +}
 +
-+static unsigned int etdm_interconn_rate(unsigned int rate)
++static const struct snd_soc_dapm_widget tfa9873_dapm_widgets[] = {
++	SND_SOC_DAPM_OUTPUT("OUT"),
++	SND_SOC_DAPM_OUT_DRV_E("Amp", SND_SOC_NOPM, 0, 0, NULL, 0, tfa9873_amp_event,
++			       SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_PRE_PMD),
++	SND_SOC_DAPM_AIF_IN("AIFINL", "Playback", 0, SND_SOC_NOPM, 0, 0),
++};
++
++static const struct snd_soc_dapm_route tfa9873_dapm_routes[] = {
++	{"Amp", NULL, "AIFINL"},
++	{"OUT", NULL, "Amp"},
++};
++
++static const struct snd_soc_component_driver tfa9873_component = {
++	.dapm_widgets		= tfa9873_dapm_widgets,
++	.num_dapm_widgets	= ARRAY_SIZE(tfa9873_dapm_widgets),
++	.dapm_routes		= tfa9873_dapm_routes,
++	.num_dapm_routes	= ARRAY_SIZE(tfa9873_dapm_routes),
++	.use_pmdown_time	= 1,
++	.endianness		= 1,
++};
++
++static int tfa9873_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
 +{
-+	switch (rate) {
-+	case 8000: return 0;
-+	case 11025: return 1;
-+	case 12000: return 2;
-+	case 16000: return 4;
-+	case 22050: return 5;
-+	case 24000: return 6;
-+	case 32000: return 8;
-+	case 44100: return 9;
-+	case 48000: return 10;
-+	case 88200: return 13;
-+	case 96000: return 14;
-+	case 176400: return 17;
-+	case 192000: return 18;
-+	case 352800: return 21;
-+	case 384000: return 22;
-+	default: return 10;
-+	}
-+}
-+
-+static const struct snd_kcontrol_new mtk_etdm_out_ch1_mix[] = {
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL1_CH1", AFE_CONN62, I_DL1_CH1, 1, 0),
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL2_CH1", AFE_CONN62, I_DL2_CH1, 1, 0),
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL12_CH1", AFE_CONN62, I_DL12_CH1, 1, 0),
-+};
-+
-+static const struct snd_kcontrol_new mtk_etdm_out_ch2_mix[] = {
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL1_CH2", AFE_CONN63, I_DL1_CH2, 1, 0),
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL2_CH2", AFE_CONN63, I_DL2_CH2, 1, 0),
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL12_CH2", AFE_CONN63, I_DL12_CH2, 1, 0),
-+};
-+
-+static const struct snd_kcontrol_new mtk_etdm_out_ch3_mix[] = {
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL1_CH1", AFE_CONN64, I_DL1_CH1, 1, 0),
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL2_CH1", AFE_CONN64, I_DL2_CH1, 1, 0),
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL12_CH1", AFE_CONN64, I_DL12_CH1, 1, 0),
-+};
-+
-+static const struct snd_kcontrol_new mtk_etdm_out_ch4_mix[] = {
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL1_CH2", AFE_CONN65, I_DL1_CH2, 1, 0),
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL2_CH2", AFE_CONN65, I_DL2_CH2, 1, 0),
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL12_CH2", AFE_CONN65, I_DL12_CH2, 1, 0),
-+};
-+
-+static int mtk_afe_etdm_apll_connect(struct snd_soc_dapm_widget *source,
-+				     struct snd_soc_dapm_widget *sink)
-+{
-+	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(sink->dapm);
-+	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
-+	struct mt8192_afe_private *afe_priv = afe->platform_priv;
-+	struct mtk_afe_etdm_priv *etdm_priv =
-+		afe_priv->dai_priv[MT8192_DAI_ETDM_OUT];
-+	int cur_apll = mt8192_get_apll_by_name(afe, source->name);
-+
-+	return mt8192_get_apll_by_rate(afe, etdm_priv->rate) == cur_apll;
-+}
-+
-+static const struct snd_soc_dapm_widget mtk_dai_etdm_widgets[] = {
-+	SND_SOC_DAPM_MIXER("ETDM_OUT_CH1", SND_SOC_NOPM, 0, 0,
-+			   mtk_etdm_out_ch1_mix,
-+			   ARRAY_SIZE(mtk_etdm_out_ch1_mix)),
-+	SND_SOC_DAPM_MIXER("ETDM_OUT_CH2", SND_SOC_NOPM, 0, 0,
-+			   mtk_etdm_out_ch2_mix,
-+			   ARRAY_SIZE(mtk_etdm_out_ch2_mix)),
-+	SND_SOC_DAPM_MIXER("ETDM_OUT_CH3", SND_SOC_NOPM, 0, 0,
-+			   mtk_etdm_out_ch3_mix,
-+			   ARRAY_SIZE(mtk_etdm_out_ch3_mix)),
-+	SND_SOC_DAPM_MIXER("ETDM_OUT_CH4", SND_SOC_NOPM, 0, 0,
-+			   mtk_etdm_out_ch4_mix,
-+			   ARRAY_SIZE(mtk_etdm_out_ch4_mix)),
-+};
-+
-+static const struct snd_soc_dapm_route mtk_dai_etdm_routes[] = {
-+	{"ETDM_OUT_CH1", "DL1_CH1", "DL1"},
-+	{"ETDM_OUT_CH2", "DL1_CH2", "DL1"},
-+	{"ETDM_OUT_CH3", "DL1_CH1", "DL1"},
-+	{"ETDM_OUT_CH4", "DL1_CH2", "DL1"},
-+
-+	{"ETDM_OUT_CH1", "DL2_CH1", "DL2"},
-+	{"ETDM_OUT_CH2", "DL2_CH2", "DL2"},
-+	{"ETDM_OUT_CH3", "DL2_CH1", "DL2"},
-+	{"ETDM_OUT_CH4", "DL2_CH2", "DL2"},
-+
-+	{"ETDM_OUT_CH1", "DL12_CH1", "DL12"},
-+	{"ETDM_OUT_CH2", "DL12_CH2", "DL12"},
-+	{"ETDM_OUT_CH3", "DL12_CH1", "DL12"},
-+	{"ETDM_OUT_CH4", "DL12_CH2", "DL12"},
-+
-+	{"ETDM Playback", NULL, "ETDM_OUT_CH1"},
-+	{"ETDM Playback", NULL, "ETDM_OUT_CH2"},
-+	{"ETDM Playback", NULL, "ETDM_OUT_CH3"},
-+	{"ETDM Playback", NULL, "ETDM_OUT_CH4"},
-+
-+	{"ETDM Playback", NULL, "aud_tdm_clk"},
-+	{"ETDM Playback", NULL, APLL1_W_NAME, mtk_afe_etdm_apll_connect},
-+	{"ETDM Playback", NULL, APLL2_W_NAME, mtk_afe_etdm_apll_connect},
-+};
-+
-+static int mtk_dai_etdm_hw_params(struct snd_pcm_substream *substream,
-+				  struct snd_pcm_hw_params *params,
-+				  struct snd_soc_dai *dai)
-+{
-+	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
-+	struct mt8192_afe_private *afe_priv = afe->platform_priv;
-+	struct mtk_afe_etdm_priv *etdm_priv = afe_priv->dai_priv[dai->id];
-+	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(dai->component);
-+	unsigned int rate = params_rate(params);
-+	unsigned int channels = params_channels(params);
-+	unsigned int width = params_physical_width(params);
-+	struct regmap *map = afe->regmap;
-+
-+	/* The APLL routes are checked when the stream is powered up */
-+	snd_soc_dapm_mutex_lock(dapm);
-+	etdm_priv->rate = rate;
-+	snd_soc_dapm_mutex_unlock(dapm);
-+
-+	regmap_update_bits(map, ETDM_OUT1_CON1, ETDM_INITIAL_COUNT_MASK_SFT,
-+			   0x5 << ETDM_INITIAL_COUNT_SFT);
-+	regmap_update_bits(map, ETDM_OUT1_CON1, ETDM_INITIAL_POINT_MASK_SFT,
-+			   0x6 << ETDM_INITIAL_POINT_SFT);
-+	regmap_update_bits(map, ETDM_OUT1_CON1, ETDM_LRCK_RESET_MASK_SFT,
-+			   0x1 << ETDM_LRCK_RESET_SFT);
-+	regmap_update_bits(map, ETDM_OUT1_CON4, ETDM_OUT_FS_TIMING_SEL_MASK_SFT,
-+			   etdm_fs_timing(rate) << ETDM_OUT_FS_TIMING_SEL_SFT);
-+	regmap_update_bits(map, ETDM_OUT1_CON4,
-+			   ETDM_OUT_CLOCK_SOURCE_SEL_MASK_SFT,
-+			   ETDM_CLK_SOURCE_APLL << ETDM_OUT_CLOCK_SOURCE_SEL_SFT);
-+	regmap_update_bits(map, ETDM_OUT1_CON4,
-+			   ETDM_OUT_INTERCONN_EN_SEL_MASK_SFT,
-+			   etdm_interconn_rate(rate) << ETDM_OUT_INTERCONN_EN_SEL_SFT);
-+
-+	regmap_update_bits(map, ETDM_OUT1_CON0, ETDM_FMT_MASK_SFT,
-+			   etdm_priv->fmt << ETDM_FMT_SFT);
-+	regmap_update_bits(map, ETDM_OUT1_CON0, ETDM_CH_NUM_MASK_SFT,
-+			   (channels - 1) << ETDM_CH_NUM_SFT);
-+	regmap_update_bits(map, ETDM_OUT1_CON0, ETDM_RELATCH_DOMAIN_MASK_SFT,
-+			   ETDM_RELATCH_SEL_APLL << ETDM_RELATCH_DOMAIN_SFT);
-+	regmap_update_bits(map, ETDM_OUT1_CON0, ETDM_BIT_LENGTH_MASK_SFT,
-+			   (width - 1) << ETDM_BIT_LENGTH_SFT);
-+	regmap_update_bits(map, ETDM_OUT1_CON0, ETDM_WORD_LENGTH_MASK_SFT,
-+			   (width <= 16 ? ETDM_WLEN_16_BIT : ETDM_WLEN_32_BIT)
-+			   << ETDM_WORD_LENGTH_SFT);
-+
-+	/* the outputs are the clock masters of the ETDM inputs */
-+	regmap_update_bits(map, ETDM_0_3_COWORK_CON0,
-+			   ETDM_OUT0_SLAVE_SEL_MASK_SFT,
-+			   ETDM_SLAVE_SEL_ETDMIN0_MASTER << ETDM_OUT0_SLAVE_SEL_SFT);
-+	regmap_update_bits(map, ETDM_0_3_COWORK_CON0,
-+			   ETDM_OUT1_SLAVE_SEL_MASK_SFT,
-+			   ETDM_SLAVE_SEL_ETDMIN1_MASTER << ETDM_OUT1_SLAVE_SEL_SFT);
-+	regmap_update_bits(map, ETDM_0_3_COWORK_CON1,
-+			   ETDM_OUT0_INTERCONN_MUX_SEL_MASK_SFT,
-+			   0x1 << ETDM_OUT0_INTERCONN_MUX_SEL_SFT);
++	/* The TDM interface setup comes from the container file */
++	if ((fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK) != SND_SOC_DAIFMT_CBC_CFC)
++		return -EINVAL;
 +
 +	return 0;
 +}
 +
-+/* Enable the output once it is set up, like the memory interfaces */
-+static int mtk_dai_etdm_trigger(struct snd_pcm_substream *substream, int cmd,
-+				struct snd_soc_dai *dai)
-+{
-+	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
-+
-+	switch (cmd) {
-+	case SNDRV_PCM_TRIGGER_START:
-+	case SNDRV_PCM_TRIGGER_RESUME:
-+		return regmap_set_bits(afe->regmap, ETDM_OUT1_CON0, BIT(ETDM_OUT_EN_SFT));
-+	case SNDRV_PCM_TRIGGER_STOP:
-+	case SNDRV_PCM_TRIGGER_SUSPEND:
-+		return regmap_clear_bits(afe->regmap, ETDM_OUT1_CON0, BIT(ETDM_OUT_EN_SFT));
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int mtk_dai_etdm_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
-+{
-+	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
-+	struct mt8192_afe_private *afe_priv = afe->platform_priv;
-+	struct mtk_afe_etdm_priv *etdm_priv = afe_priv->dai_priv[dai->id];
-+
-+	/* Only the clock provider mode, without inversion, is supported */
-+	if ((fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK) != SND_SOC_DAIFMT_BP_FP ||
-+	    (fmt & SND_SOC_DAIFMT_INV_MASK) != SND_SOC_DAIFMT_NB_NF)
-+		return -EINVAL;
-+
-+	switch (fmt & SND_SOC_DAIFMT_FORMAT_MASK) {
-+	case SND_SOC_DAIFMT_I2S:
-+		etdm_priv->fmt = ETDM_FMT_I2S;
-+		break;
-+	case SND_SOC_DAIFMT_LEFT_J:
-+		etdm_priv->fmt = ETDM_FMT_LJ;
-+		break;
-+	case SND_SOC_DAIFMT_RIGHT_J:
-+		etdm_priv->fmt = ETDM_FMT_RJ;
-+		break;
-+	case SND_SOC_DAIFMT_DSP_A:
-+		etdm_priv->fmt = ETDM_FMT_DSP_A;
-+		break;
-+	case SND_SOC_DAIFMT_DSP_B:
-+		etdm_priv->fmt = ETDM_FMT_DSP_B;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+static const struct snd_soc_dai_ops mtk_dai_etdm_ops = {
-+	.hw_params = mtk_dai_etdm_hw_params,
-+	.trigger = mtk_dai_etdm_trigger,
-+	.set_fmt = mtk_dai_etdm_set_fmt,
++static const struct snd_soc_dai_ops tfa9873_dai_ops = {
++	.set_fmt = tfa9873_set_fmt,
++	.mute_stream = tfa9865_mute_stream,
++	.no_capture_mute = 1,
 +};
 +
-+/* No 64 kHz: the FS timing and interconnection tables have no entry for it */
-+#define MTK_ETDM_RATES (SNDRV_PCM_RATE_8000_48000 | \
-+			SNDRV_PCM_RATE_88200 | \
-+			SNDRV_PCM_RATE_96000 | \
-+			SNDRV_PCM_RATE_176400 | \
-+			SNDRV_PCM_RATE_192000)
-+#define MTK_ETDM_FORMATS (SNDRV_PCM_FMTBIT_S16_LE | \
-+			  SNDRV_PCM_FMTBIT_S24_LE | \
-+			  SNDRV_PCM_FMTBIT_S32_LE)
-+
-+static struct snd_soc_dai_driver mtk_dai_etdm_driver[] = {
-+	{
-+		.name = "ETDMOUT",
-+		.id = MT8192_DAI_ETDM_OUT,
-+		.playback = {
-+			.stream_name = "ETDM Playback",
-+			.channels_min = 1,
-+			.channels_max = 4,
-+			.rates = MTK_ETDM_RATES,
-+			.formats = MTK_ETDM_FORMATS,
-+		},
-+		.ops = &mtk_dai_etdm_ops,
++static struct snd_soc_dai_driver tfa9873_dai = {
++	.name = "tfa9873-hifi",
++	.playback = {
++		.stream_name	= "Playback",
++		.formats	= SNDRV_PCM_FMTBIT_S16_LE | SNDRV_PCM_FMTBIT_S24_LE |
++				  SNDRV_PCM_FMTBIT_S32_LE,
++		.rates		= SNDRV_PCM_RATE_48000,
++		.channels_min	= 1,
++		.channels_max	= 2,
 +	},
++	.ops = &tfa9873_dai_ops,
 +};
 +
-+int mt8192_dai_etdm_register(struct mtk_base_afe *afe)
++/* No cache: the amplifiers can share a reset line */
++static const struct regmap_config tfa9873_regmap = {
++	.reg_bits = 8,
++	.val_bits = 16,
++	.max_register = 0xff,
++	.cache_type = REGCACHE_NONE,
++};
++
++/* Container descriptor types */
++#define TFA9873_DSC_PROFILE		1
++#define TFA9873_DSC_BITFIELD		16
++#define TFA9873_DSC_DEFAULT		17
++
++#define TFA9873_CNT_NDEV		40
++#define TFA9873_CNT_INDEX		46
++#define TFA9873_CNT_DEV_LEN		12
++#define TFA9873_CNT_PROFILE_LEN		8
++
++/*
++ * Container descriptors hold a 24 bit offset. Return the @len bytes at
++ * @extra bytes past it, if they are all inside the file.
++ */
++static const u8 *tfa9873_cnt_ptr(const struct firmware *fw, u32 desc,
++				 size_t extra, size_t len)
 +{
-+	struct mt8192_afe_private *afe_priv = afe->platform_priv;
-+	struct mtk_afe_etdm_priv *etdm_priv;
-+	struct mtk_base_afe_dai *dai;
++	size_t ofs = desc & 0xffffff, end;
 +
-+	dai = devm_kzalloc_obj(afe->dev, *dai);
-+	if (!dai)
++	if (check_add_overflow(ofs, extra, &ofs) ||
++	    check_add_overflow(ofs, len, &end) || end > fw->size)
++		return NULL;
++
++	return fw->data + ofs;
++}
++
++/* A NUL terminated string inside the file, or "" */
++static const char *tfa9873_cnt_str(const struct firmware *fw, u32 desc)
++{
++	const char *s = (const char *)tfa9873_cnt_ptr(fw, desc, 0, 1);
++
++	if (!s || !memchr(s, 0, fw->data + fw->size - (const u8 *)s))
++		return "";
++
++	return s;
++}
++
++/* Collect the bitfield writes of a list of @n items, up to a "default" marker */
++static int tfa9873_cnt_collect(struct device *dev, const struct firmware *fw,
++			       const u8 *items, unsigned int n,
++			       struct tfa9873_bf **out, unsigned int *num)
++{
++	struct tfa9873_bf *list;
++	unsigned int k = 0;
++
++	list = devm_kcalloc(dev, n, sizeof(*list), GFP_KERNEL);
++	if (!list)
 +		return -ENOMEM;
 +
-+	etdm_priv = devm_kzalloc_obj(afe->dev, *etdm_priv);
-+	if (!etdm_priv)
-+		return -ENOMEM;
-+	/* DSP A until the machine driver sets a dai-format */
-+	etdm_priv->fmt = ETDM_FMT_DSP_A;
-+	afe_priv->dai_priv[MT8192_DAI_ETDM_OUT] = etdm_priv;
++	for (unsigned int i = 0; i < n; i++) {
++		u32 desc = get_unaligned_le32(items + 4 * i);
++		const u8 *bf;
 +
-+	list_add(&dai->list, &afe->sub_dais);
++		if (desc >> 24 == TFA9873_DSC_DEFAULT)
++			break;
++		if (desc >> 24 != TFA9873_DSC_BITFIELD)
++			continue;
++		bf = tfa9873_cnt_ptr(fw, desc, 0, 4);
++		if (!bf)
++			return -EINVAL;
++		list[k].value = get_unaligned_le16(bf);
++		list[k].field = get_unaligned_le16(bf + 2);
++		/* The field must fit in its 16 bit register */
++		if (((list[k].field >> 4) & 0xf) + (list[k].field & 0xf) + 1 > 16)
++			return -EINVAL;
++		k++;
++	}
 +
-+	dai->dai_drivers = mtk_dai_etdm_driver;
-+	dai->num_dai_drivers = ARRAY_SIZE(mtk_dai_etdm_driver);
-+	dai->dapm_widgets = mtk_dai_etdm_widgets;
-+	dai->num_dapm_widgets = ARRAY_SIZE(mtk_dai_etdm_widgets);
-+	dai->dapm_routes = mtk_dai_etdm_routes;
-+	dai->num_dapm_routes = ARRAY_SIZE(mtk_dai_etdm_routes);
++	*out = list;
++	*num = k;
 +
 +	return 0;
 +}
-diff --git a/sound/soc/mediatek/mt8192/mt8192-reg.h b/sound/soc/mediatek/mt8192/mt8192-reg.h
-index b9fb80d4afec..ff0b78296da9 100644
---- a/sound/soc/mediatek/mt8192/mt8192-reg.h
-+++ b/sound/soc/mediatek/mt8192/mt8192-reg.h
-@@ -3126,6 +3126,57 @@ enum {
- 
- #define AFE_MAX_REGISTER AFE_SECURE_MASK_TINY_CONN7
- 
-+/* MT6983 */
-+#define AFE_CONN62                                     0x1410
-+#define AFE_CONN63                                     0x1414
-+#define AFE_CONN64                                     0x1418
-+#define AFE_CONN65                                     0x141c
-+#define AFE_CONN_24BIT_2                               0x1658
-+#define AFE_CONN_24BIT_O64                             BIT(0)
-+#define AFE_CONN_24BIT_O65                             BIT(1)
-+#define ETDM_OUT1_CON0                                 0x1454
-+#define ETDM_OUT1_CON1                                 0x1458
-+#define ETDM_OUT1_CON2                                 0x145c
-+#define ETDM_OUT1_CON3                                 0x1460
-+#define ETDM_OUT1_CON4                                 0x1464
-+#define ETDM_0_3_COWORK_CON0                           0x18b0
-+#define ETDM_0_3_COWORK_CON1                           0x18b4
 +
-+/* ETDM_OUT1_CON0 */
-+#define ETDM_OUT_EN_SFT                                0
-+#define ETDM_FMT_SFT                                   6
-+#define ETDM_FMT_MASK_SFT                              (0x7 << 6)
-+#define ETDM_BIT_LENGTH_SFT                            11
-+#define ETDM_BIT_LENGTH_MASK_SFT                       (0x1f << 11)
-+#define ETDM_WORD_LENGTH_SFT                           16
-+#define ETDM_WORD_LENGTH_MASK_SFT                      (0x1f << 16)
-+#define ETDM_CH_NUM_SFT                                23
-+#define ETDM_CH_NUM_MASK_SFT                           (0x1f << 23)
-+#define ETDM_RELATCH_DOMAIN_SFT                        28
-+#define ETDM_RELATCH_DOMAIN_MASK_SFT                   (0x7 << 28)
-+/* ETDM_OUT1_CON1 */
-+#define ETDM_INITIAL_COUNT_SFT                         0
-+#define ETDM_INITIAL_COUNT_MASK_SFT                    (0x1f << 0)
-+#define ETDM_INITIAL_POINT_SFT                         5
-+#define ETDM_INITIAL_POINT_MASK_SFT                    (0x1f << 5)
-+#define ETDM_LRCK_RESET_SFT                            15
-+#define ETDM_LRCK_RESET_MASK_SFT                       (0x1 << 15)
-+/* ETDM_OUT1_CON4 */
-+#define ETDM_OUT_FS_TIMING_SEL_SFT                     0
-+#define ETDM_OUT_FS_TIMING_SEL_MASK_SFT                (0x1f << 0)
-+#define ETDM_OUT_CLOCK_SOURCE_SEL_SFT                  6
-+#define ETDM_OUT_CLOCK_SOURCE_SEL_MASK_SFT             (0x7 << 6)
-+#define ETDM_OUT_INTERCONN_EN_SEL_SFT                  24
-+#define ETDM_OUT_INTERCONN_EN_SEL_MASK_SFT             (0x1f << 24)
-+/* ETDM_0_3_COWORK_CON0 */
-+#define ETDM_OUT0_SLAVE_SEL_SFT                        8
-+#define ETDM_OUT0_SLAVE_SEL_MASK_SFT                   (0xf << 8)
-+#define ETDM_OUT1_SLAVE_SEL_SFT                        20
-+#define ETDM_OUT1_SLAVE_SEL_MASK_SFT                   (0xf << 20)
-+/* ETDM_0_3_COWORK_CON1 */
-+#define ETDM_OUT0_INTERCONN_MUX_SEL_SFT                25
-+#define ETDM_OUT0_INTERCONN_MUX_SEL_MASK_SFT           (0x1 << 25)
++/* Collect the bitfield writes of the profile named @profile in a device entry */
++static int tfa9873_cnt_profile(struct tfa9865 *tfa9865, struct device *dev,
++			       const struct firmware *fw, const u8 *items,
++			       unsigned int n, const char *profile)
++{
++	for (unsigned int i = 0; i < n; i++) {
++		u32 desc = get_unaligned_le32(items + 4 * i);
++		const u8 *prof = tfa9873_cnt_ptr(fw, desc, 0, TFA9873_CNT_PROFILE_LEN);
++		const u8 *pitems;
++		unsigned int pn;
 +
- #define AFE_IRQ_STATUS_BITS 0x87FFFFFF
- #define AFE_IRQ_CNT_SHIFT 0
- #define AFE_IRQ_CNT_MASK 0x3ffff
++		if (desc >> 24 != TFA9873_DSC_PROFILE || !prof)
++			continue;
++		if (strcmp(tfa9873_cnt_str(fw, get_unaligned_le32(prof + 4)), profile))
++			continue;
++		/* The count includes the name */
++		if (!prof[0])
++			return -EINVAL;
++		pn = prof[0] - 1;
++		pitems = tfa9873_cnt_ptr(fw, desc, TFA9873_CNT_PROFILE_LEN, 4 * pn);
++		if (!pitems)
++			return -EINVAL;
++
++		return tfa9873_cnt_collect(dev, fw, pitems, pn, &tfa9865->cnt_prof,
++					   &tfa9865->num_cnt_prof);
++	}
++
++	return -ENOENT;
++}
++
++static int tfa9873_parse_container(struct tfa9865 *tfa9865, struct device *dev,
++				   const struct firmware *fw, u8 addr,
++				   const char *profile)
++{
++	const u8 *data = fw->data;
++	unsigned int ndev;
++
++	if (fw->size < TFA9873_CNT_INDEX || memcmp(data, "PM", 2))
++		return -EINVAL;
++	ndev = get_unaligned_le16(data + TFA9873_CNT_NDEV);
++	if (fw->size - TFA9873_CNT_INDEX < 4 * ndev)
++		return -EINVAL;
++
++	for (unsigned int i = 0; i < ndev; i++) {
++		u32 desc = get_unaligned_le32(data + TFA9873_CNT_INDEX + 4 * i);
++		const u8 *entry = tfa9873_cnt_ptr(fw, desc, 0, TFA9873_CNT_DEV_LEN);
++		const u8 *items;
++		unsigned int n;
++		int ret;
++
++		if (!entry || entry[2] != addr)
++			continue;
++		n = entry[0];
++		items = tfa9873_cnt_ptr(fw, desc, TFA9873_CNT_DEV_LEN, 4 * n);
++		if (!items)
++			return -EINVAL;
++
++		ret = tfa9873_cnt_collect(dev, fw, items, n, &tfa9865->cnt_init,
++					  &tfa9865->num_cnt_init);
++		if (ret)
++			return ret;
++
++		ret = tfa9873_cnt_profile(tfa9865, dev, fw, items, n, profile);
++		if (ret != -ENOENT)
++			return ret;
++
++		dev_warn(dev, "no profile '%s'\n", profile);
++		return 0;
++	}
++
++	return -ENODEV;
++}
++
++static int tfa9873_init(struct tfa9865 *tfa9865, struct device *dev)
++{
++	struct i2c_client *i2c = to_i2c_client(dev);
++	const char *fw_name = "tfa98xx.cnt", *profile = "speaker";
++	const struct firmware *fw;
++	unsigned int val;
++	int ret;
++
++	ret = regmap_read(tfa9865->regmap, TFA9865_REVISIONNUMBER, &val);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to read revision number\n");
++
++	if (FIELD_GET(TFA9873_REVISIONNUMBER_REV, val) != tfa9865->data->revision)
++		return dev_err_probe(dev, -ENODEV, "unknown revision number %#x\n", val);
++
++	/* Without a reset line, start from the register defaults too */
++	if (!tfa9865->reset_gpiod) {
++		ret = regmap_write(tfa9865->regmap, TFA9865_SYS_CTRL0, TFA9865_SYS_CTRL0_I2CR);
++		if (ret)
++			return ret;
++		/* The chip ignores I2C writes for a while after the reset */
++		usleep_range(5000, 6000);
++	}
++
++	if (tfa9865->data->revision == TFA9874_REVISION) {
++		switch (FIELD_GET(TFA9873_REVISIONNUMBER_MTP, val)) {
++		case 0xa:
++			tfa9865->opt = tfa9874_a0_opt;
++			tfa9865->num_opt = ARRAY_SIZE(tfa9874_a0_opt);
++			break;
++		case 0xb:
++			tfa9865->opt = tfa9874_b0_opt;
++			tfa9865->num_opt = ARRAY_SIZE(tfa9874_b0_opt);
++			break;
++		case 0xc:
++			tfa9865->opt = tfa9874_c0_opt;
++			tfa9865->num_opt = ARRAY_SIZE(tfa9874_c0_opt);
++			break;
++		default:
++			dev_warn(dev, "no optimal settings for revision %#x\n", val);
++			break;
++		}
++	}
++
++	device_property_read_string(dev, "firmware-name", &fw_name);
++	ret = request_firmware(&fw, fw_name, dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to load %s\n", fw_name);
++
++	ret = tfa9873_parse_container(tfa9865, dev, fw, i2c->addr, profile);
++	release_firmware(fw);
++	if (ret)
++		return dev_err_probe(dev, ret, "no settings for %#x in %s\n",
++				     i2c->addr, fw_name);
++
++	dev_dbg(dev, "revision %#x, %u init and %u '%s' settings\n", val,
++		tfa9865->num_cnt_init, tfa9865->num_cnt_prof, profile);
++
++	return regmap_set_bits(tfa9865->regmap, TFA9865_SYS_CTRL0,
++			       BIT(TFA9865_SYS_CTRL0_PWDN));
++}
++
++static const struct tfa9865_data tfa9873_data = {
++	.regmap_config = &tfa9873_regmap,
++	.component = &tfa9873_component,
++	.dai = &tfa9873_dai,
++	.init = tfa9873_init,
++	.reset_settle_us = 5000,
++	.revision = TFA9873_REVISION,
++};
++
++static const struct tfa9865_data tfa9874_data = {
++	.regmap_config = &tfa9873_regmap,
++	.component = &tfa9873_component,
++	.dai = &tfa9873_dai,
++	.init = tfa9873_init,
++	.reset_settle_us = 5000,
++	.revision = TFA9874_REVISION,
+ };
+ 
+ static int tfa9865_i2c_probe(struct i2c_client *i2c)
+@@ -380,6 +841,7 @@ static int tfa9865_i2c_probe(struct i2c_client *i2c)
+ 	tfa9865 = devm_kzalloc(dev, sizeof(*tfa9865), GFP_KERNEL);
+ 	if (!tfa9865)
+ 		return -ENOMEM;
++	tfa9865->data = data;
+ 
+ 	i2c_set_clientdata(i2c, tfa9865);
+ 
+@@ -398,7 +860,7 @@ static int tfa9865_i2c_probe(struct i2c_client *i2c)
+ 	if (tfa9865->reset_gpiod) {
+ 		usleep_range(1000, 2000);
+ 		gpiod_set_value_cansleep(tfa9865->reset_gpiod, 0);
+-		usleep_range(1000, 2000);
++		usleep_range(data->reset_settle_us, data->reset_settle_us + 1000);
+ 	}
+ 
+ 	tfa9865->regmap = devm_regmap_init_i2c(i2c, data->regmap_config);
+@@ -414,12 +876,16 @@ static int tfa9865_i2c_probe(struct i2c_client *i2c)
+ 
+ static const struct of_device_id tfa9865_of_match[] = {
+ 	{ .compatible = "nxp,tfa9865", .data = &tfa9865_data },
++	{ .compatible = "nxp,tfa9873", .data = &tfa9873_data },
++	{ .compatible = "nxp,tfa9874", .data = &tfa9874_data },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, tfa9865_of_match);
+ 
+ static const struct i2c_device_id tfa9865_i2c_id[] = {
+ 	{ .name = "tfa9865", .driver_data = (kernel_ulong_t)&tfa9865_data },
++	{ .name = "tfa9873", .driver_data = (kernel_ulong_t)&tfa9873_data },
++	{ .name = "tfa9874", .driver_data = (kernel_ulong_t)&tfa9874_data },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(i2c, tfa9865_i2c_id);
+@@ -434,5 +900,5 @@ static struct i2c_driver tfa9865_i2c_driver = {
+ };
+ module_i2c_driver(tfa9865_i2c_driver);
+ 
+-MODULE_DESCRIPTION("ASoC NXP TFA9865 speaker amplifier driver");
++MODULE_DESCRIPTION("ASoC NXP TFA98xx speaker amplifier driver");
+ MODULE_LICENSE("GPL");
 
 -- 
 2.56.1
