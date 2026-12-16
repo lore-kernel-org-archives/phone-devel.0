@@ -1,116 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.242.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.245.251.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797450917;
-	b=I9GRNdnpl7X6HH9mhLPSeqGWPvkvVZBaY/n2vK2njQRpRqhisfCm0xfPMt1GGFakWFl7
-	 85PCSVSP6IWHribDuHFMlbYtHsfn4jnkvqwyBniQk+2eN0X/vPDCatmTaTzj8FPPR07w+
-	 zLsZgHgAaQb0gmVwH/9W00K6SAoz1fCwisQagEED88vbHD8ub25ks0vBt7KqPFQIZHy4m
-	 /ypf+sjEnWx8kDmsOYPNwi7gMOiF7gHALEHL0wZApsDVdnnqvcfm3QODJXwgKJM2beuPU
-	 ccvab9YSrS2eCc1+apI1KVXrTsgQVrQ1DcR3cMaEmtctxkdMQt6l5wuFR3Bty4+vC9g==
+	t=1797454607;
+	b=NGoN8YDOoE0OgOowxCsjG01KkF7JYzoqk92d+YgEmb4TdyxiAkkmVEhWibQO+W8kWM4L
+	 VZF3wMgQQzl2BjRCMicg+d+RmXWhV4Gul8x3zhtFP3HXehLTh3iIYFysQZiVesmtxnAlK
+	 gA0lymc/8MVevH1Gg+eUncU7xFAAEjIzKcs5RRi6bm+v+0etVw2W6mPfD3ZzckmcElSR7
+	 xLKRfM40reQRu9C1YpOb1agzwlkI7eF56OjSvwbSiC0mfaOWo94mJDNza3mK6/tWj15Fn
+	 Agh4WsnslZua1o2WUY2l70xZC9mDmlnIeL98qblRHULSawaKwYBHloA2N79BfiX+JfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797450917;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8ImypRcjC3oRbBxPlMpk1iiLpiY9KRULkFtA2jWBjz4=;
-	b=mmaWx7+AKhLlSOpjIT+Pn/TvJkZusiKj4sPs+iAz+UT8FLJD51yLC7dGSsU8f40O3NV7
-	 EypYl6BrKxC31NgmdwOAEY+2uM+cNbfH8Ve7xNE1DBu34mjnDSW72J9wiDo2PqImUVIqs
-	 YSXQd5gkmDfCE6MMinbAYHfsL+/Zn/rJ6Tylu1pYeCjSSFsHqagUV2zdLqKOhx75egVbn
-	 NH37RBWldSqv0VgVNV2GwwnGGRnlph90nDFYQe1Bxi2I3sErUcZfjdpRdxIZW9mlYUkv7
-	 /oeIIBX+cJmKYxiveJWeO6AOHtHLomE0HH0/qXaoTbWRsqXqPQmrA8mJsbVsCDV9arg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454607;
+	h=DMARC-Filter:Content-Type:DKIM-Signature:Date:Message-Id:Subject:Cc:
+	 From:To:Mime-Version:Content-Transfer-Encoding:References:
+	 In-Reply-To;
+	bh=hEbfDg1+Pf4mcc6xt2EgAy75aICGQb+hML36Pc8C1GU=;
+	b=XqhQv2n62giHVhr5DGzc5w0ogDuU8bxRwU1KVR26gJ8RcFZFJgUTPfzId0v2GTcn9zA+
+	 e+QgB2t+qO4GwdWiED0tS2PC6RQ8XLabsEefaXS66kimsjdi6krf7NFgVePQJhtKaJueE
+	 QzXZW5whurtIMozTCJLvLA032wmK/9ao+sBNSx3m5KS7iJsZ3OMMfQp4qAdGwRG/5oCeu
+	 en5xHhNofIh2dLN6p3mQOs18RNKeOM+QeGt1N7HY0XSB6F7g9Jb/+FNCj07kAI1Ezg2Lm
+	 kFVAoFYMO//LscJhb+9CRw2YUz0HkmKkiIRoMm3bZye/x2DsRT1Wo8/BXbxOY2e2VLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=SqZgNYhj;
-	arc=none smtp.remote-ip=106.10.242.211
-Received: from sonic304-21.consmr.mail.sg3.yahoo.com (sonic304-21.consmr.mail.sg3.yahoo.com [106.10.242.211])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=fhannenheim.net;
+	spf=pass smtp.mailfrom=fhannenheim.net;
+	dkim=pass header.d=fhannenheim.net header.i=@fhannenheim.net header.a=rsa-sha256 header.s=mail header.b=7A36DvH8;
+	arc=none smtp.remote-ip=188.245.251.181
+Received: from mail.fhannenheim.net (mail.fhannenheim.net [188.245.251.181])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA6F606A331
-	for <phone-devel@vger.kernel.org>; Wed, 16 Dec 2026 19:55:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFA6F606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F6760A2637;
+	Wed, 16 Dec 2026 20:56:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2F6760A2637
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fhannenheim.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fhannenheim.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=SqZgNYhj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797450914; bh=8ImypRcjC3oRbBxPlMpk1iiLpiY9KRULkFtA2jWBjz4=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=SqZgNYhjb9effWOsXF19HNRsyAbxukuxqrsc0JEpzmp8sMZRt+5v5z2v1vTj/u7hOMseKUm6mkb
- slHDxTA84ZzagzQh/zUu6eqDp0pS93smu4GrESME1ipAcNaFuhShgH+5hPDOoGskRdWmv1V8Ichwe
- CRSuUKPDuthZ2Ct09pYkHgX5RyaQPMVlSHmJE7mwEulrlQOpyQueFIK2zQjDFCho8dMjisZznwmlX
- 4LSnBDZjIbitgNCK+RdTRtGLXfL6ZkjWE+ScuPSK+MylpQJa4QZGZwr87avgQOPR94o3QqvnFS9Cn
- 08Lm69JwVNF+zuqR2HJViqUGOJlwhSpjR/OQ==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797450914; bh=IV23zo5ca/LYVw2P8qsCAxpDXoecSXrAji0xp0t3A0R=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=YH5B8b5apyaSZvverKphEemiZPc
- FQWsA4rl/ylfF/pe9i0EsWpY3WjN95Nl9HlrrpcggZI9gLje0qdw4X3gdMfS7pBk/kApEL7ivZNPn
- WHOmAN94D0DMD5w9V9A7hAzvGi5O0eAjyl9525Th54inmD5rxNAO2DKf8WD8z8fY+FtFYnJkLHa6Q
- LmSJ3WFZWc/h150r+1yAFfZLaLw0lsXOgg4KRJQRTEC/5RRKMOAWQJpBOvnFa1cA5S4Z4gr2+Zrim
- vxbgD8Wfh32DjU/aiWRSb4fa/4MaztKDHjikmjyPkvrLIuGWsdwrVmHSxZSzmtaRErqDBEvpXRgYl
- XGJ4FzQ==
-X-YMail-OSG: GvfEMEUVM1kGoL8zOua1Dk.mlb1wHkeZS_XUchleb6AnE2Cgc2vfI8_qoSwvoWU
- rDNyHP1t2P84Bbt2nrYbywG1FrTHjrnLGE6R.TxCP0JbJnsqC.zN_jZykImLultOwwYHkiYmav.r
- kT5bxXVsy.fvFsHBuUbdMjdr3EHuDaRPO75DrItokLt8ypNH4X7WBDyKYfZGOKqTInnRCOSP077q
- YiXScuq6pNB3afZwVGVoCAkc5XcWvTsHGzGlYN2YRikeA7IoVejkPZm.bZPD3OLNfJDbjlv7vszH
- 7ZhU0yaAPog2_PBtIQk4EdHn29H4a2P4NfyzmDAsWjzOT27rOLfwainDlU.oWu8EIMBX5TcJVfZj
- eXO_emnkZj.n3APBYQVeZUyGalD2z3KgKB73.8wP9pRAyxAy4yQap2Kdub_.ezG4HpqBf0OPx3my
- WpOKWeibhLzDT46429aUrVo.WX_6yBeLcrQqz67KsoRkKETyTU8Cp_0r91Inw9qQ7UYOFIvRSDm.
- qWbdBzOa0.2ou52hBG9oiLNIYgTPORLB8MDcwCsoVHduPJr4GJ3zWSlj5bbQ.o_p7mtQ8PfZ.OZc
- LQMuajWTF.uj9VshBtZ5DwiDFCN4nCF09YFRH6V8ulNITkZ2cQCbBpLO_X3RCBiAJuAQncY1jLVS
- alPvTCRrasW6NZTqVUuZl_9olw66Nq1i55iZVmpU7I_dSv5aHsCj.VyLkYUjW9z9XYYc76UxhqSg
- ia2qjmgnT03iCzJtXZYXOyzTA6gGPApQQhKCwRZxOi1Z4SAfp7ICD6xKhmIYEXbGk8wGpOtYS9v7
- YsQFdHcy0cQlGhhcu8xn3u74HH_3kPgJM1c8jeXpE6qqF3NPMPi.FGCFvOmKwT3tdwN8UouFT15Y
- 7OSEZvanfANxocVonhAWOo8wBjZoNR283hgjtfJbnyROQrPtC9KHDw3ZbWLQIKxonnBXbHNLhxPK
- AFpSCx_I9VW7VHdoPQBgw63ygJnfaKB1W1jHPw3v.HXQkM7MAkAacLP669aAbqMB3ehHpg0jtkkF
- hjndgZybzcyCxZoIjT19OO9eGjqGr2VqfqZqVIyLSug0U.wUSgr_FHSSHPMqu.haiX5AFcQY8Ncl
- opIg70YNzE2Rx3T908FfzybvNU966SWFV.TUSgl2Z8PI9Unc8cwsdhsJQoI0B_dKQteQ5S6X9hWc
- yhBj_UWB_CDeBXVmGUUN4eMEPCjzvnWqwG9Yj7z.ptTDCNmAg50ooEB4Mes_KEtGZSBZfJiKNXaY
- n_H6tWYojnYCIllJ_sLwj2ZPhNioCv9l6EoZHXqGINShfNY.Kdo3vfC9Yr6U93H9jn3vQ7GFbOG2
- nEIsG7s0VXQbEUS8DzkfZ2PXyYM25zfW9.uA5TL_ARZZbETMHLrenA6apaUzib6hiAlZ9x8EJuMA
- I.AxCtgcLpsrubmiqqSpsrHIVoPqu9ouM.fucaTJRBC_Az2w4J3..Ah35M4YHiLwEK2Zvck_a_M1
- 8BoSC68_H545MRIrm68nT7F4Jo8SUVeLadaiSSOqjUy6pNOiDuEK26DoY_fblKRvcKgH3NLoHlVD
- P.yXo11XlJ1wyHfjFdzKq1_nsuDe7o99mNmDDeUoDWZW_4C2twdTpONfs5CgqVK6KMZKS1VOwYiQ
- CPcLKh5FltWOQe3psPU3xiHARJduRwgm.XvyBI6vxxD3UsN1kd_.bCA8K2Wol4gTx1bIFXHA05JD
- Zda2j7s.LHSnkPeU3XEmMh6h0TqZXfLYe6B.9BwnxNS9Lr6.MKnIMgHMkAHcK5d25_yRyeAGqc89
- W.LiFhwJxmAchvpJftx0Kf5sNyZALBr3fbbwvhXiGNe0iRMqkNUtr832EOy8sFEyKzZixkTNVApN
- P.pqacmyv7kLKyUrpqoxXHU2OLkCT.QQpiXoa1AM6555d5Ma8mjLl2uoN4xxuBCkIToIhx81ZXBi
- pHSeyBFGB6_fTo4E3IX8Gmee4Cb4r5iDVXmNMR836ZRbX85YcDQ.hwlV25p.DFdxLXK6Ja6byNP6
- V8yjF9d9epAJO3qPrOrSI99m6dBnlTvxnQYC74EXtHWBbIHUY5HKKl23yn1doEKQdnuqikxQeW7J
- Ygxu3RQS8X0CYFqEbSW7UPBV4ohnK9KFsQJLMjIYmdEMc5NJTAX6HkRaNDgLLA73A5l.0TQf.xTV
- jbxfV9IoqFg9hMsfcgKz5DRe_QAkAjvouY6ndhmKqNZ0aXWTz2FaDpZqvZj0USkjEq8YW.3aDAHy
- 5QU_LPPSJNCAenWoF.P2OrPBTT8UdkMfrrg5PjbSd6b_Mjott
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: 9ccfb1eb-d004-44a5-941c-5060173f3e4f
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic304.consmr.mail.sg3.yahoo.com with HTTP; Wed, 16 Dec 2026 19:55:14 +0000
-Received: by hermes--production-sg3-5ff9d6888d-hldtj (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID fae152d5bd1ab498a9c9989dd9f198fd;
-          Wed, 16 Dec 2026 19:55:12 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	angelogioacchino.delregno@collabora.com,
-	sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	matthias.bgg@gmail.com,
-	p.zabel@pengutronix.de,
-	ehristev@kernel.org,
-	chun-jie.chen@mediatek.com,
-	devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 2/4] clk: mediatek: Add MT6983 basic clock support
-Date: Thu, 17 Dec 2026 01:25:03 +0530
-Message-ID: <20261216195507.893968-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <tXhSn7llKV2eNi4VbDRhWusJs2wZ4fa6Q-aADtfxhf1FO3RL4iRJcjXXFpDPcIrVZT9zux2cy4ZmheYm5NZ0VoJ7F-mx63EgYTtjY_JsSOk=@protonmail.com>
-References: <r1C4oAZOdlJxURoBFgYTWowxqaLFbq73QyXk3-KYmrvg2g2cENK74vV3LWbEQymtPW3s26YpaikfAhFtFpVdYR5OmHK0yf0oB9T-Fdr6mdM=@protonmail.com> <20261216193252.855398-1-venkat.yadlapati@yahoo.com> <tXhSn7llKV2eNi4VbDRhWusJs2wZ4fa6Q-aADtfxhf1FO3RL4iRJcjXXFpDPcIrVZT9zux2cy4ZmheYm5NZ0VoJ7F-mx63EgYTtjY_JsSOk=@protonmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=fhannenheim.net header.i=@fhannenheim.net header.a=rsa-sha256 header.s=mail header.b=7A36DvH8
+Content-Type: text/plain; charset=UTF-8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fhannenheim.net;
+	s=mail; t=1797454595;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hEbfDg1+Pf4mcc6xt2EgAy75aICGQb+hML36Pc8C1GU=;
+	b=7A36DvH8vX8e1jOx90Ib2GTuKRBiUl0s/I9SaGNa3BpvcDwPyff4+aMrPwBJ5blh0uuXxZ
+	60f7jDzIIdnXYL9HK18pa926riNRoFaYSH/bOSSDvC+R56zGAMesci5/Rk54i+ogWZDTAn
+	OMuyRdImRiDhonbEcQ1+2iB5s+wzQ+U=
+Date: Wed, 16 Dec 2026 21:56:31 +0100
+Message-Id: <DNMGH3VBXIDI.1M6HEPJQQQN00@fhannenheim.net>
+Subject: Re: [PATCH RESEND v6 2/3] arm64: dts: qcom: Add
+ sm8250-oneplus-common.dtsi
+Cc: <andersson@kernel.org>, <casey.connolly@linaro.org>,
+ <conor+dt@kernel.org>, <devicetree@vger.kernel.org>, <drgitx@gmail.com>,
+ <jf.bobier@gmail.com>, <konradybcio@kernel.org>, <krzk+dt@kernel.org>,
+ <linux-arm-msm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <phone-devel@vger.kernel.org>, <robh@kernel.org>
+From: "Frieder Hannenheim" <mail@fhannenheim.net>
+To: "Jianfeng Liu" <liujianfeng1994@gmail.com>, <git@fhannenheim.net>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -119,34 +63,84 @@ List-Subscribe: <mailto:phone-devel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+References: <20261207-kebab_dts-v6-2-94aecc0b5bc5@fhannenheim.net>
+ <20261216140829.3579858-1-liujianfeng1994@gmail.com>
+In-Reply-To: <20261216140829.3579858-1-liujianfeng1994@gmail.com>
 
-Hi Roman,
-
-On Wednesday, December 16th, 2026, Roman Vivchar wrote:
->> You're right, the comment is wrong: mtk-dvfsrc exists, and its binding
->> takes this clock. It doesn't support MT6983 yet, though, so nothing would
->> enable dvfsrc_sel. Until it does, v2 registers dvfsrc_sel without its
->> gate, as MT8196 does. Once MT6983 support lands in mtk-dvfsrc, it can
->> become a normal gate that the dvfsrc node consumes.
+On Wed Dec 16, 2026 at 3:08 PM CET, Jianfeng Liu wrote:
+> Hi Frieder,
 >
-> I think it would be painful update clock drivers with each peripheral.
-> I can't tell if it works, but you can say that DT needs clk_ignore_unused
-> in the commit message or add bootargs property in the DT with this kernel
-> option. Perhaps someone else has better idea.
+>> +			clocks =3D <&dispcc DISP_CC_MDSS_AHB_CLK>,
+>
+> I hit an intermittent boot hang on a OnePlus 8T (kebab) running
+> Armbian's 7.3.8 kernel. The image combines this framebuffer node
+> with native MSM DSI support. Armbian carries a port of Caleb
+> Connolly's out-of-tree Samsung AMB655X panel driver from the
+> June 2024 OnePlus 8T series on dri-devel [1].
+>
+> The hung-task stacks suggest a deadlock. While preparing a display
+> clock, simpledrm held the clock prepare mutex and waited in runtime
+> resume via clk_pm_runtime_get(). At the same time, the MDSS runtime
+> suspend worker was waiting for that mutex in clk_unprepare(). On
+> some successful boots, msm registered first and simpledrm registered
+> later, leaving both DRM cards present after boot.
+>
+> I rebuilt and flashed an image with the clocks and MDSS_GDSC
+> power-domains properties removed from /chosen/framebuffer-0. The
+> image booted with the native display driver enabled and exposed one
+> DRM card.
+>
+> The framebuffer's clock list includes the DSI pixel and byte
+> clocks. Those references let simpledrm prepare clocks in the same
+> display pipeline that msm is trying to runtime-suspend. Could we
+> omit the framebuffer's clocks property in this series if scanout
+> survives unused-clock cleanup with only the firmware framebuffer?
+> If that setup needs the clocks, could the follow-up that enables
+> the native DSI panel also drop the framebuffer clock references?
+>
+> The upstream Elish and Samsung SM8250 device trees omit clocks and
+> power-domains from their simple-framebuffer nodes [2][3]. The Sony
+> Xperia Edo device tree carries the same clock list and documents why
+> it needs it to survive unused-clock cleanup without a panel driver
+> [4].
+>
 
-Yeah, I don't like touching the clock driver for this either. Two
-reasons I went this way:
+Hi Jianfeng,
 
- - clk_ignore_unused keeps every unused clock running, not just this one.
-   Booting without it is what found the three muxes that really have to
-   stay on, and I'd like to keep that working.
- - MT8196 already registers vlp_dvfsrc without its gate, so MT6983 does
-   the same thing as an existing SoC.
+thanks for looking into this. The framebuffer clocks where something I did =
+not
+work on myself and I've also been having issues with it. I will drop the cl=
+ocks
+and power-domains as it seems to work correctly without them.
 
-Should be a one-line change once mtk-dvfsrc supports MT6983. But if
-Angelo or Stephen want it done differently, I'll change it.
+> The cover letter mentions follow-up series for additional hardware.
+> Are there plans to pick up Caleb's AMB655X panel series again and
+> enable the Adreno 650 GPU on kebab? Armbian also carries the board
+> DT changes to enable the GPU.
 
-Best regards,
-Venkat
+Casey's initial driver had a problem with the PPS I think and couldn't rese=
+t the
+panel. I figured it out and have a working panel driver here [1]. That repo=
+ is
+also where you find the rest of my hardware enablement for kebab.
+
+- Frieder
+
+[1]: https://gitlab.nura.eco/soc/qualcomm-sm8250/linux/-/commit/672d84fb176=
+00e0e8f77769275cb9801e6e70237
+
+>
+> Thanks,
+> Jianfeng
+>
+> [1] https://marc.info/?l=3Ddri-devel&m=3D171977260119406&w=3D2
+> [2] https://github.com/torvalds/linux/blob/v7.3/arch/arm64/boot/dts/qcom/=
+sm8250-xiaomi-elish-common.dtsi#L43-L50
+> [3] https://github.com/torvalds/linux/blob/v7.3/arch/arm64/boot/dts/qcom/=
+sm8250-samsung-common.dtsi#L15-L22
+> [4] https://github.com/torvalds/linux/blob/v7.3/arch/arm64/boot/dts/qcom/=
+sm8250-sony-xperia-edo.dtsi#L39-L52
+
+
