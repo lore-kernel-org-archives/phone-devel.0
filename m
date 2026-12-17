@@ -1,56 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797465485;
-	b=arZDyrRRgz2YExjgWZHKJjoRrtg7c5+sOgurzftMjoqCPFdDqN144ejHnJemn+GigVvF
-	 qrw+EOUBFcY5/v84RpyZ7B4l5VFz/FbfNr9uGSiEk5GkVVeVQxnlKEXC4jboFqN4thO1t
-	 2IYgJuv9j+IN2aSgCX3o8Xrjy5XqMZ3LWTPaSvTjh/nAOMoZNjooKii0NBtW8SDuWPh50
-	 CPyCXor4DPrFMCTZsxldt3DDb/30tIsPWnFWgffTLf4G3xKvq3M11rfenVrou+POOQOhn
-	 /hy7cb25Bx/e8sTPGNCuUnDjE6NtNac5Yr3hUwf4TjraxLc+qZgsOtfTk+lcT9ifRGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797465485;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=9yqzATNlFWf9/UK8XDsu0y0RqtcQ+BIbzYldOAkqpAU=;
-	b=XNsBie1H7xiylKeM4ZX3SL8R9KbmhzSdn0j0DYdn5bP/RLjjYis8ssSLS3LiEhg9KiNF
-	 EiZjI59ykQCRAu7vQIhMsggVZFIerr5zZJx6rqKcXYNipvg83WkBXBCUdXdFA1tpAKRPe
-	 BgBKO+uIMz+dJNCPhJg+uQ3YjIQgXhO/fODAvrplcO9EJog2xDsVanF48eMAeHmv84mcJ
-	 CZ1yMOvq4kXj7KoQzAoNfq2aPupyETn5qdforpp+1dvpDu5YeRdrVM5o4xCbXiqPy0Jcb
-	 4+aUqxo5D62Gp5ECb2EnTPnLyDE0mQjpW/SKOfLaIlVmUpdqejCmLSWIQ3NFB/38nvQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=DjBNGZvR;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797466123;
+	b=x4KeHbEafHr+zMGBUGnz3l0KIEdPm2ChfNF6zcDc7IDRzGbJJQ7ajHawY5Nk/v0apJQv
+	 SkZh6TyqCd1Tdpe0JtpRZs12TQhEXkuFqEZ9Xo4wjcJOhCGIKnARw16OmUtDvXtptbYlc
+	 cthcKNdbM5HyDSp6ROq6y9uQy+7j4hjX+y1QFU65for/TUN8ueUMDdABz+5bOFMHHGqIc
+	 C373WS0BU1qySUpP6kx9BFJHcyKBuMB4DQnfc3GYWHV0zfI4+p0MAvKKzX2SBvlWD/OTV
+	 T15WBbvEx5xnuMfNqcFgpZTyiO1E+1C4VvK+nhBuEzZaWU1+Yewpb4zWo7SY+tXsDHw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466123;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=snX+gDU7qlbDt6zfDnYpUPbQ+E4jn9PUVbbW+6VpP2A=;
+	b=gpy1D7jCgtrJZuU5JiC10l/LzgtpR4YFTmhlcrQUC2CW/4IuZFmHYW6zlneolxGP3E5Z
+	 LUgKhh7SQyhnGmwxEnNjDpRb8MdB5ztGiT/kN7vT1R4voKEooJbb+zcslMJ1HqiD9/Ko8
+	 ervX0P0h60jN6aIJMExRstyRJXjz78N16e6bTz7ii9m99eWYrRUZEW8Azchl1axAbsupC
+	 D1r512z3wIaILgxyfYagk7NH1Yj5dKQx4a9XxO+2eYxwpQdz1Jmvi3FGl3+PBu200bziL
+	 ZxcryA8AlCJd48UIGQH0DPVN1ln5SyUWFZXX9WW87/TTc6L7uAC3ItqfL83c7ZqBPOQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ROMVIvw/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99223606A320;
+	Thu, 17 Dec 2026 00:08:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROMVIvw/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797466123;
+	b=CkQh0dDHobvHzCyfPZG4/maOnvck465gnoxVCQdaR1vIVrti+II6yWMEaM2Ln1Wzh0uF
+	 CMrnk92v8skzT7zL3Dhgk9mWA53806fucWuqmisQG3VGrgkbb67nLsbzTqRJwtnM6esfK
+	 TGCmA/IUeV5i2EOEDaYLSiZcbdHgCTL78rBpy3x/Xtb/wij/TrHpLwrYahw73vOh2COP3
+	 15lihzAOI3ybIRXefBblNN24lZqqRiHzhRk3LKi7xwSeXr8FApawvKzvh8vYtsGSLgEXV
+	 OyJbyNjCMmSDG7SkxwBD/s9dhFJM/g5JWFDgP7JLLUxcU8RhD9unQU5YTmIp5t8dp+g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797466123;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=snX+gDU7qlbDt6zfDnYpUPbQ+E4jn9PUVbbW+6VpP2A=;
+	b=baXcN75qvTvUtB1DKDnkklpXTNt3tTS7HmObj1B/7LSZgGbl8vBbj1VYlzyf0HpUv4Rt
+	 1zM1u54s0atlK4N3bC/nu2ufhJCaTF2X2mnLNVYhzOchrL25aaoh4shB/wji3kGxwY6Xz
+	 ftRQut+mohhxqFuHOUa+yoS/kyHqR1/62Lkl2QOPtaxew0WN3u+qI3dzHLxa0DxtREDp1
+	 /Wt6W49/XBYdhs994FOKWVR2n8iChVZK/FqHG1/vNTf3XsmxMaPqVrUhIb6UmRswfYzh3
+	 MNn0Nes44Nguc68pVgO8LRKbtnoUzQG34xooPC04dWtYL2tmejpEaatXjUOChz/RfTw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49099606A321;
-	Wed, 16 Dec 2026 23:58:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49099606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=DjBNGZvR
-Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id B823D53404FC;
-	Thu, 17 Dec 2026 00:58:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797465481;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=9yqzATNlFWf9/UK8XDsu0y0RqtcQ+BIbzYldOAkqpAU=;
-	b=DjBNGZvRxXxL5crvIOvcqM/7MRiqQPNDQ6ZNFmkAE/i2oiKJMXhZ7N9t+94BYv9MnszBQZ
-	C4hCVC9DSsHaeBQOjpMfSNuOrhRj3aBryRI3LbEPOr3N2AP/7EiXuH2MiZOAgyIHACUr94
-	pPt0ntGQDOPnoPxasBABn1V5yHsYv1U=
-Message-ID: <1b99731b-c3cb-4c8b-b57c-e5a39b585487@ixit.cz>
-Date: Thu, 17 Dec 2026 00:58:01 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id E85431F01570;
+	Thu, 17 Dec 2026 00:08:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797466123;
+	bh=snX+gDU7qlbDt6zfDnYpUPbQ+E4jn9PUVbbW+6VpP2A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=ROMVIvw/Zl+OLFzceZl04CfnDJlAQEAVHfSa5CyPpdRfgiW1siWHzhDW2W3/2aCLU
+	 MB1lloiihAylCmhOtBNn2rycwIlHBR18w7UqyB81QUnD4cCYd7bfP1KVv6E63+UhA9
+	 0leIZ+uvkCGGhOR7WtbOauoFM2/35EfYgZ3X5CWWvVEg1BIm5uYbQqKncA0nWI/+HA
+	 P0Oc5IJpFwuNP7529sb5mZNVKMybgDhe6q2ECMs2JmUT67CzKN6B4i++1fCp8fBBrp
+	 KsJkXwSdwBhYfCzGU8lh9X82QxwHXcSKylCVp2/qCFk/vVZimbJJLJWMOmCjJK0Rwg
+	 dN90oNflAfx2g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 730AB549A0;
+	Thu, 17 Dec 2026 00:08:42 +0000 (UTC)
+From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
+To: lgirdwood@gmail.com, broonie@kernel.org
+Cc: perex@perex.cz, tiwai@suse.com, matthias.bgg@gmail.com, 
+ angelogioacchino.delregno@collabora.com, linux-sound@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH 1/2] ASoC: mediatek: mtk-btcvsd: back PCM runtime with
+ managed vmalloc buffer
+Date: Thu, 17 Dec 2026 00:08:42 +0000
+Message-Id: <20261217000841.23794-2-iasnezhkov@gmail.com>
+In-Reply-To: <20261217000841.23794-1-iasnezhkov@gmail.com>
+References: <20261217000841.23794-1-iasnezhkov@gmail.com>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -60,136 +92,93 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 01/10] dt-bindings: input: Add Qualcomm PMI8998 / PM660
- haptics
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
- Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
- Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
- Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org,
- linux-input@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
- phone-devel@vger.kernel.org, Andrey Derkach <gabin278@gmail.com>,
- Alexey Minnekhanov <alexeymin@minlexx.ru>
-References: <20261207-qcom-pmi8998-haptics-v9-0-96f5d7ab4ee9@ixit.cz>
- <20261207-qcom-pmi8998-haptics-v9-1-96f5d7ab4ee9@ixit.cz>
- <20261207-berserk-quartz-yak-caf5fd@quoll>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261207-berserk-quartz-yak-caf5fd@quoll>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797466121; l=2973;
+ i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
+ bh=Kd9q7kOpWUlxmAWb4eTUU+4IKNR/rPSTletaNSOT7I8=;
+ b=g9DIw67VBD53ssTZ0X8PYuh2AFPXbdmrBxhFlhtUd/qB9H9eH0YMUKoMoM6Lj651dlxA8KvnF
+ DkYooz+mL+qDkk0HPHn90fCiF6QNwkEdI/4gY63VdRG60/NL6AFYVZg
+X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
+ pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
+X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
+ auth_id=1643
+X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+Reply-To: iasnezhkov@gmail.com
 Content-Transfer-Encoding: 7bit
 
-On 07/12/2026 04:39, Krzysztof Kozlowski wrote:
-> On Mon, Dec 07, 2026 at 12:12:52AM +0100, David Heidelberg wrote:
->> +  qcom,drive-period-us:
->> +    description:
->> +      Drive period of each cycle (such as active brake cycles or waveform
->> +      buffer samples) for an ERM actuator.
->> +    default: 5715
->> +    minimum: 5
->> +    maximum: 20475
->> +    multipleOf: 5
->> +
->> +  qcom,vmax-microvolt:
->> +    description:
->> +      Maximum drive voltage of the actuator.
->> +    minimum: 116000
->> +    maximum: 3596000
->> +    multipleOf: 116000
->> +
->> +  qcom,lra-auto-res-mode:
->> +    description:
->> +      Detection mode of the auto resonance of the LRA.
->> +      See include/dt-bindings/input/qcom,haptics.h for the available modes.
-> 
-> What is exactly the benefit of all these defines? Why these cannot be
-> strings?
-> 
->> +    $ref: /schemas/types.yaml#/definitions/uint32
->> +    enum:
->> +      - 0  # QCOM_LRA_AUTO_RES_MODE_QWD
->> +      - 1  # QCOM_LRA_AUTO_RES_MODE_ZXD_EOP
-> 
-> This exactly should be a string... - qwd and zxd_eop
-> 
-> Same in other places.
-> 
->> +
->> +  qcom,lra-res-cal-period:
->> +    description:
->> +      Number of LRA cycles used to calibrate the resonance frequency during
-> 
-> period suggests 'us' unit, but you have cycles, so please name the
-> property respectively, e.g. qcom,lra-res-cal-period-cycles
+From: Ilia Snezhkov <iasnezhkov@gmail.com>
 
-Sure, will be done for v10!
+mtk-btcvsd implements .copy to transfer BT SCO frames to/from SRAM, but
+never allocates a PCM runtime buffer via .pcm_construct, leaving
+runtime->dma_area NULL. Because ASoC does not wire a .fill_silence PCM
+callback, ALSA core's fill_silence() falls back to
+snd_pcm_format_set_silence() on get_dma_ptr(runtime, ...), which
+dereferences NULL runtime->dma_area in memset() whenever userspace sets
+sw_params.silence_size > 0 (for example Android Audio HAL free-running
+BT SCO playback) or submits a NULL writei buffer, causing a kernel NULL
+pointer dereference during Bluetooth voice calls.
 
-[...]
+Wire .pcm_construct to call snd_pcm_set_managed_buffer_all() with
+SNDRV_DMA_TYPE_VMALLOC (size 0, max 0, matching other ASoC drivers such
+as cros_ec_codec and rt5514-spi) so runtime->dma_area and dma_bytes are
+managed on demand during hw_params/hw_free, drop the manual dma_bytes
+assignment in mtk_pcm_btcvsd_hw_params(), and remove the misleading
+SNDRV_PCM_INFO_MMAP flag since the driver transfers PCM data exclusively
+through .copy rather than an mmap DMA ring.
 
->> +  qcom,lra-high-z:
->> +    description:
->> +      High impedance option applied to the LRA while the auto resonance
->> +      detection runs. See include/dt-bindings/input/qcom,haptics.h for the
->> +      available options.
->> +    $ref: /schemas/types.yaml#/definitions/uint32
->> +    enum: [0, 1, 2, 3]
+Fixes: 4bd8597dc36c ("ASoC: mediatek: add btcvsd driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
+---
+Found and drafted with an AI coding assistant while bringing up MT6789.
 
-Do you know some more about this option, as Sashiko complains at a lack of 
-information :)
+ sound/soc/mediatek/common/mtk-btcvsd.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-David
+diff --git a/sound/soc/mediatek/common/mtk-btcvsd.c b/sound/soc/mediatek/common/mtk-btcvsd.c
+index 19329dd..f7d5988 100644
+--- a/sound/soc/mediatek/common/mtk-btcvsd.c
++++ b/sound/soc/mediatek/common/mtk-btcvsd.c
+@@ -850,8 +850,7 @@ static struct mtk_btcvsd_snd_stream *get_bt_stream
+ 
+ /* pcm ops */
+ static const struct snd_pcm_hardware mtk_btcvsd_hardware = {
+-	.info = (SNDRV_PCM_INFO_MMAP | SNDRV_PCM_INFO_INTERLEAVED |
+-		 SNDRV_PCM_INFO_RESUME),
++	.info = (SNDRV_PCM_INFO_INTERLEAVED | SNDRV_PCM_INFO_RESUME),
+ 	.formats = SNDRV_PCM_FMTBIT_S16_LE,
+ 	.buffer_bytes_max = 24 * 1024,
+ 	.period_bytes_max = 24 * 1024,
+@@ -909,7 +908,6 @@ static int mtk_pcm_btcvsd_hw_params(struct snd_soc_component *component,
+ 		return -EINVAL;
+ 	}
+ 
+-	substream->runtime->dma_bytes = params_buffer_bytes(hw_params);
+ 	return 0;
+ }
+ 
+@@ -1246,9 +1244,18 @@ static int mtk_btcvsd_snd_component_probe(struct snd_soc_component *component)
+ 		ARRAY_SIZE(mtk_btcvsd_snd_controls));
+ }
+ 
++static int mtk_btcvsd_pcm_construct(struct snd_soc_component *component,
++				    struct snd_soc_pcm_runtime *rtd)
++{
++	snd_pcm_set_managed_buffer_all(rtd->pcm, SNDRV_DMA_TYPE_VMALLOC,
++				       NULL, 0, 0);
++	return 0;
++}
++
+ static const struct snd_soc_component_driver mtk_btcvsd_snd_platform = {
+ 	.name		= BTCVSD_SND_NAME,
+ 	.probe		= mtk_btcvsd_snd_component_probe,
++	.pcm_construct	= mtk_btcvsd_pcm_construct,
+ 	.open		= mtk_pcm_btcvsd_open,
+ 	.close		= mtk_pcm_btcvsd_close,
+ 	.hw_params	= mtk_pcm_btcvsd_hw_params,
+-- 
+2.54.0 (Apple Git-157)
 
-> 
-> Best regards,
-> Krzysztof
+
 
