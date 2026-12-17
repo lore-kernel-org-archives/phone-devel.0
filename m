@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797516020;
-	b=T7oAWTpATS5O3tITjcVAauGXkatAlP69ZOXu9vx8F8gzRXUU0Pujq30xriRaFUD4G3mA
-	 p/JC5pZn1yxbDaDBYq8NXPwTA5JeKNbJ1t3UE1DJf8gvTkCUGX/bP+jfqMkBFQavc4gme
-	 BIzprqvqXurprkd6SqX900tCiYFIeFAPZM0ohrVU0ZmlRE40S3u6dKnvi6xPqMy2IfUvK
-	 7X8sAH7ilHyyX7icHqZFiINjLN54ZjREJs+3b6pCisKWfzW5bpdQgwaTEjlPH4tK/uKHE
-	 RzAZf00Pz9KpkUN3tJoQR7llclXQV/p2Exghiq90rpiajCafbXUr5L0AAoGlAyqQDZg==
+	t=1797516021;
+	b=YZZrZUrvC9ZJS6V7qCOpEL1qZzccghfJC59Hs9IKeZzwA+TNa7ZpOvw88t4QFVwHxaOJ
+	 M4I/19rvh1xHpjBNQ+8wITdFrhKgKTF3QuYsxyJ2l+k5O7Uh+eC3wN1B0wzKyOFZfZ41I
+	 X07LpaCH9vOCBckzHmYgbQTdnf/lfsEBcm1JYMkFYO+Zxx9PU9hPYpgYjxbZ//5Apk/qj
+	 9XMoWD0suDI62aV4l/gTWdHvsUpKPAwwDQShCaX1th2LzkJlFvrXdAF+XW5XmW2l1W5yT
+	 OF0fZ9wbFOonsfUuZctcPqeofXfYdYXPHenarqX/pvgxGlFwXR4t3oroiCZ1JzGLFFg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516021;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=QT6/P/5wb9NA9IOS0an+45H+8ZmJgTe2ep/D9nk3NW0=;
-	b=tIaGOFLkFT+0oegfF7ba0u62E8K4imHbsDdG93ERhRFey2AO5GAC4TUGE89UiNnZdURq
-	 dsaxvjhLvzxQqc0RZN11N270DDzGFwbeEB04ZGalRkxMCqOgo28nKoNt4Moe1nrKI8Bvu
-	 SiT2+eWQhArXLBKBTrBqFLDlqUm4y9SEgTKJlZHCmDmElmdrriks4FewLahy6fTuPR9yX
-	 duOsW9VD1FjQTP3aGSV1qjY3Es0vl2/L0phX7AsK4i3joyERv5z8D17nMWXg3cVE4/Gl/
-	 vB72psLiTFOX5FRCognTzBBcxNw6pA5VjAI0zbllTzgoYFsSu4rmNiHSAwinmY5MkKw==
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8a3kvJtHucWT84hLpNmI7sRgMeCmNE8oR8olt6dh+n8=;
+	b=mwvLVPQAcrS1Ns62x8kjsNowQ+E50vKUZvVPABbhS8NTcBn1ULhDAGgPQS0rRFz98TFu
+	 ENOB2Xq2fvFkR7mSSlDdkonrZxXg2qaz1EyUWka4kZBEuk+KLQijjRqXtRrb+IPslJzp5
+	 R7949w6uN63F136zrV+pyQ0bl1kdlEwMNNMQ64jnRgXDhoVU1fkzkTzDMZ6Wa5LHHPKyR
+	 zn/S1VluCUw8jcxUZlBc+qozv1U5SjxOO2nnr9jNssElcuWZZWtoqq4mZ9NZjVj/5ExG1
+	 9ZCZA0lkkGH14ruIqfOELbYcxVvFOlrz7WvmbIl+jNK9PuYOqlVuLQJRr/pCYwOcbWA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RlUaKSiT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThD2xvZn;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47DE606A32E;
-	Thu, 17 Dec 2026 14:00:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A930606A683;
+	Thu, 17 Dec 2026 14:00:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RlUaKSiT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThD2xvZn
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797516020;
-	b=kwx4E5htfLcVNd+/ss5fa8vMFV+ekQ9kgcWUYjXgV1r8aFqGED9WKMVyDeCfA17/AM/Q
-	 q4GXwc5c1mWcDBBHXK10WUKatkV5S7D0749mnwV/mPB86I8Bs99/9rhNaR2JJF32EMAYo
-	 0+vPHIGXXDPw56Uu1MmSwxZYRS9vDardPQ1KkROWLFBxNVM7EVCgp5pkMSrsS5qxAnP1Q
-	 zHhUq8Pv9d92OsB5X2xy5IeHz6tj1QTQYB/QNLcb+aoxjFrikww+1O919Oz9z/t8/trxj
-	 XN6MNWHHaXqMKKTmKPdPKSzR0UBNij1LeWBfAtmMHguY5VZsMlWqr3of5s9pGBGbnBA==
+	t=1797516021;
+	b=B07F5jxwkY6ie1/KuawucsqK3ektBPhhoe/BDa4VHdwiGRbnZPkKdMYrsVCULCM8FwDG
+	 9EUfXhem0SIiNWbsgfhmjx0tEeC3VfuV2AkTgSNoM7SxcUdYueK33+xK4gCDu3RECz+wa
+	 hh3MJrJOkYjxQOakVCZERrXzTE8fE93/60xLCf1vdEqoF2EdLVN3lY7e+QWUWhgc5D3rx
+	 uWpkv0J7x/mMs7eTk2MKUF1/6HYRspdqL3mqmMIDUjldWAokpJR8Kw7gcx+getvF4Cghx
+	 zNrGNf6ih4I1Ed8NRCUtdIDeh8i5t0K+oPYpkRJYfuOy39YdZGLlkmCN0TPCUsn59tQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797516020;
+	c=relaxed/relaxed; t=1797516021;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=QT6/P/5wb9NA9IOS0an+45H+8ZmJgTe2ep/D9nk3NW0=;
-	b=3hYhSjyg1IbsQ2yjcQEOUfLThmH1yChH6x9BqRDVL8+aKVDvX3tsPNhKAKAAjDDgJRfS
-	 1boGqP89rT6TPqfvT6gehHRj7F8XLRipfvRoL3rpGT17e7qZtGsfFXfXfTAqchag6w10Y
-	 8FEmRtlolDq5mjkZbz52GOulFHnWM8oqzHhez3pZOKJ9gso+EBt5JopVx5oyMrOGRyt+J
-	 df6jTDauWLndhMyMtCentbITN4CNkXEWEIz0aSKk5n3hwpUx66aZgVpK5fHgozFLRszr8
-	 dMRNtMOuz1FrqoAqcWjTK0jEuyqcG3PUyYvzNiYfZz3wIgU3mLBYPcFFJjbrnY3efTw==
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8a3kvJtHucWT84hLpNmI7sRgMeCmNE8oR8olt6dh+n8=;
+	b=CTwWMyxFJ7wbsDwYHMvGjOQUKANFhPAveEkezFKt6pDyIuKaEkLNHo1IOjGANKOxJAJu
+	 6XeR7iTfbZlOjEUtfSmWYvWatJFrRPzSjSzgBvSF+tmtYxjoFWoYBfSzOm2HZLRZyO0U4
+	 VdrZuQjYmJfYfEFMLKXWVuHvGkcc0MIhX0GIQbcALgdAwNALWeTyeUtdxxvpKAe4wB+GJ
+	 EhQUQ30ofIxTM88bNx7ZzB0rMtIbq3PoI2zlNy0fIlVw1Cblzg/xmq6Ni87UrDBRF4QCl
+	 OcBQVvmkG8XHwzZ3nFdPm3WXqisJdASt1sO315cAv82HIKdfI6o6qHyK68WOrihx+kQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B35AB1F00936;
-	Thu, 17 Dec 2026 14:00:19 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 656901F01569;
+	Thu, 17 Dec 2026 14:00:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516020;
-	bh=QT6/P/5wb9NA9IOS0an+45H+8ZmJgTe2ep/D9nk3NW0=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=RlUaKSiTOMCzB+j8n0NiErKg657IYL8JJAYqRfIho56/o2N0wo5vS8foOVP58JDra
-	 /ddWbRjTNvzmIuxRu0iebiQx1OmPTNnFk7TofuYlM4pylIQy7ufXsR0GaWtjr0HLaC
-	 0ka18jgzGySNp02Y+qy+L4xuC/bEJbQBiMvAf5sHk/k7Hd2SpVsX5yYXl5SX3dZzRK
-	 11zVmmKYZg2yPe/KHynQ+5QlDQ5hINJVT5MJVHfmydfWN+0RZHKV0oaYm9u4izC4VA
-	 Wtqp5gZJzqIP7+2M4uFZoGR9SdHvCSaGVIyAgQDzgmuUjJ2SqpOJ1NBnf5CmClRkob
-	 tkqaJAxr2++BA==
+	s=k20260515; t=1797516021;
+	bh=8a3kvJtHucWT84hLpNmI7sRgMeCmNE8oR8olt6dh+n8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=ThD2xvZnMUYb69UzlpNrOrym8c9jPSCqByE9mIa2JANcJwtfInMt90JTGkUl8AIoE
+	 Uoq3v5FviiQgCoKEHb2nocFRdlSJWOAzRi5fq2hhNF8uOMZWePR3s/vafSQEPg1KlE
+	 RHIeFlpM42Q4n7tCd/VO1HsMFl8vDbV7ew+B375Rk6zgIbQUxlvDjAyYj6lGPCW6k2
+	 kTRDvMMofymEVqG9NX5STc8R3qQleDM5QG+3ORHxxesdI4+rpc+de+ivORNV9LQ5G6
+	 jReHzkdZBs2Zzxrn0SQhVc4cEHFeTFMNgksRUvm5g4Kv1jkIceAhX0vyUZL26BrV3U
+	 p+i1foj2uu/4g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4432A54CE7;
+	by lkml.kernel.org (Postfix) with ESMTP id E72A954D07;
 	Thu, 17 Dec 2026 14:00:19 +0000 (UTC)
 From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
 To: perex@perex.cz, tiwai@suse.com, lgirdwood@gmail.com, broonie@kernel.org
@@ -76,10 +76,12 @@ Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
  linux-sound@vger.kernel.org, linux-mediatek@lists.infradead.org, 
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  phone-devel@vger.kernel.org
-Subject: [PATCH v2 0/3] ALSA: pcm / ASoC: mtk-btcvsd: guard NULL dma_area
- silence and close IRQ race
-Date: Thu, 17 Dec 2026 14:00:17 +0000
-Message-Id: <20261217140017.38344-1-iasnezhkov@gmail.com>
+Subject: [PATCH v2 3/3] ASoC: mediatek: mtk-btcvsd: synchronize IRQ before
+ clearing substream on close
+Date: Thu, 17 Dec 2026 14:00:20 +0000
+Message-Id: <20261217140017.38344-4-iasnezhkov@gmail.com>
+In-Reply-To: <20261217140017.38344-1-iasnezhkov@gmail.com>
+References: <20261217140017.38344-1-iasnezhkov@gmail.com>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -90,69 +92,66 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797516017; l=2410;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797516017; l=2130;
  i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
- bh=m6P3jh4sRzgZpB+ep14WYSt7/ZKEmFp6ES1F8218fx8=;
- b=bs9kqf0uQN9fG6cI21u4Y5cOkRnELwda/FJi6FiwupsKyo0FkiMTRFIhBP7Y+LsJbIRc7GId4
- ZkPxkFHePUxAbVNyTDNK1qzAdPbObwGLIGrh75N/Dlli1eLaZp5aHmO
+ bh=DKyjFAfJPBD9IiubeFlnwvUKgETPscDYVqGVmSoFIIg=;
+ b=bkBALDdm08cnXhtxRZh+ZeOUwlR19ZYOF9McQgdhDvW6/r5/mfvtJzmMdx/lylzpE3XGuo8ra
+ 2MsEuNJZDqRDKreJM0zffMnnQ4i6em+bW/zU/HvukeYaBQxTB7/UjHg
 X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
  pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
 X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
  auth_id=1643
 X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
 Reply-To: iasnezhkov@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This three-patch series fixes a NULL runtime->dma_area dereference in
-ALSA PCM silence handling triggered by mtk-btcvsd during Bluetooth SCO
-voice calls, cleans up mtk-btcvsd's misleading MMAP advertisement, and
-closes a close()-vs-IRQ race in mtk-btcvsd:
+From: Ilia Snezhkov <iasnezhkov@gmail.com>
 
-1. Guard ALSA PCM silence paths (snd_pcm_playback_silence(),
-   __snd_pcm_lib_xfer(), and fill_silence()) when a .copy-only driver
-   provides neither .fill_silence nor runtime->dma_area.
-2. Drop SNDRV_PCM_INFO_MMAP and the stale runtime->dma_bytes assignment
-   from mtk-btcvsd since it transfers encoded CVSD/mSBC packets solely
-   through .copy without a DMA ring buffer.
-3. Call synchronize_irq(bt->irq_id) in mtk_pcm_btcvsd_close() before
-   clearing bt_stream->substream so closing one stream while the peer
-   stream stays active cannot race with an in-flight ISR.
+In mtk_pcm_btcvsd_close(), mtk_btcvsd_snd_set_state() only calls
+disable_irq(bt->irq_id) when both TX and RX streams have transitioned
+to BT_SCO_STATE_IDLE. When one stream closes while the peer stream is
+still active, the shared BTCVSD interrupt stays enabled and an in-flight
+ISR can dereference bt_stream->substream after close clears it (or after
+the substream is detached once close returns):
 
-Patch 1 targets ALSA core (sound/core/pcm_lib.c) and has no build
-dependency on patches 2-3 (sound/soc/mediatek/common/mtk-btcvsd.c), so
-they can be applied independently to sound and ASoC trees if preferred.
+  CPU 0 (close TX, RX active)          CPU 1 (mtk_btcvsd_snd_irq_handler)
+  ---------------------------          ----------------------------------
+                                       if (bt->tx->state == RUNNING ||
+                                           bt->tx->state == ENDING)
+  mtk_btcvsd_snd_set_state(bt, tx, IDLE);
+  /* rx->state != IDLE, IRQ stays on */
+  bt->tx->substream = NULL;
+                                         snd_pcm_period_elapsed(
+                                             bt->tx->substream);
+                                         /* NULL dereference / UAF */
 
-Changes in v2:
-- Replaced v1's dummy SNDRV_DMA_TYPE_VMALLOC buffer via removed
-  .pcm_construct in mtk-btcvsd with an ALSA core guard in
-  sound/core/pcm_lib.c (Patch 1) and split out the mtk-btcvsd
-  SNDRV_PCM_INFO_MMAP / dma_bytes cleanup (Patch 2), addressing both
-  Sashiko AI review findings (.pcm_construct -> .pcm_new build break in
-  asoc/for-next and unread vmalloc buffer stalling NULL writei /
-  allocating unused capture memory).
-- Patch 3: unchanged from v1 Patch 2/2.
+Call synchronize_irq(bt->irq_id) in mtk_pcm_btcvsd_close() after setting
+BT_SCO_STATE_IDLE and before clearing bt_stream->substream so any
+in-flight handler finishes while substream is still valid, and any
+subsequent handler observes BT_SCO_STATE_IDLE.
 
-v1: https://lore.kernel.org/r/20261217000841.23794-1-iasnezhkov@gmail.com
-
-Testing note: Reproduced the NULL pointer dereference panic during live
-Bluetooth SCO voice calls on MT6789 (Linux 6.18 GKI with out-of-tree
-mtk_btcvsd derived from mainline mtk-btcvsd.c); verified patch
-applicability against both tiwai/sound for-next and broonie/sound
-for-next.
-
+Fixes: 4bd8597dc36c ("ASoC: mediatek: add btcvsd driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
+---
 Found and drafted with an AI coding assistant while bringing up MT6789.
 
-Ilia Snezhkov (3):
-  ALSA: pcm: guard silence paths against NULL dma_area
-  ASoC: mediatek: mtk-btcvsd: drop misleading SNDRV_PCM_INFO_MMAP
-  ASoC: mediatek: mtk-btcvsd: synchronize IRQ before clearing substream
-    on close
+ sound/soc/mediatek/common/mtk-btcvsd.c | 1 +
+ 1 file changed, 1 insertion(+)
 
- sound/core/pcm_lib.c                   | 8 +++++++-
- sound/soc/mediatek/common/mtk-btcvsd.c | 5 ++---
- 2 files changed, 9 insertions(+), 4 deletions(-)
-
+diff --git a/sound/soc/mediatek/common/mtk-btcvsd.c b/sound/soc/mediatek/common/mtk-btcvsd.c
+index f0f1a6e..aaf4083 100644
+--- a/sound/soc/mediatek/common/mtk-btcvsd.c
++++ b/sound/soc/mediatek/common/mtk-btcvsd.c
+@@ -890,6 +890,7 @@ static int mtk_pcm_btcvsd_close(struct snd_soc_component *component,
+ 	dev_dbg(bt->dev, "%s(), stream %d\n", __func__, substream->stream);
+ 
+ 	mtk_btcvsd_snd_set_state(bt, bt_stream, BT_SCO_STATE_IDLE);
++	synchronize_irq(bt->irq_id);
+ 	bt_stream->substream = NULL;
+ 	return 0;
+ }
 -- 
 2.54.0 (Apple Git-157)
 
