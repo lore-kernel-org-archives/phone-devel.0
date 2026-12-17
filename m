@@ -1,82 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535871;
-	b=lkkhjECQdC2K6Ev7u7uYPO86Sfcd1LqpV+DBJlM9H/Iai3ObuMRGDR0VeDB7VAHHyR3i
-	 zQmah8tGiGHSr7RXZWFsXZtWSOwJSlJQWkQR2QIpfHKFDSum8rFTiz7X3LJVT7/lfkc1g
-	 91CPvNm5wn7yTmn83zj7V/FzcwfVLJOdDNpBBqR1NmYXAqz4TGGtvCO6aTLKBggxLO1Db
-	 RrKTWkA8htNM4rJ03s8wz9yD2d1d4sWS9HHnmXPrbZrke0Z3UiDrTW9TSgF1Dd2eTF/R2
-	 SWUw97RqaDJEsfnqWmigo8ebUXm45BEjkTd7rug29KeL+S95yPcCAUZ/2wQe1cswf5Q==
+	t=1797540295;
+	b=AntoNYtI2v5Uy5a5ku3T3rSqSwSjdXz8fGxSxpVLfuqhAeFLW8KvV0HMrCWmWtOcIVB8
+	 3bJwn76GqFTwkiEl1uNxyk/N0Gx1y7eyuz/Y+HiCFH3SRa5aUfMxMYJftywJgxe4yqyqs
+	 KaNNrH1XWWChrLid2LWjn5szkyDy0YckILPl9l6zXnr0SOkSKJNFYbZw8/Jx1lDTxFVpo
+	 mKqXc2WvtV5iXelbO6BYnTsMPJ0JXAL/A2H9DewouUALSsr7c9ombxYq4ftcqKYDfR7HF
+	 P/SuyvsG5X4+hBJSR6hjU70fKTdRrIU/5P7CPssPvdram/t/E3a+V4KhLjRWO/ash1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535871;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540295;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=J+s/9Lwuo4TwaO3Th+PvIZeYAzHsTKpgawCH0qREqi4=;
-	b=TCzurZoBaJTgjS04uyrazJOzWKuTLkIz/pmRXrk5uU3mEXfnstw5uPgKD2BSYMX6q2Oi
-	 A9rS/VFnZST8OwxMhmmPW+CFT1XcV5mAOH3oNW/6CFWTbT6U7QJ1B+ZiycKwImjkLA3KF
-	 ael+emlKFeEB9L56wj7vJRCxLHXfdwVK0Kmv+jZy+brhaXVlDKp+SzTEBwVCkuIfSXIBz
-	 4/DkEkDi/m6ngABIjsDh0rZZQE6wYxMZGgLJ6ZmuPg4JLbHy+ymYcXOO5vFgnJ6uwNX8T
-	 kBm6W3tLkvLhUxa4LIAWVKGjo96/uFVp1f/eN/YwpfZD7ffB1QZn8buSDO+thMx2HIw==
+	bh=VcqPUlGkuDzR3SHTqo74vksz3qolI3YWxRF5vz5RS1Y=;
+	b=Gt+lDsu4USgsALk8fwViPaCuydrIW86CPxEd+/AYzb3R25UEhLvBwSwcVuHTO76siLJ9
+	 8LWi6u44ie02aAJftPtZ9tiXLq9XYRzut5RCSUa6oFz6aGv8JrFBru1ToXlGlWKe0MsU6
+	 ucTJiLaGa60e7waB0+EI1q2HArs5vu/Jy2u7QfCRzDAtAjcbjEjgh/55FGeQjoZ34Kk+E
+	 rcYTzhWB95O3IeAJy9GQyW8WAO8WzPNILUTuhjoNUNEpR3m6s2keinrV8ZquPlfBp/avB
+	 9iZd6avy1haVnKidzE1lcqZ4pblvDhGk0pAXjm+xn/xIlF6SkvyNFxvIcT4Sqc2uWOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JusFe95B;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Pcz8Nm98;
 	arc=none smtp.remote-ip=198.175.65.21
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66ED4606A680;
-	Thu, 17 Dec 2026 19:31:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66ED4606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64646606A32D;
+	Thu, 17 Dec 2026 20:44:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64646606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JusFe95B
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Pcz8Nm98
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797535870; x=1829071870;
+  t=1797540295; x=1829076295;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=J+s/9Lwuo4TwaO3Th+PvIZeYAzHsTKpgawCH0qREqi4=;
-  b=JusFe95BXkvl9dRMbux13NADsGz5J/yRoh4TQt1lGwGPHlo51MlJOwGM
-   AnYhg3zpB7M3Ou1a+PKgOLZ5iVNQv0M8tCmuDSdjVFpHX3NmdBdKTv4Fv
-   RrGzQ23NwbnxwE8ZQzBBJlMaTODOkPh/SmG0dmPCOq1i5b3WwX53DvmcO
-   9FpAgOXYli9NU+mDBeCyKHJuFasyNy+YREXV8Sob62phxOJfbPjaLYEXG
-   DqcwNMix6fYB3/hbodQ+8TSJEgytmIUXezY60o3D3Hii09/oyQQuqx50I
-   68Ax9Xjq0NxA6JTmEJbKIZT8KdxmNFRyEGeHAdxF19X+BiXW6E4m/Wu1A
-   g==;
-X-CSE-ConnectionGUID: eUXKRaWCSP6b4rqKWOpLDQ==
-X-CSE-MsgGUID: Eh3BuUv9Q12WQhXzla6jwQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6812167"
+  bh=VcqPUlGkuDzR3SHTqo74vksz3qolI3YWxRF5vz5RS1Y=;
+  b=Pcz8Nm98NMSLDAg3dujgFiH5x81oa0VUDF7XaLCP6O6PISN3rzO9tE7f
+   3RsKRB+94rU6HqZyT3Y5nSrK7Gyjq5dc+pKZXB3sTbw0ykZab56W4+pBw
+   67ItijxPS0bUMRD4m5uh+lBoQxSsMKC284zRZu3Jkbg3RCkQF5G6P1zVn
+   sg1KSrWY6Q+DHimddV4DzUQmdfbfCsctwy5b9/L0NgbnO2XPHixsQBMZA
+   7KyO9ye27qptGNJ/v4XfUDYCyTtpx1t4AtuIUXAbr9hVOIGphL2D5oZYC
+   nu3brBxiGP3kIMHgNcSuoZz6Fpbg41JJXsuKE7TnOPKCdp5R35vPRKFOt
+   Q==;
+X-CSE-ConnectionGUID: 5eZPZcTqQdmus6iK9PrhWg==
+X-CSE-MsgGUID: 1XoRaPNhQJKFjloFlUTgHw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6818040"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6812167"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 11:31:09 -0800
-X-CSE-ConnectionGUID: lnklAXVOQEy5CYmMvMl11Q==
-X-CSE-MsgGUID: iq36iQX3R4mWg2Fex7lfRQ==
+   d="scan'208";a="6818040"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 12:44:55 -0800
+X-CSE-ConnectionGUID: DBztoz2jTz2Jr9o3hMruGA==
+X-CSE-MsgGUID: k+EZKSryTgKi+XITHVgITA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17533355"
+   d="scan'208";a="17691857"
 Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa005.jf.intel.com with ESMTP; 17 Dec 2026 11:31:00 -0800
+  by orviesa006.jf.intel.com with ESMTP; 17 Dec 2026 12:44:51 -0800
 Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xeHBo-00000000OEv-2QWC;
-	Thu, 17 Dec 2026 19:30:56 +0000
-Date: Fri, 18 Dec 2026 03:30:41 +0800
+	id 1xeILH-00000000OTL-3gp1;
+	Thu, 17 Dec 2026 20:44:47 +0000
+Date: Fri, 18 Dec 2026 04:44:24 +0800
 From: kernel test robot <lkp@intel.com>
 To: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>,
 	lgirdwood@gmail.com, broonie@kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, perex@perex.cz, tiwai@suse.com,
-	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev, perex@perex.cz,
+	tiwai@suse.com, matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com,
 	linux-sound@vger.kernel.org, linux-mediatek@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
 	phone-devel@vger.kernel.org, stable@vger.kernel.org
 Subject: Re: [PATCH 1/2] ASoC: mediatek: mtk-btcvsd: back PCM runtime with
  managed vmalloc buffer
-Message-ID: <20261218032344.zVlcjb88-lkp@intel.com>
+Message-ID: <20261218043035.W3KKSN0N-lkp@intel.com>
 References: <20261217000841.23794-2-iasnezhkov@gmail.com>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
@@ -105,27 +106,21 @@ url:    https://github.com/intel-lab-lkp/linux/commits/Ilia-Snezhkov-via-B4-Rela
 base:   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-next
 patch link:    https://lore.kernel.org/r/20261217000841.23794-2-iasnezhkov%40gmail.com
 patch subject: [PATCH 1/2] ASoC: mediatek: mtk-btcvsd: back PCM runtime with managed vmalloc buffer
-config: sh-allyesconfig (https://download.01.org/0day-ci/archive/20261218/20261218032344.zVlcjb88-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218032344.zVlcjb88-lkp@intel.com/reproduce)
+config: s390-allmodconfig (https://download.01.org/0day-ci/archive/20261218/20261218043035.W3KKSN0N-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 9c4b495ab92255f36fe36b8492c58de401e91207)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218043035.W3KKSN0N-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218032344.zVlcjb88-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218043035.W3KKSN0N-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
->> sound/soc/mediatek/common/mtk-btcvsd.c:1258:10: error: 'const struct snd_soc_component_driver' has no member named 'pcm_construct'
+>> sound/soc/mediatek/common/mtk-btcvsd.c:1258:3: error: field designator 'pcm_construct' does not refer to any field in type 'const struct snd_soc_component_driver'
     1258 |         .pcm_construct  = mtk_btcvsd_pcm_construct,
-         |          ^~~~~~~~~~~~~
->> sound/soc/mediatek/common/mtk-btcvsd.c:1258:27: error: initialization of 'int (*)(struct snd_soc_component *)' from incompatible pointer type 'int (*)(struct snd_soc_component *, struct snd_soc_pcm_runtime *)' [-Wincompatible-pointer-types]
-    1258 |         .pcm_construct  = mtk_btcvsd_pcm_construct,
-         |                           ^~~~~~~~~~~~~~~~~~~~~~~~
-   sound/soc/mediatek/common/mtk-btcvsd.c:1258:27: note: (near initialization for 'mtk_btcvsd_snd_platform.fixup_controls')
-   sound/soc/mediatek/common/mtk-btcvsd.c:1247:12: note: 'mtk_btcvsd_pcm_construct' declared here
-    1247 | static int mtk_btcvsd_pcm_construct(struct snd_soc_component *component,
-         |            ^~~~~~~~~~~~~~~~~~~~~~~~
+         |         ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   1 error generated.
 
 
 vim +1258 sound/soc/mediatek/common/mtk-btcvsd.c
