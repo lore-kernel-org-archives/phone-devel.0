@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605513;
-	b=FNsdHpYiIVkueXC9IAk1d23WhC7r5atJmuvm+8G8DKr+xzMuuP5tFsdnEOl7zklXSol1
-	 wxuUAWvn7JhKiMLAU0UCBS+Rh1k4o5RMokpa1Q2kFhOfU+iBuOSWS/fdg5EPql9wobhpF
-	 SC+gnowAGtQnL2VXfXIUwYZURfh0E/ltU1vxwwFKcJ5GuNCKlUBQGG7hAUT9jEzHOs2hB
-	 0dbd3lT+BERcpDEG6CYkZmZxGUbU4Nh9+INHX+1FtDlLETpG3gBoiE18+eLE71Mez/CB+
-	 IfY+HX1Mbw25pxGiRbpWRwYkURc29cVUfGqCv7/KfzU+9Zb1vrvY4hg6WPrnsgSQNOA==
+	t=1797605514;
+	b=0QwCGc7eU/40VNFMpzOm8/8hJFyu/n4wdkJRRQ6lGPiL9iANKRFpHsmgw2LrUMCRvDgZ
+	 Sv7QSnYzxAqobXKvhNLSC8OZoPZ+/UkaxjZyms2pkyabkPQy3faiX4i6Zwmx5ouELwoXJ
+	 LW24J1KiQecJmEyj9+SMD3Rw8HznuZTim9QL9yd3JXFie2eboGs2KQo2q4m8vcHBQgtkN
+	 QyByFiHU7M3k4Yp4/Y4ZALipAgOlwmWjnUuYSMbGxEm8EtBHYO0D6TNUjDSoLrQ07zzeI
+	 tN3A4sd8Aa8qRo2PvKC7ujJIsSqVlicCoq0Firpw8HhIM1dZkiMClBPpq4nIF4W2wqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605514;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=xheySJlO9d514Jjc64KQ30AlM5hua3fIaqo1KNajsak=;
-	b=aGW/t82tV7P/zIzs11PJTk0yaF4jWNHj3K7nzyLqOLXpv7SLM6cqunI3bjJ17fwWuxQ8
-	 kzVJcd67NZrnpfzw0aNuoyahuR8lxisWY6zcdDP/saZyb8UDJn8GIxbncP2B/+O8xO6Lw
-	 yEpvauF04XiZPkozAwqgsj/4fLm4mHLlgLRXOw9gfnSvrKcgiPrZbNWbvD5RxNZxHFN4H
-	 DzWLIwHWPp0V30Lap3yFpk1VCFkZiCTvn2h0bYEiki4qQpSJF6BIeggYerI5iTMP7HUbf
-	 eGR2XJbPGIIaOEPX5lbRmwEG/zXihDZWLTx4MATRqZurgXqC39GwG/Hji2Fy6RowcyQ==
+	bh=RqMK7Yy+ARjUZyw6/uB0k5cYivLCTt56MtCynPWSgEQ=;
+	b=BQXqhPN6u3VN0nXN/o/fpnMviNPHYKbS3A+Uri2UE2vugD9sj89lsKqn/aaBPaqydulZ
+	 Pi9J+L6i2wSvaQbN6tfcQrkzWCEGezQxfmBPkFY0myYlEXFjNk599OJuBnf3LSzxNcPJk
+	 1dnt9jPjD/80FOT74gi8BPCZYAdMQJi5+dy/WKDDcWLBKdWG42WqWPP+nfkDeKQHAZFDg
+	 dPp+pmpLVJ1gRs+aaOpLlOgItaSzryyMSuIQrdxU9y/Sjb/cBbv6wr8wILo664X9VJfJb
+	 a98qQo2kpZshV5JKwhNiNnlRHjm5mGuxBxs1s7DioJ2vUbAM4qipKYgjQ8sI/4Pioxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fairphone.com;
 	spf=pass smtp.mailfrom=fairphone.com;
-	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=lmIX2lvS;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=GQucnjtY;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC4E606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B599606A339
 	for <phone-devel@vger.kernel.org>; Fri, 18 Dec 2026 14:51:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BC4E606A337
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B599606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=lmIX2lvS
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c598e30a5a8so28243766b.2
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=GQucnjtY
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c56c8410f28so116008666b.0
         for <phone-devel@vger.kernel.org>; Fri, 18 Dec 2026 06:51:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=fairphone.com; s=fair; t=1797605512; x=1798210312; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xheySJlO9d514Jjc64KQ30AlM5hua3fIaqo1KNajsak=;
-        b=lmIX2lvSy2Yas8MDo/owU4RYF7iyhXgpaOqJ3yaJ14ke8OP+EcmE6EHBnAkK9RekDm
-         e4UdBNXDWcqOzMKdZ3EcJjouMU32AjHgvZr5EVNjmw7vSRw7A1Ts8xawuncqMOjg9laH
-         X2PGghHqbBViEjjTZbK469isn7DlNRDsuM2zYf+a/RF8dz7Ie94J//+3sfHayEis9SA3
-         m6htzsh6bjgA3zrrsMtJnlYNljW9qKDcUFHL9OAPK9pjz8d2qC4BA5SBzSZ3B+FIdKYZ
-         MwcSgHasYmoioI3/dZtbq//aXt/mEWAZC1nk1vcQR63o6JssKe06ZtVh7jdOIbY/8aMg
-         OJRg==
+        bh=RqMK7Yy+ARjUZyw6/uB0k5cYivLCTt56MtCynPWSgEQ=;
+        b=GQucnjtYZSACiYwlAMBqssu9nDZ0lZRqMckipExUkSp3Vup3AI3/PszOPQb9Ukulup
+         GKAWnFntfRdLA5sUNZLqk6Ag7k0suk2ihxtuOCRXf4fEfu3ICqEv+WAVDErUMSXCJgsk
+         ac0oopm4g28tM8HuzzFRVJ8r/KZF0hvL06+CE6a+T8o3aaWbfrB9bapxI0vfgwz4T+m4
+         I+pdvQ78XOWBpQA+ceXj1I28ZrCQ4aJi5nPFYOnVxPCeH1ADUquMTawCVFBuAhbbkfYa
+         Vz2sQ0riViAdqWWId2prnuQCz7cJhB8mDl/fZgXSTwkVK5fGY8IAjxLn/8Q6O0q8M09A
+         YeDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797605512; x=1798210312;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xheySJlO9d514Jjc64KQ30AlM5hua3fIaqo1KNajsak=;
-        b=eu74jij95GrzGa39t8zEYtAMmP17EsbMp+0jldiqSM1pbywMPUtxjfmSsk0lCz2tdD
-         fCdN0rZ4870Cxvr5VBpSn4uHVbbo1F4Vnk68Pn7zii19ZwuexW8HBLzKV4MZCHj68OHD
-         cbg+v7GTLrcJkag9awijAA+4Dm0GoEc9kY/a4pMiI+54o98tSwZft/hmcsTDqlX6J98Z
-         /niP2DEbir0MucEq1saPByMGR21p+jbzdQOj8H0OKuodOObxt6UdL8JyxPKyXwnpYe9/
-         Sjrb6v1z/6tm5UijNeAugnjr76aKVWklpoEaPXvi1HmeMZhpKn6gjcbhfmOB9mmZD2SR
-         9V0Q==
-X-Forwarded-Encrypted: i=1; AL+hErHk8U04V/SlyGes5fm7qmUjIrjHQMMi2ewcwBNFeXamIfXEX5NcBbWVcP6Pk/aqZ/e+FGVZaqDmH3IT9w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFnEDAi+KaNdPYWjF209wU0xfH/sbQA3NyiLyyAu5mUNP4cwBoB
-	W2xg0vkKVN0x5uzj/JF7HOAHY7LFGdG/0UEYtBpk8VVeVibZknNJ/JDVE4//WJbCSb8=
-X-Gm-Gg: AZFdTZeSK5pWKQnNRdHbqsU3IvcX2uB4D6wi0i+q6gSlj1y134cYOmTwgJ00WY5J+oc
-	RV1YstU4vjQPL9HnGHLhCneC+29TAORlUvdm4oUJxFwKJaErfxrogFLr+/7X5+c4c1d9m1o3f/Q
-	R0Tgkw33SwMrx7MZOwkT9BUMOvfDMfXd2SFACwyVJ7Hvjrw9Df4YjKCA5u+LwJYpaD8FuFr230t
-	xYOdARn2CDEynAjy1vSwQnit+eOrpZfaLNBhmbV2CieOvTDRD+sGJcS1sCqg166C3TBpKurKnMa
-	Zx+Ev5Qwoah7DuDuGhJ7pDnoC2JDmJBPVMnLaqyl99TNAdMZJu0ERDCf+CvcLSk5inUKjwaWpIm
-	RpcF4yn16rvZDbqhqsnbBRco4PtnvwkaUPuG2RTD5w72gAGgSgi4pFyW48drar1IZJO6CdmXnvQ
-	S2+ag83T4uFL3CGYDMi2gom1kABjLjYU2pzo1gLQqpd6BRFESxMVHG6WsowhaJoHE8kKVih3G62
-	VOMQyuGhmr3RB0n71Ik1xzzBlKB2PZ/biTTQlgiqRclFWmv2eeMTZr+qG9nIdaIOFOe7jIE8os7
-	9W61CtLYKgtODL6SfHf4MRCa8Pw06s2g4gubwlSx1LtIy1IFUS44I4PNjqZ6LSk3hRm+m+T0g0+
-	0wXqKLw7xGqIJmLQOfApJbsMh7g7M
-X-Received: by 2002:a17:907:8e87:b0:c55:61d3:379 with SMTP id a640c23a62f3a-c56a35c5d66mr453569666b.30.1797605511918;
-        Fri, 18 Dec 2026 06:51:51 -0800 (PST)
+        bh=RqMK7Yy+ARjUZyw6/uB0k5cYivLCTt56MtCynPWSgEQ=;
+        b=qc3338J4QQTNoe4FhNgUjV9Q9t3wr4FClDTGIzyYOi6wzhrxXs7TluAMSLJn4NKb1R
+         vF2Onw+0ZfCq84Dbb7rP+6IW3MHpC11liZzcwtX4KJPPR14hapZNNy0PWtZDuEqulU8Y
+         7mfJiAyn6zlqsrlONvkFwWKM0CaDPIv2t8f3Hm5f5snyMvY6EZ2zk0e8v8vNV8U9BgqQ
+         krLSwkuQri8J/qHfs91k01+jNX64bkIw2PaYix6dbuHEMchVdMVyssiJt0fZtHvfiLFC
+         qgR/DehMuj0Le2K+Fh2Kk0AFoUHicqSvCG2C5EDhubvmAWR6NTQ9gTE2PAUJ3nrDz/Ex
+         NV/w==
+X-Forwarded-Encrypted: i=1; AL+hErE/RL/dAMmHAxjoFcskgsH4irnKVOPbhIuSf9BPoLS7LFoAQBlspGsj6RPF2FQK2GRSPQ9l5KnG22uvfA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzc1pWwBUVUpT5uieZXWop5KA2gbJgMabxj/RPS9ctAXw0DEKv
+	uRLbzQJP7FKrgM0I91rx0jV23m2EviH5PTLql9HUIyu8pYqxU12eFoc8eD4LgUdKluw=
+X-Gm-Gg: AZFdTZco95Ob/jYUY+Q7wVk7zrVULWSOmBSHRtGMaZjLeUykrrN45w4TkFMo56K9+aY
+	bXAs6W3sM+00HfJ9Ew/2eiszYRN5kvVJWcBcBTiaLM4rVqvVpr9l3hG+QCJBDzW7G3BloIyNLlW
+	MnKwcSBiCX9on/GIBAExVR2k3tZYSrHbe9Qd+nIg9muoKbDijG2F8XK68dzkHQl5/eck35lYxX0
+	D5ZJ18tDEZ2GdZSxzc9r4XaSGsYTPcL4rHtw/LfY3p+D8Y21Lkg0agOepxAxtrPNDqbVk9Q1XT5
+	lY0Menx7cYB8G0V6HPxD2xBSfimlkAFPu62pvAtzNKwpZ4Yn5ZHwb3wmsFLybiAEtb8+gCjOEW0
+	rhLVp+29+H+vua2gYECuRLYA4sCZYLdLsn6TXbW1obzsi63k9R7akQDIM7PBCK06TKXG3bxw0El
+	Cz5GYjsSge1PGTpRFc5y/29Z1pV9iXWw88Dgf5/53HkrMO/4TrehV26QU32WWoS4OkVk6E1i7zF
+	xn+NVUIDT4lAzJAd59rvJ7bN+rRTNyqhtfIti25iPMBvHmCFDTowCUSr3bIUcYDh341Q/W1LYi1
+	l2vVXUczCVee47NSNYxj3DMgxg4cozpqZTZBPYlsN2ZvU0U2nGyb+VuTx3fE5PDOjj5nv3mzn88
+	pbd1r+sAaoLGmfA4FSLeD64QvO00QdsRu5PCNoFDNfzQ5ooPmjA==
+X-Received: by 2002:a17:907:d7c9:b0:c56:10ea:6db7 with SMTP id a640c23a62f3a-c599117fdfbmr8365066b.15.1797605512523;
+        Fri, 18 Dec 2026 06:51:52 -0800 (PST)
 Received: from [172.16.220.101] (144-178-202-138.static.ef-service.nl. [144.178.202.138])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef4e77sm267801966b.72.2026.12.18.06.51.51
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef4e77sm267801966b.72.2026.12.18.06.51.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:51:51 -0800 (PST)
+        Fri, 18 Dec 2026 06:51:52 -0800 (PST)
 From: Luca Weiss <luca.weiss@fairphone.com>
-Date: Fri, 18 Dec 2026 15:51:51 +0100
-Subject: [PATCH 5/8] drm/msm/dsi_phy_10nm: Define PHY_CMN_CLK_CFG[01]
- bitfields and simplify saving
+Date: Fri, 18 Dec 2026 15:51:52 +0100
+Subject: [PATCH 6/8] drm/msm/dsi_phy_10nm: Define PHY_CMN_CTRL_0 bitfields
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -96,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-10nm-phy-fixes-v1-5-d1cf48dbd918@fairphone.com>
+Message-Id: <20261218-10nm-phy-fixes-v1-6-d1cf48dbd918@fairphone.com>
 References: <20261218-10nm-phy-fixes-v1-0-d1cf48dbd918@fairphone.com>
 In-Reply-To: <20261218-10nm-phy-fixes-v1-0-d1cf48dbd918@fairphone.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, 
@@ -112,75 +111,89 @@ Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org,
  linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  freedreno@lists.freedesktop.org, Luca Weiss <luca.weiss@fairphone.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797605507; l=2976;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797605507; l=3322;
  i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
- bh=WRtwhPztdIn+icdgSh9DoPeS4ia72e60HbPyzinuu+4=;
- b=Fu8gyQUL+plIMmbd+sDCjGRE65uoLBKdRIDmWDxeGFGvizU2bguYvkX3LrhFA4NizJwqqTIB9
- iuHk+pLrDmBBVyRuK4NAdDdoyXro+8FM4jnxv+i/coVU+C0Xh1byi5v
+ bh=659NsSKv8d0PZrVVToVzGLCbwgEHMIOpvj3xHCsd/BI=;
+ b=bfJRJfPcxvAyLzFHfXJhev75oDh3uc6Y4BXPDI0oOCAToFHPjnKDiQrD8q0CjHxNK0wC95h+x
+ gqy1jJKzQR+CVT8Rdr90oOCjOCDlfMOBXhPt4olsOCBe4a9xtzcDXBL
 X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
  pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
 
-Add bitfields for PHY_CMN_CLK_CFG0 and PHY_CMN_CLK_CFG1 registers to
-avoid hard-coding bit masks and shifts and make the code a bit more
-readable.
+Add bitfields for PHY_CMN_CTRL_0 registers to avoid hard-coding bit
+masks and shifts and make the code a bit more readable.
 
 Inspired by a change for dsi_phy_7nm by Krzysztof Kozlowski.
 
 Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
 ---
- drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c             | 10 ++++++----
- drivers/gpu/drm/msm/registers/display/dsi_phy_10nm.xml |  1 +
- 2 files changed, 7 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c             | 17 ++++++++++++-----
+ drivers/gpu/drm/msm/registers/display/dsi_phy_10nm.xml | 10 +++++++++-
+ 2 files changed, 21 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c
-index fad6a6e679b2..a274a90fa2f6 100644
+index a274a90fa2f6..d82da58bb644 100644
 --- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c
 +++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c
-@@ -4,6 +4,7 @@
-  */
+@@ -304,18 +304,24 @@ static int dsi_pll_10nm_lock_status(struct dsi_pll_10nm *pll)
  
- #include <dt-bindings/clock/qcom,dsi-phy-28nm.h>
-+#include <linux/bitfield.h>
- #include <linux/clk.h>
- #include <linux/clk-provider.h>
- #include <linux/iopoll.h>
-@@ -502,11 +503,11 @@ static void dsi_10nm_pll_save_state(struct msm_dsi_phy *phy)
- 	cached->pll_out_div &= 0x3;
+ static void dsi_pll_disable_pll_bias(struct dsi_pll_10nm *pll)
+ {
+-	u32 data = readl(pll->phy->base + REG_DSI_10nm_PHY_CMN_CTRL_0);
++	u32 data;
++
++	data = readl(pll->phy->base + REG_DSI_10nm_PHY_CMN_CTRL_0);
++	data &= ~DSI_10nm_PHY_CMN_CTRL_0_PLL_SHUTDOWNB;
  
- 	cmn_clk_cfg0 = readl(phy_base + REG_DSI_10nm_PHY_CMN_CLK_CFG0);
--	cached->bit_clk_div = cmn_clk_cfg0 & 0xf;
--	cached->pix_clk_div = (cmn_clk_cfg0 & 0xf0) >> 4;
-+	cached->bit_clk_div = FIELD_GET(DSI_10nm_PHY_CMN_CLK_CFG0_DIV_CTRL_3_0__MASK, cmn_clk_cfg0);
-+	cached->pix_clk_div = FIELD_GET(DSI_10nm_PHY_CMN_CLK_CFG0_DIV_CTRL_7_4__MASK, cmn_clk_cfg0);
+ 	writel(0, pll->phy->pll_base + REG_DSI_10nm_PHY_PLL_SYSTEM_MUXES);
+-	writel(data & ~BIT(5), pll->phy->base + REG_DSI_10nm_PHY_CMN_CTRL_0);
++	writel(data, pll->phy->base + REG_DSI_10nm_PHY_CMN_CTRL_0);
+ 	ndelay(250);
+ }
  
- 	cmn_clk_cfg1 = readl(phy_base + REG_DSI_10nm_PHY_CMN_CLK_CFG1);
--	cached->pll_mux = cmn_clk_cfg1 & 0x3;
-+	cached->pll_mux = FIELD_GET(DSI_10nm_PHY_CMN_CLK_CFG1_DSICLK_SEL__MASK, cmn_clk_cfg1);
+ static void dsi_pll_enable_pll_bias(struct dsi_pll_10nm *pll)
+ {
+-	u32 data = readl(pll->phy->base + REG_DSI_10nm_PHY_CMN_CTRL_0);
++	u32 data;
++
++	data = readl(pll->phy->base + REG_DSI_10nm_PHY_CMN_CTRL_0);
++	data |= DSI_10nm_PHY_CMN_CTRL_0_PLL_SHUTDOWNB;
++	writel(data, pll->phy->base + REG_DSI_10nm_PHY_CMN_CTRL_0);
  
- 	DBG("DSI PLL%d outdiv %x bit_clk_div %x pix_clk_div %x pll_mux %x",
- 	    pll_10nm->phy->id, cached->pll_out_div, cached->bit_clk_div,
-@@ -528,7 +529,8 @@ static int dsi_10nm_pll_restore_state(struct msm_dsi_phy *phy)
- 	dsi_pll_cmn_clk_cfg0_write(pll_10nm,
- 				   DSI_10nm_PHY_CMN_CLK_CFG0_DIV_CTRL_3_0(cached->bit_clk_div) |
- 				   DSI_10nm_PHY_CMN_CLK_CFG0_DIV_CTRL_7_4(cached->pix_clk_div));
--	dsi_pll_cmn_clk_cfg1_update(pll_10nm, 0x3, cached->pll_mux);
-+	dsi_pll_cmn_clk_cfg1_update(pll_10nm, DSI_10nm_PHY_CMN_CLK_CFG1_DSICLK_SEL__MASK,
-+				    cached->pll_mux);
+-	writel(data | BIT(5), pll->phy->base + REG_DSI_10nm_PHY_CMN_CTRL_0);
+ 	writel(0xc0, pll->phy->pll_base + REG_DSI_10nm_PHY_PLL_SYSTEM_MUXES);
+ 	ndelay(250);
+ }
+@@ -843,7 +849,8 @@ static int dsi_10nm_phy_enable(struct msm_dsi_phy *phy,
+ 	}
  
- 	ret = dsi_pll_10nm_vco_set_rate(phy->vco_hw,
- 			pll_10nm->vco_current_rate,
+ 	/* de-assert digital and pll power down */
+-	data = BIT(6) | BIT(5);
++	data = DSI_10nm_PHY_CMN_CTRL_0_DIGTOP_PWRDN_B |
++	       DSI_10nm_PHY_CMN_CTRL_0_PLL_SHUTDOWNB;
+ 	writel(data, base + REG_DSI_10nm_PHY_CMN_CTRL_0);
+ 
+ 	/* Assert PLL core reset */
 diff --git a/drivers/gpu/drm/msm/registers/display/dsi_phy_10nm.xml b/drivers/gpu/drm/msm/registers/display/dsi_phy_10nm.xml
-index 884172590ce3..079a980dfa27 100644
+index 079a980dfa27..bd5cd769ab5e 100644
 --- a/drivers/gpu/drm/msm/registers/display/dsi_phy_10nm.xml
 +++ b/drivers/gpu/drm/msm/registers/display/dsi_phy_10nm.xml
-@@ -16,6 +16,7 @@ xsi:schemaLocation="https://gitlab.freedesktop.org/freedreno/ rules-fd.xsd">
- 	<reg32 offset="0x00014" name="CLK_CFG1">
- 		<bitfield name="CLK_EN" pos="5" type="boolean"/>
- 		<bitfield name="BITCLK_SEL" low="2" high="3" type="uint"/>
-+		<bitfield name="DSICLK_SEL" low="0" high="1" type="uint"/>
- 	</reg32>
+@@ -21,7 +21,15 @@ xsi:schemaLocation="https://gitlab.freedesktop.org/freedreno/ rules-fd.xsd">
  	<reg32 offset="0x00018" name="GLBL_CTRL"/>
  	<reg32 offset="0x0001c" name="RBUF_CTRL"/>
+ 	<reg32 offset="0x00020" name="VREG_CTRL"/>
+-	<reg32 offset="0x00024" name="CTRL_0"/>
++	<reg32 offset="0x00024" name="CTRL_0">
++		<bitfield name="DIGTOP_PWRDN_B" pos="6" type="boolean"/>
++		<bitfield name="PLL_SHUTDOWNB" pos="5" type="boolean"/>
++		<bitfield name="DLN3_SHUTDOWNB" pos="4" type="boolean"/>
++		<bitfield name="DLN2_SHUTDOWNB" pos="3" type="boolean"/>
++		<bitfield name="CLK_SHUTDOWNB" pos="2" type="boolean"/>
++		<bitfield name="DLN1_SHUTDOWNB" pos="1" type="boolean"/>
++		<bitfield name="DLN0_SHUTDOWNB" pos="0" type="boolean"/>
++	</reg32>
+ 	<reg32 offset="0x00028" name="CTRL_1"/>
+ 	<reg32 offset="0x0002c" name="CTRL_2"/>
+ 	<reg32 offset="0x00030" name="LANE_CFG0"/>
 
 -- 
 2.56.1
