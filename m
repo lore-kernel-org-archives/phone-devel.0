@@ -1,113 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.241.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598996;
-	b=rqSEe8deButslPDNRAFM8dtYv4u939udhqTSZrCpjl9RFSWwFGwXOBDt/RiTZV6JvX+2
-	 TqAQ+9wKUPJBOSZXwKqtq8deR7KVOrFccQJqck4GviGaAwjgjPWc4/Ti+CLSt3o0eYiD0
-	 +QMu4frZ2IeKgKrV9GEtABhlItDRWJLoPSMI8BG8Voc4wlIptrGbEr9e2JrPSjkICjiVu
-	 7NzUX2/H2mNA3tRzGP0soVz6MEf2k55p+JqIT/fox7cLcGDl0XLqM92DpiFotSLg7Eitt
-	 LrKJalXYhR2vkP+6TAxv6qBF/gCCLmZQuYbZOjU1kWNL1l73b2OOf9n9AfU9K3uM4HQ==
+	t=1797605511;
+	b=faLdSu3vrBu4xYjFYhgY2jqLZvL7kbr95Oa12tGpdsCpsiCU9krXgxcSJQGSnZC4Crhy
+	 nYarkKpW8QDXK0DJeu8EhL/FhoG5gjxsJmm3msERk7JmxppL6RXPUAfClMBmPwpmdMHLq
+	 l6NV8hDQkPtAcjQdS686LPmZg8RthtTn8ZgpTcXgrTfzmraNBdekvE553Hv56GvIvGKDb
+	 99iYt90W00AQZPKRtcC5wxdqWGSPkzVjI3R0qUlB4VyJ+/wXb8A6RMeyCBhdBJTXWYBtX
+	 brH5OnkC0EQbWTcNo5hiFKAf9MENwLy6tu2Tp3OwH+T4pYILyU0GdYv8GOzdXZgal/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598996;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BdloZxhCUd3CMb/56bpEJFHr9xpw6UwL3BFpA6l0Bp8=;
-	b=aAkDfKrjmS3HYyquOtuOCs2B5S1J8oryHe9iKwvD6L0Jw9eKzVBe650Fg0WxzHRVt199
-	 k/9Idbf9+3oNSu/TAG4a1mcVLycyosnfALldvQBpLDygWfl9YEJQ3f4Y92PcG2bTHRvPw
-	 eY6J3EfhUigBKStTHhT1KwQ3hW9duQRzRGi9eADIDpi3+dV252Vl4YPQMJBRDLvXdHzl8
-	 4NyHZIY5jVImrndsRxsqk3jqEeoi6Tn4KTFKV5d2pz07PyEmOo4Im2R0KXwS6+acCyjbT
-	 mT6UmQDSc7H4C2wndV1L+3JcoPtlSb6D5JLP35CYWTD/aJeCuz64EjAXKfw0utUupaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605511;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=IngcDAmLtlEj56bGcNY3RpKMzucBNirLY8C2bJLoVnQ=;
+	b=JEAas7HlBhInob3IFOOyt+KlA947qd1AA+iXl7f6TOOcZCUdgv0AzWLsS6Yqv9JOFWLw
+	 LUOhBNoqCxSkv7w/833jfUpZfr8YNXZAwiEnwQrbzZUhOBDPV7sNs1C8C4AR16gzk2RnM
+	 hbzn9yzHdqczkNYqImjYqcwU+6Sq56K2cwSr68gCfgeIEEPcU1ioXXlyrZMkBBhQefNKi
+	 fv6A1FIjsQ4YlT/35S/PaRia2errLcKgAGJGzCRhe+YGMfA6jtduSIB/CwbO7m8E9SbGx
+	 6NRY8RZBE88oas7G7KHiFyPES1XzXjRaRr4f44/NkAmvDt/P3jqzBQXqkypkHiZD7Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=HNcJY2iG;
-	arc=none smtp.remote-ip=106.10.241.140
-Received: from sonic306-20.consmr.mail.sg3.yahoo.com (sonic306-20.consmr.mail.sg3.yahoo.com [106.10.241.140])
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=r11Hn0j5;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A413606A6B1
-	for <phone-devel@vger.kernel.org>; Fri, 18 Dec 2026 13:03:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A413606A6B1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A69C7606A32F
+	for <phone-devel@vger.kernel.org>; Fri, 18 Dec 2026 14:51:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A69C7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=HNcJY2iG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797598993; bh=BdloZxhCUd3CMb/56bpEJFHr9xpw6UwL3BFpA6l0Bp8=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=HNcJY2iGn5w7MWd8vePvO8ExQhKLfQk4Aqkbwt+dJ5wCNMhd/2wGWUeWGX8OdbVhQU76O44TuBi
- G+oQF4IV8lz0VvAimW9zWlsj6gIDLZjn8MAcuYIvrEpggUctsYkkf9C+kbDxiNgStzMJvrm0iFEq3
- ykCLcJ9enKU0fLcDVFqWQWDpflSp/LSIsOL4kuuzuPktW+WYStEhOluI/vXGO9acXt9M4r7anZf4e
- FFXkEQgh2ec3u2gEVp/Wd5XDqlXFb52UzMi/s3g265CnebTHT/ko/Y9owwNgwLjdUyFwpWxUQu2Wr
- GFTan65zVEhR9N8/Gsu2/UilV5ZTsxjc/ATQ==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797598993; bh=BOasP63HaPldzYjAl6ibBUrOY32zJRQ5kfOTqr9yX0k=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=cCDI+3RWdLr1cuAujHFzRzBMYdA
- FIuyxTg3+375eOqan4Gn0j3so0WCFzz+15oOhltbAU+G8Lo/+ffDYZCgxAloHvIyfhKVXxh85/06P
- uv2SDImG5YooHv3hy/L6vB+eHobabD677qws6WSQZkbK9Ld9y+xwNIyhkaF2lNM++oess/fK7AbPA
- 7Zd8H77zVLS2OFce3MYWfUE7IJUjVYn6i4wqnInk6GORpt04X+fjGIhRONzwFPOvFUmxfLEYdu9+t
- ZYxs9OmA8iQE2pJ0I7Y5KrFikS02nqghVN6j5OxdCpsmA3o4H74fIEg7vpJzAbxyk7QRkH7I1yH/2
- yGYS8vA==
-X-YMail-OSG: nRVTlcUVM1nItUuXQztpy5TJTZVMtemlJG2FGxOZHADfBzQubDdBH7tEDY.a0.1
- s25OJRErOvy7UYHPEisgo5SVc7v0xVj1XJgCTR_lo4.X4bD7FagN4ZfY6.JhK9LsGI7jhaiqMCRg
- p7In0RNFDWokQXBO_EI9svjaXbwg5FSDsczbeS0sB.H.P.zKVPONHToOUeZGEXpkz.mpPjfVE1sE
- ykFuvlFg.a_PqCBqa068OCA.Ih89PRc5ghq_nFkYMMmtX2nqucheyNIFAkfO4Gb4kSPaXSIHf6LT
- W_3RIBIWNKed3.R1HCY0HptvFJme7Jn31D1xImSMYyOebAwlBUnuVPVWWDwKM.1XGOiSUgtv6i3O
- Hbl6ahrID4AMN4zWxAouXvRAT.qXeg3yoxtkDbGW5H7okJdftQFRnwsN2hZTJ7tZE98xMYjvDpGl
- 0q.tlmYT0pruewDlFk6XmK5FQqGZVjVPe1UTuE6q_GzxnCFEUJJjJPTSG_M4Ge48DG1DUkn1dPVQ
- HXtIvdpWK5WQrfNO3B9FBcNPbEfhLO_H3tFaKGZpHw8vM5ejhwaSjD9SseT10N1pRWWGhzcXhpnU
- H9twQMTpYjg_kHhQh16KJ592Rz0kC3K861.fvW0lAgzS8iplSZJV3DVQS0JBB8Wk8Y.yL7Wfqaam
- usG1I997P7rE5LQEGXHARhGWbOVyCgjR0A7vo0YgKWnw7TeHL9bwJMEWi87g2eWpjy6El8HbiPpO
- ntnr0C4WIx2Nd6qqMwj2Jyq4b7dpYgttqieHE1F4Sh5Tv5VkgSMSTs9csqcAQefVkS.HGEiFpssW
- pfsxYKRwK5yHtZQTLcIr9.SN6aqi59f07vraf2pT4lAp3_l35ZzVt_TZc3TQd9FySTWTQmjT1DV.
- T8SKZUFVEACbOQSbNlJ2BqvSHXzUdVVgTllwUJEIl23DrzCg9v8McRxhtfLJ5pBE2OnVg3AV1BaI
- RBiQJzz7qsRayfvSVvy78CJgk0yXeU0GTRsCOwEpyZEhw4sBeCVTCnYOvsQHLxpQzWc7plJmz9dl
- UZY4TRf87r57TAaUubJusMgAu3ppPeYbHC8HFe4xpFItb9Z2A3toRQzOpg8kEba0GDSG9jq2N5Mg
- xYS0DZ_tkAgi3vy82UENM4I8MgFQ63gP3BoXr1ahfsFogp27rywIJYSMGSCclwDZmYUyBeDocVjE
- 6KQ6PMYMJ8PpjkTOBxGT6WijFxBTRzdsLtbmUhGIeng9vDv0uNtEQzGkn56lopiCTrysO7bOq5ZW
- TgDIaX7D0JRyWwCkOawtOOmzZoJ80M.SuzRJ3ubyK.U_aWQOJlnqJFcuk6sh2UH.ATvvDDLrltNI
- U0hfyTTdfNaxHE0..ZU91wTaQErMx7yr2CeWnduSEJsksI7caV0ta1o9imDAuGWnoedUscV8bF1X
- _chU8Zy98NezTHgxwflilQJQpJek3n.xnpDT.hg_qTi5M9hOwp247MOIicf0C6jeIAsvrn9Bpm_4
- xDTdYcOdkocMeILYt1p9c4l._nWD3ifOGS_ScDa2GPydxnsWOCM5BohLGLRxWtOEV.ANAXeSC0.1
- P9xrWINzQlGM.funv08XAnNkggonXBDkyARity5DKJkJ58ZMZOMqyGS54Rvx2FqimrdpKAp5Ub4a
- w8HUjtbnMItDyEbhG8Uz8sdGCW05qH.AA.yXqGNlET1volac0YEu5ZaOzL0GrGG9TN0ccBxcHz0L
- 2kUeqJRpE.Cne7DPxWqtdUcPH0BFQ8MnZHfx7jQ.NwwnHONUt4CKufQN1LlhV2N54QSKHeWY.bDD
- bo7ID0sg8W4StB8qTssjxkhFDN1lct.WUBzAnrwZ8DSHImJL91jtucuFw_H11Lp.Ny3mbH3xxsmY
- QCkLYFvc6fd4Ic8ALyOcS_fvBSocl8uOvAm82UdexTGqut_wO6P_6Zx8M6a0x3o7P5x_njzSbWhK
- S17BSXofd0UxnrqaC4nULuRS5zEIGMimaIkC0voh9TV7rlNEwgOvqq5BHgNmYuZT_K7jUGkMOh53
- .OutlKRQAMmFkc_PJby.K2yUelUAhDeo2XXkXXxK2TuZOCy186F9MpD_YTpCYSr9hXZ95O4rXK3u
- .ntsSVwXSk1p2T_aX9cyGYgqeyNmNifyyfuQvBn1LGRAR.AI4XOxtCe3iEAUFZ.jANKgILQQVJ4c
- .2.rcpaWrpWeL79TDXZOeRD8mRqV4r8IxyAqsuDsNrUiBX1QTDOG8xqzDz3YPMjidiZcxxw1wGWT
- FQ7VI.wMfcWDEvACPM1Y3eJmVi5dYVvm6Se3.FaJ5fpMKeg--
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: f85a1c07-597f-4332-bdc5-e0ea5480c956
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic306.consmr.mail.sg3.yahoo.com with HTTP; Fri, 18 Dec 2026 13:03:13 +0000
-Received: by hermes--production-sg3-5ff9d6888d-rrvs4 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 4c875cfbe50d221ac99d88f2ac75a33f;
-          Fri, 18 Dec 2026 13:03:09 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Alexander Letuchiy <asalde.le1@gmail.com>,
-	Sean Wang <sean.wang@kernel.org>,
-	linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] pinctrl: mediatek: Add MT6983 pin controller driver
-Date: Fri, 18 Dec 2026 18:32:59 +0530
-Message-ID: <20261218130303.1231189-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <eW9bTjNiEGpn7ZOa0rVBfGUX5iS6jIlbFSBHKP5N4RFmW7l5og39QARRxYPqdY-N5LI5BaVb-mIlvdLly9HEoBuPot0jXod63XA8SmXqyGY=@protonmail.com>
-References: <20261213-aries-pinctrl-v2-0-73445c27e3f6@yahoo.com> <20261213-aries-pinctrl-v2-3-73445c27e3f6@yahoo.com> <eW9bTjNiEGpn7ZOa0rVBfGUX5iS6jIlbFSBHKP5N4RFmW7l5og39QARRxYPqdY-N5LI5BaVb-mIlvdLly9HEoBuPot0jXod63XA8SmXqyGY=@protonmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=r11Hn0j5
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c56c8410f28so115995266b.0
+        for <phone-devel@vger.kernel.org>; Fri, 18 Dec 2026 06:51:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=fairphone.com; s=fair; t=1797605509; x=1798210309; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IngcDAmLtlEj56bGcNY3RpKMzucBNirLY8C2bJLoVnQ=;
+        b=r11Hn0j5geT6Flbu6PRmfLe6KFvRK7bhxUKx6l5yqmKD0/aHIQhqLCCFqBNtStKCcT
+         4AJ1XKUDrN4zpU8y4Ge2/mEPrpudGo4gtFPtpnLWP19iLjeTDC0Xa1vMvWBeldFX0osV
+         TtxU0fsk5cPl1Exur/H/kvlW9MLtbkFCK03rQ0wlbscDPfyMxYsTEzyzAI6yS5XaHHvX
+         wAsluzHHALcHt/FszQ06mWNXovFAXvO5IjMzmlnbmUc4SGJSNXv2EGyWcoSblyXcdQio
+         0XP4uQD/aBVVRunYX2n3xZP77G3rjzxMs+eZK1m47QzPa1fc8TiWOxjqOyX2pvTM9vAU
+         HE6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797605509; x=1798210309;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IngcDAmLtlEj56bGcNY3RpKMzucBNirLY8C2bJLoVnQ=;
+        b=ds3ycishO9jom57wDU9g9ZhTAbQqCwSwY4kIWdP5SHgD/JBcXaDwemKjb70qgnSXZ5
+         BFUscgTQJojH02OH/MCJMwAsyd8k9Vu8eiw3qPqksarcOmBHwhhj/pXYYzNX9vK1RWaI
+         NEb2QRr4P5ps+YH6scervTFs1LW0dNEoxYlmTx63LQITGnxYse777SNZLbjdMq2Jvhet
+         tX+taQIpOnIICy/0n2lNrj77P/Zlh/nOfS0cB99jZPxh63UUNMg2OQguSxH1rfeVU6ZC
+         Tfp+c/OtzAWeo4vwri6Nj12lktZ1YC1X2uiWTjKsyT1QHRkfF0ulEI/26Mv0AGD8BMt1
+         pzJg==
+X-Forwarded-Encrypted: i=1; AL+hErFQ9FZtrkgmE54/cL8IaAB4YRKAkg4M0C8RR1xU9cUMaifw5pSQZjAO9lhAQDa5+4ubcH/9xfEUsXU5UQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEznFZBtutoUb8uPZwoE9rK1Qjj315hzZ/3342o5CTKegOWF8FV
+	RXyOUqZkS802hcW92xmeLfrN3u94yCzWG5FNonsWzLeSqZ31bIZrDWVRqdPGrj5aWWQ=
+X-Gm-Gg: AZFdTZfB/I//Y3O+CinkXvUPGBjQH/f/QrwQISCupDtcGhaVYbyJjEDHN597DNN3kEw
+	9aLR+SI0z0TiXV+wsn8twqiTG7mFOmQK/mla0yXtDtdV87OQAUIJSpLhA7UEXyQ1eZdbAHzcyzU
+	N03SSoasx4yUubWBfK01pLudXGIj2DCsYJpcdbN+yXwwxX9D6cKuaGmAWudxitL555DYAGLg/Qi
+	JZd9VeqdBsOHzcKmVleQkRb2YdkGlck3j6CrNdG8JOFH+MSE6CkHzE8AOL7fZ9q5xlhEha9ehU7
+	1dh0EemWjLJUUS8UZtn/dxI5Iivw3r/KTk2o5UP70ndM9mHH4w/gpGF+dUzgu3eA2ivZeuCll9M
+	O97V96iTjBVX4aNfYdANkqHaWRkq7G1ef+SD9AYtNVATaZE1w2Kte4RLY0/qv1fHM1hQHLULUzm
+	aWraYoPv3XwJA/u8trXMvC40PkqnqX73qhUlvyYZvBCtwPfO5Pc7lhj8UBaZH4qk+/+JjEV/KL6
+	NgLsdiU30PbJp24NolhvIY2dKzMVcG5FCU59x9bCi+BO8uC8vL8iaRqQrb1hPslc4uqLkX+35jl
+	+WyGlK/AcfzFGg+g4elMUGsK28Uc0cCWqZG1keJZTReJqICWnzQO/ORiDgNbyLzQ9d1pRBZx5wx
+	L1CDCFBELffV4YBjfFVR1AG+6fDpL
+X-Received: by 2002:a17:906:e10a:10b0:c50:8612:d441 with SMTP id a640c23a62f3a-c5991236552mr5444666b.21.1797605509216;
+        Fri, 18 Dec 2026 06:51:49 -0800 (PST)
+Received: from [172.16.220.101] (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef4e77sm267801966b.72.2026.12.18.06.51.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 06:51:48 -0800 (PST)
+From: Luca Weiss <luca.weiss@fairphone.com>
+Date: Fri, 18 Dec 2026 15:51:47 +0100
+Subject: [PATCH 1/8] drm/msm/dsi/phy: Hold runtime PM reference during
+ pll_init()
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -117,23 +94,86 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-10nm-phy-fixes-v1-1-d1cf48dbd918@fairphone.com>
+References: <20261218-10nm-phy-fixes-v1-0-d1cf48dbd918@fairphone.com>
+In-Reply-To: <20261218-10nm-phy-fixes-v1-0-d1cf48dbd918@fairphone.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, Luca Weiss <luca.weiss@fairphone.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797605507; l=2504;
+ i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
+ bh=HW2xbLE9YCUzAK+tqH8SWljRGttZB7IrOOnMq4+kya8=;
+ b=m2gIy3l403IbddaToCPmImBeFKW2ZqWsSWlTT0eb/SgD78CtGVrJf3YSeiK9CIg2GYKDEMJ+m
+ Wxs9yKuqmd0DzgZy4HIgsj2+YuWO8vDP9aKP7XZhIIzfryrcroVTh0H
+X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
+ pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
 
-Hi Roman,
+Commit 0b3ccb76b95b ("drm/msm/dsi: Fix 14nm DSI PHY PLL Lock issue")
+moved the DSI PHY AHB ("iface") clock to pm_clk runtime PM and dropped
+the dsi_phy_enable_resource() / dsi_phy_disable_resource() calls around
+phy->cfg->ops.pll_init().
 
-On Friday, December 18th, 2026, Roman Vivchar wrote:
-> If you're referring to vendor downstream driver, please use a Link tag.
+Although the Common Clock Framework holds a runtime PM reference while
+registering the PLL clocks, ops.pll_init() implementations (such as
+dsi_pll_10nm_init()) also perform direct MMIO register accesses after
+clock registration returns, including msm_dsi_phy_pll_save_state() and
+dsi_pll_10nm_vco_recalc_rate(). Once CCF finishes registering the clocks
+and drops its runtime PM reference, those accesses run while the PHY is
+runtime-suspended with the iface clock gated and read back all zeroes.
 
-Will do in v3.
+On 10nm DSI PHY (observed on Fairphone 4), dsi_10nm_pll_save_state()
+then caches zero divisors for bit_clk_div and pix_clk_div. When
+msm_dsi_phy_enable() later calls dsi_10nm_pll_restore_state(), it
+overwrites REG_DSI_10nm_PHY_CMN_CLK_CFG0 with 0x00, triggering warnings
+when clk_set_rate() walks the clock subtree:
 
-> Perhaps use module_platform_driver like mt8163?
+  dsi0_pll_bit_clk: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set
+  WARNING: drivers/clk/clk-divider.c:146 at divider_recalc_rate+0xb8/0xd8
+  dsi0_phy_pll_out_dsiclk: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set
+  WARNING: drivers/clk/clk-divider.c:146 at divider_recalc_rate+0xb8/0xd8
 
-Yes, it's tristate anyway. v3 uses module_platform_driver().
+Hold a runtime PM reference across phy->cfg->ops.pll_init() using
+pm_runtime_resume_and_get() and pm_runtime_put() so the AHB clock stays
+enabled for all register accesses during PLL initialization.
 
-> DRV_FIXED, it's not a real GPIO.
+Fixes: 0b3ccb76b95b ("drm/msm/dsi: Fix 14nm DSI PHY PLL Lock issue")
+Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+---
+Debugged and commit drafted with LLM assistance.
+---
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Right, pins 234-244 are EINT-only virtual pins with no pad behind them.
-Fixed in v3.
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
+index 300b4a37e598..f46a44ea0eff 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
+@@ -808,7 +808,12 @@ static int dsi_phy_driver_probe(struct platform_device *pdev)
+ 		return ret;
+ 
+ 	if (phy->cfg->ops.pll_init) {
++		ret = pm_runtime_resume_and_get(dev);
++		if (ret)
++			return dev_err_probe(dev, ret, "resume failed\n");
++
+ 		ret = phy->cfg->ops.pll_init(phy);
++		pm_runtime_put(dev);
+ 		if (ret)
+ 			return dev_err_probe(dev, ret,
+ 					     "PLL init failed; need separate clk driver\n");
 
-Thanks for the review,
-Venkat
+-- 
+2.56.1
+
