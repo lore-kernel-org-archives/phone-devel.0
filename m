@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797589176;
-	b=36wR12/npMfGLNtEOY7CQ4CF9wajbBzD2e9GqZ65POmOADivSIpqfC91nUQ/w6JpyYvd
-	 RM1+6VlNbfpO6JRm5RCWQNhp91OnYvMcXHDfn/ZRvpGfQOiNgv/ar9IbrO0iUYrRgLgnp
-	 Kv/z0YmjAquYPkhfqqWQ0XAb3GKpNJhYRmFX7grDWfe2sYF0Z9Tqfy4sJsqTUu+4Y96Ls
-	 PlMEZYWms48sVXor2kH0OCv/1bN9+LokaoO/WMb3FlTjJdB6eJsNo/vRMxHkOlh3dA5kr
-	 0fB6hSPylBtZS5zAIzTrnxaBBkK6eEU5VlweSf5AouviaXrecHt3S9m05WVg8mxNJkA==
+	b=NJwobwgsNeruSFoAU6/5mA5HYXjyeVhF6zWheDvnmgOr983W9z4sBT7Rgk0UrEk73CoY
+	 mi51Mid+Bu3IEhF4oYL1kLcCjzu87At57I2W6e602kd1ywALCTEOZhb4+Ry1tn2wJvdmr
+	 agH/fOH4/bfUW46zvWfqi+hZ6H1jff7Ewz3CNOsrPkk+KGom6lQpXWfH6t3w7+G4qZorV
+	 jjoYZ61iWlTE6uxNZA7EjcthpKaixQ4VVZ1QoU5WLJgcKpwFVPnVERxRsDaF97XvJ6dI9
+	 CQgwpQURn51U4SIRT78IvdJkfBZyflQUGDnlIARFgwLEURCU0uoG5y4mb+ZtYIRAOWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797589176;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=rHrvoPlINlWFrrwXsug7fE/vQSEvWgRdIjxZSsP72OQ=;
-	b=WYV/yVFK2CDzWGeM2DipSIZ8xc7LnMQDeSNKaS/xPKETmEgGUKZovlNwXzqgHN9g0plI
-	 idqYK9k5b1xP3XjjynyrSZR6MAtbFRmy8+jgUANDE7ziP9Vw4S9gOnqmK78byslv6wQ+K
-	 GbaglXV9YJ3Kw7ObVZ5dU0lAAfM+FPnrsL/uRPKIZsgigSgogkhFkPVMTmvC6x91wwQzH
-	 q2TBeh4ItIvcCe7qF/8+3yqyaGOu6WcdZWdn7wuwa5uhxD4qIARbSg9mHf+FnqpylyB6H
-	 7iWNLoySD/yU1IHBFFxdf/PkITsXG+Cfnf5ikAp4ORrL6ztFmBiaN0nH3HKBhRMLzxg==
+	bh=0OJnurnxIjrOW6tay4tDNG2g8/W9k7dhdwatukWwSEA=;
+	b=WZXFoLQKjyS5vm/Ci5gqd7Z6eamFDEg9IMNz7e75u0u9PaogD5SlgQMbETtkU4bKbz5T
+	 oYDGBqIJaBZjkNAwxEWa5hxJp2CAJIrFXssWRUhCrvfVvOdaLZ7aiDZJmKS5MtDfAT83W
+	 QET4DIr/cgrp2EXbDte5vdR+PKJdnPW7lS4N26ReDc737JszdKcUaF1qoULFsbPYtlU6L
+	 Pjqf8Z1b4wpQrlBNJl47QriPMpfT+yQPih+nxwpTGvYmJOL7EVA9vB254qDmmVEQ8/Ks7
+	 Bw76jsHL+mtPJS3PH1S+Ab3PpCL7rK/+qCFrdm/yoAtnSLj8qOxTwY0weGXV2rBJqPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HH7SGE4a;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HYSr40wP;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30641606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC65606A32F
 	for <phone-devel@vger.kernel.org>; Fri, 18 Dec 2026 10:19:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30641606A334
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EC65606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HH7SGE4a
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c566eb60272so306262666b.1
-        for <phone-devel@vger.kernel.org>; Fri, 18 Dec 2026 02:19:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HYSr40wP
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c56c646b924so59663566b.3
+        for <phone-devel@vger.kernel.org>; Fri, 18 Dec 2026 02:19:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797589173; x=1798193973; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797589174; x=1798193974; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rHrvoPlINlWFrrwXsug7fE/vQSEvWgRdIjxZSsP72OQ=;
-        b=HH7SGE4aMYxTJIdhuiKNkRtB/U/IJJKzQi71vPx6amLqEmOGURK9j/b0pfJk88ztQU
-         GnJ/rqjVfmLL1YzDDPyeGSItWWEIyvIDOVk/OKmVAqef2VusvUZmbjI/n4/yXKLtta/y
-         Ql90Bs4KO2v0/lpY6ZKtb+LtOWB3qcoeC5TVcqIDr5OTtiKlahG6s7FmjO5lPOrSnSgz
-         pCl4gua6io27ucSI/Vn/b6kFVug4l98l5oHxSB8oR/ETc2yLG/gLNqdD/4+umcfuP+Oz
-         tGS+1o6aRZaA98ag/RYdAz6OkQeGF3OWbAEwQbXiT5fWQeWZjMx5Njcb1zRC3Bo0zddO
-         q62Q==
+        bh=0OJnurnxIjrOW6tay4tDNG2g8/W9k7dhdwatukWwSEA=;
+        b=HYSr40wP2d8McjswJR7OTXh34jFv4n1mzWoYDu1YDuCgzI0kf4DRZR0UVOqk2HlUd4
+         1LYgUcqHn19knVTw7q1TzRpJvBpG0RDPFSAGBf1Y454X/wPEseax5zz63HhcZAyqkGfq
+         XXe/gxYCXDX7Vc/VE0IhrVAimw2o6WX3XqkO5pw90BTbYjn0QJORIAC2LYKEv54LtHXZ
+         CXMbnUfvS8bD6u+U6tHlbWB+qp6Q95FocszYfMfrDBXIvWQzp9zcjQQpLTkZOwYhqXvq
+         cPFRIh1w5JVM9ZBtIHQ84H3W7BZ0v7Lf3jECkSYvO1q1DrYuhMl3HmFcceQ0tSg+TxnA
+         ejgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797589173; x=1798193973;
+        d=1e100.net; s=20260707; t=1797589174; x=1798193974;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rHrvoPlINlWFrrwXsug7fE/vQSEvWgRdIjxZSsP72OQ=;
-        b=iYtceY7wqb1iTF0WDdbsPIQg6X19RYHh2KGS1/wSxfqk1pC6Ekl+P1U9EOg3q08ra8
-         n9S41JPdDGYWMg97AwuHFTwWqF7m4roAKu3aQ5O9nmQunjgu0Zql8tnLKy56WmusPOiE
-         gSeAdDzKfSimGV7+Qe2brky1A2r72C3OjcZ9ch3aTtkqctYJs1R68CQocMzunWyxK1XO
-         2FaNOEm6xDx2/JwetoNqAi0SxM5gVHFJEnlXf2JvvdUL7F0l4mZmMewtUtkmyKd0WZgj
-         GPAAqg9Bv+G6wK8U+cc4BDWDcnd+OwtAuaqVllNeAXJQG/r3v6XRtQx023QNBJKmVpAm
-         p8Tw==
-X-Forwarded-Encrypted: i=1; AL+hErF0KVBNR8XO+3i/3Xap6Ht37nDg1/YVGmOR9NFLFh8ivAPow+ux/drekxInjwmmrRVnHmdvJfBaAaEpQQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHP+gF1m33jTxlUFG77Y7gTaauiWHUGLXuT0HGqT9h+toqZgcbg
-	r2qxAsbfUnRvN+goRaSpMB3BHyJWesYpnP4J0W+OORUwOhNkmWB/aq6FYSCJL9DG/Dw=
-X-Gm-Gg: AZFdTZcWiWgfJ9J5jvW6Hmj8Mm8UGrliFohFTpcLXSjPcPCKKsHnOh401pBwQJ2p7/V
-	BiZ/NOWWQ4SfQuBFKQLfY/bOd4dnUw+4vYrv5scfqqRfflZGLe2yqjmthLoibVN+wrN+xjXaiwK
-	+Ossh5/LcF7DUp9Ei6YaDYNrePutJ2apM17eeoHt/Y0Qi6H9OiwNIXZSD/TbTgjpLt5zLDZSf0R
-	B6DzV1RcC4jS8MdFxoccRPleegP8o8FP3al2UIpWKrLqYHxxfD1d2H68qMP5qMFLlZ/ynD3zEg+
-	t6bSqHIY5D5HQKcNV2+8HyeUcIv9zJcqKwZeLu1BPr89aZceX3Evql6v44br5b6nYn8TCbuxo5g
-	sZZT10sAPEz9khPI9rve5KAcazPEQWRBZHIMwtEfgbPxYgtKouIJOESumuwzvRbBDXJcyBC+Vm2
-	11ZhYz2QFab6FF9hlsfmv2HnhMLShEFRg+wo1wFAYl00oCTcF7l40Q2vE5jZFrKZSLKY2fIcRHd
-	EjaghVqvmj4chyu47wgcnK+08MrTsYNSOWZ9tHObAe7ZNX4hOJ7Kz14lxeipyL+CrdLtHAVm395
-	L9bp0yWm6ug9Fe1sJMRXfSRuCfwPsK3CQlvPb/mwZkBGzTNfFaM7TkyF/2HwmQH+KEPiJYOtTvf
-	kKct2A1iL4LmRnR78YllNl/jyAYYVFqgrBSZ3Wzs=
-X-Received: by 2002:a17:907:8e88:b0:c55:5eb6:7ee8 with SMTP id a640c23a62f3a-c56a37692fbmr367499566b.42.1797589173451;
+        bh=0OJnurnxIjrOW6tay4tDNG2g8/W9k7dhdwatukWwSEA=;
+        b=aj/iIT/+72PHlhO93+vPxStaEfoius3MKhy4H6tataHMPUmUjbG0Jg8bdBT/suJAbF
+         bIRxjIfRW7EkxE/iN5+ciD1dGOtE4USsWcl8imB393UxecehPEzH5xI/17EmYTwxtTta
+         4jDVf8o9Yjr4S5QYTn6is1lTgWA0JvDMUVg+JHbDYmVmznuFyzMWpdyCrjkydfMuEMVR
+         H1bpIVSJneoXdv+j1nhGVoAjGNJPa5gFEcqhQp8M5PpwDMRdARabA/+fcx38hcwRqZf1
+         aa2unTrnDvYo2HVTr+0FJXdD/FwtIEWcp3SakrGB1jHSO5qnJ2dXz6c4fO3Jps6gy4yn
+         3I1w==
+X-Forwarded-Encrypted: i=1; AL+hErG1OXm1It7B9657NJqqqHjk/60cJhaHSK5KW3D3NN1ZOdvcCHu8L85dkL0iXRzBnMoSjLoY5Szah/WX1Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4J7mSfCzRuuvrXjV6dh9Zmfxm6k6iwxg7eo/dT3UNriQ0HzGu
+	/SqaDrlIZNN0qncdOwjrnVjSs3E2CweOzBoTZT8tZZ7+oyb0qOtQKWfNG18V3YlZ44A=
+X-Gm-Gg: AZFdTZcBx5qjP/ORgfplbXuz1k2JhZGDNb1hARsJVaQq6Dgv/RoQSINGVcPQmfxcxKn
+	jAcBPIptCCpCbOeS9GqjVe0/iZZrcIHmYv8Ziso5ghbw81Xo7k12qKdspXQlXzvUMkAmB96d0Ae
+	nIF/o87lxdP93Y9lUtR54i9k2wfq++7kBVDw0N9k9FqhNPfDVUsdLFXBXOAVfYDNYZL2MZdGzKP
+	vjYzKvY+03p0Vq4rEaP2WP2f8DPztKir72PWHKvbXk2FVkFiysRWzwAC4GIrPAHX85myzkwnPxd
+	KfybQrrAGS4IZfozTpFQ9S0oXcui3OVFe1o601PS9fyTVKLQU+vvP1jlyov0Rk1Cwyvuc6Kgtb6
+	r82wLJSfDhxbI5iJ+sxahofcs8nixffVio8vLMkkSgDYrtR1I/6aOBBRAw3sLWFw1rMHyDEwAMp
+	SS+ekP9H+65q4d5KOZZgJchIvRYR/JXFba4TT4rnjs1qsdbMEXYAG8w4UrASD7xWcZvjiAXgFh1
+	NNV7RBYcAchpNDXvZbViblZ8HQpFG5jGe7hg/Rum5HOyvez1RocLq98gUzUi8Sa1dD2CG/hp04u
+	XGVzmvS5wFIOONSwBsqvkqhWn2ZYFQ58eAhlVadC+wjX6JqMa+FsSyDfTGObQZJ06hmEqZ9LGE4
+	koYwWHPVfl7KuaJ5QY0HoPTmAShI606TcmMQ33JSkBaGTg6vPGdGCUMBmE6Es
+X-Received: by 2002:a17:907:1c8d:b0:c56:61d6:f8ab with SMTP id a640c23a62f3a-c56a37afcadmr370984766b.43.1797589173954;
         Fri, 18 Dec 2026 02:19:33 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
         by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c578e59b47fsm26258666b.32.2026.12.18.02.19.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Fri, 18 Dec 2026 02:19:33 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Fri, 18 Dec 2026 10:19:31 +0000
-Subject: [PATCH v4 1/2] phy: exynos5-usbdrd: gs101: re-init PIPE3 on
- orientation change
+Date: Fri, 18 Dec 2026 10:19:32 +0000
+Subject: [PATCH v4 2/2] phy: exynos5-usbdrd: apply gs101 postlock tuning
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -95,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-gs101-usb-phy-orientation-v4-1-21a630cee35f@linaro.org>
+Message-Id: <20261218-gs101-usb-phy-orientation-v4-2-21a630cee35f@linaro.org>
 References: <20261218-gs101-usb-phy-orientation-v4-0-21a630cee35f@linaro.org>
 In-Reply-To: <20261218-gs101-usb-phy-orientation-v4-0-21a630cee35f@linaro.org>
 To: Vinod Koul <vkoul@kernel.org>, 
@@ -110,165 +109,43 @@ Cc: Tudor Ambarus <tudor.ambarus@linaro.org>,
  linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
  linux-samsung-soc@vger.kernel.org, 
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- stable@vger.kernel.org
+ stable@vger.kernel.org, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
 
-The SS lane mux on gs101 is programmed only when the PIPE3 phy is
-initialized, based on the Type-C orientation known at that time.
-The orientation switch callback just stores the new orientation and
-relies on the USB controller to exit and re-initialize the phy, which
-only happens if DWC3 enters runtime suspend.
+Phy tunings to be applied after lock are never applied on gs101.
 
-If a cable is connected during boot, the phy is initialized before the
-TCPC reports the orientation (e.g. ~4.0s vs. ~5.3s on Pixel 6), so the
-lanes are programmed for TYPEC_ORIENTATION_NONE, i.e. as if reversed.
-DWC3 doesn't runtime suspend while the cable stays connected (and
-runtime PM is forbidden by default anyway), so the phy is never
-re-initialized and the link comes up in high-speed only.
+On gs101, gs101_tunes_pipe3_postlock[] disables the high-speed squelch
+detector when in P3 / U3 to save some power. In U3 (USB3 suspend) there
+is no SuperSpeed data traffic to detect, and link wakeup uses LFPS
+through a separate low-frequency detector. Disabling the high-speed RX
+squelch detector in U3 avoids keeping it powered while the link is
+suspended.
 
-Re-run the PIPE3 init from the orientation switch callback if the
-PIPE3 phy is initialized and not currently locked for the requested
-orientation. Rewriting the lane mux registers alone isn't sufficient,
-the link still comes up in high-speed only. Re-initialize before
-signalling VBUS valid so DWC3 only sees VBUS once the lanes are right,
-and only log failures so the TCPM still configures the USB role.
+Apply PTS_PIPE3_POSTLOCK once the PLL and the CDR have locked.
 
-Track the locked orientation separately from the requested one so a
-failed re-init is retried on replug, and stop storing
-TYPEC_ORIENTATION_NONE on unplug to avoid re-initializing when a cable
-is replugged in the same orientation.
-
-Fixes: 09dc674295a3 ("phy: exynos5-usbdrd: subscribe to orientation notifier if required")
-Cc: stable@vger.kernel.org # 6.15.x: 2ef1e78ef722: phy: samsung: usbdrd: propagate GS101 PIPE3 lock failures
-Cc: stable@vger.kernel.org # 6.15.x
+Fixes: 32267c29bc7d ("phy: exynos5-usbdrd: support Exynos USBDRD 3.1 combo phy (HS & SS)")
+Cc: stable@vger.kernel.org
+Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/phy/samsung/phy-exynos5-usbdrd.c | 68 ++++++++++++++++++++++++++++++--
- 1 file changed, 65 insertions(+), 3 deletions(-)
+ drivers/phy/samsung/phy-exynos5-usbdrd.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/drivers/phy/samsung/phy-exynos5-usbdrd.c b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-index 2186b745d58f..71900530a785 100644
+index 71900530a785..74c48a3d338a 100644
 --- a/drivers/phy/samsung/phy-exynos5-usbdrd.c
 +++ b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-@@ -509,6 +509,9 @@ struct exynos5_usbdrd_phy_drvdata {
-  * @regulators: regulators for phy
-  * @sw: TypeC orientation switch handle
-  * @orientation: TypeC connector orientation - normal or flipped
-+ * @pipe3_orientation: orientation the gs101 PIPE3 phy is currently locked for,
-+ *		       or TYPEC_ORIENTATION_NONE if not locked
-+ * @pipe3_initialized: gs101 PIPE3 phy is initialized (and not isolated)
-  */
- struct exynos5_usbdrd_phy {
- 	struct device *dev;
-@@ -532,6 +535,8 @@ struct exynos5_usbdrd_phy {
- 
- 	struct typec_switch_dev *sw;
- 	enum typec_orientation orientation;
-+	enum typec_orientation pipe3_orientation;
-+	bool pipe3_initialized;
- };
- 
- static inline
-@@ -1713,6 +1718,10 @@ static int exynos5_usbdrd_gs101_pipe3_init(struct exynos5_usbdrd_phy *phy_drd)
- 	u32 reg;
- 	int ret;
- 
-+	lockdep_assert_held(&phy_drd->phy_mutex);
-+
-+	phy_drd->pipe3_orientation = TYPEC_ORIENTATION_NONE;
-+
- 	exynos5_usbdrd_usbdp_g2_v4_ctrl_pma_ready(phy_drd);
- 
- 	/* force aux off */
-@@ -1737,7 +1746,20 @@ static int exynos5_usbdrd_gs101_pipe3_init(struct exynos5_usbdrd_phy *phy_drd)
+@@ -1750,6 +1750,8 @@ static int exynos5_usbdrd_gs101_pipe3_init(struct exynos5_usbdrd_phy *phy_drd)
  	if (ret)
  		return ret;
  
--	return exynos5_usbdrd_usbdp_g2_v4_pma_check_cdr_lock(phy_drd);
-+	ret = exynos5_usbdrd_usbdp_g2_v4_pma_check_cdr_lock(phy_drd);
-+	if (ret)
-+		return ret;
++	exynos5_usbdrd_apply_phy_tunes(phy_drd, PTS_PIPE3_POSTLOCK);
 +
-+	/*
-+	 * Set these while still holding phy_mutex, so that the orientation
-+	 * switch callback can't miss an orientation change.
-+	 */
-+	phy_drd->pipe3_initialized = true;
-+	phy_drd->pipe3_orientation =
-+		(phy_drd->orientation == TYPEC_ORIENTATION_NORMAL) ?
-+		TYPEC_ORIENTATION_NORMAL : TYPEC_ORIENTATION_REVERSE;
-+
-+	return 0;
- }
- 
- static int exynos5_usbdrd_gs101_phy_init(struct phy *phy)
-@@ -1783,6 +1805,11 @@ static int exynos5_usbdrd_gs101_phy_exit(struct phy *phy)
- 		ret = exynos850_usbdrd_phy_exit(phy);
- 		if (ret)
- 			return ret;
-+	} else {
-+		scoped_guard(mutex, &phy_drd->phy_mutex) {
-+			phy_drd->pipe3_initialized = false;
-+			phy_drd->pipe3_orientation = TYPEC_ORIENTATION_NONE;
-+		}
- 	}
- 
- 	exynos5_usbdrd_phy_isol(inst, true);
-@@ -1880,8 +1907,45 @@ static int exynos5_usbdrd_orien_sw_set(struct typec_switch_dev *sw,
- 
- 	scoped_guard(mutex, &phy_drd->phy_mutex) {
- 		void __iomem * const regs_base = phy_drd->reg_phy;
-+		bool reinit_pipe3 = false;
- 		unsigned int reg;
- 
-+		/*
-+		 * The SS lanes are configured during PIPE3 init, for
-+		 * TYPEC_ORIENTATION_NORMAL or else as reversed. If the PIPE3
-+		 * phy is initialized already (e.g. the orientation is only
-+		 * known after the USB controller probed) and isn't locked for
-+		 * the requested orientation (including after a failed re-init),
-+		 * initialize it again before signalling VBUS valid to the
-+		 * controller. Rewriting the lane mux alone isn't enough for the
-+		 * SS link to come up.
-+		 *
-+		 * TYPEC_ORIENTATION_NONE (unplug) isn't stored: orientation is
-+		 * what the next PIPE3 init will program, and pipe3_orientation
-+		 * is what the lanes are currently locked for (or NONE if a
-+		 * previous init failed).
-+		 *
-+		 * Don't return an error, so that the Type-C port manager still
-+		 * configures the USB role.
-+		 */
-+		if (orientation != TYPEC_ORIENTATION_NONE) {
-+			phy_drd->orientation = orientation;
-+			if (phy_drd->pipe3_initialized &&
-+			    phy_drd->pipe3_orientation != orientation)
-+				reinit_pipe3 = true;
-+		}
-+
-+		if (reinit_pipe3) {
-+			const struct exynos5_usbdrd_phy_config *cfg =
-+				phy_drd->phys[EXYNOS5_DRDPHY_PIPE3].phy_cfg;
-+
-+			ret = cfg->phy_init(phy_drd);
-+			if (ret)
-+				dev_warn(phy_drd->dev,
-+					 "Failed to reconfigure SS lanes: %d\n",
-+					 ret);
-+		}
-+
- 		if (orientation == TYPEC_ORIENTATION_NONE) {
- 			reg = readl(regs_base + EXYNOS850_DRD_UTMI);
- 			reg &= ~(UTMI_FORCE_VBUSVALID | UTMI_FORCE_BVALID);
-@@ -1900,8 +1964,6 @@ static int exynos5_usbdrd_orien_sw_set(struct typec_switch_dev *sw,
- 			reg |= HSP_VBUSVLDEXTSEL | HSP_VBUSVLDEXT;
- 			writel(reg, regs_base + EXYNOS850_DRD_HSP);
- 		}
--
--		phy_drd->orientation = orientation;
- 	}
- 
- 	clk_bulk_disable_unprepare(phy_drd->drv_data->n_clks, phy_drd->clks);
+ 	/*
+ 	 * Set these while still holding phy_mutex, so that the orientation
+ 	 * switch callback can't miss an orientation change.
 
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
