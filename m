@@ -1,112 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606796;
-	b=y1NY4s5hJ6t7HqdgyYtR4BaS4sPY4sHDe2CpUktxK6QUIzrEdH13O1GBc4a0o2FkwH8W
-	 SrFFfnzsqCMAdxKv3dpy3G4d5bERVWPmNoJkR751oqGWUKt0qVhA4kHnixajI/oT4wM9R
-	 JczzlKMjyxd4f+NX4T+PVaX0Y7mKNng+ZpKE8oxUzjXCmNCuFOxzSxnYYSYkkGnUsYCr6
-	 GTWPsPsLKnyH/NemkpGT/UFu+YigdnCcX0oDApF9eZCnR9uMteD5NdMpidzbGHTJxQAzQ
-	 gKTUQHwBg3UsBg82hY2p0kGXWVEz3qzM99Hj+O4hE0j6n9e0Pa8OEDj2+bCi89n5k3g==
+	t=1797611993;
+	b=4EXzOpJH+fp7KUjTsj32vguFWyd/EHuoGeM86rZAlnCzcL7DGQyVjdhovxSlO94ht0T0
+	 3eU28kuLRM2sahV7bBuuTAMYEb1FyzBZ+uMkb4WXtDIO6yuw0tYP1uOO3SWW7+gqdfaFm
+	 W/YholXQsmVTB37HmmWWPIdevf3OBqnYdOqKYV17eNBOvFb2wZDN1Vvl4Ct42SIkHws5T
+	 HlQZn11CfskxUQnfGo90ti3NqLRPqwk8d3oUcpRhuidRgVdfcJSJpg5S11szs+OY+0/3H
+	 WL3PSg5XUuctqExiN1LiS2Ok9QlM0Dsy3jaWuDq5/bXKOHuhmvihB+ZIkc3biLP3gqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606796;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=UKa8kWxdR/pxlJFmPjd/DN5C1nDDRpR546yaTNuiFuA=;
-	b=Mv8jdlR5s7YnVBarbKapPEZ4ABPOZSiwDg+ns5Nn8MCDMbqKlKymaspIJWIIRm2B9CPW
-	 lx/oZBzJcP4Yaj4k6mZFKdpxKWjc15SvsFqtNg67WMjfQNQYkXZ6E5lh/kZFMLS/VlOHA
-	 AoxJ/DFC6LumJPER3X7APML8s3Dmf0JFcVYYwFqP2ptV/Hk9z8OXthCob2VY7TwDWyJbN
-	 10jKRX9f+nVimn7KJWARr0XTZjhBvEW/GbkLjwPS7lnm+tt05FOmGkeZ3RZ5mho2A6i0H
-	 bHJqXNl+kHNk2A0vsCmcv4D3I6gXNZ0cTqZNB198KZ28Fy9NjaOlo1Gqbx1xbIC+plw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611993;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=ZjPXWzu8vyReVZzLoNQ6XM/fWVhUYrtT8KhO1YUGF/M=;
+	b=nYVsUolGL9xUmHQFOuYcsxiSZFORA756PvEnDtPeaiIwavVGdQlAcy0S+XbJOf5Mno4F
+	 Kp/XsHYO90bAPKt6vqGe7Ed82VeUvRPGh/wNMlJrxoFPvSheODCxTSl/xMjgiA7jLZZvU
+	 NuHM4Erfcby5XjFimYBJ5E8wEplSEvuuwN1n2ZAX8W0eQvXlHle/V826B/9xpQGvvOpvc
+	 U8iROUlb4MeuT+X928TNZBVTO2W1Rrh8RCWDEoIazlr0brGRZJeYljGVG02qkBg9G4kSD
+	 tJbaFFDxbhE7Zc1E6tG5srlmW91IGkNISq2DKbua/HvWArV7lC3rtCRfvl7aL6I0ngQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="CZjuyx/e";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FDz6xgFW;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=KaIqpOiy;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E65F60A5BD3
-	for <phone-devel@vger.kernel.org>; Fri, 18 Dec 2026 15:13:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E65F60A5BD3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B46FC606A333
+	for <phone-devel@vger.kernel.org>; Fri, 18 Dec 2026 16:39:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B46FC606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CZjuyx/e;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FDz6xgFW
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIEbvt12856389
-	for <phone-devel@vger.kernel.org>; Fri, 18 Dec 2026 15:13:13 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	UKa8kWxdR/pxlJFmPjd/DN5C1nDDRpR546yaTNuiFuA=; b=CZjuyx/eL5tkxX/P
-	TsGwg1vLweLP255IQxYtKJya6J6UNt76hyDKP8UhITRa7bhgGuvnXB64WLZkdXhi
-	8C+fiHDLD7nykfPuayjdBdfFbWkFh2DqzBiyUIDIYdyssog+1PnASLv2icf7SklE
-	NoajOMafag77J+wQQ6cQ570dkbB2P/dNubTpQHHUXr37PB8416oyVGhBSlPws79d
-	ctfNSOJ+y03/D9xR+kGxquUZPgaFgHdUho8htH1+RfNpvpVR7AxwNmULIlmBXB7t
-	53IcIIXFIBzF9R3L4gneiId201aWwhcP4xytBxsgmkloA8qIEberoGxiae3fvFI9
-	suZOyQ==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfp2595-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <phone-devel@vger.kernel.org>; Fri, 18 Dec 2026 15:13:13 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7dd835c9fc4so26179137.3
-        for <phone-devel@vger.kernel.org>; Fri, 18 Dec 2026 07:13:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=KaIqpOiy
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c598afac7ebso66623666b.1
+        for <phone-devel@vger.kernel.org>; Fri, 18 Dec 2026 08:39:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797606793; x=1798211593; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UKa8kWxdR/pxlJFmPjd/DN5C1nDDRpR546yaTNuiFuA=;
-        b=FDz6xgFW/84FvA9GHdPoLzzlo1jdeKCgO4Hhax78DFXN9mmVp1rJqNmMo6E9CXVMF3
-         0JtPNfGRmKs5I0tH6INjl2sWfWmNXENhyQiiL+tiW5pMvQNONI2AW3VJ6VuTk93IralU
-         29tybtir90jYbZiyfAnmf7yjJ2hzFPKQcbmD2eSTM90rBHuhv0uWHKBies6WurwRB2ak
-         AWohONt7jCMKaTrX6KHbJprZeO0v4W4pg+xEgbYzUW1SgWhZLkXLP41oDvNY+QBsThm5
-         tWrASg3SXkEpESLKc1vM0F19lB0gOGHafGht3t47glasYbWOK8y1kuWi8rjDc/qijiCl
-         koYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797606793; x=1798211593;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=fairphone.com; s=fair; t=1797611991; x=1798216791; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UKa8kWxdR/pxlJFmPjd/DN5C1nDDRpR546yaTNuiFuA=;
-        b=ZGlY+BdOgvXIpPMRlFEqaYx47FYy2kiYptQCN2nCVKpJU4S47+s9oh3bLsusC7uapf
-         YHBnIcRm3b3wGn5Ol7HZkNwZ9U0FbbTGPxtfOaWsmGYP12gmZKD9TW4fNixqBKdzSuF5
-         BeBz29jN5nawLQwbfEhlw168rbvih2UYisRbUK/5lHLH7xmGhyT/s3dnid831YwJIYI/
-         Rp6gc3kZ2TglhgyQEl8+niNCLM2KSl0CRdQ+cztGLEe4OfJtMeazB8hPAPfChN37e1+8
-         HlO9MN6VfZNxTJoCUSj1l8kQB+wdpiCWk7kk4uHKYU1z8SIO9niDIimUTvAystzpsMKW
-         s14g==
-X-Forwarded-Encrypted: i=1; AL+hErGBB85YelVtpLdEn+B7SYyvCg4KIXxVJa+KX6r7GhmgXEXjuAalMyWERqnVSgetm3Tq6g7kvP2tjUN0Ig==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHFAUa1L6caYI121uZ6hOBF7XjQ5i4MzloMnWsMPjfJmqjGFT4q
-	V7K3CRVIDWHsgQbnaGmuuwcFgjfWMKmj+l0HjwlQA3wrnQw6ccg2uyM3Z2ejWs5JEAuWNFBHAHc
-	cgdbuoeYHv7UI12d6uuQwalJDlLTbFbJhsnYWALXBSPvxph+OlDHuHQDk6t5oGLBtTw==
-X-Gm-Gg: AZFdTZfXzbaFbEEBUUKPF6AdWtiBYqn/wG2P9kp5zIfsSc4NbU8YUxyqVqvFZEzX8jm
-	G/NGHxEKRl5plr8+Ctwj4yoHlYzVB3Gr4iqZwsBMQBmMG6Lct16FutkoZV9/BLy4tbbSZddvdTT
-	DlkjDtTApuS2Zs0Nb7uW5CTEWJ4/Xd7hASlKbvBqQ3AXlm6POax4ZkHP/DxxGmNofWGD0Gagfqv
-	DglQeJZKmOExBPMr1m/PgnwvStXxuEPvtjdWmrcDJMm93ba9cgmeZhV+g8q7swn1Ks8gPikw9NK
-	YmLybiT9IdVrQRVeJX6lZjg6DOiyb2QjlqZiWgyE2TJU1LiURaJhlLBro4jEiHspEAZg8aWik3U
-	PNC9K84NY6ylq7Rv5gIFDaWDVPh3BU+AwvUuJlHwWo75+zFA+4yEx3XxxzmA02nGTgW/vIS1vw2
-	Tg0fweoA==
-X-Received: by 2002:a05:6122:e26a:b0:5f1:d06a:aa8f with SMTP id 71dfb90a1353d-5f1d06aac2dmr625396e0c.5.1797606792424;
-        Fri, 18 Dec 2026 07:13:12 -0800 (PST)
-X-Received: by 2002:a05:6122:e26a:b0:5f1:d06a:aa8f with SMTP id 71dfb90a1353d-5f1d06aac2dmr625351e0c.5.1797606791960;
-        Fri, 18 Dec 2026 07:13:11 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef3a90sm268722466b.67.2026.12.18.07.13.09
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 07:13:11 -0800 (PST)
-Message-ID: <7393f54f-2250-4a0c-b614-39e2b7b09e7a@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 16:13:08 +0100
+        bh=ZjPXWzu8vyReVZzLoNQ6XM/fWVhUYrtT8KhO1YUGF/M=;
+        b=KaIqpOiyEbSsa4T1cBWttmepz3B5dw3STlCSDHFuv3f/Ftdjywq6SvnSQgSi7Khglk
+         s0omhT5y4JVDX3iFiZYKUys/KOl1GjeD5MyJb8qYkA9uhIK3HuJjd+Wh1UiQP4dpkdf9
+         gjf9T/CVxRhseSSsuHrKju1cyuWpmSCJNxwAcl2eq5Ju9aDSh+VY3GO9kGLAjAUHeykN
+         yGEA9LHNaMkFCYRAKnHX8LMG6KcpN2ATb/52GC0Zk9e5yjOVqctY9OW4uu603UQU9eXi
+         02VhzPW0DvEpRRq3iIBKPGWm9nAs1bylporHib11LiJeqk4absBqLbLJSga1EDkB95F4
+         hElw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797611991; x=1798216791;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZjPXWzu8vyReVZzLoNQ6XM/fWVhUYrtT8KhO1YUGF/M=;
+        b=so5wjdT0yXVpOJpVfP79KS1kWEsOrD0RsVhDOizW9FUGwJ8GSalY3+3H8I1yJ7A3xl
+         66gMKhV6k1k8YKRbbKt/dW/Jx7C+Jk9paOC6UCQVQl6GGrOqlF/4DTWrYDukrqQ/gLcM
+         SWchfG8zeCiBOuLf12LVo6EcKRMvytADx6D/0hUehR1rMjITVz0sOkotedSe/0VzXGJZ
+         YVRK1TfcmqSB+hs+k+5muD2kW8tjApuzImxqix7UnAibC3odq6egWH7DDjdZH/zcZ277
+         bYZPQIco76VCZpl5cs4iGiqD6PGa2BdwnMcVfBLr3x4VV+P+A3uAKzyCwMiJaOM2+gX+
+         TCZQ==
+X-Forwarded-Encrypted: i=1; AL+hErF7IUHlz6Ouh5yTuP1DGlN4Kh989+nKhAQq7KP0XZaoM3SzZL6le2Sw0LSNIEYs5ZMYN1lz7qJ2Rg7ykA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/E0Aj6X1k0w/WvKqX1Dn9fqu42SC2O8I1F9OKpFWWF+4P0pu5
+	YHg2WtYdkv1CC9plQvLbhnvuJRsy3pzWwg2h2TGdz7LPcDKC2EiTP2LVsVryRM2MEk4=
+X-Gm-Gg: AZFdTZesj/rKF37lXXrxp/368odH+ggZnOmf8ObvxEv6Y7eDvKEvk9tVw/nH1VDXJ2Z
+	b+332g5cN0KO1fGPuaHQkMD4yNNXdoOm4ot4D6HBVYD+FHPOlpm3Fr0vYeyqITfEzvZxiykiKpg
+	nhFJZ87PjZHWcj0mtvftwOkwadHTluVsqPiPgF9BqhvaMIK3PYWVq+GWT78ta2jbzt0vVK+0KrL
+	SKxhpsqkz+hw2Swt7fkia2NUJTlT74EgJ53JRAoa5qNOOyfouYPEao/agemrI30Mjs8jb2V6lO9
+	E2pzbLJ8A8wuWwTZnJW2Yh1PHuncOoqksz5vYzusclK8uyWSeENMME4DBcQ2Hmn2txDPX1o/Ua4
+	HQpMQph6jRXRHY6lWgiI4U/E6OExBekS1rs1cAPTBEd2NRTRxj8a3l5Klm8B3e5LFuXtCePpi1T
+	X5bkWR/u+AMpTS3ynHeGblPAdvuJ582OfbA9Nbt8nLos4sNDIL7seez54A7yY5OrhqPVB/7Z5t7
+	t/gLyjp6XKcD3v0zSjByje3WO42TfTwp449e70XG4SsxJIFwqBpGyZdnInvIS4iHM2gYfMufNhv
+	qsPfFzEnVw3B5BcMx9BH7UKz0prOf/1DzG61XGKAcLVknS1dt21/EZCLiDz4hLc87TYfjGoi+hH
+	HSXrlH7LkEX9IlBiGQU9WazDgY1kk
+X-Received: by 2002:a17:907:3c8f:b0:c55:92a2:9136 with SMTP id a640c23a62f3a-c56a37589a8mr451362666b.37.1797611991245;
+        Fri, 18 Dec 2026 08:39:51 -0800 (PST)
+Received: from [172.16.220.101] (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670f122e1sm273991466b.83.2026.12.18.08.39.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 08:39:51 -0800 (PST)
+From: Luca Weiss <luca.weiss@fairphone.com>
+Date: Fri, 18 Dec 2026 17:39:39 +0100
+Subject: [PATCH 1/8] dt-bindings: mfd: qcom,spmi-pmic: Add clock-controller
+ to SPMI device types
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -116,72 +94,60 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/4] arm64: dts: qcom: sm7325-xiaomi-taoyao: Add SPMI ADC
- channels and thermal nodes
-To: Stanislav Zaikin <zstaseg@gmail.com>, devicetree@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, phone-devel@vger.kernel.org
-References: <20261214172723.674944-1-zstaseg@gmail.com>
- <20261214172723.674944-2-zstaseg@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261214172723.674944-2-zstaseg@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: ylRMh4CfCOpSI-wdivBGcY7vXJkC6rmh
-X-Proofpoint-ORIG-GUID: ylRMh4CfCOpSI-wdivBGcY7vXJkC6rmh
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfX63sxenHvBQP7
- ILUt9bzL6zoGfH2Ok2ro+zzE/5l5e4Pbk3hNILq2CZlWB/7vb24K1sXRwVYWpCnoRpBSL4nRYXQ
- zPQ4ui469TZKtl1tgIliFf/rXzCyfeDwDPGFyrU4BXG6rHf04GmNpr9W0Gp7Ds0VPK+HzC+rAJW
- SveLZMezslDE+LIibmlx+jXtpo9Ae0oIbvAW/1Mz5+TlCNJWX5dJap2r9R7nsXWhBffi6Sbay2L
- MMeVt3hUv3RRL64cki110jmR9zxuGxRdbY9bAi5af03xsfeosPTIbarnXSgIo4sZ41ujqbkW2wX
- jhkQiDn5KWARmJPjjNqj9IkPpS99PowDpsKEHPyfEDUBCP/qHgBoxB7kktcmASKRZuTr9e7JncU
- olCt8uXS0TyO5t62v5CJOZmG15BEMfyoRkDh65ZkbZZt6g/IhCWGt9bccFdBVRLH8UXR2pChgNp
- j4eq4ANQDf2cWVeOoXA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfX0ufY2CwO2OD3
- Qm1j4fT5B+odhMlrjHaGZmeWpR2F4ySNzGE4kF4/OTs5aR8E/yXWjMn4I+PHRodwA5UVoYqyvir
- iPNjH+5x86U2ki+0OHjCplIx6zdMRH4=
-X-Authority-Analysis: v=2.4 cv=U60Hnuru c=1 sm=1 tr=0 ts=6b254d89 cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=pGLkceISAAAA:8 a=m3LG-hoi448eENs3Gz0A:9 a=QEXdDO2ut3YA:10
- a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 phishscore=0 priorityscore=1501 spamscore=0
- impostorscore=0 suspectscore=0 bulkscore=0 adultscore=0 clxscore=1015
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180060
+Message-Id: <20261218-px8618-v1-1-ec6569ea3b1c@fairphone.com>
+References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
+In-Reply-To: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
+To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, 
+ devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Luca Weiss <luca.weiss@fairphone.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797611989; l=930;
+ i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
+ bh=ZuvFJ5rE2dsYcoRfIZO+6ep+Vr9H7Q8d6P0f/pKM0yE=;
+ b=Y/H6G9mvAHq1MFLcmCSodl5O17zDU2OVi2je2e7bY2Hy5Pjaxocb6dMyOUGYPYZoRM150V6Pv
+ Qc42S790btlDO7/MiDurnFU02lfVJE6NaqT8RZlcJWe4FzWv/CtCNxZ
+X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
+ pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
 
-On 12/14/26 6:27 PM, Stanislav Zaikin wrote:
-> Add the SPMI ADC channels for the PMK8350 and PM7325 PMICs and
-> describe the corresponding thermal nodes.
-> 
-> Signed-off-by: Stanislav Zaikin <zstaseg@gmail.com>
-> ---
->  .../boot/dts/qcom/sm7325-xiaomi-taoyao.dts    | 213 ++++++++++++++++++
->  1 file changed, 213 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/sm7325-xiaomi-taoyao.dts b/arch/arm64/boot/dts/qcom/sm7325-xiaomi-taoyao.dts
-> index 2d19101f3a51..b47d3cfcb0f1 100644
-> --- a/arch/arm64/boot/dts/qcom/sm7325-xiaomi-taoyao.dts
-> +++ b/arch/arm64/boot/dts/qcom/sm7325-xiaomi-taoyao.dts
-> @@ -218,6 +218,106 @@ rmtfs_mem: rmtfs@e7d00000 {
->  		};
->  	};
->  
-> +	thermal-zones {
-> +		cam-flash-thermal {
-> +			polling-delay-passive = <0>;
+Add the clock-controller name for spmi-clkdiv to the allowed subnodes.
 
-This is the default value, skip = <0>
+Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+---
+ Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Konrad
+diff --git a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+index 7a889d888383..05fe2b7f44f4 100644
+--- a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
++++ b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+@@ -165,6 +165,10 @@ patternProperties:
+       - $ref: /schemas/power/supply/qcom,pm8941-coincell.yaml#
+       - $ref: /schemas/power/supply/qcom,pmi8998-charger.yaml#
+ 
++  "^clock-controller@[0-9a-f]+$":
++    type: object
++    $ref: /schemas/clock/qcom,spmi-clkdiv.yaml#
++
+   "gpio@[0-9a-f]+$":
+     type: object
+     $ref: /schemas/pinctrl/qcom,pmic-gpio.yaml#
+
+-- 
+2.56.1
+
