@@ -1,114 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797673831;
-	b=wnkamgMFy8VvSk3yGqZuHV0oRUQVYyS7bsPPXhC15D/a43UoCzEQl/hoLrLmRSe9UhOg
-	 srAY5uAFeclRTTJN6ImYghMlc9sff0TxXNYMz+/6RedBVPSXxk5ankPhEiLL8iDpPR2xK
-	 cNgSOODHXSWKXAlVw0u5hXephZeqdDYRIJ04GWZbTKFFm6AftzW6rHvq+rWs0c0gXTiRT
-	 eG58IFaIDctb2Ul21QYyqBo0bXgNQsRpyvIhAlhrV56hmRuPfqpzKE3R2Crr4vSpcnrx5
-	 qSuerQ+WGEzkIAxAzhqu4XkkKabXw4CFVyjtrPzGCX9D1w4QurP2YcM9fFrK95/iaDw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797673831;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6JSkn+aOVcYXQZ+SR8bZ+egWOBMV+W3Ugt7o8+RfS0c=;
-	b=yc/gZS2+n/c9+KbIEcd15ETNGReEZZaaB5BwMN5rSjFTSDW2/BUiR3T2n6/cwB4vwXgX
-	 Xef8k8JTO2hpZAoZNu3R4XtmWNsDEI1Ru18Wr7cqQvJNW8oOHZfBVIwpadJqZfJZ7rs9Y
-	 FnQoqC6TTU7ZTsMaN1cPHQYOaKpsqYhB10lddR6YzDytUXS6aRSNFtjqrLDKwjpNIsqeN
-	 Hvjk8Ph+l+2fAND3y+TZCpUqXBGNuHvmNtep1oYx+SJ1QqRQJPzSdp3dTHp48TrPMt0a9
-	 U0EyVYk4Kp2PNWiaFtmof7ut8ZV5wq2/ngzA9e4b8km3HqBpaFQcY1vszxEr5qJePFw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KstvsiSf;
-	arc=none smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797699211;
+	b=uI4uggOHEtrTO0ApOeTwXLvIk62yvoX4NDptOsT6mnq+uUiCwSrapxTcrg+cFsnp64wd
+	 VlV4114gPCpQbdVPc2XvCDVJe9lJtvAb6w9U/Xcns36DKDc/9hXl5tn9pTYzP1LTDZGDo
+	 44G6rLl1nyog6pezhDdlD1ljlYGffXJLzDYNCc1WhczsYOINThnoYSv5waeMc+5/oAcE1
+	 04DrUP24YAgAlfk0Dlnab09EPOn34+2BMpMAD1jNcHqbFqIT6iPdc3voryUZHuf+DNzrW
+	 H/oQuiki6RPo3NysQ6ldbErgwp4GYGi0SLGMx5wlUsf7GulqevLLq9lDnp52yqOcMpQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797699211;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+KBd3Jipdbn/P8dgs+7u2royTRv6PVlt9XRwvxZwjG0=;
+	b=cQeK7hP85ZOd+eq9OJqD98QmG2pulVQk6SpBTZ0dQ3o5UhlSNcxXPKSfewU5HEJ91Q5i
+	 QXKLE2MK8nD41yz4KKkkvaLWVecUf+ObjF5jMU1qUpCZ46mznkDWbi1K4sLb2O+8eAzi4
+	 +tCS+0JJP5NCm+UXCGgfDsbo4j72HGp5K+hWQQJGV+0X8Mxd6b0SA/LIp9QS6IAjRrTwZ
+	 MwxuAct5lLIVfb5bpfAsydRMprojM9MfbV3JK4l5Tqc5O22GD6XJCcsT3X4tUZdTq86fv
+	 gliYf55a30DOF6mD7HYN4mey45a9ZdUHwTh5skhdL9nt160wjFbEQa4Hj85YfLmp05A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOvnqwjT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FDB1606A32F;
+	Sat, 19 Dec 2026 16:53:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOvnqwjT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797699211;
+	b=I5avCEjpJPPqY5FVNT6l/Sreq8HIc5tTrt7ncUDE04C++NvriGJNkTzmQ1XMgfedzXcs
+	 IdQtABCp7aIhyTDdMpKLs3Goj48kUQlzXiLua2fMLR2gGQVdyGlMlVqBusZO/AzBRyaVR
+	 j08d83oI16YSqfFF4M08sQ0/ofp22DtEhusd7o9pT4mS6tsmb5KIE3IDoD5dcv8X1U1jw
+	 SfA2nXP6cN542RQAUHQS3Q0sJeHYADFoKlsmVOIUElDOKdJlWb6lMO5PJaL/egHJ3JH3Y
+	 RsKFtaCjnNk/g5Z3kloNEHXN+taknVF5LfzOszVpj4wgw7YbbU4EUSgmIjPlBSqX85w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797699211;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+KBd3Jipdbn/P8dgs+7u2royTRv6PVlt9XRwvxZwjG0=;
+	b=Z1z4JMA6D1Uo/mQx7zZTXx7pM3WHmyusTtFGpLevG6J0WpRby8lqznalklAPCHYH7SwS
+	 ezjzF/k5v9ryoSZRJJgJfmKl6B3/TPt3uOcgVw9RBGxi/Re2Dvj75olgzeK0/rANyXFeJ
+	 Lw23MJ3c6bEv5uKHAUYE30Lw1ZvI5HijyplvQ5CK8XLdlAlQ5xoM73d3kw6oqS/fUHqHz
+	 rUIQRdTr7GeGTIcT5EwuX/e1nQIcJsahqogCwUSalueU1s0eua8Y0djnEfzZq6s0Hz5FV
+	 7Ea9AWNutQkDZrCuZGb0nftgcVxfcYBelEhkZukjm+42DS/FGj4Y8xzSxAWe/SPlcNQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25C6C606A336
-	for <phone-devel@vger.kernel.org>; Sat, 19 Dec 2026 09:50:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25C6C606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KstvsiSf
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a86bdcc4so1922157e87.0
-        for <phone-devel@vger.kernel.org>; Sat, 19 Dec 2026 01:50:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797673829; x=1798278629; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6JSkn+aOVcYXQZ+SR8bZ+egWOBMV+W3Ugt7o8+RfS0c=;
-        b=KstvsiSfnQD4SnKzH9g9qO3l1LhrG9cts6rQmwmQ4HxJhiTTwHWXVRAotQkwrW7oR4
-         qTqqBC2t4+dTA4ZOyXa9sF1NTrB/Dl3ksjQhWbwYab+vdqsYQ5nMbLu2gecxfH9Lr0Tg
-         j8hxZTxOmcB44Q1EHf3pUU21tIl/bLtf6F1TaYo6Yv/kACk6Es6/IFt9tI3owV3nTwov
-         StOGXNDF3OJeExFIHptWdEuwMLQzSW4ivBbrdRKJYNNb+WzSeXXQq1B9UL0npvchDgwa
-         sLth65CV9la5At0gZ/EyO4myskH6ZIBnJT9dq688iTsYIY3+1gqGQzoTdEhR+GgozYZF
-         U5eg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797673829; x=1798278629;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6JSkn+aOVcYXQZ+SR8bZ+egWOBMV+W3Ugt7o8+RfS0c=;
-        b=nhsGNsrzwm04sfqOKt6ro4kW0qe0nNoHZOQnnKNnPwsqsSO4HPIxjC33fcl2EXH/0O
-         wLQw5D/LDHEktEr6Y8hiMY2Jzny/S3HhedzLmJa8VdCb8/skcH2ZHYUQn1dWZjOWEN/J
-         7GXx0p/t8jiF4b/p3wMR47hDaWIR+ZkyUlm42Z0+BJVh6fs8VyL7ph4V+905ogXGuXX/
-         Fu2JAQ6T+KFEmCL8azn1U/KcJA7R7LIxG3lvheuEoMQCt9IZINQLBzqSNyCG+kxhcjzU
-         NDJieZ+Vg93nj1FeaRnUpBA+be6WL59B8/3Q+oQUSC19PX9MivMfCghXFmf1Lzp/oEGz
-         TYXQ==
-X-Forwarded-Encrypted: i=1; AL+hErFWYWiowLG2IM6L4L0HZ7YJ6vnIFIRzf0y180g60GsRvsvIiaiRBzpTSJiXMRiEVtG0oi0u0TLP3S2mfw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFJ0ER+Ip0ftMzMA3vfPAtE9t1TCmOfUsmtKYXq+Ohrl62JFzE
-	2pj7uzfw6u3RFdwFMCYTMHw8xv2ZD8HUc6x1V0NSMKi0xiMqbToTxib3
-X-Gm-Gg: AZFdTZdORm+yBTssqWU6DX5WZkjw25tgS4VO4j5CRhsWotl261yXiyMSnd151PjXMZu
-	/ZmzMmTcq17eh0njitKJEkfcbJuvs/NtmawEkGxhqTtgcKFKb8eJk2XF3OSrHGXDB3ga41TOf2G
-	rK0hL6zivv1nj2r2tUGbch0UVAutROx1GGmZpNFNZnbHkkcWJC646UR3tsOwB+jXiJcDTLzSBDX
-	924F1Rqyx7DvaMsbniY40P1C9L/EUo25Jzp5EOf9zUW45ypDqOccDxqD2X/Cs9QsQvC3VSyadC1
-	hhpeeAXTVJol54l07kK69r81O6M0CYh5HiUlBWC62+Zaxcykr8UObTlbrTKs7uzoWxBUcGSPjP2
-	sDm8UrGLNQK0PPq7b6kOYiu/wAwZspDEH5ST8jcrNPxxYURuxbzYDHeVfC/UaPfhTcpI4XwXqMU
-	ZcnaWBg7CVjYvA1OtmyB2r0jAfe+3uy4wQYObkLxvGQLOOAUR04H+P1q4Yzf41m/8BKnablSIF7
-	7jaJ8474TOoDFvohueP9nRNDkF5sWqDyfIK062RXqvqBBLXvw2FO7CfabSkgbyi5aQEl+Hby9q2
-	1/1AdwbP4CwJhc/AjSEg72YL1RkTD1pIAu9kRMq5OCCeGF5jjhB1XWvMMslMpitqrC2xpwD1lOd
-	sX2xwbMwZM5sWltYCj8n7Uz9i0fd84UwLjYcnTcNlKcCGR87J05wvbNJ8/bUr/BPWYqTQNVX9iv
-	+rdk1x2/KOy1t9k5GJtKkytjioCo0YhwWCKmJeEybb9PNd6o+TYuUm
-X-Received: by 2002:a05:6512:3b11:b0:5c5:84d1:4b3f with SMTP id 2adb3069b0e04-5c584d14d75mr93736e87.37.1797673829011;
-        Sat, 19 Dec 2026 01:50:29 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4bb3c43dsm3766551fa.34.2026.12.19.01.50.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 01:50:28 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Alexey Minnekhanov <alexeymin@minlexx.ru>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Lee Jones <lee@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	phone-devel@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: Re: [PATCH RFC 06/12] usb: typec: qcom: Add gen1 Type-C port support
-Date: Sat, 19 Dec 2026 11:50:17 +0200
-Message-ID: <20261219095017.2252365-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260926-typec-v1-6-31adc19f32c6@ixit.cz>
-References: <20260926-typec-v1-0-31adc19f32c6@ixit.cz> <20260926-typec-v1-6-31adc19f32c6@ixit.cz>
+	by smtp.kernel.org (Postfix) with ESMTPS id 963541F000DA;
+	Sat, 19 Dec 2026 16:53:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797699211;
+	bh=+KBd3Jipdbn/P8dgs+7u2royTRv6PVlt9XRwvxZwjG0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=BOvnqwjTCt1Z72jAjgY8V6kyW+HxbZpypPhvSRkxh+BAdVxS1oZkQP1Kdf97JuLpK
+	 1PrC0F498IhfXSzDZiw9JfQSgbW5R8b34P2iUhN2f++o4Vr1ScSa3FSP7peqFY/cPS
+	 MjgN5e8V8vLlzEM8utaZ+J8+EdavExFAS22+swyP1EiVqZAftSWRxMdlOI49KNG7TS
+	 wOVNbK6NjuRkdfG+PDe68fB932F+nw93QgB1m+B2l6eIbfn14YRw8Ti4nVo58iV8L6
+	 tjpXJ29dfAFdMmyhuAT0mxvd0HSxRxg8Tz7bV/MjKNtU0w7WVTeJdcchKhSLBjrek2
+	 YVHaCU43ojjeA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2714B55955;
+	Sat, 19 Dec 2026 16:53:30 +0000 (UTC)
+From: Muzaffer Kadir via B4 Relay <devnull+muzafferkadir.mainlining.org@kernel.org>
+Date: Sat, 19 Dec 2026 19:52:34 +0300
+Subject: [PATCH v3 1/2] media: i2c: imx258: Add wait after enabling
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -118,73 +82,55 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-imx258-add-reset-gpio-patch-v3-1-73b646022b18@mainlining.org>
+References: <20261219-imx258-add-reset-gpio-patch-v3-0-73b646022b18@mainlining.org>
+In-Reply-To: <20261219-imx258-add-reset-gpio-patch-v3-0-73b646022b18@mainlining.org>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Ondrej Jirman <megi@xff.cz>, linux-media@vger.kernel.org, 
+ phone-devel@vger.kernel.org, Muzaffer Kadir <muzafferkadir@mainlining.org>, 
+ Rudraksha Gupta <guptarud@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797699208; l=834;
+ i=muzafferkadir@mainlining.org; s=20260816; h=from:subject:message-id;
+ bh=9BdcLADNzn5UE4Axf9Us26Q2q7BmAvUUhQX+zRqHyKQ=;
+ b=4h8turrJuPtL6nlcsIswhz/FbcTFIzij2Xcx+Nt/87pJ3iRWcAemwrU1HCp+BbiI8v+Jji7oH
+ ER3Ulc35KlNBd6XD6a45Gg+25AG94oXyAVUEmLU1QYuZ9VliFtn2mrw
+X-Developer-Key: i=muzafferkadir@mainlining.org; a=ed25519;
+ pk=4zkv4suQ3cYcO4Z7CrV8JSSjEGLBGepUtvQCFjgnYIU=
+X-Endpoint-Received: by B4 Relay for muzafferkadir@mainlining.org/20260816
+ with auth_id=954
+X-Original-From: Muzaffer Kadir <muzafferkadir@mainlining.org>
+Reply-To: muzafferkadir@mainlining.org
+Content-Transfer-Encoding: 7bit
 
-On Sat, Sep 26, 2026 at 02:40PM +0200, David Heidelberg via B4 Relay wrote:
-> +	/* Disable first so the state machine restarts toggling. */
-> +	ret = gen1_typec_set_power_role(port, TYPEC_DISABLE_CMD);
-> +	if (ret)
-> +		goto out;
-> +
-> +	ret = gen1_typec_set_power_role(port, role);
+From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 
-On the Mi 9 SE (PM660) this restart raises no interrupt when a partner
-stays attached across it, and TCPM can then wait in TOGGLING for good.
+After enabling the sensor, a 0.4 millisecond delay is required before
+the sensor is ready for CCI access.
 
-I hit it when reloading qcom_pmic_tcpm with a USB cable plugged in, on
-both reloads. qcom_smbx takes the port as its supplier, so it probes
-again right after the port registers, and its init rewrites the power
-role bits (the overlap from my earlier mail). CC comes back 100 ms into
-PORT_RESET_WAIT_OFF, where TCPM ignores it, and nothing follows the
-start of toggling:
+Link: https://lore.kernel.org/all/apF5oxsCf7MJt1lk@kekkonen.localdomain/T/#md6a0411e81a2e3a563c935348f2fb4f3d52df64f
+Tested-by: Rudraksha Gupta <guptarud@gmail.com>
+Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
+---
+ drivers/media/i2c/imx258.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-  CC1: 0 -> 0, CC2: 0 -> 3 [state PORT_RESET_WAIT_OFF, polarity 0, connected]
-  state change PORT_RESET_WAIT_OFF -> SNK_UNATTACHED [delayed 920 ms]
-  Start toggling
-  state change SNK_UNATTACHED -> TOGGLING [rev1 NONE_AMS]
-
-There is no partner until the cable is replugged. It can happen at boot
-too: in one boot with the cable plugged in there was still no partner
-45 s in. In the boot I described before, CC came back the same way but
-TCPM recovered, so it depends on timing.
-
-Reading TYPEC_STATUS_4 after the role write and calling tcpm_cc_change()
-when CC_ATTACHED is set fixes it here: TCPM reads CC right after "Start
-toggling", attaches and reaches SNK_READY with a partner registered.
-
-diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c
-index b4e3e49664f9..84059abe44a0 100644
---- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c
-+++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c
-@@ -399,6 +399,7 @@ static int gen1_typec_start_toggling(struct tcpc_dev *tcpc,
- 	unsigned int role;
- 	unsigned int try_src = 0;
- 	unsigned int try_snk = 0;
-+	unsigned int status4 = 0;
- 	int ret;
+diff --git a/drivers/media/i2c/imx258.c b/drivers/media/i2c/imx258.c
+index 14a8089653b6..81b1e14320e7 100644
+--- a/drivers/media/i2c/imx258.c
++++ b/drivers/media/i2c/imx258.c
+@@ -1131,6 +1131,7 @@ static int imx258_power_on(struct device *dev)
+ 		dev_err(dev, "failed to enable clock\n");
+ 		regulator_bulk_disable(IMX258_NUM_SUPPLIES, imx258->supplies);
+ 	}
++	fsleep(400);
  
- 	switch (port_type) {
-@@ -440,9 +441,23 @@ static int gen1_typec_start_toggling(struct tcpc_dev *tcpc,
- 		goto out;
- 
- 	ret = gen1_typec_set_power_role(port, role);
-+	if (ret)
-+		goto out;
-+
-+	ret = regmap_read(port->regmap, port->base + TYPEC_STATUS_4_REG,
-+			  &status4);
- 
- out:
- 	mutex_unlock(&port->lock);
-+
-+	/*
-+	 * A partner that stays attached across the disable, such as a cable
-+	 * plugged in before TCPM's port reset, raises no interrupt: tell TCPM
-+	 * to read the CC state.
-+	 */
-+	if (!ret && (status4 & CC_ATTACHED) && port->tcpm_port)
-+		tcpm_cc_change(port->tcpm_port);
-+
  	return ret;
  }
- 
+
+-- 
+2.56.1
+
+
