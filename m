@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797771555;
-	b=xU/O+FtjGqpM9ioqYpntqZGMXa6ZxDFk/rNpLJnj2bYRpfmEuLI0EC8BTXCUvQBwrXL+
-	 /FV8gxeHiKIoAjyjxULDGzTnPjnwZBGXLcPlQhvS9gf4shn6QFNaNB40IV4pigkAMo2hQ
-	 jred/kYhcPzIWOspOEe3whlxVCLdGtQkUC6SjJu4t5celAp8CXEX/pku1Cg15g7/yZ+X3
-	 Tir2xN/MRj+zVgSQY0B5HsfMsut6NUc/cETtxL7E7IoDwrUX5kipTZlGBFEACt4T46m0h
-	 6oEn5NFh46sZAFAo4y3Dh8KJeh9EJ2u6ZEPb4pKZSfANH9Gpy7OquinsJBGLO4O84iw==
+	t=1797772054;
+	b=nOpJ35A2SYWzhCfb3vXiVPRMWtcU+T0dtLLn9VUZXQUGfbaDqUH6stZpZHCBN05q2LL8
+	 Vpbvm53vX3uBNghCyrgYoYTgQHBTj3GB+bDy2i3ZyIUsUbRBWvzJCC9Tq3NiTSa8dHgo2
+	 4CdkVwoG6fb0eDpP5NEGtgDArvMyIhXGwjmLD7M1/fI5VG0peIaVYGLfc+OeP3xgZJHYe
+	 NdSiA0taTQuqyIpKBSCj3bSU781BKZMQu5DIVzRoBcDmR/Mp0jc8T+E/SgOr8sw0nDCST
+	 PxISL08Y2qPe1duxbZUw8ELXLPP4aMNJRGNI8sJFMi4Jdm3TKx++yQd5rwPD0hrFy1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797771555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797772054;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam;
-	bh=4zuyJgLvx2+BVl7Q9yRrKBOaaYt2mVxoLcAf0eOMCG4=;
-	b=iX1s0KXGMgLAe+OeO0YLN18z9ODN9CWiuzrn8iniX9YizZedKYiZDbNiuYHFuyTTUlTj
-	 ZKvGjHWg1uHLdr/T5VLDhjLYBNrGG3ZwcmwqXsWlMrIneBkCIqfjzpBdG5IUkI/X8ZEfY
-	 hp9FOXisRocwA9yjF0FnsVekkN7LgfzRAJPKwvCVG657Y0tMetyZ1jWywFm8dHzIQ5iqD
-	 S6lbbAAj5krdYHWhzSytvq5EXTQ3Qh2xs0OIJnvq4fRXGsUaCUcIg64P8/i4ATV5BsjeK
-	 /rBm3P3pM9UIL+fiVVmef/fFh0Z+Wg6rVWuGc8kNyLdLfQu5InF21GYDksJUrjGfzSg==
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=PUlEnqLKE8s03nIZhvqL3fxyFgavPh+hJxkp7nYwXe4=;
+	b=JYcjfItfeXw4YieYbTdIle8g49ueC4tS6fmkWLWHIkRUPqPa+rhOL5DMRSyDYD7RCtF7
+	 LQ70SfLeS4G3u9ioKBTax+hmssdAZNVUouZ1DuPfSrfkgV7T7jr8kX7ikBpV9ZrMqv30t
+	 DAcs9IhHYOMl7GlEnKJQ2hwtgOesJyvmDmKQqQt+hXs3FgC/pkeN1sCuqd+C9S9R8GMtQ
+	 oq6CQj8ntcBMFLNjx4ODlPsWhuVRJCcTp4bL7kkkmFNGrBLx1h7/KXXFZKtr4uv1NQ982
+	 9uq+YNLGzCwJlltj5cpqirssNzqsJuAIwVg3ScRgjCVxjgffMkDD4N3LrojYUEgs7oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ixit.cz;
 	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=nl7pUdvy;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=Df3gOuzN;
 	arc=none smtp.remote-ip=84.42.129.46
 Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4832E606A31A;
-	Sun, 20 Dec 2026 12:59:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4832E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E2BC606A31A;
+	Sun, 20 Dec 2026 13:07:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E2BC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=nl7pUdvy
+	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=Df3gOuzN
 Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id B82C953402DF;
-	Sun, 20 Dec 2026 13:59:03 +0100 (CET)
+	by ixit.cz (Postfix) with ESMTPSA id A8B2D53405BD;
+	Sun, 20 Dec 2026 14:07:30 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797771543;
+	t=1797772050;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=4zuyJgLvx2+BVl7Q9yRrKBOaaYt2mVxoLcAf0eOMCG4=;
-	b=nl7pUdvyFl8UE6mt7g6qVxj8rCTcH5qKAID5zxpCkJpByzj1LDYr5lxfs6SkukFustpRPA
-	H8wi8i+1jO0+VZL2v5Eb+QGl9Ulcn7Ln/d7laTV4mJFS48+aLBrn6d1fxANCSgJyNGs5qo
-	lJSrTef8kGn+cvVwxzOPvp5d4souTWQ=
-Message-ID: <c61636da-fc3e-430a-8846-a5f41b7cc7c8@ixit.cz>
-Date: Sun, 20 Dec 2026 13:59:03 +0100
+	bh=PUlEnqLKE8s03nIZhvqL3fxyFgavPh+hJxkp7nYwXe4=;
+	b=Df3gOuzNGtoiUDrxytUQUGqN//QyRrARNGVNCv1mbex/bR7hFtIgf7onIc9NJkET9Qfdx9
+	lp3xkdfe7/wl1TGPz5A9SAaEremAkZ8FmK2QpuSRER/6Y1Ivpo8tOknDisjRLePOSvMY3X
+	iWtw2s3Wds40PN9iLPKmpRjmjJJOZNs=
+Message-ID: <4003720f-d74a-48ae-a026-d4b21dba2c68@ixit.cz>
+Date: Sun, 20 Dec 2026 14:07:30 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -61,24 +61,13 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 00/12] Qualcomm Type-C support for 1st generation
-To: Andrey Derkach <gabin278@gmail.com>
-Cc: Alexey Minnekhanov <alexeymin@minlexx.ru>,
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
- linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- phone-devel@vger.kernel.org, mfd@lists.linux.dev
-References: <20260926-typec-v1-0-31adc19f32c6@ixit.cz>
- <20261220120557.3030322-1-gabin278@gmail.com>
+Subject: Re: Drop POWER_SUPPLY_PROP_AUTHENTIC ?
+To: Sicelo <absicsz@gmail.com>
+Cc: Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org,
+ phone-devel <phone-devel@vger.kernel.org>
+References: <f5a7e1bc-bad8-4c3f-a83e-c11a638834ee@ixit.cz>
+ <aydwWboOljZXcqfs@afrika> <9113a7cb-a378-48a1-93cf-d0b34c51a916@ixit.cz>
+ <ayfQIp7vV2coQijM@afrika>
 Content-Language: en-US, cs-CZ
 From: David Heidelberg <david@ixit.cz>
 Autocrypt: addr=david@ixit.cz; keydata=
@@ -124,84 +113,51 @@ Autocrypt: addr=david@ixit.cz; keydata=
  zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
  fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
  ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
-In-Reply-To: <20261220120557.3030322-1-gabin278@gmail.com>
+In-Reply-To: <ayfQIp7vV2coQijM@afrika>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Spam: Yes
 
-On 20/12/2026 13:05, Andrey Derkach wrote:
-> On Sat, Sep 26, 2026 at 02:40:19PM +0200, David Heidelberg via B4 Relay wrote:
->> VBUS support will be added in a follow-up series after this one is merged.
->> Supporting VBUS will likely require refactoring parts of the SMBX charger
->> support, which is why it is not included here.
+On 20/12/2026 13:54, Sicelo wrote:
+> Hi
 > 
-> With your PM660 VBUS regulator from linux-next (a56804a01dee and the
-> pm660_vbus node, 893c94f2df6b) on top of patches 1-7 and the
-> start_toggling change from my previous mail, the gen1 port also works as
-> a source and as a DRP on the Mi 9 SE (SDM712, PM660). The board DT has
-> pm660_vbus at 0.5-1.5 A and a connector with power-role "dual",
-> try-power-role "sink", vbus-supply = <&pm660_vbus>, one source PDO of
-> 5 V 1.5 A, and data-role "dual" with the dwc3 role switch.
+> On Sun, Dec 20, 2026 at 01:08:43PM +0100, David Heidelberg wrote:
+>>> That is exactly the purpose of this property. So if the hardware is able
+>>> to report that the battery is non-authentic, you should absolutely have
+>>> the driver report this.
+>>
+>> Yes, I'm aware that this is exactly what the property is intended for.
+>> However, I'm trying to assess whether introducing a driver-core attribute
+>> and a corresponding udev event is justified here.
 > 
-> - Two bus-powered USB-C hubs, one with an SR9900 and one with a CH397
->    Ethernet adapter: SRC_ATTACHED, VBUS on, the hub requests the 5 V
->    1.5 A PDO and Discover Identity, SVIDs and Modes complete. The phone
->    is the USB host and Ethernet runs without loss (the first hub in both
->    plug orientations). The second hub also shows Ra, and TCPM turned
->    VCONN on.
-> - A flash drive on a USB-C to USB-A adapter (no PD): Rp 1.5 A, 23 MB/s
->    reads.
-> - Unplugging while sourcing turns VBUS off at once, back to toggling.
-> - A charger plugged into the first hub while the phone powers it: the
->    hub detaches and comes back as a source with PD 5 V 3 A, the phone
->    becomes the sink and the hub's DR_Swap makes it the host again, in
->    under a second. With the charger removed from either hub, the phone
->    is the source again within 1.5 s.
-> - Booting with a bus-powered hub attached: SRC_ATTACHED 6.3 s into the
->    boot.
-> - A power-off while sourcing stays off, and the hub's charger coming
->    back powers the phone on (PON reason USB_CHG).
-> 
-> On the SMBX side nothing was needed here. While the OTG boost drives
-> VBUS, the USBIN plugin bit (INT_RT_STS bit 4) stays clear and
-> POWER_PATH_STATUS has no USE_USBIN, so qcom_smbx reports offline and
-> discharging and never reruns APSD. The regulator sets 1.5 A once at
-> probe. Downstream qpnp-smb2 on PM660 also starts the boost with a slow
-> soft start (DC_ENG_SSUPPLY_CFG2) and at 250 mA until
-> BOOST_SOFTSTART_DONE (OTG_WA), but neither hub nor the drive tripped
-> over-current without that.
+> In the kernel driver for this battery, this would be treated in the same
+> manner as POWER_SUPPLY_PROP_MANUFACTURER, etc., since it does not seem
+> likely that a battery would change its authenticity during runtime.
+> Specifically, power_supply_changed() would not be called in connection
+> with this property, thus there would be no udev event.
 
-Generally if you can add this functionality and test, that would be great.
-I assume this won't get tripped by all combinations, but my guess would be some 
-devices + specific HW could cause an issue.
+Sure, my idea here is to implement attribute such as "authentic" not limited to 
+the power subsystem (e.g. for panel,touch,battery, etc.).
 
-Also see [1], if you want to improve the PM660 support. I currently don't posses 
-any functional (sigh, bootloader locked xiaomi-lavender).
+At least for Synaptics touchscreens we're able to detect various simplified 
+chips needing workaround in the mainline drivers implying it's knockoff, thus we 
+can mark them.
 
-[1] 
-https://lore.kernel.org/linux-arm-msm/f2362350-cead-4289-9a6a-80a1392c5ada@oss.qualcomm.com/
+ From user-space service menu there could be available information about 
+replacement parts, **including** the information if these are parts are 
+knockoffs or genuine parts.
 
-[...]
-
-> No CC change reaches TCPM within SRC_TRYWAIT's 100 ms. I suspect the
-> gen1 attach debounce (get_cc waits for TYPEC_DEBOUNCE_DONE) is longer
-> than that. It's harmless here, but it may matter with hardware Try.SNK
-> also enabled in start_toggling.
-
-Please rather generate patches addressing the problem than the "sloppy" LLM output.
-
-Instead of transcribing the DT, pasting the whole snippet would be easier to 
-read too.
-
-Reading a patch generated with a help of review-prompts [2] would be easier than 
-this elaborate :wink:wink: (don't get discouraged by the review part of the 
-prompts, it's useful for general kernel work).
+If this would got implemented drivers-wide, I believe this property would lose 
+significance with currently no known mainline drivers or userspace implementing it.
 
 David
 
-[2] https://github.com/masoncl/review-prompts
-
 > 
-> Thanks,
-> Andrey
+> Inside UPower, the property would go into a struct UpBatteryInfo along
+> with all other 'static' properties, instead of UpBatteryValues. Thus
+> even in UPower there would be no dbus event for it. [0]
+> 
+> [0] https://gitlab.freedesktop.org/upower/upower/-/blob/d7f77cbaa39e59d474a253bc6de5a15ae0cae519/src/up-device-battery.h#L52-L106
+> 
+> Regards
+> Sicelo
 
