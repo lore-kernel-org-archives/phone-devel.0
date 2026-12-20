@@ -1,94 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797771305;
-	b=MwnmsMiZaHVRkEvcvQyrn34nKFq/2ef0KJVhbcttbcoPqEPaoWF9apIlkm8RqAyQX1h2
-	 e4a8qyrni56GtVR0KP5D3x28Qoh4abDNBbzDLH5JsrbTtlFesf6L1gLk8nl529VLgNYWM
-	 ugtr9KeXtcjNFbRusZSdK9jXNFOwTSjYIihKOXyn8CHDZ0BvKudkpDFdesrUrSvIyUIXn
-	 QFOYih/7TUMnlH190BkbWPaXB1sRa1GUVSjfoS1/0mxg3OUae3Iz6uSQnr3/HAccbbLce
-	 C0F+LknI6ri0Ei7hG8uWr5hndfn0Jj+d6He1e7NbQU3O7I4g0PxzhNN5yvn2UV288OQ==
+	t=1797771555;
+	b=xU/O+FtjGqpM9ioqYpntqZGMXa6ZxDFk/rNpLJnj2bYRpfmEuLI0EC8BTXCUvQBwrXL+
+	 /FV8gxeHiKIoAjyjxULDGzTnPjnwZBGXLcPlQhvS9gf4shn6QFNaNB40IV4pigkAMo2hQ
+	 jred/kYhcPzIWOspOEe3whlxVCLdGtQkUC6SjJu4t5celAp8CXEX/pku1Cg15g7/yZ+X3
+	 Tir2xN/MRj+zVgSQY0B5HsfMsut6NUc/cETtxL7E7IoDwrUX5kipTZlGBFEACt4T46m0h
+	 6oEn5NFh46sZAFAo4y3Dh8KJeh9EJ2u6ZEPb4pKZSfANH9Gpy7OquinsJBGLO4O84iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797771305;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=qym3Kz/zJKCcZ4ytwFTxjjpVkhhAGLdaTjGB7dQ8UKY=;
-	b=cJmj6AxZbvBPbSA8pEdiHA4P4gBqJ56SfT1OWfHyD9jUQfVakYdqmzrL5AU5335hT/ZK
-	 4iuZXwv0VyI8viDtru2H/Yd4SV0pK3VLOHwuGZmDTPED57toY5ts0aKDPebiUDDFgkXTE
-	 RS5gKnTQ2xwt/rquhLq6ymKoLCrQxwgIgSDhiE71cTiM42b1KmzHTavF0baC+y0OtPKfr
-	 ksSeGuiAzHkDFnnQHl0zIM2wJ/vqwbNUF4vDgtd/K3ZAuOUag7ruIs15CFSIKWNItUTa9
-	 Ol6o7zDLGrPzSfe2mMdJlVzdeHJsNCYbrRhuAo9rnRNo3VaUd/RiCay57Nvw2mC0guA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797771555;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam;
+	bh=4zuyJgLvx2+BVl7Q9yRrKBOaaYt2mVxoLcAf0eOMCG4=;
+	b=iX1s0KXGMgLAe+OeO0YLN18z9ODN9CWiuzrn8iniX9YizZedKYiZDbNiuYHFuyTTUlTj
+	 ZKvGjHWg1uHLdr/T5VLDhjLYBNrGG3ZwcmwqXsWlMrIneBkCIqfjzpBdG5IUkI/X8ZEfY
+	 hp9FOXisRocwA9yjF0FnsVekkN7LgfzRAJPKwvCVG657Y0tMetyZ1jWywFm8dHzIQ5iqD
+	 S6lbbAAj5krdYHWhzSytvq5EXTQ3Qh2xs0OIJnvq4fRXGsUaCUcIg64P8/i4ATV5BsjeK
+	 /rBm3P3pM9UIL+fiVVmef/fFh0Z+Wg6rVWuGc8kNyLdLfQu5InF21GYDksJUrjGfzSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cGxvWPqh;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=nl7pUdvy;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AAB2606A325
-	for <phone-devel@vger.kernel.org>; Sun, 20 Dec 2026 12:55:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AAB2606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4832E606A31A;
+	Sun, 20 Dec 2026 12:59:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4832E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cGxvWPqh
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so3324935e9.1
-        for <phone-devel@vger.kernel.org>; Sun, 20 Dec 2026 04:55:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797771303; x=1798376103; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qym3Kz/zJKCcZ4ytwFTxjjpVkhhAGLdaTjGB7dQ8UKY=;
-        b=cGxvWPqh1GUE124HyUBcwCUbCn6yu2ov1VJ5mVNeBO2+Iw7dIgKYa7zv7nWPwriPsW
-         ZIqJ0Ipdktb2/KUrugwY/SZ7oc/UMnqFwEXuHhsnRex8SdzOMJtu4n8WV/AvXO8nUN+/
-         /tBWPl73i/z8Dvngf+ST0bgiECi+/bASA6tZMOlMvpX8vvQJUYRNp7g/SHQazGGEjuaF
-         qxUoLzVZUUCsGIrjJRzWoi4SbU4FbP6+8aAYYM/SCfkLNI/+lEHs7s1rTSZCezsDnoN1
-         0f/+oViCOR4KG+fs3YHTJDXtbiRTQZbi70Hdivvo83H+PnbbsARpMbJXhADae6tjvRGl
-         ZfFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797771303; x=1798376103;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qym3Kz/zJKCcZ4ytwFTxjjpVkhhAGLdaTjGB7dQ8UKY=;
-        b=EXqi4Dlz96s1ZIjNz38f3f9ZazgfEZuL2aORb1AQLb4E6QhOXN1YYNHFoUgVmnl7W1
-         TBTPDWzy/1JTV9kZIUXSbE70qucGF5bi3LPZ3ZvqeFbl40tDYE0Q3dBl+b3mCOejdo6x
-         7bHE2eU1sHeethULB+Qg+fIHWFZ8jNGXt2qNNRvRf5CCWGS+/+ayyfTFw0LrXsrNhCba
-         A2AxCPRz8aujDlpHClodP+UfcKJ1pvrCnvn5BTs0Def7jEo3iI5Spe8KAjuAC++Or5T5
-         FidbTOu+O80WAiUKaL1JupCh8cKwkoFT7H9TMqnci6e9z/geg+/9LqFpsD9QOrP75KjY
-         F2MQ==
-X-Forwarded-Encrypted: i=1; AL+hErE0Nan4qfZTpFYHlv4K78fSoNhvyXyrB4Y+aaJB3J+JaHhYyA2zd6G7TW8kyNtkdQzr+b2mEUP63QkgWw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE23dln3cUlsHLaalGU4tG1WCPnl/qH/mUJxICemPJU+mdwJD39
-	7Jjb/jqG6nUmi9vouMFV5o0rLLtv34QCQ3R3Fnu5gt8lSdi4wURnuiB54zZFAj/+
-X-Gm-Gg: AZFdTZfgpIyo286C6zoSH+jpAfdgmvV4DlJ/jCP41Z8g3T4yJDQLYdtT89jZ9PU2h2w
-	CGMEOrKZVVyAOlT0HlpYAwSRBDsdPC7p2LzinOaBKSHxiJlsjUurYbb6Vq/DqMFy9bAcE1h1J8B
-	UOYUHbzLCPjDniGBrviIzSbR12MTebcZb+jnj/XHcufdYS5Csv5mefPvI070zWdC0TBw02nz1Rg
-	czECf6sGbKueE36ZE5dpkdZw0Szo1yXatsyGwgYrsOGmgTH031UyQgd4AucH3aJbMy9rytmL8mT
-	tA0tNyqTbH1VbDdQMs2dpOSw3rDJHmLLd61Xmezch7cHBSRmkbfSPa6wtcpNC3C70GD49TDZ0eP
-	TnjPKLj5z2hmB2jfWHae9nLbaGKl/OHbMcis4C95niAhd64CsJer5UmTU2zBjyPBfADVZt689nW
-	rTTRgsxW/IUm9e15eeu7ba/V+rA6yMhUbsyIikpMxH+IR3rFPYXL0fPPZ93sZukMD6kf3CL+F4j
-	G+gwM6i/CJzIEr0QuXk1GrbON+MtQnRSoR5imGdhkklK++L/+xUwNi7CU35i/tIWcj0TcztQq9V
-	5lZQf5I5g3jchCQiOW0HJYzoRvu8Yq7RJciF5C3mLhB8Loiq/N+aO0LBypTEEg==
-X-Received: by 2002:a05:600c:2a8a:b0:4bd:b775:74eb with SMTP id 5b1f17b1804b1-4bdb77576e9mr30754855e9.29.1797771303231;
-        Sun, 20 Dec 2026 04:55:03 -0800 (PST)
-Received: from afrika ([154.119.99.74])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm141802125e9.0.2026.12.20.04.55.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 04:55:02 -0800 (PST)
-Date: Sun, 20 Dec 2026 14:54:58 +0200
-From: Sicelo <absicsz@gmail.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org,
-	phone-devel <phone-devel@vger.kernel.org>
-Subject: Re: Drop POWER_SUPPLY_PROP_AUTHENTIC ?
-Message-ID: <ayfQIp7vV2coQijM@afrika>
-References: <f5a7e1bc-bad8-4c3f-a83e-c11a638834ee@ixit.cz>
- <aydwWboOljZXcqfs@afrika>
- <9113a7cb-a378-48a1-93cf-d0b34c51a916@ixit.cz>
+	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=nl7pUdvy
+Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id B82C953402DF;
+	Sun, 20 Dec 2026 13:59:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797771543;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=4zuyJgLvx2+BVl7Q9yRrKBOaaYt2mVxoLcAf0eOMCG4=;
+	b=nl7pUdvyFl8UE6mt7g6qVxj8rCTcH5qKAID5zxpCkJpByzj1LDYr5lxfs6SkukFustpRPA
+	H8wi8i+1jO0+VZL2v5Eb+QGl9Ulcn7Ln/d7laTV4mJFS48+aLBrn6d1fxANCSgJyNGs5qo
+	lJSrTef8kGn+cvVwxzOPvp5d4souTWQ=
+Message-ID: <c61636da-fc3e-430a-8846-a5f41b7cc7c8@ixit.cz>
+Date: Sun, 20 Dec 2026 13:59:03 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -98,32 +60,148 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9113a7cb-a378-48a1-93cf-d0b34c51a916@ixit.cz>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC 00/12] Qualcomm Type-C support for 1st generation
+To: Andrey Derkach <gabin278@gmail.com>
+Cc: Alexey Minnekhanov <alexeymin@minlexx.ru>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ phone-devel@vger.kernel.org, mfd@lists.linux.dev
+References: <20260926-typec-v1-0-31adc19f32c6@ixit.cz>
+ <20261220120557.3030322-1-gabin278@gmail.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261220120557.3030322-1-gabin278@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spam: Yes
 
-Hi
-
-On Sun, Dec 20, 2026 at 01:08:43PM +0100, David Heidelberg wrote:
-> > That is exactly the purpose of this property. So if the hardware is able
-> > to report that the battery is non-authentic, you should absolutely have
-> > the driver report this.
+On 20/12/2026 13:05, Andrey Derkach wrote:
+> On Sat, Sep 26, 2026 at 02:40:19PM +0200, David Heidelberg via B4 Relay wrote:
+>> VBUS support will be added in a follow-up series after this one is merged.
+>> Supporting VBUS will likely require refactoring parts of the SMBX charger
+>> support, which is why it is not included here.
 > 
-> Yes, I'm aware that this is exactly what the property is intended for.
-> However, I'm trying to assess whether introducing a driver-core attribute
-> and a corresponding udev event is justified here.
+> With your PM660 VBUS regulator from linux-next (a56804a01dee and the
+> pm660_vbus node, 893c94f2df6b) on top of patches 1-7 and the
+> start_toggling change from my previous mail, the gen1 port also works as
+> a source and as a DRP on the Mi 9 SE (SDM712, PM660). The board DT has
+> pm660_vbus at 0.5-1.5 A and a connector with power-role "dual",
+> try-power-role "sink", vbus-supply = <&pm660_vbus>, one source PDO of
+> 5 V 1.5 A, and data-role "dual" with the dwc3 role switch.
+> 
+> - Two bus-powered USB-C hubs, one with an SR9900 and one with a CH397
+>    Ethernet adapter: SRC_ATTACHED, VBUS on, the hub requests the 5 V
+>    1.5 A PDO and Discover Identity, SVIDs and Modes complete. The phone
+>    is the USB host and Ethernet runs without loss (the first hub in both
+>    plug orientations). The second hub also shows Ra, and TCPM turned
+>    VCONN on.
+> - A flash drive on a USB-C to USB-A adapter (no PD): Rp 1.5 A, 23 MB/s
+>    reads.
+> - Unplugging while sourcing turns VBUS off at once, back to toggling.
+> - A charger plugged into the first hub while the phone powers it: the
+>    hub detaches and comes back as a source with PD 5 V 3 A, the phone
+>    becomes the sink and the hub's DR_Swap makes it the host again, in
+>    under a second. With the charger removed from either hub, the phone
+>    is the source again within 1.5 s.
+> - Booting with a bus-powered hub attached: SRC_ATTACHED 6.3 s into the
+>    boot.
+> - A power-off while sourcing stays off, and the hub's charger coming
+>    back powers the phone on (PON reason USB_CHG).
+> 
+> On the SMBX side nothing was needed here. While the OTG boost drives
+> VBUS, the USBIN plugin bit (INT_RT_STS bit 4) stays clear and
+> POWER_PATH_STATUS has no USE_USBIN, so qcom_smbx reports offline and
+> discharging and never reruns APSD. The regulator sets 1.5 A once at
+> probe. Downstream qpnp-smb2 on PM660 also starts the boost with a slow
+> soft start (DC_ENG_SSUPPLY_CFG2) and at 250 mA until
+> BOOST_SOFTSTART_DONE (OTG_WA), but neither hub nor the drive tripped
+> over-current without that.
 
-In the kernel driver for this battery, this would be treated in the same
-manner as POWER_SUPPLY_PROP_MANUFACTURER, etc., since it does not seem
-likely that a battery would change its authenticity during runtime.
-Specifically, power_supply_changed() would not be called in connection
-with this property, thus there would be no udev event.
+Generally if you can add this functionality and test, that would be great.
+I assume this won't get tripped by all combinations, but my guess would be some 
+devices + specific HW could cause an issue.
 
-Inside UPower, the property would go into a struct UpBatteryInfo along
-with all other 'static' properties, instead of UpBatteryValues. Thus
-even in UPower there would be no dbus event for it. [0]
+Also see [1], if you want to improve the PM660 support. I currently don't posses 
+any functional (sigh, bootloader locked xiaomi-lavender).
 
-[0] https://gitlab.freedesktop.org/upower/upower/-/blob/d7f77cbaa39e59d474a253bc6de5a15ae0cae519/src/up-device-battery.h#L52-L106
+[1] 
+https://lore.kernel.org/linux-arm-msm/f2362350-cead-4289-9a6a-80a1392c5ada@oss.qualcomm.com/
 
-Regards
-Sicelo
+[...]
+
+> No CC change reaches TCPM within SRC_TRYWAIT's 100 ms. I suspect the
+> gen1 attach debounce (get_cc waits for TYPEC_DEBOUNCE_DONE) is longer
+> than that. It's harmless here, but it may matter with hardware Try.SNK
+> also enabled in start_toggling.
+
+Please rather generate patches addressing the problem than the "sloppy" LLM output.
+
+Instead of transcribing the DT, pasting the whole snippet would be easier to 
+read too.
+
+Reading a patch generated with a help of review-prompts [2] would be easier than 
+this elaborate :wink:wink: (don't get discouraged by the review part of the 
+prompts, it's useful for general kernel work).
+
+David
+
+[2] https://github.com/masoncl/review-prompts
+
+> 
+> Thanks,
+> Andrey
+
