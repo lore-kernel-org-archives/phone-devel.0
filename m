@@ -1,55 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797729388;
-	b=E830Qx9eemxMb09d9uI5hQiQLG/0p6DzDPNBtvyVZVlKmONuA9lzVxHa7wQuLv1t1BFE
-	 FfHZWuQ/WuvzN9MZi5hhsJWDArRpSc3qEY5uwCJgqKXZRLMPRglFHQZID2JwXwZCYMyL4
-	 nN29lZrse4MEJUL5/8OzUXX2IlwX3P/k12anCMBD/gu9OGtf8K47c/iVh24esTIU+I0JY
-	 38k2v0Z4gh+BZBbYtu+a1gGyN2nmVdtLAEHZCQgHrkCZpUfu6NGpZ8YlBvrGglQg9pAwr
-	 Iz+HQTxBAUjMIVxiQpsDLDglGcNBUbDqQnPA0pycCWeiByFoOthbBR/IdH8pBDK0UDw==
+	t=1797746789;
+	b=eCs/ooqinte9JkVBz/rkwRk3Cv9XS5uMN1ka+/ThX6sLRfrC9sbhRh97XSAaT45Lrpp2
+	 4t6eTRqsUuYt7hWrpalUyUAJKoabS+Aa03rKeBAGYRAd67R9BVFAiHcnM1MteMoD9Abac
+	 y9GH8W3iWdy/ZUlzAOw/I7bWxnB//aajthEBYMmnK9QbIa0EL0A9L/DYdVos0qYiuC/IJ
+	 nCGrUa6vzpmo3yHmqoH0Z3Gu20JR3FRGA8YiET3MALcpLhsF2AdZ51RBSWzraMj2K9rcF
+	 NQ8O9B1mJY3PEh6wXIUHvKa255QqjK9YzhZxRtr3YIZqvWipM+33+Dtk3nb22yM1Phw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797729388;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Content-Language:To:From:Subject:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/JBAMOYFYmDTMJpKb9OGGq9Xhc1gQvV/YYZ4eQwsxTg=;
-	b=H94hk8xXrTVI9bGMEckDQd+mqBJEBtg4fjawp+g+bXfOq4VvhyNb27yCZ8akZri3OBou
-	 cv+NHsIM2xD4tlM+5R0+NNr4L5WTMOJimvR7mHDqtpD3tD/iJe4VQoWbF9ttfgCfKlwZW
-	 eyCwonBMJfLsinVl+PKWaMn6ns96fsSFksmGmNPJ+ruAwji/bXGMHVZ2QO8sPGqfkaoB1
-	 ujdP/vSl6kuslBCc74NA89HI9wbRpLKgQAyEvPunyKUEpC26gAvOh40Z89Ar+TTzr3j7z
-	 NzUoWfEbaRnjZJrjPGztt1OOgs4UGfMtGCmT2wVDnl4ZnjfDTN/rPIR1mcoMyTcrISQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797746789;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=zlHCNQNi6Ey7OHZP2fLL3rEHVq7JF+Mz25P/PSyq9zc=;
+	b=s8zbrZJT7S2K2mIFYtmtl8CuAZndu5qIrlgMeMg2ToYfWZccJ26Us25PwmJKe7T5cc+V
+	 IFB715pCgwLCH+ZB+HGwuYrOGYYS3iWHhUJ5mrWIRIWwPuyDWDoP0D+p3LQ31DHCGcvzJ
+	 G1H1ODg9V96B/lR4Wn0T9Hn2PkB3a/td5fbQY45EHcNm+CTuUUcHQ1HFBAx6RpRhE9Hxu
+	 rkEcVIyI+vR8D5Gh9wvRqUhX3YdWKFi0XQMATHuVcJds0LwFg2gMCVS4IG/YDPnPgcNue
+	 ArIU1oi9mEZv5JwGo9ypPdF1Z6JNRBY+yF/7iUbmQ5tlDWZO1SclJF6RwsHQ3d2ssng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b="0mPfD6/J";
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uT+6HoZl;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B6A3606A32F;
-	Sun, 20 Dec 2026 01:16:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B6A3606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E14F0606A325
+	for <phone-devel@vger.kernel.org>; Sun, 20 Dec 2026 06:06:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E14F0606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=0mPfD6/J
-Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id C8809534012A;
-	Sun, 20 Dec 2026 02:16:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797729384;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:autocrypt:autocrypt;
-	bh=/JBAMOYFYmDTMJpKb9OGGq9Xhc1gQvV/YYZ4eQwsxTg=;
-	b=0mPfD6/Jwghi2UAgn06MtO/+dLJq9LqjmUV9A553YAVl72PXCv5yuPoU4MydsFiCrRe9Hs
-	snQIjBZBl9FlUjfab07cNSMiLcSH9/Pg/RrSl1Cnefk8oEew4LoV2DQ1SJ7Ims8MqxyBKN
-	seqZq2sNlUyigjC52J2I16qiZMURf8c=
-Message-ID: <f5a7e1bc-bad8-4c3f-a83e-c11a638834ee@ixit.cz>
-Date: Sun, 20 Dec 2026 02:16:22 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uT+6HoZl
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so2719244f8f.1
+        for <phone-devel@vger.kernel.org>; Sat, 19 Dec 2026 22:06:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797746787; x=1798351587; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zlHCNQNi6Ey7OHZP2fLL3rEHVq7JF+Mz25P/PSyq9zc=;
+        b=uT+6HoZloEvM0IAPEHl1xjBF/I7iXZJWdponYey+mwtnPiHrLn6OORJeIIAjfZBSDf
+         fsRb8tbAfMMnmjzcpVih9nE72apgkSO1ZCcgrfDmJMu+BFdq63mgt/WJR0aMXT/eUyYo
+         5fISjeks854MVJR2J+9pND3APnRefcN4F/S8baCkyQvFsRaGicdbWp3x00kxg150rgwR
+         xzjussOCMdp1mMKvODuSoZk1/1dYslEEY8c6qPKqZkOCjpI9OM2ex0kBsMmC06htvqAz
+         1KwoMQkj+ztg9/lzUTUsiF+UvIuLbg/5Wvx1902jDEt1WEEKqNi5FkJD+3tTvB7A6q2X
+         eohQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797746787; x=1798351587;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zlHCNQNi6Ey7OHZP2fLL3rEHVq7JF+Mz25P/PSyq9zc=;
+        b=CPRHQW2KfeMDPxVCuw1o9kMkUk8z0VsC2AZbfYp9XymtoktOz25FAKxcDil0qfdYtJ
+         pKfkkFTUAFXJNfZOgad/Lztu4j2Oj7z/zOcET43CTyttITYR5xXisD50LSqyHpMT4XF5
+         tTNcmpFhITLhP3V1Epc9JMljEVsgpKR9oXTF6O3DcDjcoI6PFpD8vRxhyr2QRb17v1RT
+         FlxUQ37JM5OCUDpClERGmIYKl6fERi6lgXsrtPAiTAEvbLhG+9hXhv7M5ya99wE/P/P8
+         gccoXVW6PMQWRGFizbNxk3NJBVHA+eTjl41FfKbbOAbSpPfXH02YBMpbJGqv5OuKms8e
+         q2cA==
+X-Forwarded-Encrypted: i=1; AL+hErHva9nkvBE3P1MyzjgYrG7HMt7E+FKAqaMK3KMDX7DL98nf7BtK2jZo6qIhetUES3jrNeTxdf6IVYXqBw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGlw2DOePa5IR0OBTDqpb3lOuD4JezCI05muyi67reJb9FJXZ5Q
+	KiLd4ILruw3Sh66gZJD6AARv6QcG/ARB/icXa1S4O8VwkmjlH9h87c9JOX33K2GD
+X-Gm-Gg: AZFdTZcmQJUHXd9c5IYcJjd3A7qMxJmYlF6RJC+yvxeHU6UIvUIxr/t3lvGUdNTRaVD
+	gQctltY7H/CkDuZdW+2Xijx2ydtY7AO6aMhqOXqK4Y20tEc+bpItYfCtviOc6/SrhhJuk2kgS6V
+	dYsAnlJDJAVNFLOyCOmec/0mqEOCq+v9WzTV9gBjIcvBdhE4CN0h5fP8LH4tuL42g5EM0DGibuT
+	vh37kaF9GGvZieLUbSj9OdaP7bOPZHXz9L5+nQTqhVvIp8nkqE2XvEPvFtXQ991/437RyKQBqDn
+	0GNDeNijee1XVhWGW+EL5+KBmtbFuYZfyHLskBM2NEZIEGYzXz6orcmX4Nkk0xzQvitD11u8uZK
+	5s6NADZKYXU0gi6R3G9NGr9jR9bclj14+MOPLyzlx1rcnmk0e9F86cHBUCNxUX8IpHAOMwEJd+F
+	L7vPjw+GH3pljehykHmLJiyphswr6zRgmzcK3e8AUdq5SPXevV0c5loueukm8ETMIFE98XuPf6m
+	9NomWYBuhWuLGwRAoD/KOZi+fGikgj0uT4XN3ekbvLU/ThdvN0VjyVXBQwx9kb2CRGgL2kZPrcs
+	S6yr2A6J+FuJmtNDrDw1I1KARIC7TTYzbWFviP89
+X-Received: by 2002:a05:600c:8715:b0:4bc:549a:d50 with SMTP id 5b1f17b1804b1-4bdb2552cb6mr61420315e9.17.1797746786591;
+        Sat, 19 Dec 2026 22:06:26 -0800 (PST)
+Received: from afrika ([41.211.35.200])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4ed232sm105975775e9.10.2026.12.19.22.06.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 22:06:25 -0800 (PST)
+Date: Sun, 20 Dec 2026 08:06:17 +0200
+From: Sicelo <absicsz@gmail.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org,
+	phone-devel <phone-devel@vger.kernel.org>
+Subject: Re: Drop POWER_SUPPLY_PROP_AUTHENTIC ?
+Message-ID: <aydwWboOljZXcqfs@afrika>
+References: <f5a7e1bc-bad8-4c3f-a83e-c11a638834ee@ixit.cz>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -59,68 +96,37 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US, cs-CZ
-To: Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org,
- phone-devel <phone-devel@vger.kernel.org>
-From: David Heidelberg <david@ixit.cz>
-Subject: Drop POWER_SUPPLY_PROP_AUTHENTIC ?
-Autocrypt: addr=david@ixit.cz; keydata=
- xsFNBF5v1x4BEADS3EddwsNsvVAI1XF8uQKbdYPY/GhjaSLziwVnbwv5BGwqB1tfXoHnccoA
- 9kTgKAbiXG/CiZFhD6l4WCIskQDKzyQN3JhCUIxh16Xyw0lECI7iqoW9LmMoN1dNKcUmCO9g
- lZxQaOl+1bY/7ttd7DapLh9rmBXJ2lKiMEaIpUwb/Nw0d7Enp4Jy2TpkhPywIpUn8CoJCv3/
- 61qbvI9y5utB/UhfMAUXsaAgwEJyGPAqHlC0YZjaTwOu+YQUE3AFzhCbksq95CwDz4U4gdls
- dmv9tkATfu2OmzERZQ6vJTehK0Pu4l5KmCAzYg42I9Dy4E6b17x6NncKbcByQFOXMtG0qVUk
- F1yeeOQUHwu+8t3ZDMBUhCkRL/juuoqLmyDWKMc0hKNNeZ9BNXgB8fXkRLWEUfgDXsFyEkKp
- NxUy5bDRlivf6XfExnikk5kj9l2gGlNQwqROti/46bfbmlmc/a2GM4k8ZyalHNEAdwtXYSpP
- 8JJmlbQ7hNTLkc3HQLRsIocN5th/ur7pPMz1Beyp0gbE9GcOceqmdZQB80vJ01XDyCAihf6l
- AMnzwpXZsjqIqH9r7T7tM6tVEVbPSwPt4eZYXSoJijEBC/43TBbmxDX+5+3txRaSCRQrG9dY
- k3mMGM3xJLCps2KnaqMcgUnvb1KdTgEFUZQaItw7HyRd6RppewARAQABzSBEYXZpZCBIZWlk
- ZWxiZXJnIDxkYXZpZEBpeGl0LmN6PsLBlAQTAQgAPgIbAwULCQgHAgYVCgkICwIEFgIDAQIe
- AQIXgBYhBNd6Cc/u3Cu9U6cEdGACP8TTSSByBQJl+KksBQkPDaAOAAoJEGACP8TTSSBy6IAQ
- AMqFqVi9LLxCEcUWBn82ssQGiVSDniKpFE/tp7lMXflwhjD5xoftoWOmMYkiWE86t5x5Fsp7
- afALx7SEDz599F1K1bLnaga+budu55JEAYGudD2WwpLJ0kPzRhqBwGFIx8k6F+goZJzxPDsf
- loAtXQE62UvEKa4KRRcZmF0GGoRsgA7vE7OnV8LMeocdD3eb2CuXLzauHAfdvqF50IfPH/sE
- jbzROiAZU+WgrwU946aOzrN8jVU+Cy8XAccGAZxsmPBfhTY5f2VN1IqvfaRdkKKlmWVJWGw+
- ycFpAEJKFRdfcc5PSjUJcALn5C+hxzL2hBpIZJdfdfStn+DWHXNgBeRDiZj1x6vvyaC43RAb
- VXvRzOQfG4EaMVMIOvBjBA/FtIpb1gtXA42ewhvPnd5RVCqD9YYUxsVpJ9d+XsAy7uib3BsV
- W2idAEsPtoqhVhq8bCUs/G4sC2DdyGZK8MRFDJqciJSUbqA+5z1ZCuE8UOPDpZKiW6H/OuOM
- zDcjh0lOzr4p+/1TSg1PbUh7fQ+nbMuiT044sC1lLtJK0+Zyn0GwhR82oNM4fldNsaHRW42w
- QGD35+eNo5Pvb3We5XRMlBdhFnj7Siggp4J8/PJ6MJvRyC+RIJPGtbdMB2/RxWunFLn87e5w
- UgwR9jPMHAstuTR1yR23c4SIYoQ2fzkrRzuazsFNBF5v1x4BEADnlrbta2WL87BlEOotZUh0
- zXANMrNV15WxexsirLetfqbs0AGCaTRNj+uWlTUDJRXOVIwzmF76Us3I2796+Od2ocNpLheZ
- 7EIkq8budtLVd1c06qJ+GMraz51zfgSIazVInNMPk9T6fz0lembji5yEcNPNNBA4sHiFmXfo
- IhepHFOBApjS0CiOPqowYxSTPe/DLcJ/LDwWpTi37doKPhBwlHev1BwVCbrLEIFjY0MLM0aT
- jiBBlyLJaTqvE48gblonu2SGaNmGtkC3VoQUQFcVYDXtlL9CVbNo7BAt5gwPcNqEqkUL60Jh
- FtvVSKyQh6gn7HHsyMtgltjZ3NKjv8S3yQd7zxvCn79tCKwoeNevsvoMq/bzlKxc9QiKaRPO
- aDj3FtW7R/3XoKJBY8Hckyug6uc2qYWRpnuXc0as6S0wfek6gauExUttBKrtSbPPHiuTeNHt
- NsT4+dyvaJtQKPBTbPHkXpTO8e1+YAg7kPj3aKFToE/dakIh8iqUHLNxywDAamRVn8Ha67WO
- AEAA3iklJ49QQk2ZyS1RJ2Ul28ePFDZ3QSr9LoJiOBZv9XkbhXS164iRB7rBZk6ZRVgCz3V6
- hhhjkipYvpJ/fpjXNsVL8jvel1mYNf0a46T4QQDQx4KQj0zXJbC2fFikAtu1AULktF4iEXEI
- rSjFoqhd4euZ+QARAQABwsF8BBgBCAAmAhsMFiEE13oJz+7cK71TpwR0YAI/xNNJIHIFAmX4
- qVAFCQ8NoDIACgkQYAI/xNNJIHKN4A/+Ine2Ii7JiuGITjJkcV6pgKlfwYdEs4eFD1pTRb/K
- 5dprUz3QSLP41u9OJQ23HnESMvn31UENk9ffebNoW7WxZ/8cTQY0JY/cgTTrlNXtyAlGbR3/
- 3Q/VBJptf04Er7I6TaKAmqWzdVeKTw33LljpkHp02vrbOdylb4JQG/SginLV9purGAFptYRO
- 8JNa2J4FAQtQTrfOUjulOWMxy7XRkqK3QqLcPW79/CFn7q1yxamPkpoXUJq9/fVjlhk7P+da
- NYQpe4WQQnktBY29SkFnvfIAwqIVU8ix5Oz8rghuCcAdR7lEJ7hCX9bR0EE05FOXdZy5FWL9
- GHvFa/Opkq3DPmFl/0nt4HJqq1Nwrr+WR6d0414oo1n2hPEllge/6iD3ZYwptTvOFKEw/v0A
- yqOoYSiKX9F7Ko7QO+VnYeVDsDDevKic2T/4GDpcSVd9ipiKxCQvUAzKUH7RUpqDTa+rYurm
- zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
- fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
- ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <f5a7e1bc-bad8-4c3f-a83e-c11a638834ee@ixit.cz>
 
-I noticed that POWER_SUPPLY_PROP_AUTHENTIC, which was introduced in 2012, 
-appears to be completely unused. UPower doesn't read it either.
+Hi David
 
-I have a use case where I need to report that a battery is non-authentic, but 
-I'm not sure whether this property is the right way to do it.
+On Sun, Dec 20, 2026 at 02:16:22AM +0100, David Heidelberg wrote:
+> I noticed that POWER_SUPPLY_PROP_AUTHENTIC, which was introduced in 2012,
+> appears to be completely unused. UPower doesn't read it either.
 
-We have various components, such as displays, panels, batteries, etc., that can 
-be non-authentic. It would be useful to expose this information to userspace.
+There are a lot of other in-use properties that UPower does not read,
+or that it interprets in its own way. In addition, not everyone uses
+UPower, while kernel is meant to be neutral. So there is no need to
+drop any properties due to limitations imposed by UPower.
 
-What do you think? Is this something we should support, and would 
-POWER_SUPPLY_PROP_AUTHENTIC be the right approach?
+> I have a use case where I need to report that a battery is non-authentic,
+> but I'm not sure whether this property is the right way to do it.
+> 
+> We have various components, such as displays, panels, batteries, etc., that
+> can be non-authentic. It would be useful to expose this information to
+> userspace.
+> 
+> What do you think? Is this something we should support, and would
+> POWER_SUPPLY_PROP_AUTHENTIC be the right approach?
 
-David
+That is exactly the purpose of this property. So if the hardware is able
+to report that the battery is non-authentic, you should absolutely have
+the driver report this.
+
+You will, of course, also need to add support for the 'new' property in
+UPower if you need to consume it from that.
+
+Regards
+Sicelo
