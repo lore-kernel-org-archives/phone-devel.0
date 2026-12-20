@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.181.215.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797776284;
-	b=BgalvTJiBEMv1Cs0cR/VuRRjtZ1UL4rkwsP+hpEc7Ij/5FVzBeXiwPgk0sHTKHfhL/yy
-	 fc7QUgkxSLDZbFMxRnjOzB3SwiHUrhVt9Mhds9tVb47imZlaH9i2h2Buig2gA1kQ8SRIJ
-	 QUBlDN4rRx/4qsyi0Bg5GVMgHrN8DalRY2FKHOAV8c3eZBGA8YpdqTeHkwXlQQjXB/H7l
-	 zBDg16J79l1BqGVBZwfKoux8YWchnQLh4tQ5lEgBCNrI22UwnTsLyx+kAhgEQAKjwVkmj
-	 6nYIGmDm1bAN1VP3u42O2e7KYn9NUHeKrtMxQ84PRlrJqi53QvP5twk7gEsKKrgYxsA==
+	t=1797777189;
+	b=U77vq6LZHv921SBztkf2AthT6ucT9EFWQWiXqvrRpzLMy7JvJcXBwhfaEj58ghF+A9SE
+	 MvOjYWjUBibYZYnK2IpTTMIyY5TKUxCAE+MG4WWjRyxyfnYz2VH9ereYPTf5vGFugpRaA
+	 lDFlFbPUybRnij3gha+1e2foy01jHgYiMU34lko1l9stB5X4Qjj13t2Qsfy+IRBrytUtT
+	 iNa19ITvYMibBjcej5uJ/FGN34yD3fWWTsrLgSbukr9XW6DnEEVtaS95ek/fgg1brzDHR
+	 JtD6UMrCQD/UcrMMCaxBZFpNGAguGLk8HhpJaa+7IjVZtkOgEhK99gmx4FdfeT6VNbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797776284;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=u/+dv0fN6RhvCWCXEPua9eKwklhBFtC1u2bKRiYkfqI=;
-	b=zSOqytv5W/pFzkE5isUuaFoHrX/6rG++3Ktr90/mjtBe4gEkw91ZbRCOWQ58rXZKZhID
-	 ktlDS6s3htmv9PWaRAHAL6xSjX4afH9YiQ5J+JFgCQHDZGk6N+hl5gFL0Qi2PS4/061XJ
-	 4tmVRsc+JOPbzKv0ftd0IIY+w340wfpr+oUB6i+xbZujhJgB8T1ShpU9FpMWVGST+aH0F
-	 cHcLbqn1WFYWZStcbkd6R4ceFXQjjXzLo/KWaOc+Bg5rdlPebNE0W+sSjVnXNue39U7p5
-	 yLzUkk7A/CNsUdcLOAhPtefCRivX6+fPEct+VvqIBf/XAld+hFT72R1Eax5RvtaRn+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797777189;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 X-My-GPG-KeyId:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=c622jKk5xe6foQjrBtpys9aQmyf10Pi3nMJB969BlEk=;
+	b=vGBsM+XUfuGn8WNxc+huyFH18PrSbhbk1bP9lIcI7qvTekwZjPgfJLvjq4RAILCjkmzU
+	 aY2F27JAgARMqpUutmfH7DznZLRS1CcN9f2G2hYIwzoKqAFCkrYEJ2ymzsxbRlpSIHQd+
+	 /Xv+K3C4to7iAiZ90NSOeNSbPcpzTLAah9mUxby0yw95f9ZIt2KABhFVvGaAGnRy0mZME
+	 dW8ygQfJcYFsyrjokwWLz2t06d2W/9sSMfgFhztNyQcTGFualQ12l/cvNmcv3oQZbc/RK
+	 EvdWcngr6+G0ky8ok3VDOCNES/KWlQfuWpsF1SM03c6AXtNOV9dU2Kr3lzCZaBj16pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=JT7KSH0L;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+	dmarc=pass header.from=xff.cz;
+	spf=pass smtp.mailfrom=xff.cz;
+	dkim=pass header.d=xff.cz header.i=@xff.cz header.a=rsa-sha256 header.s=mail header.b=vt75y8pm;
+	arc=none smtp.remote-ip=195.181.215.36
+Received: from vps.xff.cz (vps.xff.cz [195.181.215.36])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E3A606A31A;
-	Sun, 20 Dec 2026 14:18:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68E3A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D87A606A31A;
+	Sun, 20 Dec 2026 14:33:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D87A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=xff.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xff.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=JT7KSH0L
-Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 85A45534026E;
-	Sun, 20 Dec 2026 15:18:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797776281;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=u/+dv0fN6RhvCWCXEPua9eKwklhBFtC1u2bKRiYkfqI=;
-	b=JT7KSH0LkHPsQblBc4luz0lJbv8j8CtBDrIZjwXKm25lPA8IXxuLaxYeWRUUbrYuF6RsBG
-	71rHWrp/8vKlGADBDmdEazcwrz1OBbJEQFLwc1lOyFkspsfrXjNKpyo70sEEP9owPEQSL7
-	iYn2Dw37s59qnThe7qTC0UvsjSbU5cw=
-Message-ID: <694f4cc2-3778-4ecf-9bbd-cb7b0fd9231a@ixit.cz>
-Date: Sun, 20 Dec 2026 15:18:01 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=xff.cz header.i=@xff.cz header.a=rsa-sha256 header.s=mail header.b=vt75y8pm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=xff.cz; s=mail;
+	t=1797777180; bh=U825ipAzTO8fCNcFWlC8H6gI2LTny+wOlv+o5zwAEPI=;
+	h=Date:From:To:Cc:Subject:X-My-GPG-KeyId:References:From;
+	b=vt75y8pmx8FyhV1KOU8kvh6Yrp4JarGGp5AYbU+fxbvX+9SL3Gl5fs45Wm5M9JD/u
+	 uyp6YkqJ6WiIdu1hKRvJrUzwke1gikSoSnwSiJbh4NHIb4Wp2BsZQmRiVGNfXdMBY8
+	 26noFHReiUwA2e478iSrnIVeHJzfW5KrK1+GHu84=
+Date: Sun, 20 Dec 2026 15:32:59 +0100
+From: =?utf-8?Q?Ond=C5=99ej?= Jirman <megi@xff.cz>
+To: muzafferkadir@mainlining.org
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, phone-devel@vger.kernel.org, 
+	Rudraksha Gupta <guptarud@gmail.com>
+Subject: Re: [PATCH v3 2/2] media: i2c: imx258: Add reset-gpio support
+Message-ID: <fvtqq2rn7wj3xwftlfutxnmc2gjf7oepshhoolxbxpa6yrmuj3@yzz4pp3w6cev>
+X-My-GPG-KeyId: EBFBDDE11FB918D44D1F56C1F9F0A873BE9777ED
+ <https://xff.cz/key.txt>
+References: <20261219-imx258-add-reset-gpio-patch-v3-0-73b646022b18@mainlining.org>
+ <20261219-imx258-add-reset-gpio-patch-v3-2-73b646022b18@mainlining.org>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -60,64 +60,13 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/2] media: i2c: imx258: Add reset-gpio support
-To: muzafferkadir@mainlining.org, Sakari Ailus
- <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Ondrej Jirman <megi@xff.cz>, linux-media@vger.kernel.org,
- phone-devel@vger.kernel.org, Rudraksha Gupta <guptarud@gmail.com>
-References: <20261219-imx258-add-reset-gpio-patch-v3-0-73b646022b18@mainlining.org>
- <20261219-imx258-add-reset-gpio-patch-v3-2-73b646022b18@mainlining.org>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 In-Reply-To: <20261219-imx258-add-reset-gpio-patch-v3-2-73b646022b18@mainlining.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 19/12/2026 17:52, Muzaffer Kadir via B4 Relay wrote:
+Hello,
+
+On Sat, Dec 19, 2026 at 07:52:35PM +0300, Muzaffer Kadir via B4 Relay wrote:
 > From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 > 
 > reset-gpio is already documented in dt-bindings but not implemented
@@ -126,9 +75,86 @@ On 19/12/2026 17:52, Muzaffer Kadir via B4 Relay wrote:
 > Tested-by: Rudraksha Gupta <guptarud@gmail.com>
 > Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
 > ---
->   drivers/media/i2c/imx258.c | 24 +++++++++++++++++++++++-
->   1 file changed, 23 insertions(+), 1 deletion(-)
+>  drivers/media/i2c/imx258.c | 24 +++++++++++++++++++++++-
+>  1 file changed, 23 insertions(+), 1 deletion(-)
 > 
+> diff --git a/drivers/media/i2c/imx258.c b/drivers/media/i2c/imx258.c
+> index 81b1e14320e7..aeeba41c35e6 100644
+> --- a/drivers/media/i2c/imx258.c
+> +++ b/drivers/media/i2c/imx258.c
+> @@ -9,6 +9,7 @@
+>  #include <linux/pm_runtime.h>
+>  #include <linux/regulator/consumer.h>
+>  #include <linux/unaligned.h>
+> +#include <linux/gpio/consumer.h>
+>  
+>  #include <media/v4l2-cci.h>
+>  #include <media/v4l2-ctrls.h>
+> @@ -681,6 +682,7 @@ struct imx258 {
+>  
+>  	struct clk *clk;
+>  	struct regulator_bulk_data supplies[IMX258_NUM_SUPPLIES];
+> +	struct gpio_desc *reset_gpio;
+>  };
+>  
+>  static inline struct imx258 *to_imx258(struct v4l2_subdev *_sd)
+> @@ -1129,10 +1131,23 @@ static int imx258_power_on(struct device *dev)
+>  	ret = clk_prepare_enable(imx258->clk);
+>  	if (ret) {
+>  		dev_err(dev, "failed to enable clock\n");
+> -		regulator_bulk_disable(IMX258_NUM_SUPPLIES, imx258->supplies);
+> +		goto err_disable_regulators;
+> +	}
+> +
+> +	ret = gpiod_set_value_cansleep(imx258->reset_gpio, 0);
+> +	if (ret) {
+> +		dev_err(dev, "failed to deassert reset\n");
+> +		goto err_disable_clk;
+>  	}
+>  	fsleep(400);
+>  
+> +	return ret;
+> +
+> +err_disable_clk:
+> +	clk_disable_unprepare(imx258->clk);
+> +err_disable_regulators:
+> +	regulator_bulk_disable(IMX258_NUM_SUPPLIES, imx258->supplies);
+> +
+>  	return ret;
+>  }
+>  
+> @@ -1141,6 +1156,7 @@ static int imx258_power_off(struct device *dev)
+>  	struct v4l2_subdev *sd = dev_get_drvdata(dev);
+>  	struct imx258 *imx258 = to_imx258(sd);
+>  
+> +	gpiod_set_value_cansleep(imx258->reset_gpio, 1);
+>  	clk_disable_unprepare(imx258->clk);
 
-Reviewed-by: David Heidelberg <david@ixit.cz>
+According to diagram in "6.2. Power down sequence" the clock should perhaps stop
+first:
 
+  https://xff.cz/dl/tmp/d5d548ce86a57104.png
+
+Regards,
+	o.
+
+>  	regulator_bulk_disable(IMX258_NUM_SUPPLIES, imx258->supplies);
+>  
+> @@ -1385,6 +1401,12 @@ static int imx258_probe(struct i2c_client *client)
+>  		return ret;
+>  	}
+>  
+> +	imx258->reset_gpio = devm_gpiod_get_optional(imx258->dev, "reset",
+> +						     GPIOD_OUT_HIGH);
+> +	if (IS_ERR(imx258->reset_gpio))
+> +		return dev_err_probe(imx258->dev, PTR_ERR(imx258->reset_gpio),
+> +				     "Failed to get reset-gpios\n");
+> +
+>  	ret = imx258_get_regulators(imx258);
+>  	if (ret)
+>  		return dev_err_probe(imx258->dev, ret,
+> 
+> -- 
+> 2.56.1
+> 
+> 
