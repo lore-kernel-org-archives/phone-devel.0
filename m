@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797854985;
-	b=YzBlg5EZsFEXya+CfwqMTPSs3oC4QeEIlxIlcAHcCrgh+8JiF9zLWcUWHLv0BywZiGrg
-	 6dzbeODjC0ccX1ZTZOatmNLx+NEZGal41ldIlNw8qGa6QwSr7QYbK0iHpijT57Pnbxvcg
-	 HtTmAt+0DSaitlRpj2tXq8T6vWFxDTbTi0zxgIc6Hjn+9NP/lkjxP8qYdZSgct7yWlq2q
-	 Uu+jKZZnl37ialzdY3TQmDwt47c94V0USmnRYatXuvxMkIOSlQcpd9gkmoOPoaBZO8Dmh
-	 j49pFtZI693A/oxASQ8XFm5xRWZmSUeFXEpP6n7fY5tWmOk4Bi/vAF7c1aZalX/PiFQ==
+	b=pM8M9UZZe4cnZ95idfPNfQMWWBOJDV0Z2iatN08lnwa7HplDfcnUZMJstEbL/8NaITgt
+	 U2vFTt8PgHoiOKo/KebjFiq4AcT0qReGwjg8cnw5dJ72+Mwxl35nS1JfKcOAk5Oz0MDnU
+	 fuO1ySK0/2zTc4rGc3MydO5V3BB4n/Tq8RzGLStTMuUIZ8Rb8Wm7hohiILihD1lFatwPh
+	 0SnOHO+vblEqnVEy1sRBrS7DEP9yfWQy2k41fIa81bIa4fOuG5rSiyP7SogSQyPUeRRNr
+	 BlG71/w3NEJSOiWLkMwlE/yXbzPEf28N2DdJT0jzdPRqCNj5GYhcmBtd1uLVaC5E9XA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797854985;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=sFyt9B4feZ2z7rfUd8mWV3LhNdxG/CwIJSPE9wPIpk4=;
-	b=nROJeUG5dS2UAx7q4w00Vb0RAM6nXz7hYkv2FWP4+gY/2aObCTFOHVqv+n7C7cetfOkv
-	 TqKf45FHrGum+9uVi/Rooce661ZdQUIhkaTcQck/N+8F7FkqYoTzNr97NNkfsSz5T333m
-	 lGyelOKsqxdV70MB+vIuqncZLh7RhKLvSLnFUp58QWEf5wFmQ7JuWfyUj5OeqGX8b43Vw
-	 QDx1O1n2l/Yjr8VNj/EysQ3j9a+Svx1Tp571ai2VirTbclSE49FF7dbfFP9dDNogcnI4u
-	 suf7lNQPBHM7iqie1OTLuLYHNbojr4tpPqgANEDqp3mLGeW8BhyzNZGebHZT0HhHcHw==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VLxjCQ/V3hu9zmFyiDXIpJYQXG2hjp1jAhYDOevBJt0=;
+	b=VcxCAGt+fqAriQpeqLWY4fok0LhbIW7MShITJdXXIw75UeNBxH1b76G8nmtzvJYqSZM0
+	 X8HMLVCF2PXFh7KStf4RmewUbQb1YkGfID/tSW0S7OKeEOW828+DrG6fKpgj9EetuxnID
+	 v8CTnbG/RhgPBGOXTHSMBN+DJPXINMjEtxTfdRfcoQqKaQw2ZrtHlQgumDIMcymvFg5T2
+	 xjZLvEviaou1hmSQUOyvTJ5rw93T9hXq6u1CAYJ9lSYZ5WmJxp7Iuv2U4+crPfnWKgRPy
+	 4pn7MwYCyZ0YMN3STlmgeXF8XeQ/i4FEIf3t5p25Yr16XjW8K/2kIdRb21Lf+hxO0ww==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCV81v8W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOLkLcux;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA35606A332;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB980606A31A;
 	Mon, 21 Dec 2026 12:09:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCV81v8W
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOLkLcux
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797854985;
-	b=JOf1HVDGciQm0WNsAVJ8kiUIdcFiBLV3De0UXGmyE5+H++e3YEg+FNZuzcfK0qdyYZIO
-	 lRFGBOBugp/Xwu8keSEJUZag9+fkNSsr6lGXME/VSA8jJ/MafxFzujumhsuubTB4bdS1V
-	 4stOYRACF6t7fJ35Y/q3XcrpKU2+yV/yrpLe4NyCj+IGmHp7lDrrutx2Fn0Z99NgZ0kuh
-	 n+dAE8knJIjNcaqjKNydltxPpJ2u3hnVJdyZW8FvyLMG7JaurEuPogu8CGj7VOovxYGOS
-	 Y27jFEP9pzOuRBF9HVseImG84Hy2018sZRskSKjE5mjA9w3j3rMkktkqbvUhBq0gqFA==
+	b=1QenEKbl3nAXM+QKoT2JPGskf4sVsi2QEvU5uA3geed+ffFJ3WG7kqkzrmGoKBY7kzLO
+	 5iQvtI/NetF9LHGnCr0kFLzuJ5jcAugtwLqZ5DCiOGfcfvskHKZC37StVYt8woZUBuK/h
+	 WA9tFQRzwsuCS5J3ZajIhIS36oeYbmNfo0p89h8quWQQvWVcpmLRC727jlR2fzNofZ1yc
+	 TAuBE0QUajs6hG+DnjpPrpkY4ZoKn7r3tq7PReY6SvphpdLa9B9t7AGud70AouKc9/flR
+	 rdlippMp3DTH/qA275hl+7sLcNwK1pFRpcs3yH4l0GNF/suSY5k0hAlMbV0/FoIeqRg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797854985;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=sFyt9B4feZ2z7rfUd8mWV3LhNdxG/CwIJSPE9wPIpk4=;
-	b=1yiYS/Jnl7BjWRKQxl3MX00Tl8In6HhVJo6VwDBNy6Ull3lL0VWL/+OnkRAdaC5yt+dJ
-	 Nl1nAlKaOoTpw0F3X3UuAgqUAOX4voNd5OmkcpusTNvLp6eyqiLyjTh3JS6yqT7ahHcCZ
-	 92QpulfOtL52rDS/2d54+EYY/FWp4UTTM7uSruKwrtR3e9OI4VeYreXDuOk5AHBPEQ7b9
-	 Upp5W8z+p2Wh9Db02d0cEC9mr3w0VTVdOExVoBd2dxxcGxfrK1g04tgjXJwDnFyXMd03G
-	 U8shdiHRBQQPE2uZE0JiSRPe4ZujlVfe4Zy5xTO6xIDqq5uQ1cyidFn/uHOwSfN8q7Q==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VLxjCQ/V3hu9zmFyiDXIpJYQXG2hjp1jAhYDOevBJt0=;
+	b=LANz2fq4Rp6RgjahXPMN2rYKFJRVloNABc6oaVgOoGsGm3by5phKOwxCrlycjPWR1sJ5
+	 aW0NsSAAtQfIBt03PHLk1H5YMZh8VsmC7mZ1oFDDHCe3kWZwvwpjGop4kyBIEpTLrY93m
+	 ej/4WZWtuJv5PGMzAAR8G2pxSsk28pPY+psrvukAgPQEUfEcKfg88ExS4STh9veRPUroZ
+	 29B0N8qCOqH1QFU/+GXhGPv2uAkzM8co1N4dX9fix2Gfctgx6s+eVnI+yWlSqY8uQhRpC
+	 G0Xe1EZh8pr3+olPu/VW7MtjVhzi8xi97KgrCDF/yNxmNSbr6VqsZYpkdCUHbWCsBkg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0389E1F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id 1BA911F000DA;
 	Mon, 21 Dec 2026 12:09:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797854985;
-	bh=sFyt9B4feZ2z7rfUd8mWV3LhNdxG/CwIJSPE9wPIpk4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=VCV81v8WOtHqtTNur6AEQ398H9wlQxikjDBCnrCshcBizEaVfSCowG7+1DVwIHF7R
-	 heSCiNKaqIy9sDvLFrVWqNGv1+tObEynY04HSW3tGnO2yp3JSQbbkBog99gYohr+sh
-	 1moe0ZVfI3nuxWbY5/7gQawL9TgtMW2rmgED8CK7/KYTSI3so3nLIoSFLPR0oH1JsP
-	 +rb/C8tqvNyRUPTL/xz2j1kVpB/9jnGeGPxfyNcnyH6XVQz9tK9N3l9wipRMf83fu1
-	 i4tKTaRqGDI+ld7FYpK4/r6pM6avg17DM12Xer0SeBI++J4T7MEmP1/hWhDTcmCsXO
-	 y9w37Iv/+dFrg==
+	bh=VLxjCQ/V3hu9zmFyiDXIpJYQXG2hjp1jAhYDOevBJt0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=mOLkLcuxQrFplxDuy5gC7LBdERswBMlHPJTDMP56GymJXNfWuxEXSzQKycPe7lpXu
+	 IINbBdFit6JPCF7o/l44yZP4gbcechlzClj5OFgsv8X7R70AZuwNU62pMVWpKRVtvJ
+	 38uehgNDWqTy1bUu+Bl1gfuavg8b8I9N4w7RiDd7TQUphawTQoMll1fovHeVhtoioH
+	 AqAX3MJtfU09v1EKHQ978enHzxppnqjP9k7hivxTU2H1ILVlUAK2iiBX8QMX2769RA
+	 tngBqGuqLWsIl6vQml7FgWUVXtJpzbyGni8s/1AabwOEEyXtZNns9Fg8w83SKVs/X8
+	 ITyI5CMEnOK8Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 580FE56211;
+	by lkml.kernel.org (Postfix) with ESMTP id 9D3A156221;
 	Mon, 21 Dec 2026 12:09:44 +0000 (UTC)
 From: Muzaffer Kadir via B4 Relay <devnull+muzafferkadir.mainlining.org@kernel.org>
-Subject: [PATCH v4 0/2] Add Reset GPIO to imx258
-Date: Mon, 21 Dec 2026 15:00:09 +0300
-Message-Id: <20261221-imx258-add-reset-gpio-patch-v4-0-9ca08107e0f5@mainlining.org>
+Date: Mon, 21 Dec 2026 15:00:10 +0300
+Subject: [PATCH v4 1/2] media: i2c: imx258: Add wait after enabling
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -84,68 +83,55 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XNSwrCMBSF4a1Ixl5JbvpIHbkPcZAmaXtB05KUo
- kj3blpQBEWH/xl8586iC+Qi22/uLLiJIvU+RbbdMNNp3zogm5ohx4IrzIEuV8wVaGshuOhGaAf
- qYdCj6cBkUlkr86YyhiVhCK6h66ofT6k7imMfbuvZJJb16aqf7iRAQCFlVaJFXXJ+uGjyZ/Lk2
- 10fWrbgE76D1W8QgUPdWCxVJRxi/hWUL1Cg+APKBJayLrKCI9ZCfYDzPD8Alv+0mG0BAAA=
-X-Change-ID: 20260825-imx258-add-reset-gpio-patch-c438dd35f9cc
+Message-Id: <20261221-imx258-add-reset-gpio-patch-v4-1-9ca08107e0f5@mainlining.org>
+References: <20261221-imx258-add-reset-gpio-patch-v4-0-9ca08107e0f5@mainlining.org>
+In-Reply-To: <20261221-imx258-add-reset-gpio-patch-v4-0-9ca08107e0f5@mainlining.org>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
  Mauro Carvalho Chehab <mchehab@kernel.org>
 Cc: Ondrej Jirman <megi@xff.cz>, linux-media@vger.kernel.org, 
  phone-devel@vger.kernel.org, Muzaffer Kadir <muzafferkadir@mainlining.org>, 
  Rudraksha Gupta <guptarud@gmail.com>, David Heidelberg <david@ixit.cz>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797854982; l=1523;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797854982; l=881;
  i=muzafferkadir@mainlining.org; s=20260816; h=from:subject:message-id;
- bh=9BWzexv5cB6lxqV9nLVVHpOkMY48G6puYgDRc1VAU5U=;
- b=PtnP2Qi1uRf+HEBH6HGNTzqC/0prV5CkTSEi/CkU4BVq0YZg1oP77AbnJ+TUs1U3eeYNNnxG+
- rKfZjy77eLaBPusau2p5EBvZzWT/VNN4Nompu5EarD1EUEQwbYrhtd7
+ bh=g0l9zfCkxvzd0LTldQgdMQNkrErqUN9ETI2B1PKp5Lc=;
+ b=YGCfRqYe7pXfsK8CXtE8dvOubFhjpNnex/tyyqI+6G87smJc+Qo1GSvg6rcANzYWqNarF/eGC
+ 7pVG3uDmLvQAIU45Hg389fgAhr6Cyi2FxBKC9Mop4v5qwBAj0zTmkWh
 X-Developer-Key: i=muzafferkadir@mainlining.org; a=ed25519;
  pk=4zkv4suQ3cYcO4Z7CrV8JSSjEGLBGepUtvQCFjgnYIU=
 X-Endpoint-Received: by B4 Relay for muzafferkadir@mainlining.org/20260816
  with auth_id=954
 X-Original-From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 Reply-To: muzafferkadir@mainlining.org
+Content-Transfer-Encoding: 7bit
 
-I have a device that is not upstreamed yet (General Mobile Shamrock)
-whose camera needs reset gpio to probe, it is documented in
-dt-bindings but not implemented in driver.
-With adding it rear camera on the device probes correctly.
+From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 
+After enabling the sensor, a 0.4 millisecond delay is required before
+the sensor is ready for CCI access.
+
+Link: https://lore.kernel.org/all/apF5oxsCf7MJt1lk@kekkonen.localdomain/T/#md6a0411e81a2e3a563c935348f2fb4f3d52df64f
+Tested-by: Rudraksha Gupta <guptarud@gmail.com>
+Reviewed-by: David Heidelberg <david@ixit.cz>
 Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
 ---
-Changes in v4:
-- Fix order of power down.
-- Link to v3: https://patch.msgid.link/20261219-imx258-add-reset-gpio-patch-v3-0-73b646022b18@mainlining.org
+ drivers/media/i2c/imx258.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Changes in v3:
-- Tried to improve the commit messages.
-- Fixed indention of a line in second patch to fix warning in strict
-  checkpatch.
-- Rebased to next-20261218.
-- Link to v2: https://lore.kernel.org/r/20260829-imx258-add-reset-gpio-patch-v2-0-bfd27891e225@mainlining.org
+diff --git a/drivers/media/i2c/imx258.c b/drivers/media/i2c/imx258.c
+index 14a8089653b6..81b1e14320e7 100644
+--- a/drivers/media/i2c/imx258.c
++++ b/drivers/media/i2c/imx258.c
+@@ -1131,6 +1131,7 @@ static int imx258_power_on(struct device *dev)
+ 		dev_err(dev, "failed to enable clock\n");
+ 		regulator_bulk_disable(IMX258_NUM_SUPPLIES, imx258->supplies);
+ 	}
++	fsleep(400);
+ 
+ 	return ret;
+ }
 
-Changes in v2:
-- Moved error handling in power on to gotos as Sakari Ailus requested
-- Use fsleep instead of usleep_range as Sakari Ailus requested
-- Separated delay after enable and reset gpio patches as Sakari
-  Ailus requested
-- Link to v1: https://lore.kernel.org/r/20260828-imx258-add-reset-gpio-patch-v1-1-633972d2a700@mainlining.org
-
----
-Muzaffer Kadir (2):
-      media: i2c: imx258: Add wait after enabling
-      media: i2c: imx258: Add reset-gpio support
-
- drivers/media/i2c/imx258.c | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
----
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
-change-id: 20260825-imx258-add-reset-gpio-patch-c438dd35f9cc
-
-Best regards,
---  
-Muzaffer Kadir <muzafferkadir@mainlining.org>
+-- 
+2.56.1
 
 
