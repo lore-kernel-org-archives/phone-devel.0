@@ -1,93 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797866351;
-	b=Hwnk0w322eniNv/bmzSmbV3/x/jvFoOgmXCkZtTVYjlHlP/BOe566cCA4Nv8njJidORr
-	 UqFigdRw5LdFlTmYTuvgVOdez3Eo+OSB4pmaaQl8uGkw4zbMhhl7nQEojjEGuy8vOpgV7
-	 uEksbOR4omRl+qQjU8fk68yRHCapJrlWxU4Rxl/8bMFA439NZIMlDFNVEX3rOwtaUFCMk
-	 BayIHmdpgnAZHVhx+esndohnOJNdW0OMXV1D/krcck00mfqxiWXSzTGJutPWpJyOnqmkK
-	 9Y11NPlKjZDKPtjPUynpBlS3hQV8ELq7ZTjUgZoasim+2ygXQLfjebbyqDJ3vmunhig==
+	t=1797867446;
+	b=32Zgm34HXeO8tK97M+4V8iDbQsZizs9X7fjMHKr+y3pXgpmKkl7IEO/ab/FsCKk/r760
+	 q3KIsvsqArHVh5hmGtYGw3kT7DpB7vrvro5X6NveL/tJBwPPZ7mHp+TRECb3TKzrWx9qt
+	 xa/Sd/sRAM0Z8wQms0oYHMAEIUuMfEcFOa1ACamjMez3G4aACcLxB8QjNVQpaziyn1LXW
+	 5n1uko2QXPeh3bWTVUsznBbOxDoZwro6S98E/j5IAhZEIXMRJW/sVRcYe0uWe1zaqqHeR
+	 aujXevEBGrERmBYAkX2A52YXhJaa7922fV3ZRux5GULPmIooJsBLnx2crR+2i4oNSLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797866351;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=f/+1vecAZuBtVVyNIx8+0/F10/hhdCZT32frTD0ypsM=;
-	b=5icjJDbmkV4xeMJQPYqgUc4+fQfucE0269zWY2jucRE5AciFAsfeRdwXgbaBk8u8SojG
-	 Rs1Bb3+CF39auSBsU9joRmq05//scqnF6moto5r7UY1rbJhxRjs1lf2mQFTGEmCBY5Pn2
-	 yXwJG+qpmkhNdc7d2+HotX1NG94ORscYjU160+hYgy3PAgnOl4zjwpbH1wsscp4ueRSlQ
-	 r6eDpV7xLHLQF6fUBAO5TksmT9KKZEYrRMFaGW71soBQfhUsNL25tvLoJ5X+uk0M+AMVZ
-	 kzCx8QW77oS65yjQGP1gBfMfKr1zYlKoTIWt7OCsb7+jn687f8BeUmjmN0/PQ/xNJWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797867446;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=UYp3iCb3rFblqLSX6YnMI9RYA1PwzHir/MxRHRrnnsQ=;
+	b=qXPTo95FS4LoOcOY0CBwVxAUoS3NCF2V9TXC1ixh5ODq9cFgyhFOjVmNLnogtxJjGHKs
+	 s4i9sT331SHZQqVz/uanXpL1KXqjFFWNMbHDZWNz0xx9gDQD+n8RansF2br7BzkIUpprT
+	 Pe3tYqb/sBJ57/dhIiOvAp0Rb3wd4Yg32bMPUnoNRJrvPs3jMrUWkuumRa/cuDYgP8A0I
+	 nhruvhFO/WG5CTtgaz7KvSKGQx9aqBrReYQzu3rbYg8KlI55IU2FbwPi1ui8YBMJUem/m
+	 SyezJ6fmld90pu0b5WMVqN+XnNXm8MB3CVX4NTVYtzPV7g7NMw5ApJi7lVoUP7LHxoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kI9mhHv2;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=grRwXEZh;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8929B606A31A;
-	Mon, 21 Dec 2026 15:19:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8929B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEE4A606A31A;
+	Mon, 21 Dec 2026 15:37:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEE4A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kI9mhHv2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797866350; x=1829402350;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=f/+1vecAZuBtVVyNIx8+0/F10/hhdCZT32frTD0ypsM=;
-  b=kI9mhHv21VxcsFNbq7546y555ISWcAUDftqUvv6i5Xm+WneyOrQ4Dplq
-   i3f6pMdWFllW2Sbe7EOgaxe+wFmYvBZopPTnF8Clz1Bwid2oJtlN2b368
-   RFWT6rvCWXbcqjlu4ti4hd2jacHQ8RJTkQXPm5wI/LScyxY9WV8ozAe5z
-   rqXE4xAQsV39mOtpO8qAa3g8jh3ZAbzn8i1jlvrHwFPXCzkNCYMRM4HGi
-   JcP73qmNg5QIuVsQQcWq2ly3VgH/S6J4PFeq60T/lmZJxZebG220Jaifo
-   SCrPnqjGLbHXltr31uN1eXNKZZu77FBrFoBSZwVFhK4S/cYAt9B1rJ+ev
-   w==;
-X-CSE-ConnectionGUID: VgS0bYLmTaSLilBSD6V9ZA==
-X-CSE-MsgGUID: u28dnRNNR/euZintWIqNnA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6920960"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6920960"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 07:19:10 -0800
-X-CSE-ConnectionGUID: lZNKB6cYTryzyCGCYWWmKQ==
-X-CSE-MsgGUID: iMWYAC1ATF+D41mLsukIeA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18841140"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa005.fm.intel.com with ESMTP; 21 Dec 2026 07:19:05 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id AAEA099; Mon, 21 Dec 2026 16:19:04 +0100 (CET)
-Date: Mon, 21 Dec 2026 16:19:04 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Andrey Derkach <gabin278@gmail.com>
-Cc: David Heidelberg <david@ixit.cz>,
-	Alexey Minnekhanov <alexeymin@minlexx.ru>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	phone-devel@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH 1/3] usb: typec: qcom: gen1: Report a partner attached
- before toggling
-Message-ID: <aylDaN-fT7JreoI8@black.igk.intel.com>
-References: <20260926-typec-v1-6-31adc19f32c6@ixit.cz>
- <20261221093520.3310571-1-gabin278@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=grRwXEZh
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 6AE0653409DB;
+	Mon, 21 Dec 2026 16:37:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797867435;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=UYp3iCb3rFblqLSX6YnMI9RYA1PwzHir/MxRHRrnnsQ=;
+	b=grRwXEZhv6LazgJNHnDJHfMVjkJqkEAwd9Iw+CmPznX+OpvE41Hw6DdouT0FxDy7gibIso
+	x8uDThgQo6dr1lgR1P/94h0fq77biD+RfOKzE2IcqSRoBYnhzuNvKYfpe/rQRe/+RWDsnA
+	VZMMvZ6iIeS41tMqlcarRW2zQYMlUmU=
+Message-ID: <59212132-b777-41ef-afb4-eb9c3571086f@ixit.cz>
+Date: Mon, 21 Dec 2026 16:37:14 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -97,44 +60,119 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221093520.3310571-1-gabin278@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] usb: typec: qcom: gen1: Report a partner attached
+ before toggling
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Andrey Derkach <gabin278@gmail.com>
+Cc: Alexey Minnekhanov <alexeymin@minlexx.ru>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ phone-devel@vger.kernel.org, mfd@lists.linux.dev
+References: <20260926-typec-v1-6-31adc19f32c6@ixit.cz>
+ <20261221093520.3310571-1-gabin278@gmail.com>
+ <aylDaN-fT7JreoI8@black.igk.intel.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <aylDaN-fT7JreoI8@black.igk.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 21, 2026 at 11:35:18AM +0200, Andrey Derkach wrote:
-> gen1_typec_start_toggling() disables the Type-C block and enables it
-> again, but a PM660 that sees a partner across that keeps CC_ATTACHED and
-> raises no interrupt. If TCPM already saw that CC while it was not
-> toggling, it then waits in TOGGLING for an event that never comes: no
-> partner and no PD contract until the cable is replugged.
+On 21/12/2026 16:19, Heikki Krogerus wrote:
+> On Mon, Dec 21, 2026 at 11:35:18AM +0200, Andrey Derkach wrote:
+>> gen1_typec_start_toggling() disables the Type-C block and enables it
+>> again, but a PM660 that sees a partner across that keeps CC_ATTACHED and
+>> raises no interrupt. If TCPM already saw that CC while it was not
+>> toggling, it then waits in TOGGLING for an event that never comes: no
+>> partner and no PD contract until the cable is replugged.
+>>
+>> This happens when the port is registered with a cable plugged in and
+>> the CC comes back during the port reset, for example because the
+>> charger driver, which probes right after the port, rewrites the power
+>> role command bits. On a Mi 9 SE it happened on both reloads of the
+>> driver with a USB cable attached.
+>>
+>> Read TYPEC_STATUS_4 after enabling the block and call tcpm_cc_change()
+>> when a partner is already attached.
+>>
+>> Signed-off-by: Andrey Derkach <gabin278@gmail.com>
+>> ---
+>> The change from my 19 Dec reply to 06/12, as a patch.
 > 
-> This happens when the port is registered with a cable plugged in and
-> the CC comes back during the port reset, for example because the
-> charger driver, which probes right after the port, rewrites the power
-> role command bits. On a Mi 9 SE it happened on both reloads of the
-> driver with a USB cable attached.
+> What are you referring to here? You should give a link to the patch in
+> lore.kernel.org.
 > 
-> Read TYPEC_STATUS_4 after enabling the block and call tcpm_cc_change()
-> when a partner is already attached.
+>>   .../typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c   | 15 +++++++++++++++
 > 
-> Signed-off-by: Andrey Derkach <gabin278@gmail.com>
-> ---
-> The change from my 19 Dec reply to 06/12, as a patch.
+> This look like the kind of crap that some of the LLMs generate. I sure
+> hope you have actually compiled and tested this. This patch does not
+> apply to any tree.
 
-What are you referring to here? You should give a link to the patch in
-lore.kernel.org.
+I think it's against this patchset. I would consider it more like a comment, as 
+I rather read patches from LLM than the human-hardly-readable form of expression. :)
 
->  .../typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c   | 15 +++++++++++++++
+If QCOM guys will check this change make sense, I'll just incorporate it into 
+the patchset.
 
-This look like the kind of crap that some of the LLMs generate. I sure
-hope you have actually compiled and tested this. This patch does not
-apply to any tree.
+David
 
-Please start again. Use git tools to format and send your patches.
-Don't forget to include a proper changelog. I would also like to see a
-cover-letter since this series has multiple patches in the series.
+> 
+> Please start again. Use git tools to format and send your patches.
+> Don't forget to include a proper changelog. I would also like to see a
+> cover-letter since this series has multiple patches in the series.
+> 
+> Thanks,
+> 
 
-Thanks,
-
--- 
-heikki
