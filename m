@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797828922;
-	b=2mUQhhgEu0edsXLG7dgvrM1Rdw1Eavmi5oV0FLIWPeeDBCsQDU57TO1960uZv4kSthYL
-	 QX2Q8OqIc9YdApGikReJrHdgbtJarXX94+aJzHGLRdBon2nsTwRxWQ9WE14ObhgD1i+ns
-	 3tNhVLJKnI96a9rfHtzTp/hTFkCs9cc41h88V5ht3ziFwP/KlFg9d4qJED75mia5oMg1s
-	 3syoZMrkQntHoux26Ku/dGoXOQYanPoJXPBkk6BfwZrhqwCCf84akNjZb51oIQB2fT7NR
-	 oS+JeOtDGVbzJDUOSz+ebepUWUfHT9SKQhwGsJTSwy1mts2wjA3czFve4p/DYXrIVKw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797828922;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.215.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797829621;
+	b=B9cBfPZevEizzHjurSbpxrZHwUn2E+iJqelfCBqxGfJnd3pp9OuzizYFqROT6u29Abtp
+	 KFLfs0S14tw7BumtnKDaw0Sc5MGnTzkRKONZGtk5Ior0JDz6Tb2sYpc+c+TmdqJ27PoQt
+	 LnO1Q/Vm8LQyAgZJxJ0NYEqh1ql/Kq/0tLcwJJ/3+Zd3F2ovJli7Z9EkTSEBN45R2YZhR
+	 LJQC/+OsF/wFJuAPCOtGZ216MqJ06Kht3Q31MBEldsZyr6XFsGOAq2DYJlnw2dYkC9cKM
+	 kgDEdmryBb5IgE87t+9AAmwJuvy/m3nZR3k1ulHHQGI+qwc3ojhQIX3LFGp+uxrB4VA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829621;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Pn6BmAjVFuqvMVf1mgnwpIGI7+9G/8y2UXglHurBUho=;
-	b=I1KVskU0QTJWg9DKL3r3PtpLDAdRWTNCJ8+9BP8q0/QE1UJenoKQEQazEfbQ81D+kRdR
-	 JAuIzoxTmygQNXheVSIiVc/I75UZ7gR9ne7g83Jc1RXDLipcy61W6XoHwP1dgpNYyaoKy
-	 s1Eu9f8IWwPL/d0YgB9+xtI1m66b79UfhOYU0+EzOrCasGES6ZK02RX7h8Fk6KQsvDOXX
-	 +Xppp1B6E+xaIXrwnzmt2iBeB0hTbUqQGlSWC26BwLUJNKCTAUqiZdVgrtKauY0/RREPu
-	 xIkCECq9bT4lNDUQ4Z8tpsvNc7194vjEV/VgejrETVGQtbIGONzFCUopCz1uBpRCKWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="vZXJ/e0Q";
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=EmAXoPnvcgaijvo1Bkiv5ga7XKweRu640SolkpPzT3A=;
+	b=4ka37WS1cHSP6ShqFuFJGUhLN6jwMWEc32/eIi9LgCmHI9sT1EA82gs4UNsT09FLO4rI
+	 poXXyThEiQVqVm4jd5buMR2Bb8pBeUwPhx4zsWnB7u3BaDy+nbUpnSEenGSINXKRs73qy
+	 CZ49kWIBEDM2iKpqthpTQ2JkFQgToJfdbvMe9U2OIh+Gkv9mt96DR/o0foZPXZ7nMwUX5
+	 W6xMfnehBkOX1vjkl9jch0yjBvNbLJBVvBAuIaCrLDncPBBZKKl+H4J3yxSApDn7Pn5qu
+	 wz3GVW9f7aGszPMM+pBeW1yeh9nw2WengKECrmM7S3K+IaE0BFLsle1LCB1wVXKEOhw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V++xSQ5A;
+	arc=fail smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D20FF606A332
-	for <phone-devel@vger.kernel.org>; Mon, 21 Dec 2026 04:55:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D20FF606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA75C606A333
+	for <phone-devel@vger.kernel.org>; Mon, 21 Dec 2026 05:07:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA75C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vZXJ/e0Q
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38abd922fc3so873183eec.0
-        for <phone-devel@vger.kernel.org>; Sun, 20 Dec 2026 20:55:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V++xSQ5A
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce1b9b956ecso1963243a12.2
+        for <phone-devel@vger.kernel.org>; Sun, 20 Dec 2026 21:07:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797829620; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jDvIHMhGP7Iuesx6QmDJRb7DTwSjc0cSpXiyoJn3EdNBvebMY9GVI0Nd7hEnAF4bD3
+         NuoJH/etcX1HSzRU3IgT68zEVll2OTFvSEUPMCwwFdhCtBTW1YKE9fGPPywOaZ83Wlny
+         +uFA58LfMgFk0gPE74qb2ISxH92Dd6oacS5f7+nfx/oiRFPNnR7be2SrP5JCt/sEa/y3
+         7DlwcGWcJ9xyCfmJfg5oLG9qnT0px0UldWyBicJM4o8sQO5ho1Z7XbQjxmbAonS0MYvP
+         dW0asW8SCQiDzla9u9iN+ZkqGj1sBZAx6be0HCaw571pfPwQJ/xLIzTHd6J/jYYvRTpT
+         K03A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=EmAXoPnvcgaijvo1Bkiv5ga7XKweRu640SolkpPzT3A=;
+        fh=ShYYLqCTraUDeOmrB7LX7g63gOXQyRblwMPFhHHjg0g=;
+        b=TYY2q17jQOs91gAaaYj99+SIBtIYMlSliSU1W4dDYNnUXmJmaX+xpVAiiNc3XLXCN3
+         Peovf/LVJxrCVIwQrJaN0KgifndBCCdm1lx+bg8gG7dBt2fMDGoqZ1cXibkt3dVU5ULA
+         Gxk6Ib5EsHMBDrB+3Jzh4P0u0id8qe0xNV5yRJGXsR3uR+nSH57Gncx0sT3HRNtht+Mb
+         oCx3d17qVc/r/Is8iPDEFcRbwDq5FiV6P/ITgrcoOSJlR/HEJiYyH0fsicrOh2I1j7Gg
+         UKFD+cd6z70WXSU4k2MPV+M2X5NT+VmztUukeiAibHfIZZPSBIzVOsRZGIiimcManC4+
+         U/zg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797828921; x=1798433721; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Pn6BmAjVFuqvMVf1mgnwpIGI7+9G/8y2UXglHurBUho=;
-        b=vZXJ/e0QvmmeGsNmzwoXueM6kKdtisSRXDRHTAW4vBvG4UUODR/g/xL2p7Oskt5M0M
-         lAVKEg2qjo3SmLcRjbVibINmRrhTrveUafwY/ieCy3auUik34ZbVf6ASWdOpINyrQVJA
-         q/z0GSbttQ/Y1cs9YfCcZJBo4rcPBkimw27eq9M/zbITc9jE2lNHVvDnw3ie6q4B4Hyg
-         YiwZI9fGdVOTldcqZobP+bvhKe1zD0GrSVqlqmaRAvzk47lxBLXEVwrgHU36CpBCx/qm
-         Kj0lecMlYntJwFboEDCQpq5uYFq6qIDOI36JaimvG0GpDxBpsTE8z3eDVtSETXzNZU2g
-         mnXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797828921; x=1798433721;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797829620; x=1798434420; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Pn6BmAjVFuqvMVf1mgnwpIGI7+9G/8y2UXglHurBUho=;
-        b=N9/6pCaXJPqj33JHpl053VhJDmWD27ZnY4yOVi97eOvisFQStmHE85VBg82+fzxKsj
-         gPCL6VNOqZxjyEYKHVV0Jgd+Ok4j6bW9z2Xet2/abfMEOBSmIUCRdtOq3cbchaUl8zNG
-         c8uSJOwCu6pLL2DdkvOsvKT6n8wnFUvP5z82ZUDYm1EEwNfyDyCz+VwkNFtQW9YO6Dm2
-         BGdeWY/jvO83E8qguJ3I3z9RhYGKhY1H9btRuuo53yokx0VDMm7G7LwxybfaO2YaUWSK
-         +qhLpLDaIFtEMOfjbCS6ni8lZEakj3SX6MHsN57hsomdtFbUMpZizfQ6CAM+5FQ3H/OT
-         ddYQ==
-X-Forwarded-Encrypted: i=1; AL+hErGO5LavE8/gdBt3W0qBkTvohGpeJn4zmCSdVf0AqCq9LuE9SDEOnSttNw7QimjHmjOoI4QMv6QxlmEvgA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmzI9RnhNcg5GmK2JgnzQMfGoNGvB9AweE79tL8lJFyzY09oqq
-	vL11LIkQ+2KOxtifG0W1kMQ5kY0Ug7XpkQp7daAMepcV6FK+yLDjz7Ykt412qbh9GZg=
-X-Gm-Gg: AZFdTZdLm2v/6eG9ResGtxOd1fcygMRqoZsfqfy1C+yw6O3ax9Y+WOPVftqEAhPi5VP
-	tLIHRo/FAckvfYFYFWrJWbQdw6nM91sPfdPMbfh/bNvmbkIRHXQyPGN0HV6/hlVXZ/M7A8OXSCb
-	czsXkRR+rUB9F+r4zDGTJD98NtsbjiHcgmrQ69FIVxT/YJNz7JvgYu5jScfVeitI6bKTPXb5iJ/
-	L8lD6JUO30I0r0tKgLEu/ezIvVNglZh4A8ZrekQ4FsK1aRpViBJeTTtnbh2swKSWJ+VtVcgaiR+
-	DlfMskGdh2dfiX03415ms+EGVN1EIFgvw77anOzpnqSceySVJUqCsWXg9An2MIs/P+OwIRMit3L
-	hNW2XOyleljYckkraR9rvK0RjYJedBg434vgIihwrXuRRkT+m0bSDcPJvyMd/X1HiA5j6HKCRO9
-	pIALd6VZxBCqOwHUK4PR0N+jvZyp1/tXOTSaSexv3IbFIFDRw7zf7ioRaas8TQZ5+2ouBfzE4rm
-	3mzCaiOsz6QGIE799GAoqqNDPQyVqp6bERwU1bmLrNx7wW5QtRUtJ3cL2jSOzh8FrqL9R5Ytmg/
-	o6QlBJPZNga8ZFQkcZ3S4dfHbodrevIKjlRLBSSBKyNBIhrLK2k=
-X-Received: by 2002:a05:7301:2f86:b0:376:13e5:e8fe with SMTP id 5a478bee46e88-38a99f970e0mr7521437eec.3.1797828920747;
-        Sun, 20 Dec 2026 20:55:20 -0800 (PST)
-Received: from localhost ([122.172.87.76])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a392856sm20107016eec.23.2026.12.20.20.55.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 20:55:20 -0800 (PST)
-Date: Mon, 21 Dec 2026 10:25:17 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Venkat Yadlapati <venkat.yadlapati@yahoo.com>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-	Rob Herring <robh@kernel.org>, linux-arm-kernel@lists.infradead.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	linux-mediatek@lists.infradead.org,
-	Hector Yuan <hector.yuan@mediatek.com>, linux-pm@vger.kernel.org,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Subject: Re: [PATCH v2] dt-bindings: cpufreq: mediatek-hw: Add MT6983
-Message-ID: <ayixNQ-I4h046gQ9@vireshk-B250M-D3H>
-References: <20261213-aries-cpufreq-v2-1-f4e95be54491@yahoo.com>
- <20261218-idealistic-bullfrog-from-valhalla-686023@quoll>
+        bh=EmAXoPnvcgaijvo1Bkiv5ga7XKweRu640SolkpPzT3A=;
+        b=V++xSQ5AOUOnRtDX9cebad593MSM9HpalSr9NT+IbUFNj7sL09lqkOK6nEOieP/XVn
+         QqxpRHsuRUfhXTL/xmX/+qAyscCl+WIQIcLLAM4QZXvoRdobFIsQVl16OBKXalEVqyhv
+         3W5LqnV6lED7LGljj8EI3w8jEIYnx7Aelel5GTNjw8sqncWrscEoyc9pajjolpenNyUh
+         +DhgMi75RCt9SrRHhaJO5q3i9ivbBolosK3qSt+QYeZYxxbOPmZfRW7TU/toDQHqvh1M
+         Gwnt71bTaraCvIALni8DY3P3IT38ejmt0JNwLt+MC/JCUik1vcYxRAZElE9Ql1OF4VC7
+         xbOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797829620; x=1798434420;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EmAXoPnvcgaijvo1Bkiv5ga7XKweRu640SolkpPzT3A=;
+        b=Peo/u2rjdT8XGsgvC3wbKZRNHhxPBwPIM49irgptHCM/ZWE2VOU8bOyLXyxVi6k9Wz
+         e6vguKDXxuyLniDLBPtAEATB0h0MkP92LW9FirlOyO3dgd202vmUVYfGYwFmLPJM4HMa
+         ViATxi8fn1bTHLpF0THfpIU1bBMx8BEu7SM8/2LBp5uLRbODxSB/v7i4w23IxUgJxK+S
+         bycjFDjCcGI8oYUprjyv8nNrGoz62JVlQreH+vS6ljLEfBOyMKlGWJfr7IZL9EJPFEmi
+         D7o/ys+D8w13N+ZuNRJo5d/pAhhFTYA0yO0KiZ3EspKdvXMSzuWP2C9aoT5a3qIMBzWg
+         vCsg==
+X-Forwarded-Encrypted: i=1; AL+hErH2oLgUkVKN55Wp6d3ijhIJ2G647GEPehR2L8mRoP2nUMsxBVpmINdwFdHJOB7+F1/VETh3IEglZK6QdQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVUTJxZvO92zgZS8nv+zYiajVJQpwp73Lzs8zFXzWePpUEX9Zw
+	7VvP4oSU7YWzmhmuM5fZB42R0K32w3z0PalSROH+sdMNFCisOLqr5u5RXnSdNcFmJOZbj5ZUZAy
+	sBYsC9XDShBVY9bnWIYqi2fnSmmJJBJw=
+X-Gm-Gg: AZFdTZf5g/Gn/pdJMqas6+1Wi60j3YJMbrv5lx4Zrr5tfvvoTOeNKJHy64rJCP9gzn/
+	6RM6kanfyTv/C+nCaKHHC6oDh9I7Rbzx057mmc7nYY0e3SZO4h+Y1y3PD1Ncp6zbOQso9Zf68L+
+	cRuc/Gr/30X8PhOYBafu6vgBZWyASZlz72NJ3quVmNH78XMM1OSyvU6IQELXAv8XieuqCJ6vNJP
+	bYu2eP1vgzgKn1bSt44oUu39AiB/AeBDpTKF8qIx7s5FKBl/aXyNH4yBsvXD2Pc8zXQ5dPlyI4w
+	upYmL7zfSBqbYe7vEgML6Mu0GVeWpMjq6ImbErcF9V/WI8uR8X/igJA8Z7TCkTsdGeNcBAguxNl
+	tqjo7DEeXBHbUoDqt8F1FD91ELH5AH8l8C9JKM+DNN3quS0XM3Ztbp2vDP9RzoV++VvN0ZzrQ9C
+	EDv50gWSlkE27nl0AE64vpdTmSvaICGC7ROJIk9MpnCWX3cfPkU0ZDrx7qYbIIgly9TwmPiQ==
+X-Received: by 2002:a05:6a20:10e1:b0:426:56f3:90a with SMTP id
+ adf61e73a8af0-42cb399a957mr4945480637.2.1797829619950; Sun, 20 Dec 2026
+ 21:06:59 -0800 (PST)
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -106,39 +104,40 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-idealistic-bullfrog-from-valhalla-686023@quoll>
+References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
+ <20261217-aries-audio-v3-1-d756b6ec56c3@yahoo.com> <CAABR9nEAuzR=4fW8y_Z9PGHgq_JuEyFecj6B4YVT0dDLg9vCQg@mail.gmail.com>
+ <20261218130249.1221076-1-venkat.yadlapati@yahoo.com>
+In-Reply-To: <20261218130249.1221076-1-venkat.yadlapati@yahoo.com>
+From: Bui Duc Phuc <phucduc.bui@gmail.com>
+Date: Mon, 21 Dec 2026 12:06:48 +0700
+X-Gm-Features: Aa3M54r8ioGfjmdSd6dcQH1b4qys2k_QjP9hTMuxtMdeopIchIlmUscqmfpusrA
+Message-ID: <CAABR9nF6EEUwfVK62T5nqZy42Dvur9u23bFYq1Mo+gQjmVJJqQ@mail.gmail.com>
+Subject: Re: [PATCH v3 01/16] ASoC: mediatek: mt8192: Skip audio pin states a
+ board doesn't define
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
+	Chen-Yu Tsai <wenst@chromium.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
+	Stephan Gerhold <stephan@gerhold.net>
+Content-Type: text/plain; charset="UTF-8"
 
-On 18-12-26, 09:43, Krzysztof Kozlowski wrote:
-> 
-> On Sun, 13 Dec 2026 22:20:37 +0530, Venkat Yadlapati wrote:
-> > The MT6983 (Dimensity 9000) has three CPU clusters, Cortex-A510,
-> > Cortex-A710 and Cortex-X2, each with its own frequency domain and its
-> > own register range in the CPUFREQ hardware.
-> > 
-> > Add a compatible for it, with the generic one as fallback, and allow it
-> > three register ranges. The other SoCs keep at most two.
-> > 
-> > Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> > ---
-> > I used an LLM-based coding assistant to help write and split this
-> > patch. I reviewed every change and tested it on the OnePlus Pad.
-> > ---
-> > Changes in v2:
-> > - Add a mediatek,mt6983-cpufreq-hw compatible with the generic fallback,
-> >   and allow the third performance domain for it only, instead of for all
-> >   SoCs (Sashiko, Zhongqiu).
-> > - Link to v1: https://patch.msgid.link/20261213-aries-cpufreq-v1-1-301f6418863a@yahoo.com
-> > ---
-> >  .../bindings/cpufreq/cpufreq-mediatek-hw.yaml      | 23 ++++++++++++++++++++--
-> >  1 file changed, 21 insertions(+), 2 deletions(-)
-> > [...]
-> 
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Hi Venkat,
 
-Applied. Thanks.
- 
+>
+> For v4 I can catch a typo where it actually is, in pinctrl-names: at
+> init, dev_warn() for every entry that is neither a known audio state nor
+> "default". Would that work for you?
+>
 
--- 
-viresh
+Sounds good, please go ahead with v4. I'll review it after Sashiko
+has had a look.
+
+Best regards,
+Phuc
