@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797937000;
-	b=D6Zs0lRSDWyPFYLHkwwzucr0pWiQYjI87e2gc0XruvaKMVJcF77ywvT3iHg/eSfM9V+U
-	 LzByU/qxuCl6LMegvUC06fNJ1mZfcd/nasGckfSK/dH8FHOhjeU00sHnRmIaIDj93uHoZ
-	 /gRlOopmJb2SMCe63UxSsy/3Jg3k56D7dJ5UT1xmp7dX0WtlIq/suzJN8Al9Xnkugzdx/
-	 JMR55+CTYUIizIQeXncVsAPagt80tCQkjAKl0nRbxwYQmqnZyuTXz2QuWOpLnIHfB9Alf
-	 8r9CJ9HiRQovbTeVn7qaUBFXZWuWI4350WXfJvdHbrIVyh7IxMlvim0Tc+QeKA2viLA==
+	t=1797937058;
+	b=gH5QDmQhTU5+2f/+JJuAxA7tTXCLFLWrK02mieg5aWpP1Y2zlFoEfveEB6+hG0HYrcXN
+	 kjuR2Kx1PFnXFDgnS7hF30zXQ8zBzQqPvQ0oMOiUP3csIWhJEamU3hmVMtA4QHnhdyddV
+	 lKOtuvr5yR6F5dtBwQT4AqEicWGI5MURNUWF08pksyy9iWidouxBS5zHcwFBBZZSmL+/c
+	 5InR7V5lLgrAYiJNRZjsTKMrO19Tqv0MNsuKMleev6zCRXtAEb+9OO+tL4X/HVgiGtcRc
+	 k4jOghFbPtQIv3caG0F9ePmBGYaa40ZWpLyQGofmFx0rPGfC37GViLEgR3U11RPElXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797937000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797937058;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=s5ZL614wrOeRyMVxKWOEkXbo5+LSxRscBW6XinzJMNY=;
-	b=YgGFh56lqXE2w3YMfDkGQv9c2MB8X+QzpPYiNvzIjgLwWeNdhMP0zYfVRzKdjdanr5cf
-	 PxBytP37AGqQC0FxphU3MTTWOdyowpSUl4GXtrFmgmXrg0RWD3ZLPRTCd6cH3ll+S05V/
-	 HfCAmQIZlcT7rMIqnlhsNm5SirvyW87eGzKaTmxIOXUeG66rgGXPtxHba607hi9l4dgQ6
-	 30O9a6Zd+lBvA7HJnHAaYTgheP7sQ/ZzD3sbV5EAFri70OXFCTvzaZdRsHDHbHfMw9SQU
-	 NcL6KvWk/7dW+6Ts/TQZPH2+laRrAprkAwgQ5dxwWm1K6iT69+H534Fpl2xFA+2rNcA==
+	bh=4zWGUMeYjTIUd1Ys6Oh+E9XZSP5qbydhvPLnTW6ALaQ=;
+	b=QdpRDGQiau2Tv7f84Zk7iv5BS+/74BGR31hJuk6sTZI+X2NdktUPhQn9tBOy/mKAglrE
+	 xzUaqWAv/tHMOujlkpBcikyip6UFRjF4Zsu3CdvHPuiO9dX3BawIUXZDKxvcyWL77Ibk1
+	 NwRz10xgV3/cbxm4yWlY2WR+QlVYhCJfLJ8xoijxHO6ylqhKBrqazHhydw8pqc1hDrwNN
+	 1EzCP+v0huMBtW3wh7M1yoKmbUmJlPGLfSm/udyOW3Fy9UuP9SVNpcWiOzNrZKorlXLVr
+	 pPCY88T+NUmpK2sNV1+Xiz0NS1phe0X9WF7eBm1RO9rw3VolxWXtVLEnoRcsAMPJlUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axEjYFKP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWuSvqO9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 983F6606A691;
-	Tue, 22 Dec 2026 10:56:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 814BF606A31A;
+	Tue, 22 Dec 2026 10:57:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axEjYFKP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAEEB1F000E8;
-	Tue, 22 Dec 2026 10:56:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWuSvqO9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96D2A1F000D9;
+	Tue, 22 Dec 2026 10:57:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797937000;
-	bh=s5ZL614wrOeRyMVxKWOEkXbo5+LSxRscBW6XinzJMNY=;
+	s=k20260515; t=1797937058;
+	bh=4zWGUMeYjTIUd1Ys6Oh+E9XZSP5qbydhvPLnTW6ALaQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=axEjYFKP8ogJZOtcij9he6l60HVKNOyOVeoWA3ie9PJjz0EUVEPk0wnxZIl2RoWwi
-	 aJcgmX8MluSOLrMm7K7boRfs7E1lRU3NDJTfg1/ic4PSSayd+LQeDSCmvkRO2p/CcR
-	 r7QNFyjrs4gZs2WKNcsCEn99FlAikQCsHzLSypRipsbMzIWpLhL3Cgbx39PJTW7mrn
-	 QBEsSEdsz75wXXCKDGzwkotorDjMBy21q1ucR4zYOFCe1wymrYsJEkTUnY1WEanG+T
-	 mUTMxSAXeaPRb1SSKvHxqhcPDnyV21fYRWukx2c0zoL89oJkERSuKepiVRZxEpSEAk
-	 6RZQs+cSDGsrw==
-Date: Tue, 22 Dec 2026 11:56:38 +0100
+	b=ZWuSvqO9qcp+ZcuGbW7Vm6t1kI1Pgrb6/8tLMyfH9ds7JAT0UszyID/0lsw6BWhWv
+	 cAkxSVoSwtBG1Yfk932FuVCi2Mv8uMb5Ac8gcdzmH3kIkuXH9d9oaAZ0eA6ddN1YY6
+	 oObeiBFiB4yO4bBS4K3zvQ2Zy4LWtjWCgA4xIf6ccOyPKulL79fdoDpXwDZrz3LwSG
+	 eX+OZLVW5wn5jbEDVdrLsmnVv3iKpEP8COmtWU8YJ2VMpiqyX2xJfCdTXgOXlZwoaD
+	 tt7SoXDCwJmYgOy6foFCDb109Uzh5fWKq3SASOHFlmHhdAfXOSjcBnbzEY+SxDSAof
+	 wnMs2W/IiOJ0g==
+Date: Tue, 22 Dec 2026 11:57:35 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Luca Weiss <luca.weiss@fairphone.com>
-Cc: Dmitry Baryshkov <lumag@kernel.org>, 
-	Maxime Ripard <mripard@kernel.org>, phone-devel@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	Robert Foss <rfoss@kernel.org>, Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
-	Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Lee Jones <lee@kernel.org>, linux-kernel@vger.kernel.org, 
-	David Airlie <airlied@gmail.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Stephen Boyd <sboyd@kernel.org>, Simona Vetter <simona@ffwll.ch>, Abel Vesa <abelvesa@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, ~postmarketos/upstreaming@lists.sr.ht, 
-	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
-	Bjorn Andersson <andersson@kernel.org>
-Subject: Re: [PATCH 3/8] dt-bindings: vendor-prefixes: Add Pixelworks
-Message-ID: <20261222-resilient-pudu-of-prowess-9461b4@quoll>
+Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+	Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>, 
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, ~postmarketos/upstreaming@lists.sr.ht, 
+	phone-devel@vger.kernel.org, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, 
+	devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 8/8] arm64: defconfig: Enable Pixelworks PX8618 DRM bridge
+Message-ID: <20261222-daffy-benevolent-panther-b06fad@quoll>
 References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
- <20261218-px8618-v1-3-ec6569ea3b1c@fairphone.com>
+ <20261218-px8618-v1-8-ec6569ea3b1c@fairphone.com>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -69,23 +69,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261218-px8618-v1-3-ec6569ea3b1c@fairphone.com>
+In-Reply-To: <20261218-px8618-v1-8-ec6569ea3b1c@fairphone.com>
 
+On Fri, Dec 18, 2026 at 05:39:46PM +0100, Luca Weiss wrote:
+> The PX8618 is sitting between the SoC and the panel, like on the
+> Fairphone 4 and Fairphone 5. Enable the driver so that display pipeline
+> can probe.
 
-On Fri, 18 Dec 2026 17:39:41 +0100, Luca Weiss wrote:
-> Add Pixelworks, Inc. to the vendor prefixes.
-> 
-> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
-> ---
->  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Looks incomplete, as Sashiko pointed out.
 
 Best regards,
 Krzysztof
-
-
-
 
