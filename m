@@ -1,56 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797867446;
-	b=32Zgm34HXeO8tK97M+4V8iDbQsZizs9X7fjMHKr+y3pXgpmKkl7IEO/ab/FsCKk/r760
-	 q3KIsvsqArHVh5hmGtYGw3kT7DpB7vrvro5X6NveL/tJBwPPZ7mHp+TRECb3TKzrWx9qt
-	 xa/Sd/sRAM0Z8wQms0oYHMAEIUuMfEcFOa1ACamjMez3G4aACcLxB8QjNVQpaziyn1LXW
-	 5n1uko2QXPeh3bWTVUsznBbOxDoZwro6S98E/j5IAhZEIXMRJW/sVRcYe0uWe1zaqqHeR
-	 aujXevEBGrERmBYAkX2A52YXhJaa7922fV3ZRux5GULPmIooJsBLnx2crR+2i4oNSLQ==
+	t=1797907138;
+	b=GrrX0ZYbZVfRQdt33Tp0w7J4r3yFv/xdtPG+z9ByBiC4L21tHTqLCc+6UQ4incZGjsZH
+	 W1WYlDaS2QD7ODCYubIMCX+ebp6IchR0vQrl/YeYs7nvbUB8ffS74sWoMqnotyLCVdWp7
+	 JhwJtTks8VwpajdoI9k8k4qZ+A44F+XE3O+M0BmDeM5aG69e7lfxT2q2dceTE4UCS7KGh
+	 Gs/TJd8DzitTQ2HDRS4/k6SSC5OmPfOST3z6iUopGw6sJEzVqbV660/88FL/eHRraAksn
+	 iRo7UaZnzHulNr+GwNntKLpkV0dc2q4nTjTysUf7Ntz1OH+wvuNm4DAKZIbTUbqIMJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797867446;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=UYp3iCb3rFblqLSX6YnMI9RYA1PwzHir/MxRHRrnnsQ=;
-	b=qXPTo95FS4LoOcOY0CBwVxAUoS3NCF2V9TXC1ixh5ODq9cFgyhFOjVmNLnogtxJjGHKs
-	 s4i9sT331SHZQqVz/uanXpL1KXqjFFWNMbHDZWNz0xx9gDQD+n8RansF2br7BzkIUpprT
-	 Pe3tYqb/sBJ57/dhIiOvAp0Rb3wd4Yg32bMPUnoNRJrvPs3jMrUWkuumRa/cuDYgP8A0I
-	 nhruvhFO/WG5CTtgaz7KvSKGQx9aqBrReYQzu3rbYg8KlI55IU2FbwPi1ui8YBMJUem/m
-	 SyezJ6fmld90pu0b5WMVqN+XnNXm8MB3CVX4NTVYtzPV7g7NMw5ApJi7lVoUP7LHxoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907138;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tY6DiFw+rotEEEqp+zSfG/p39W98TexoQ/3w63QHSsw=;
+	b=syGm/oBKZeWDyJqm4CXeSCn5F4kXZZYw8n/lOdF9cx1DUhqDm7KXTzog080U/I4DQEvd
+	 8M12r7oMlaP7X/jKWhQlmifAu68kb7uUFSpYsF/R7BDE5eStt/Gp5APOUSjVfSR770Zca
+	 I4Rw+8BZRFQdbPD4HSuBdmmoflR/79zWmZJW7Sv2GLLghwS42JO/0XG+W/3r7ldp+BKow
+	 OCtfewNM3FAXZsfFr/PrKS2nE1Qp0W0rjOWUtdjiXN6baPBY+esRvA7HMZq77LX0/ibuM
+	 0gN9JCpCQTRJ1t+VGdXRw2Z/3qA/a320qFlJEa/PyuiixeAef18r5E+VKWY+kPkeOQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=grRwXEZh;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lO6q9/xo";
+	arc=none smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEE4A606A31A;
-	Mon, 21 Dec 2026 15:37:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEE4A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 835C9606A336
+	for <phone-devel@vger.kernel.org>; Tue, 22 Dec 2026 02:38:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 835C9606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=grRwXEZh
-Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 6AE0653409DB;
-	Mon, 21 Dec 2026 16:37:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797867435;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=UYp3iCb3rFblqLSX6YnMI9RYA1PwzHir/MxRHRrnnsQ=;
-	b=grRwXEZhv6LazgJNHnDJHfMVjkJqkEAwd9Iw+CmPznX+OpvE41Hw6DdouT0FxDy7gibIso
-	x8uDThgQo6dr1lgR1P/94h0fq77biD+RfOKzE2IcqSRoBYnhzuNvKYfpe/rQRe/+RWDsnA
-	VZMMvZ6iIeS41tMqlcarRW2zQYMlUmU=
-Message-ID: <59212132-b777-41ef-afb4-eb9c3571086f@ixit.cz>
-Date: Mon, 21 Dec 2026 16:37:14 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lO6q9/xo
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-5608ce4f308so3938461cf.3
+        for <phone-devel@vger.kernel.org>; Mon, 21 Dec 2026 18:38:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797907137; x=1798511937; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tY6DiFw+rotEEEqp+zSfG/p39W98TexoQ/3w63QHSsw=;
+        b=lO6q9/xo0Vqrw/xaUDHOZ9cMtZdYkUNWY5o4GR+1QkIIcxMeRfTve1RNX/lQnlFzd9
+         wHF7qfdiVPAWlwWzsr3OVG4dZbcGp8qo46PcRSFCK0CAP2MjFy0R5UUGkF8IJXjS7CVe
+         M83Z53UydJ2mkhpz2s6clQbj0sBeF3h81TdjebZySqzehygbQt7kyppKcX8xF5gyD+bR
+         gIeHgKKyzHUE189ypXTaQhRQCnL7HBbbexH/QybEhd1SgkJ5wMskjVuSfmKHZzT4vBpf
+         OZlThctgUfJWtDI9nyqeOhzri2r2qfZQiJQF8GD9KdgWLexokIiHphzg8va0TiOJB0I8
+         bzfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797907137; x=1798511937;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tY6DiFw+rotEEEqp+zSfG/p39W98TexoQ/3w63QHSsw=;
+        b=Urvi4aTbx698BDZjf/UQhY/eFIsBS1MYCWrL4GuViC6JFr5JCbW+IxK1yfDWqEgOxf
+         DeA9BfXQj1p59ktRYeYq9ljEZwkccplaF0xkSLOHWeWs5BIqySSimfHhk6tNIxocRQFF
+         wHcCp8NE91RUbxCI9yG9bYo/wr1wKMj22FjiwrkY5/bFzmjHiYDEqbvVJwK/FPuAjp79
+         Y4aZQgdGl94cyz43IWpuqlyj6/hvTVoOAN48IA2O/P4YRfTnhgBqqsU0CTknFtL1MTgg
+         bFzNHJoI6AQ33VnN/XXS8tFJjut5t+25UdZCTmtNW0g1/umcbm3OnNvijLOf26sZvnlC
+         yohA==
+X-Forwarded-Encrypted: i=1; AL+hErHyZ8QDdm07J8rk+8F9dlJXQHtNcYRJIHPuwNqjQioAzAzp90ACH8DDzwIGpGHffiPRfM6lVKkccoBk2g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFq5O5YQ4yWwf7o3tBTUohE7ZpKIkYA1gBhKc4OO0uxsqNtQL5m
+	WCeVexhffbwoOKqScIezGraYQyJFBd1FOy51xPebs3hCllYrk0E6/cjX
+X-Gm-Gg: AZFdTZc66XOUfPgZ9j+cfcQPg+AlcZTD1eqJfbq96XjjKx332zKG2Xy59VMcYdp8siB
+	VW9SBRLmabD8DfByUnrmcGxx91imI6pZW8V0RzFAEn1VXqyF7pjtmvK6aqEpOVfTxerHV1R1zu9
+	/l+OWFm9TapkENR0IRd03V3myqcLL4+57dw/zuZ6bZzPFaNEFtHRVv2RbI8zI/pc84EhWupgOYs
+	gGGiiyLYUs5Dgjy4IpksgIvDXc/khj5SDqo0jKPcLsRzs8drYTmVZYWhTYzkXMDZScpl+Ptqxvc
+	8SnUu9iysQ1JEKz+Tvazs5zF9HWbESjcNa5vRoY9XEHaXO+v6QP2dqT/EaO0mabgnKxqkBDbdAL
+	KciWrKNK9gPBggz5WhECVKxiprEqpLnbuNABJKxCTUf3LNPT2PFWX52QDB/T8On4cbmMxGqTT53
+	DO+kUeZ7nc3uHJoxKsUOXhBvRb6gRrjb90e0QtphfqEwLjAOT0+TMLxVhfT2wfC2J51rJ1fz+oZ
+	G22rDON/qCHTrdOLtXoc6GOGj3MsiIAP2+nfG6WmQlU2FSgzE+csOeU53tFNYaMkSr9HzLdF0lH
+	KHc+aN1ueLKFEuq99WqvpYwFG9wQNY8mBduABYYNbU87rDDd5K4i75/EtNI0t1GSTWiHnJNq0WB
+	mWsJpfkICnYR+wL5WnTvJ+BoiS64m3BnO2nLLD4DshhpTyV9XJ4kTkuw/yxJtjuoA5tuHoVo3fA
+	==
+X-Received: by 2002:a05:622b:289:20b0:560:7e30:7eb8 with SMTP id d75a77b69052e-5608f4b4707mr12240141cf.77.1797907137169;
+        Mon, 21 Dec 2026 18:38:57 -0800 (PST)
+Received: from ?IPV6:2600:4040:5abf:f200::9dd? ([2600:4040:5abf:f200::9dd])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247e60325dsm57240806d6.28.2026.12.21.18.38.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 18:38:56 -0800 (PST)
+Message-ID: <23b857b1-a77f-4cb4-b76e-cd736de01231@gmail.com>
+Date: Mon, 21 Dec 2026 21:38:55 -0500
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -61,118 +95,53 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] usb: typec: qcom: gen1: Report a partner attached
- before toggling
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Andrey Derkach <gabin278@gmail.com>
-Cc: Alexey Minnekhanov <alexeymin@minlexx.ru>,
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+Subject: Re: [PATCH v3 RESEND 2/3] Input: aw86224 - add driver for Awinic
+ AW86224
+To: Gergo Koteles <soyer@irl.hu>, Dmitry Torokhov
+ <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
- linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- phone-devel@vger.kernel.org, mfd@lists.linux.dev
-References: <20260926-typec-v1-6-31adc19f32c6@ixit.cz>
- <20261221093520.3310571-1-gabin278@gmail.com>
- <aylDaN-fT7JreoI8@black.igk.intel.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <aylDaN-fT7JreoI8@black.igk.intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+ <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Griffin Kroah-Hartman <griffin.kroah@fairphone.com>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ phone-devel@vger.kernel.org, ~postmarketos/upstreaming@lists.sr.ht
+References: <cover.1797256849.git.soyer@irl.hu>
+ <376da0046854828608e85c15b19d003629b57a7c.1797256849.git.soyer@irl.hu>
+Content-Language: en-US
+From: Haipeng Lin <jimmie.lin@gmail.com>
+In-Reply-To: <376da0046854828608e85c15b19d003629b57a7c.1797256849.git.soyer@irl.hu>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 21/12/2026 16:19, Heikki Krogerus wrote:
-> On Mon, Dec 21, 2026 at 11:35:18AM +0200, Andrey Derkach wrote:
->> gen1_typec_start_toggling() disables the Type-C block and enables it
->> again, but a PM660 that sees a partner across that keeps CC_ATTACHED and
->> raises no interrupt. If TCPM already saw that CC while it was not
->> toggling, it then waits in TOGGLING for an event that never comes: no
->> partner and no PD contract until the cable is replugged.
->>
->> This happens when the port is registered with a cable plugged in and
->> the CC comes back during the port reset, for example because the
->> charger driver, which probes right after the port, rewrites the power
->> role command bits. On a Mi 9 SE it happened on both reloads of the
->> driver with a USB cable attached.
->>
->> Read TYPEC_STATUS_4 after enabling the block and call tcpm_cc_change()
->> when a partner is already attached.
->>
->> Signed-off-by: Andrey Derkach <gabin278@gmail.com>
->> ---
->> The change from my 19 Dec reply to 06/12, as a patch.
-> 
-> What are you referring to here? You should give a link to the patch in
-> lore.kernel.org.
-> 
->>   .../typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c   | 15 +++++++++++++++
-> 
-> This look like the kind of crap that some of the LLMs generate. I sure
-> hope you have actually compiled and tested this. This patch does not
-> apply to any tree.
+On 12/14/26 9:17 AM, Gergo Koteles wrote:
+> Add support for the I2C-connected Awinic AW86224 LRA haptic driver.
 
-I think it's against this patchset. I would consider it more like a comment, as 
-I rather read patches from LLM than the human-hardly-readable form of expression. :)
+[...]
+> +/*
+> + * Sine wave representing the magnitude of the drive to be used.
+> + * Data is encoded in two's complement.
+> + *   round(84 * sin(x / 16.25))
+> + */
+> +static const u8 aw86224_waveform[] = {
+> +	0x00, 0x05, 0x0a, 0x0f, 0x14, 0x1a, 0x1f, 0x23, 0x28, 0x2d, 0x31, 0x35,
+> +	0x39, 0x3d, 0x41, 0x44, 0x47, 0x4a, 0x4c, 0x4f, 0x51, 0x52, 0x53, 0x54,
+> +	0x55, 0x55, 0x55, 0x55, 0x55, 0x54, 0x52, 0x51, 0x4f, 0x4d, 0x4a, 0x47,
+> +	0x44, 0x41, 0x3d, 0x3a, 0x36, 0x31, 0x2d, 0x28, 0x24, 0x1f, 0x1a, 0x15,
+> +	0x10, 0x0a, 0x05, 0x00, 0xfc, 0xf6, 0xf1, 0xec, 0xe7, 0xe2, 0xdd, 0xd8,
+> +	0xd4, 0xcf, 0xcb, 0xc7, 0xc3, 0xbf, 0xbc, 0xb9, 0xb6, 0xb4, 0xb1, 0xb0,
+> +	0xae, 0xad, 0xac, 0xab, 0xab, 0xab, 0xab, 0xab, 0xac, 0xae, 0xaf, 0xb1,
+> +	0xb3, 0xb6, 0xb8, 0xbc, 0xbf, 0xc2, 0xc6, 0xca, 0xce, 0xd3, 0xd7, 0xdc,
+> +	0xe1, 0xe6, 0xeb, 0xf0, 0xf5, 0xfb
+> +};
+> +[...]
 
-If QCOM guys will check this change make sense, I'll just incorporate it into 
-the patchset.
+The best drive frequency seems device dependent, e.g. on the Moto G 
+Power 2026 a 205 Hz (117-sample period) works best with the same 
+aw86224.
 
-David
+The built in 235 Hz wave is quite weak for my device. Could this be
+a devicetree property or some other configurable way?
 
-> 
-> Please start again. Use git tools to format and send your patches.
-> Don't forget to include a proper changelog. I would also like to see a
-> cover-letter since this series has multiple patches in the series.
-> 
-> Thanks,
-> 
-
+Thanks,
+Haipeng
