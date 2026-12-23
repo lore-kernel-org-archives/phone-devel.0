@@ -1,69 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798047441;
-	b=pOC7NjKeZD6MEqT0oEZ38m518v4evLF2HRvm8L3kCUzGnlq3hO+Zo3rC5Ppo+Gr7wEra
-	 uHYfWEdRbTBjtGcltKjAT+MxPyfUVLis1NRib+nZpBTHV0KHdbS5111LFo5cnTWEkKtri
-	 zDkhjywsvbuUxk92iYzoVOl8OyA8EJdlXhTXz2ljrzkHoi1KZU49gXiATkzK1IFfWmD4q
-	 glVUrV9+VJcpM3e9Uk0F2WV7+97GcrpuHApXQMoGEtcwxJWADsyL4eNGQms/i46pOgtpl
-	 QmS6qghn3Wm02ivaJyXJEm3e69YjlIZKFmRsv14fTpdU1cTY/YsmrbgE2g0Z8t0ZUIw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798047441;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=SuLUroIWToFhkN7p4NniXHbPXC3m8NSg71utKwqVuQ4=;
-	b=Y8nDeGKZJQ7RzLuPCIXWuQx/Oi+DN2gSUxdSWvcdY5K0ntkt+6C9nJrmqlEdpoaAA02w
-	 34pFHJlP15nAtJSpnikM/J2bOMGGIUQfsxHoxWKKAwkqf9j1Cgg1W7UvZbQfXOdwbrP+k
-	 FoCj3sdF+wj151UFYyyn6fN6naqCGcPR7EsYPBwF9mkRWSoLIzJxT6xLtBGVbxM5ykQ5P
-	 fvTEM0oindZUdfdUtN/r2TVxsYQVUPkYCgKkMabr+/rM/xKuamExJmgNYPfoVO2vg43D3
-	 k1xFhysCEepxA1ijazg4m/D8c89TZXUcch0D3wdwyzF8vZnMN+jdK3yP6YEUdiU1ZaA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b="YoG4/y+o";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.10
-Received: from sender6-op-o10.zoho.com (sender6-op-o10.zoho.com [165.173.180.10])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798053807;
+	b=BHXh7qfd8VmprUfeLi4n+mlJbXtThgBUhvvrLpC40w6DOfBSLnPKiEUvMzhQSMyTActo
+	 DGBYPWxgjwWT4qStj/aa4VxpKj44PBDlWjQFU/8MhgMwJzr4SVDGQ5k33XA/ecA8PEFgT
+	 +iWtMKonVXeSOF/VEYbDKna4D42ZH4HVKWljPNn4jtfcAUw6Yw/r7oacxn0ORwqZF+2am
+	 fqRvEateB4IOPfFwWuFQHjlfwgxpiAPhzFcBHPsDofDsov0765o/UBjzh6OwPQBR9CcAj
+	 lScnRCzT0fTO1j4Hh4Ci/Tz2McLBnHDvilBkt0/I8wNBlnxMlsCarniG0imBF57hoog==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798053807;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Q3p8dYvARI283zu2p0JZl1p8FWoGNg1yUCiKT/CSmik=;
+	b=kQmIxrGk+n79uMoscvI0BiHBuRNu7UxdNAcU4kCM69nH7MtjgTLqZhZfA9DWSOqgeCAY
+	 UR18jMZVzfdnGyXJP3BzSqBF8pfmF1BTpeQFihtCiFFdA/uX7LbVEvu9CIBG8rzbYKmQy
+	 dZs7+VE3oI/bg9xQZMDMQa/1gqN7TecTPqy6iUsFSESuG5qU9G6lB7JMvvO+IvHjEACi2
+	 eTvuYLsL+TK9iovwx92bGfnzQKp/YSWHZbhhfG5Kd26wjbQEOUBLfSdoqQdUkt6HugZf4
+	 /idQELhwAcr19qiQ94D2EsyQ6Ebz/Yz4aCH2rnBDWNra1296kqL0rj6e4z6KxXz5gIA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ycxb1hK6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 844D0606A31A;
-	Wed, 23 Dec 2026 17:37:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 844D0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A3FC606A31A;
+	Wed, 23 Dec 2026 19:23:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=YoG4/y+o
-ARC-Seal: i=1; a=rsa-sha256; t=1798047428; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=KNFvIKCicWAdrJaF0rnNokunyf0LW+2b5zUeiOG81kNk4UvwUplTqqPKd9zX6ynW8f+H+YCCRlRuBthPsa//DyJgBInvtg39hS95Jz7RE1g7nyZINHDWx89ebnovIFX6xmSaeLtAAt+FuIb4NpZ+CjSuceSyWcGj5FtWaHahdLg=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798047428; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=SuLUroIWToFhkN7p4NniXHbPXC3m8NSg71utKwqVuQ4=; 
-	b=AZ9uV2f4wSNX4y9ZqL4nZJpXveXA8n5h3n3899mztI28giW8VQACg8r+Ypetvh/nJOJg1vqFdxOtg0z4W5ZVhSjjNQ9kv0aYOVjonEgxrs9RfUFoVEBqtT8e3D3l+QKO5/E6mf0t9hi6xexbGf6NuxDEwW4Y2SdpyZUXd2n3RaY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
-	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=YoG4/y+oqd3D8xWzYwc0wDIB/qZrmT7xQBzZ6tBBvqnRIfcOlw9JmrsPW2SnRhCX/PhBeyfoTfw7LHckrkXb9Ea57Tp1dE0IxIeZv3DU5K2lAvuvcgsCKDiIwEbSbmJF+TzNuvKeKjqvitQiBzB9ufIwCc0RnXqX8kba2eQLxbA=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=SuLUroIWToFhkN7p4NniXHbPXC3m8NSg71utKwqVuQ4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798047426595486.6138748701187;
-	Wed, 23 Dec 2026 09:37:06 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Chia-I Wu <olvaffe@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- phone-devel@vger.kernel.org
-Subject:
- Re: [PATCH] pmdomain: mediatek: mtk-mfg: Fix the size of the nvmem device
-Date: Wed, 23 Dec 2026 18:37:02 +0100
-Message-ID: <gYbDwo1gSG2OJYJqWsYcWA@collabora.com>
-In-Reply-To: <20261222050216.24322-1-venkat.yadlapati@yahoo.com>
-References:
- <20261213-aries-mfg-nvmem-v1-1-9d0f6072312f@yahoo.com>
- <xXEs2_9tQVCNntLLbwd9Og@collabora.com>
- <20261222050216.24322-1-venkat.yadlapati@yahoo.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ycxb1hK6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFE351F000D9;
+	Wed, 23 Dec 2026 19:23:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798053807;
+	bh=Q3p8dYvARI283zu2p0JZl1p8FWoGNg1yUCiKT/CSmik=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=Ycxb1hK6oD6hdNaHQUzpVimZ04UW32GWnbw3X9tT+u/DVhah6B2+d8py3NqVV66xU
+	 8MVtzLy7F6A9mg97ZxXASEu4dbPNOFNNvMKCuxx3XTaruflspxMaCYavyK9yfEhgco
+	 fxJFnwB1c/dlflE22lizcRusDxGK3SfdFxIixwjctIcs5WlnFujXYGmHikWkXuIc5U
+	 ww1LlS+llYg5Kr6TsCdI0VaW5PoB5FDUokrAKme3DLZj+cuTtWZ/tOTNlRcrUjiJ5V
+	 My8xp0wztTmvI1XHRMqQx7rOxcShiamU+Wq6KDLsP9Dt09O8Nnc0Ps4M2ZOdTlQVca
+	 U8VaMWZ7qvBYA==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id A2A263B67C97;
+	Wed, 23 Dec 2026 19:23:24 +0000 (GMT)
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -73,38 +52,58 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 1/2] ASoC: mediatek: mtk-btcvsd: back PCM runtime with
+ managed vmalloc buffer
+From: Mark Brown <broonie@kernel.org>
+To: Ilia Snezhkov <iasnezhkov@gmail.com>
+Cc: lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, tiwai@suse.com, 
+ matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
+ linux-sound@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ phone-devel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261217000841.23794-2-iasnezhkov@gmail.com>
+References: <20261217000841.23794-1-iasnezhkov@gmail.com>
+ <20261217000841.23794-2-iasnezhkov@gmail.com>
+Date: Wed, 23 Dec 2026 19:23:23 +0000
+Message-Id: <179805380349.962067.9044932869973965875.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1230; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=z+mDIqvME40YkvboiftAv9UaSr3KyqzWvWpf3QtbHTY=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ15NdMjo8orPiicuq/xISH3yRC/2bf74w4eXRFSRfTI
+ 19TJ9NHHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZhIkDbDf6e2g691DFfM2CAt
+ ZGvhcTKiQemMp0zfw9IAofey7ysOFzMyfFAwEvKb/KEsPN+p+WXDo645Tz/w6Tsbik1Zt+Rezd4
+ fXAA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tuesday, 22 December 2026 06:02:14 Central European Standard Time Venkat Yadlapati wrote:
-> Hi Nicolas,
-> 
-> On Mon, 14 Dec 2026 13:25:54 +0100, Nicolas Frattaroli wrote:
-> > Plus, I don't see how you can get -ERANGE from a read from the
-> > nvmem cell.
-> 
-> It's new in v7.4, from the commit Chia-I found: ae35ac13e1a5 ("nvmem:
-> core: reject reads and writes beyond the device size"). The driver
-> registers a 4 byte device with the cell at offset 0xd8, so every read of
-> it is now rejected. It isn't related to the DT. Sorry, I should have
-> named that commit in the patch.
-> 
-> It's also queued for 7.3-stable, which has the same code here.
-> 
-> For v2 I'd keep the size at 4, put the cell at offset 0 and read
-> GF_REG_SHADER_PRESENT in the callback, so that the rest of the shared
-> memory isn't exposed. Is that OK for you, or do you prefer this version?
+> mtk-btcvsd implements .copy to transfer BT SCO frames to/from SRAM, but
+> never allocates a PCM runtime buffer via .pcm_construct, leaving
+> runtime->dma_area NULL. Because ASoC does not wire a .fill_silence PCM
+> callback, ALSA core's fill_silence() falls back to
+> snd_pcm_format_set_silence() on get_dma_ptr(runtime, ...), which
+> dereferences NULL runtime->dma_area in memset() whenever userspace sets
+> sw_params.silence_size > 0 (for example Android Audio HAL free-running
+> BT SCO playback) or submits a NULL writei buffer, causing a kernel NULL
+> pointer dereference during Bluetooth voice calls.
 
-I'd prefer if we figured out why the meaning of the device size was
-changed first. While we are the ones registering the nvmem cell here
-and can play games with addresses, I'd prefer if someone from the nvmem
-side can chime in on why size must now be the size of the address space.
+> +static int mtk_btcvsd_pcm_construct(struct snd_soc_component *component,
+> +				    struct snd_soc_pcm_runtime *rtd)
+> +{
+> +	snd_pcm_set_managed_buffer_all(rtd->pcm, SNDRV_DMA_TYPE_VMALLOC,
+> +				       NULL, 0, 0);
+> +	return 0;
 
-> 
-> Best regards,
-> Venkat
-> 
+snd_pcm_set_managed_buffer_all() returns an error code, we should pay
+attention to it.
 
+>  static const struct snd_soc_component_driver mtk_btcvsd_snd_platform = {
+>  	.name		= BTCVSD_SND_NAME,
+>  	.probe		= mtk_btcvsd_snd_component_probe,
+> +	.pcm_construct	= mtk_btcvsd_pcm_construct,
 
+Check against current code too.
 
-
+-- 
+Mark Brown <broonie@kernel.org>
