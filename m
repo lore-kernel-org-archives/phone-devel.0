@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798021139;
-	b=aBPSKbZinH6blBYOaOPJvgwVPdL8Uk8ZW+eq/DGFRfy9i0NRiLeLfMg30xEWLUjMnjHn
-	 cGg0R1l6hFF+G1v/uoEIn3T6rCYJD3eDpTXMlCql5tIIKhkRY8DZfe+lITOtm9buYSOAY
-	 C4WR/T1rtEFmSXl+SXG9oKQr1BvdM5TWDE4a3luT7g7gJFX4kO19+QqdZK7qVrsKlSN5y
-	 68lIP0fiKWQQWKFMB8nd+QYduSG56UAw1E04b1P5bVdJxuTrwMUcsXq2bVdx7aHBpJAiW
-	 G2O5n/AWZMzLCJvyS+oYhgmoIYiiRsMbB2ZRZtMeLcJPUxDsAgQ3xp66+qYhEs0RzTQ==
+	t=1798026347;
+	b=YzsMGYkJr5E3k2dI1VTPyAXH6cLAgCeW4XpaEFy8MIlqrpXXxWofzh9rGVPwXdziFmIc
+	 zNji4YBw28MrnLent4P2CuH7Cc9QkO1k9HYLRHYicyJl0rVAFnvRA66EGb7dxkXqm69YP
+	 3sa2aDveeFWzeOWI/KtEuoQBIljcbrkj615Op3T4znR4It1kHkg1W4e1B/seZ+U0Eq4XW
+	 qp7DPgBul9DGhPr9Z9A0GlzNNM4qBBYIlT+tMtrFdYNrWp54QAfGSE+lgpvqhW9meUu4K
+	 SFVhPW2u+6c5x+LqdvFRwnzAjIV+riEkoeqCkblSMXcp2sgVItbnzcu+anjqDsWLHoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798021139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798026347;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=B+lmamW/Tckl0Fel9uf2L28ZlXTEw/MHqeVY7T9luPk=;
-	b=zW/QraEIn0yXvvVfx2BjAO6ax+4BGgF5Wsugq8RFC3p86Uo+VgJModXhn0GzNbm1KY0O
-	 y82xraXsDlMLRCevxOOPVO77pCFIKEde9U0d71ehYBv0iJD7bZiYM/i9xoFpMiExPPony
-	 GjwMJr/p/2MlynCt9tclKtzhoXrsrwIoYhtWGzpcwXPxTPRhV729jaU6yy+jMo7pGXD/c
-	 u5Lbd+duet9ChVc+tvp4C6DfmAwvKi4pXxXczinfsrOi+XEAd5EZTVlehAY2OzdCfGekS
-	 Vvf2lO0X1czHshwP4lDbjIWg39K9coAGXqaLOE8dEyXunsQqfQhRxdNWiOZMJl5EX0g==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Wz5ywqeU9lwAw5u+6KKmL7rJHUEW/WHJTXdZuijnYJk=;
+	b=Yj8szw92ZfLVpIEvS4JZZpuV+Zqzd3qy7W6pPsX9Q9Zb7eqbFvyTTr3qGFDxJAm6wq0e
+	 cpaRQd23rQhPLvamluezzEuZQQcv1KHVT51qpUHaaQrKvK+duuUzS3Z2GGp5JL3Ft2S2R
+	 EN8xx6NTqw+lqBncwsm2leTQrMNBQzPh/suXnIJ/hpTA6r6MUR7fm5u9qANu8dqS2DsEp
+	 /9Oba4HGAKMLpcfGxGBtY5qN4fJuJPgvcpfDOBH4jDY752C/hg/26zIc+SqgSrtlUtzDb
+	 MlXXEbyFqqOW1apZm6Xw6r/GqGG2ZYr8UGYp13/kZkBDkilg2njGfX0MTXlQVrsesKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFZG3sCU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1thklWs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66827606A31A;
-	Wed, 23 Dec 2026 10:18:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4392E606A31F;
+	Wed, 23 Dec 2026 11:45:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFZG3sCU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82EC51F000DE;
-	Wed, 23 Dec 2026 10:18:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1thklWs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AE9E1F000D9;
+	Wed, 23 Dec 2026 11:45:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798021138;
-	bh=B+lmamW/Tckl0Fel9uf2L28ZlXTEw/MHqeVY7T9luPk=;
+	s=k20260515; t=1798026347;
+	bh=Wz5ywqeU9lwAw5u+6KKmL7rJHUEW/WHJTXdZuijnYJk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LFZG3sCUh0nrYYHsRpnrG0NpCW/Sf7O+W8jfUE+uupILt70JjCm/qX4ubLpdipQdh
-	 Bv54QwVkcWbvbXBT1QkICgQPcjIHGehB2A3U55wlGOSR6MPUEAfi99Zpo9+Xafrc/h
-	 Tq6QudQxfYl4U/VLzmcoae6/dYGXvlgasQGACEbotEYDouE4BI4WmOPQjzozrw8MQB
-	 tSgCgJTiAcEBFD+XrUzbQbLB2xgseKKU6RnRdoUaAORN1BNbj++hf1gnMWRCM4oIkX
-	 E79jaFmg9H/3m4c9nGDKSbeAdmxbzW7UFxQAa6w5o6zWvcnLOR+MFzJe4Vtc4e4slX
-	 +PDSxRGltmpOw==
-Date: Wed, 23 Dec 2026 15:48:47 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: David Virag <virag.david003@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Marek Szyprowski <m.szyprowski@samsung.com>, Sylwester Nawrocki <s.nawrocki@samsung.com>, 
-	Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
-	Krzysztof Kozlowski <krzk@kernel.org>, Umer Uddin <umer.uddin@mentallysanemainliners.org>, 
-	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, phone-devel@vger.kernel.org, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: Re: [PATCH v4 2/2] phy: exynos5-usbdrd: support Exynos7885 USB PHY
-Message-ID: <ayueoyAUjCIiJjFq@debian>
-References: <20261217-linux-phy-next-7885_usb_phy-v4-0-ffd69bd78024@gmail.com>
- <20261217-linux-phy-next-7885_usb_phy-v4-2-ffd69bd78024@gmail.com>
+	b=N1thklWsg99X2IXwV9OJt4AFQw5gZ9um1mK4w/IV+D/BaD1u+4MQ3RBiTgYHEG5E3
+	 9BlOhFgUiBy/U65GDkTvSPDo16o+0rVcIKpjXpVWejVzYYCr/78zwKDMEWENcVuIH2
+	 vtZP+xTllLBTf1OR1tdTilP3dYLk7I0474i2ZHLS8vYv/kuAT0QMk66jnj1lcw6iwp
+	 HYhPvbv9UZ6/Y6p/PAyufEqwjzXcxPqp9t/dIymvbi2f6a/9t1ql0nOnz0pbs1owPR
+	 qVkWnJrlCYkec+heK6fFI0hjQKGwJ32OKKkaCs8OYrIx5KR8Z8nf+B+hM+HIt/BLPZ
+	 leAK8/r2qf+jw==
+Date: Wed, 23 Dec 2026 12:45:44 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Muzaffer Kadir <muzafferkadir@mainlining.org>
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+	Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Bryan O'Donoghue <bod@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, phone-devel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 03/10] dt-bindings: media: camss: Add MSM8952 CAMSS
+Message-ID: <20261223-righteous-skinny-ant-9ee987@quoll>
+References: <20261223-msm8952-camss-support-v2-0-840b98d8183a@mainlining.org>
+ <20261223-msm8952-camss-support-v2-3-840b98d8183a@mainlining.org>
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -67,65 +66,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261217-linux-phy-next-7885_usb_phy-v4-2-ffd69bd78024@gmail.com>
+In-Reply-To: <20261223-msm8952-camss-support-v2-3-840b98d8183a@mainlining.org>
 
-On Thu, Dec 17, 2026 at 02:30:33AM +0100, David Virag wrote:
-> The Exynos7885 SoC has an Exynos USB PHY that theoretically supports
-> USB3 SuperSpeed, but all known devices using it only have USB2 and the
-> vendor driver has USB3 function stubbed out, so we'll only support USB2.
+On Wed, Dec 23, 2026 at 12:07:58AM +0300, Muzaffer Kadir wrote:
+> Add bindings for qcom,msm8952-camss in order to support the camera
+> subsystem for MSM8952.
 > 
-> Apart from this mysterious USB3 capability, it's the closest to Exynos850
-> out of those supported. Unlike other SoCs though, this one doesn't set
-> the reference clock by default, so we have to set it manually.
-> For this, create a set_ref_clk_rate property in drvdata that can be set
-> to a predefined value to set the clockrate to.
-> 
-
-Reword the commit message in imperative tone, please.
-
-> Co-developed-by: Umer Uddin <umer.uddin@mentallysanemainliners.org>
-> Signed-off-by: Umer Uddin <umer.uddin@mentallysanemainliners.org>
-> Signed-off-by: David Virag <virag.david003@gmail.com>
-> Tested-by: Umer Uddin <umer.uddin@mentallysanemainliners.org>
-> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Tested-by: Paul Menzel <pmenzel@molgen.mpg.de>
+> Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
 > ---
-> Changes in v2:
->  - Use unsigned long for set_ref_clk_rate
->  - (from Umer Uddin:) Error-check clk_set_rate, and fail if returns an
->    error.
->  - Add Umer Uddin's Co-developed-by: tag for his improvement.
+>  .../bindings/media/qcom,msm8952-camss.yaml         | 274 +++++++++++++++++++++
+>  1 file changed, 274 insertions(+)
 > 
-> Changes in v3:
->  - Add Tested-by and Acked-by tags
-> 
-> Changes in v4:
->  - Rebase on, and fix compatibility with current linux-phy next tree,
->    and fix typo in commit message as suggested by Paul Menzel
->  - Add Tested-by tag
-> ---
->  drivers/phy/samsung/phy-exynos5-usbdrd.c    | 27 +++++++++++++++++++++++++++
->  include/linux/soc/samsung/exynos-regs-pmu.h |  3 +++
->  2 files changed, 30 insertions(+)
-> 
-> diff --git a/drivers/phy/samsung/phy-exynos5-usbdrd.c b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-> index 8718e8f01e46..1b6c3e4cac0e 100644
-> --- a/drivers/phy/samsung/phy-exynos5-usbdrd.c
-> +++ b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-> @@ -484,6 +484,7 @@ struct exynos5_usbdrd_phy_drvdata {
->  	int n_clks;
->  	const char * const *core_clk_names;
->  	int n_core_clks;
-> +	unsigned long set_ref_clk_rate;
+> diff --git a/Documentation/devicetree/bindings/media/qcom,msm8952-camss.yaml b/Documentation/devicetree/bindings/media/qcom,msm8952-camss.yaml
+> new file mode 100644
+> index 000000000000..aff5e9c3a597
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/media/qcom,msm8952-camss.yaml
+> @@ -0,0 +1,274 @@
+> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/media/qcom,msm8952-camss.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Qualcomm MSM8952 Camera Subsystem (CAMSS)
+> +
+> +maintainers:
+> +  - Muzaffer Kadir <muzafferkadir@mainlining.org>
+> +
+> +description:
+> +  The CAMSS IP is a CSI decoder and ISP present on Qualcomm platforms
+> +
+> +properties:
+> +  compatible:
+> +    const: qcom,msm8952-camss
+> +
+> +  reg:
+> +    minItems: 13
 
-This should be reworded to 'ref_clk_rate'.
+Drop
 
-With these changes incorporated,
+> +    maxItems: 13
+> +
+> +  reg-names:
+> +    items:
+> +      - const: csiphy0
+> +      - const: csiphy0_clk_mux
+> +      - const: csiphy1
+> +      - const: csiphy1_clk_mux
+> +      - const: csid0
+> +      - const: csid1
+> +      - const: csid2
+> +      - const: ispif
+> +      - const: csi_clk_mux
+> +      - const: vfe0
+> +      - const: vfe0_vbif
+> +      - const: vfe1
+> +      - const: vfe1_vbif
+> +
+> +  clocks:
+> +    minItems: 28
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Drop
 
-- Mani
+> +    maxItems: 28
+> +
+> +  clock-names:
+> +    items:
+> +      - const: top_ahb
+> +      - const: ispif_ahb
+> +      - const: csiphy0_timer
+> +      - const: csiphy1_timer
+> +      - const: csi0_ahb
+> +      - const: csi0
+> +      - const: csi0_phy
+> +      - const: csi0_pix
+> +      - const: csi0_rdi
+> +      - const: csi1_ahb
+> +      - const: csi1
+> +      - const: csi1_phy
+> +      - const: csi1_pix
+> +      - const: csi1_rdi
+> +      - const: csi2_ahb
+> +      - const: csi2
+> +      - const: csi2_phy
+> +      - const: csi2_pix
+> +      - const: csi2_rdi
+> +      - const: ahb
+> +      - const: vfe0
+> +      - const: csi_vfe0
+> +      - const: vfe0_ahb
+> +      - const: vfe0_axi
+> +      - const: vfe1
+> +      - const: csi_vfe1
+> +      - const: vfe1_ahb
+> +      - const: vfe1_axi
+> +
+> +  interrupts:
+> +    minItems: 8
 
--- 
-மணிவண்ணன் சதாசிவம்
+Drop
+
+> +    maxItems: 8
+> +
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
+
