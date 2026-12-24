@@ -1,48 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798053807;
-	b=XwqzQmVbPiZq8kzJReTDYBdOibkIn5/kqddjfQgZ9MYKVDForlGVLgiMENhMRm7rObCs
-	 Ikh0l41Y+jNaVqjfTfhGS/4VvbIJok0wszniWjVynoTIZPQG4ZuNanwy/GSTZO4U8f65E
-	 C2VHJBmBaKZHQWJQXR9Pb2qn/4UMgQQC5yGixVTVDIrZIJ5KrW2yXnIuAsDq8YqCX0wk9
-	 dvkIpDbzRnv6z0WLnVfYhFK35EKIAfXrHfqpUpVEJXosUSzMkd9vfBkn6ZT4Cj1inWiSH
-	 VADMmerLB3/EnWCKHe+t9FqxQ9BcYKDrseQ8zkmtxPvhUgHnxD58pfShhH9FEqrq83g==
+	t=1798126250;
+	b=kgvvru1YbIpCWwQFok6yk+sJXQQ5sK96OMWryzKT39yCxsntgwRF1+ta+dvSlkwfiuJn
+	 8lSgh0T5up+6C90xLqvAn1nm5VY5VWrfGaaavjHPNROMca8awBU7g3KHbAEYmNM9lh5X9
+	 4qJe4I5QhlXL2PBdQDsNxRb33++dMLKjKcVuTsyjkZN/jtgkLfhleGpmShdPxDkrAnRG+
+	 RE23RS1kNA8b1BQUqV/+CUVN395lHdtnCmt5UD+o/WagmHKc7+4WkR+qD8h/lHU7C+4nZ
+	 SbyVuvP7zGUQcnF8wLm+ghCLQSe+l5tx0FP6++vklo5TjQPqTZMn6BkzyclTdmx0+SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798053807;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=VBLt25bXWSRE0zhXAEG9YZQzJFwuBrSthlz7QguqBTQ=;
-	b=L3FiMtDem4PxWp0lptjYV3tQkRmkUn6FzJ1DRybpEqfvxJ/+ZZ7aMO3pgjGWi0w1dUeN
-	 WdQUrizbFThwdr6TfxdXafv6OwbShR9D+mFt0A3r3NlGuBbkvufQhMFLIwF4cuX2g7WcA
-	 DhtN5A5sp1w50SLzgMQQks8n28XHaI/CUJsuFHydlJ+y2r50BZmJ8jBn00/4B3H4/dQtb
-	 YrBCc+GtehAV6YwmHfpcneNXhKG+dEHHbHbAa6pj8vt7TFravm5XtvS9dIEKEV2ir9omi
-	 paXeTMkT8yuKKcrVTikw4YL41itV2yU940KvfzAQEeuF/0HTPdM1A8cF65VjkCQ6Mig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798126250;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kKgaL2pP2oD/cDtYR1CgVhf3P7BmDFthN79LNtncTg4=;
+	b=XeagNkRq9Npfy8VGVlVZp9D8fi4Ne0k1wwDJusMwOv0TUjCHHXOPbVjSSDPLrnMPBgxB
+	 d6ZHFsw5kF7hKHKQqQFjWHw2lmeKCiwQDs1I1WcYNktkywKyGSACA4VRnjyizz60msozw
+	 +q0gyOPEtWslk5naCjCnqtgtzi1vksdRhqRs1PITyZ2EmMtg+1EwiOUw9NJwtLtxEmyF+
+	 yKuN+rRibclkH7XJBtKnUYUflFYknbkJ6It9a+EBRDTvaHLEq1ryu0sCTNad0c/p56Kd4
+	 +s4SwFozobmapjaENdGykyO9Fq3xESsuv1EQzYwDN7SN1sk3hSoWHv8L47lY6of1/dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VsurgsGE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=TX1OAH2m;
+	arc=none smtp.remote-ip=109.224.244.118
+Received: from mail-244118.protonmail.ch (mail-244118.protonmail.ch [109.224.244.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB9D606A33A;
-	Wed, 23 Dec 2026 19:23:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0343606A31A
+	for <phone-devel@vger.kernel.org>; Thu, 24 Dec 2026 15:30:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0343606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VsurgsGE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B84A1F000DA;
-	Wed, 23 Dec 2026 19:23:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798053807;
-	bh=VBLt25bXWSRE0zhXAEG9YZQzJFwuBrSthlz7QguqBTQ=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=VsurgsGEisWBnisfEejoOp3HL7Ilk3jtds1fgGZc/iehFGOfYsewRSOurckhNIEPa
-	 1Fv38rAtZ2NfuYaWqbETk1us2I4Z+Svfh95n7N90RLVBnv+G8xbGJp4fF4l+Kdfw8N
-	 OoPneZPYWu4D/Mol7HNeOezOWYDNFF5jYqnrYsrdmVNCUjl7Tvmq9vV+WQAuxMsT63
-	 hutmijeqNW3Whf7xCNi463elMhq3dUX6szt8BrO8vut3EFsp/+m55T6a+tPA6tEGNK
-	 wkoOLOKEo/y3nk9YDQFznnuEBKz4ibuiK9CgBtjrsqkOgmqnIgtjI3uzdAbeWWlg5n
-	 YNCnroov6Q8hw==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id A3B8F3B67C98;
-	Wed, 23 Dec 2026 19:23:24 +0000 (GMT)
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=TX1OAH2m
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1798126246; x=1798385446;
+	bh=kKgaL2pP2oD/cDtYR1CgVhf3P7BmDFthN79LNtncTg4=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=TX1OAH2m6/kvFpxK8NdcMtvKbY7YLBW1wHAsI07WkReftkE2PKHP8sWaSTNXBRqmK
+	 TygZFB7kLnCvSHDhlfEuXXevXYtQPHsk4C1H2gr8Wl+U+tSb4a6ZF1OmnvqIV0Dfp9
+	 JJIUasMO4Sx7bgFif4AShGBPzEqQmLsQKTva1wJxWn2NBHLcTkyg0E/TfTfz3BFwZD
+	 oo+AOFo/0EBWhvXhuc8UcHSZsa83webZzxxYfQlDntxXNj9GHyGyav2CkInb4zPIa4
+	 hRV7NQgmPPt4laxG+eZkr0GfquGSoKVUxDa1ZQVcvLQIv6RjK34IRcwsqUuVw13GSs
+	 OViLT3I/lYwmQ==
+Date: Thu, 24 Dec 2026 15:30:42 +0000
+To: Michael McAllister <me@michaelmcallister.org>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: marcel@holtmann.org, luiz.dentz@gmail.com, brgl@kernel.org, enderaoelyther@gmail.com, linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, lumag@kernel.org, markus.probst@posteo.de, mka@chromium.org, phone-devel@vger.kernel.org, quic_bgodavar@quicinc.com, shuai.zhang@oss.qualcomm.com, zhaojinming@uniontech.com, "mo@mowerk.net" <mo@mowerk.net>
+Subject: Re: [PATCH v4 0/4] Bluetooth: qca: Power off WCN3950 safely
+Message-ID: <TOyiIXrp7tS21FY-fQV1o_iERd3q3TF6nfYndkruoS6jqfys2MO9Crt3qMbgP_hiNc8BYZ1LJXhZrwGx79V6eMIRFpYEI3umdPr7_EicxDU=@a7snv.com>
+In-Reply-To: <179571958163.81221.3368253997777320112.wcn3950-poweroff-v4-0@michaelmcallister.org>
+References: <179484638195.54009.1916641645532262287.wcn3950-poweroff-v3-0@michaelmcallister.org> <hvwqozj3r7n7igxw5qogu7xxya4fkhqanb334sroj37ufzdizu@qarvtlkkulmj> <179571958163.81221.3368253997777320112.wcn3950-poweroff-v4-0@michaelmcallister.org>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 534c03bae493c0526cca044fcb33e41cb8e44721
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -52,50 +64,66 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/2] ASoC: mediatek: mtk-btcvsd: synchronize IRQ before
- clearing substream on close
-From: Mark Brown <broonie@kernel.org>
-To: Ilia Snezhkov <iasnezhkov@gmail.com>
-Cc: lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, tiwai@suse.com, 
- matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
- linux-sound@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- phone-devel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261217000841.23794-3-iasnezhkov@gmail.com>
-References: <20261217000841.23794-1-iasnezhkov@gmail.com>
- <20261217000841.23794-3-iasnezhkov@gmail.com>
-Date: Wed, 23 Dec 2026 19:23:23 +0000
-Message-Id: <179805380349.962067.12850616260889876947.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=872; i=broonie@kernel.org;
- h=from:subject:message-id; bh=IsdafGA0EJvEd1XNmOGxdo6/1k0zDy2HVWPP/X3Rwng=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ15NccXrxdRP0hh8ThJbaPs+VMLbL3fzOVWVkhOftc8
- Tbj8FVrO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRe7MZ/kdKPrG/n92qt0dl
- Xu+mbB/3SV8s/J61vdqidV8hYd0qIT5GhoNZx41lHmh9aq9qmvHAjOlCZ2vlLcZDn17YLL3o1CR
- xkBkA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-> In mtk_pcm_btcvsd_close(), mtk_btcvsd_snd_set_state() only calls
-> disable_irq(bt->irq_id) when both TX and RX streams have transitioned
-> to BT_SCO_STATE_IDLE. When one stream closes while the peer stream is
-> still active, the shared BTCVSD interrupt stays enabled and an in-flight
-> ISR can dereference bt_stream->substream after close clears it (or after
-> the substream is detached once close returns):
+On Friday, November 27th, 2026 at 2:59 AM, Michael McAllister <me@michaelmc=
+allister.org> wrote:
+> On my Moto G10, turning Bluetooth off leaves its four regulator votes
+> enabled. This series adds the missing WCN3950 power-off handling and fixe=
+s
+> the UART teardown ordering needed to send the pulse safely.
 
-> @@ -890,6 +890,7 @@ static int mtk_pcm_btcvsd_close(struct snd_soc_component *component,
->  	dev_dbg(bt->dev, "%s(), stream %d\n", __func__, substream->stream);
->  
->  	mtk_btcvsd_snd_set_state(bt, bt_stream, BT_SCO_STATE_IDLE);
-> +	synchronize_irq(bt->irq_id);
->  	bt_stream->substream = NULL;
->  	return 0;
->  }
+I am backporting hci_serdev and hci_qca fixes to 6.12.y, 6.6.y and
+6.1.y. While testing them, I ran into a use-after-free when hci_uart_qca
+is unbound while its setup is still running. Patch 2 fixes it.
 
-What stops control writes scheduling more work between the sync and the
-stream reset?
+Without patch 2, qca_serdev_remove() powers the chip off while the
+running setup can close and reopen the same port. On mainline, if the
+port is closed at that moment, the kernel oopses:
 
--- 
-Mark Brown <broonie@kernel.org>
+  tty_set_termios
+  ttyport_set_baudrate
+  serdev_device_set_baudrate
+  qca_power_off
+  qca_serdev_remove
+
+The window is small: 128 unbinds during setup did not hit it on
+mainline. With two msleep() calls added to widen it, mainline crashes in
+4 of 4 boots. With this series on top, all 32 unbinds in 4 boots finish.
+
+Tested on mainline (19ccdec18fd3) in arm64 QEMU with KASAN and lockdep,
+hci_uart_qca bound to an emulated controller on a serdev UART:
+
+- WCN3950, Bluetooth off and on six times, then unbind. Without the
+  series, all four supplies stay on after every power-off, and unbinding
+  prints regulator_put() warnings. With it, they are off every time.
+- WCN3990, unbind with the adapter up, with it down, and with an HCI
+  socket and a debugfs file held open, plus 130 unbinds while setup was
+  still running. No crash, hang or warning.
+- Patch 3, with every fourth power pulse made to fail (0 bytes written
+  or -EIO). Every failure is reported and Bluetooth still comes up.
+  Without the patch, the 0-byte writes go unnoticed.
+
+Patch 1 no longer applies to mainline, because 480c38b8e2c8 ("Bluetooth:
+hci_serdev: initialize HCI state before publishing protocol readiness")
+moved the serdev_device_open() call in hci_uart_register_device_priv().
+I only adjusted the context, the changed lines are the same as yours.
+
+Would you consider a Fixes: tag and Cc: stable for patch 2? The order in
+qca_serdev_remove() goes back to fa9ad876b8e0 ("Bluetooth: hci_qca: Add
+support for Qualcomm Bluetooth chip wcn3990"). On the three stable
+trees, KASAN reports the use-after-free without any msleep(). Patches 1
+to 3, adapted to them on top of 0b70f26a31f3 and 9ff5ff0b9175
+("Bluetooth: hci_qca: Fix BT not getting powered-off on rmmod"), fix it
+there as well.
+
+An AI assistant (Claude) helped with the analysis, the tests and this
+mail.
+
+Tested-by: Yun Wang <arsenova@a7snv.com> # QEMU, emulated WCN3950/WCN3990
+
+--=20
+Thanks,
+Yun Wang
+
