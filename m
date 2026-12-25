@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798226939;
-	b=vd85vIqndqlzzUk3vsmjKmk1vLluSR4F0viVRQ0DK432WS5ff8oeMzFIZgZVZidQMzIN
-	 fHTkaTaiicwNdBE34LfP4iRLf26WJ6l2vbHg2LkuKeuM7bFnQf76b2PkpvwsJ6CInwW3a
-	 YrpQINDSyvoZMY6BL7D9Ng6KmzHOcOSGGwDgkbokmwGGzGl3lEYyFHE2N6ZGAuHa7ASTu
-	 KJg3zsZ87S0GuYy+Cz4Db0OcTPVyeYreQ/2qKECC5xYuxuT/dmZdnZWVi3mFuAZ3Wi4du
-	 4Cur4w9o9dzGgjL3LvvDFaSJrSPjPq+MyQucU0hMcRgCOQhoGVfpNu0JLeTT8IJDm3Q==
+	t=1798226940;
+	b=O6CrjUCxi/BTlBbH5Ni4BAD5iLbk9peSDRz1pIpZRhbgrxTE+B7o6VfNLmlSrH1eAmLa
+	 eKuA0QjZvvjqu7wxR+3yikqxmggO0VQMS6LXT9znx/ciX6mWy7HCJi/OIH6mTXu9TPMXP
+	 ynrmT28dBDKpBjknl+Cd+/uhLaw+8bsKkkVX2SoJoKzWs97y1fisI+YH+PrzLUV3WiCwn
+	 M47KIzArMiLteBrPw8RAqHJFvET6HIO+1Sjw4HSbb9+HXn/M6vUmTClHGfGy7iQdAS+q/
+	 5u4XNBKoPnM203GsOsze4vFl6kY0XGK9am9LMI61TF9l5HksfwcbCbiHPWs8foBsuzw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798226939;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798226940;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gYJw3w1UVfUrGQZflmHa6CeSLPxHLJe11/7AkEjkn04=;
-	b=oSIxOEiphq02ZlqCUljI7qP1HJggPagD/uOwX36jycJPi5MCMoSQxacnzD07j8ro7rnh
-	 elRIp3r50dcKUrHhz9iV6WxRqstymoJxabVH44GYNIiSPTPB4+U17SZvB2oQNNDz1jHJ6
-	 SHkJ08K6DOlKuNFYZtGDFt3RejOK/YegDDOWR7kFJpa6+qIu0QGo398jqnltgNdtkxghF
-	 +B5sMrZtiS8uo/0l0hVwGhj+BQ6YCmMx0BVvYRViVOdCRibS1qIr/0XsW19pPgx4k9ti6
-	 EQuv9G1MNKel3gKLp7M7cPhVBQP00Sh6EFmYBlJs3g93hOgjOD4H6+sZjCfK3knCuRA==
+	bh=HmrV7YKaY3rShHIAChLEqGxu0jqxLDbU7IAZ8yy0KwU=;
+	b=y/YrMTHOeTSb6aEu1djt9jefHP/LwhhAW7p76Sp8QqO/WcUN5FQO/sCDa00e+f/QG8kl
+	 KTDBqj7EOCOi4aWvwm+o9oJWJoRdNGHUg1VX78ggLmnwJW3yAUIQMuaKEa0cfcWNb30xL
+	 9FKzJQPZxOoWZKzxAosKpIsVU5xlYIYEQ+Uvc5pjJzNcou29CWV+hmr9NVqlAMp2qzwDr
+	 pwRy67EZ8HG2tKspchNyzuPDZMGgnDFiI5+C9Kv15b8x7/7CKVHkbeL8oFATHb5ksKRwm
+	 GqP8eXnY37ohYTP7kewxpsYRVVS4iYuWpKe8RJ/+xmqCUuBLcqVL1pF19miC9SFo+YQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtcuoCT6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ir19mbGe;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AC9F606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15DB7606A31F;
 	Fri, 25 Dec 2026 19:28:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtcuoCT6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ir19mbGe
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798226939;
-	b=orbBDXNhDbK1dEgdi8Ecq8A2xhbzn7YNO+U8F4RFtNNaNWEo7sKpktz7DYFY0FEiPDIY
-	 6gjSE09ySR4inOzYVZDgWg0LkAPl3mdsq2q9bs9wgjjSDzORjW4bNiIxxQnwIG+x0TLEf
-	 vk8Ecl4ocqUa1mm9usF2OWcicMLg+GLfKoITYADE0mZfFoTnTnKFpBRnbpatfE4MQ7Yih
-	 2I2iN5DWQEjvophguX1I5k8BHUXWNaATGxHOf1M9BXkzlIuYarW+pwV6x9eIM2UGL/brd
-	 JwC+8Nt/GwITjjjZMRDB5g2YIYHXFaiOvjS9Pps2ldAL+wIrHqLBzAfqbL1BJwT2KEA==
+	b=ojw2stZDNkwxndlW6jdbgV1o3pQDC/UIxW8KdfuKCy6VHUeijNhhAW3tt6KPHOy3mDza
+	 I6/HOv7MWr4WzvJaj9+kqws2195BPxvqs5g2YcFspZ2z7ydqGNEZFjqqFZDwfFg1kczM1
+	 4AHyfvOvJV6sEBCNfErzDeQXiLc25L5EctsBuGA50zjdTn1Xh8OlBwqsmPFVtOfBX8n5J
+	 l3+PPtugSKBHFSmJOzDO7uj1YC0ddQDV4PLlK0NHWszVo4vdQDXhwxejs3H4DMNbR9QVO
+	 jAsU1ZdtMmZQi+TQN08MTvrjpMxo0Dg0EmETHASHvOE2wGnCPIrmYw4hwBcwkiXaJSQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798226939;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gYJw3w1UVfUrGQZflmHa6CeSLPxHLJe11/7AkEjkn04=;
-	b=mGMSEgwuBt+b+Ps/aIlMzcZb9NBAKLcTlBhON5q2QF0on9xpmi6GEVkcdSFn0AcmkpAa
-	 ac3hbPUdiK0tIQsqk0GC1AOhxZ8spyfq2lV35OaV1BCt51I18s+lXqrRXdZLqTPzs5yD/
-	 L+YFDCY6oP4GF1upi3CklyanprO2fA3IGWdQ0++8mCEsfSCU5qSr2wWV1GL3k9zwlHGGK
-	 E94LA4IgbQNx3mssFb+722o0G5nLXSbsVhyCOAJsKdGa6QrJdnDrHAF1zG4ZFyIbzRjNg
-	 fJaNZixrZ+ylhQtX9Hgjz4PMy/xpAKLcTHdi7pG3NH3PzmfscPBdAp+RZBQOTJxidZg==
+	bh=HmrV7YKaY3rShHIAChLEqGxu0jqxLDbU7IAZ8yy0KwU=;
+	b=AN5uCpJZW8gmOlXlBGrC7e0cNp2l7uwfj3nSA14w2tNUQj51A4+M/+TYlaHSClG/UUDD
+	 JbANrCu2hurGzHOa+tQyz3oaXWTEaCsGOVL+iH9s3Y+A1HtxQ/iprITz4eHBwagLL4ZRQ
+	 l/6ILdu/IRCTQHV01k+8rZJc6ROz5O+AZL7dMKcd5RM51dY/qvzGU0E4s/tGxjbd6Glsa
+	 tzQqaz7xTVx5ugMxLeq4RtMIi68d4knZdM5luMdGV1tZhtJnhgCGzhWneDksR8mC3Gnxx
+	 aFkeGUWQ2y+Vzb5bVmupNmmne66qlW8sGqqLucWuKyUJFiFc1nNAQ5kD0UjCv4Qmq3w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 88A291F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id CB1BE1F000DB;
 	Fri, 25 Dec 2026 19:28:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798226939;
-	bh=gYJw3w1UVfUrGQZflmHa6CeSLPxHLJe11/7AkEjkn04=;
+	bh=HmrV7YKaY3rShHIAChLEqGxu0jqxLDbU7IAZ8yy0KwU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZtcuoCT6uApWb06sZGcG+O5bgbb7j9ManUUBe6SyxS35NZLHprDORWkfOsgkhioWB
-	 HG9q+6egFWeMG0pHcfeRedThn1NdEWSXG1gr5B/XlPG0USf0wYAzAD+6+z6p38vsKB
-	 H5PTTiicV6iVjzYEsL8UDQemZ8HXgsuGwaG7aSnKtHlOz0Qaq5iVcH4qxKvpJTu39O
-	 ClBktgFezN5/eTe56c+G6j2BlgaGB9H2dDk40wdTDNWXuRNwMpLYN6DMJfRwg2yhhH
-	 +AkQVw0y3C7THlUpJVZlilswweGfhijbAqp+A61Esco+iNrufVsbw2cG+uQQm5xY7a
-	 XgkK7+eh8nxew==
+	b=Ir19mbGeBq2r5cMpWDim/91j20keh0YYQqdmBT/da2uAxYToeVImUOiAX/lygpjUx
+	 HzSeb5KBEJ3krEiiUMMfmfaKPWQSEPhawNzvyV0KNdIiJHIAFW36EqnVnaMbFZMnC4
+	 Q6Xb6ywKtLPrrKw7C+mhFt1NE82BgGrF+kX6O0yNEE8RBt1y5o2THSDeg9jjnJpm52
+	 LguSt5dU66TSp8qPJToQOXuPu+9rN3vaOX06AeXoRP4UmXAc1xm4Mp9t2Ft1M8bQer
+	 uape0kQL0/Q9tAFM0WyydVeg+osX0KSjpQLY3EBgDctP23F3URdlS0Hdzf/kOvcQR1
+	 N71b8gRFMkxtA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 13EC457A31;
+	by lkml.kernel.org (Postfix) with ESMTP id 5671957A48;
 	Fri, 25 Dec 2026 19:28:58 +0000 (UTC)
 From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Fri, 25 Dec 2026 20:28:53 +0100
-Subject: [PATCH v2 1/4] dt-bindings: power: supply: qcom,pmi8998-charger:
- Add DCIN plugin interrupt
+Date: Fri, 25 Dec 2026 20:28:54 +0100
+Subject: [PATCH v2 2/4] power: supply: qcom_smbx: Factor out
+ smb_init_regs() helper
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-smbx-dcin-v2-1-fc07f2c9d1ab@ixit.cz>
+Message-Id: <20261225-smbx-dcin-v2-2-fc07f2c9d1ab@ixit.cz>
 References: <20261225-smbx-dcin-v2-0-fc07f2c9d1ab@ixit.cz>
 In-Reply-To: <20261225-smbx-dcin-v2-0-fc07f2c9d1ab@ixit.cz>
 To: Casey Connolly <casey.connolly@linaro.org>, 
@@ -94,24 +94,23 @@ To: Casey Connolly <casey.connolly@linaro.org>,
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, 
  devicetree@vger.kernel.org, phone-devel@vger.kernel.org, 
- David Heidelberg <david@ixit.cz>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+ David Heidelberg <david@ixit.cz>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1391; i=david@ixit.cz;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2315; i=david@ixit.cz;
  h=from:subject:message-id;
- bh=FEqewDOaNvZJbbR4j/1cfI9axsDj/53PqpWIcf59rUs=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrLsP375jhZObnpgk8vdIUqv6n+YJRtPx8eHH4C
- od089ZY8HiJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCay7D9wAKCRBgAj/E00kg
- cjLXD/4lyuy4PGrWeidUqIKkEm/5xepEvBnKGIBOrfBkTAUjKesD/fLf5Bo/Ce2mXozXS8YrPG3
- svuxqNG5dcoJMU5UpI9XQqZXMDm7489t63MEb+NGIQ0+tEvVz+QwBtujH96SRo85BtRRsP7/Pd/
- OXuJbhz5UA6lWP8gajDCQOaZ+byYR0ZYDxHrZuUNL4JJglY/3FLUMG3T0jmBYXA78vI5crM3VTR
- pmLnv2vVrz/u+Pu74js1eY2oBOO61eP0u0iD0FNOBEkUZHbL26DKQHg+xfu/kv9UgbouWDqLzYK
- FhcuflICWIWvKBD8oGQCTM7ostdrOzLk7O7Uo55dN4K4UZV75aZbXJsMpeH4ub7yhp3obKdLEOV
- o9TFKsVuzAqBzBdJuktaVy2Ao/vxXSuuvafYaPkRjgMiCnuKKnq1DiKvARc/D9enLN8fOGAwGob
- FeUjSJptMGVdoeQX3vcC5wYAKZ7g1rgkdTM+fCIqzBKc9BAGe7XQhuHoc+FXD/2C2IF+k/eD2z7
- rOaENafijJ0z6Yk1eP3heVknfT9IhRMTuYya9JRRMg6hGpu3uEKeQH6yoOn3ERD+ggWr4ki02rE
- 0mPW+T/e5SNvYyT/d+KB2dmpXEO3nPANrQ2aCUBkQK1vI9ZrGjnzCXNLUUMa79Kdq+KA11rZFKU
- M5mM81XSVP+PZbg==
+ bh=dJTIRtnmSOh+L8K0RfgHLpk17ZzJ1FvnK1D0cIshr18=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrLsP3ywek38DxWw2QHcS5lUTX/4Zh1+8a7rULn
+ t2i2aMAeAGJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCay7D9wAKCRBgAj/E00kg
+ cu5XD/4yCp5AjJjKd4Ci0Mpy9lOdNJnBLlr2uZBaN7N+a+yt7JUSBpG6pCzRqOfSeN29n0i1BI0
+ xlegqGgCMIsFsXIObgW9bhhf9GVCOaGo61mZHKIFJBMfuuFZLzKNMrnfCtIRDBs17gzhp+mKpRO
+ dga8tvoS8KnAE1DlX37LeeO2rwy7s/QPdyU9zyqSZGJ+93JGUB6OAz2BpNR8SpJG18SapH/+nYm
+ Vhdf+RWlPmEWLZpo4K3JiNkKfvMGAeGp/mlLvUbnDWMuyakxf8bKn6/t6OJ5PQV43cLBGadFJ3o
+ 7WnSZQd74A0/Fifmk8a9+n1sDWdUKYgVWyFOXPeuXlJUnRHCwcr4pgaxizYsp9XPUhlLT5Tp3AF
+ Jw2CDq9msp44AmVtb2v3Zem5IwWRqQR95rOXhD4N4N3A+oXOHInlAce5lx+Exgq5gpDfPnFV7G0
+ mwei9xaMAjmq31pNOaXOvut2HsoTgGcN6dsbE3Vdob91YA+BWU2BVsIVF08jb+bPfl2kQdbYads
+ TDpHTOLy2A+cNRDy9a8KYQDdQ7rLLFqHn97jaKiqVasPlX8Z/jKjX5lu3l5KWDewKAJc8k6jZRK
+ 1K1DQkQ/X6PuEjppc9bTZaSKL44grr+vP1jOiyUkaCnNBE+JK2wYb+EQ/BDXXaIB2NMIQ5iIr5Y
+ SkRiw8DcIRKCxwQ==
 X-Developer-Key: i=david@ixit.cz; a=openpgp;
  fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
 X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
@@ -121,49 +120,78 @@ Content-Transfer-Encoding: 7bit
 
 From: David Heidelberg <david@ixit.cz>
 
-The SMB2 charger has a second DCIN input, which boards with a wireless
-power receiver use. Allow describing its plug-in interrupt so the
-driver can react to it.
+Extract the register-sequence loop from smb_init_hw() into a generic
+smb_init_regs() helper so subsequent changes can conditionally apply
+additional register sequences (such as DCIN configuration) without
+duplicating the write loop.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
- .../devicetree/bindings/power/supply/qcom,pmi8998-charger.yaml         | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/power/supply/qcom_smbx.c | 31 +++++++++++++++++++++----------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/power/supply/qcom,pmi8998-charger.yaml b/Documentation/devicetree/bindings/power/supply/qcom,pmi8998-charger.yaml
-index 7dfb0823ccbb3..8823117dc2ec4 100644
---- a/Documentation/devicetree/bindings/power/supply/qcom,pmi8998-charger.yaml
-+++ b/Documentation/devicetree/bindings/power/supply/qcom,pmi8998-charger.yaml
-@@ -15,26 +15,27 @@ properties:
-       - qcom,pmi8998-charger
-       - qcom,pm660-charger
+diff --git a/drivers/power/supply/qcom_smbx.c b/drivers/power/supply/qcom_smbx.c
+index a4f5ffd3cd6e5..fb6370cff1398 100644
+--- a/drivers/power/supply/qcom_smbx.c
++++ b/drivers/power/supply/qcom_smbx.c
+@@ -885,36 +885,47 @@ static const struct smb_init_register smb_init_seq[] = {
+ 	 * and prevents the device from pulling more than ~1A. This is done
+ 	 * to minimise potential fire hazard risks.
+ 	 */
+ 	{ .addr = FAST_CHARGE_CURRENT_CFG,
+ 	  .mask = FAST_CHARGE_CURRENT_SETTING_MASK,
+ 	  .val = 1000000 / CURRENT_SCALE_FACTOR },
+ };
  
-   reg:
-     maxItems: 1
+-static int smb_init_hw(struct smb_chip *chip)
++static int smb_init_regs(struct smb_chip *chip,
++			 const struct smb_init_register *regs, size_t count)
+ {
+-	int rc, i;
++	int rc;
  
-   interrupts:
-     minItems: 4
--    maxItems: 5
-+    maxItems: 6
+-	for (i = 0; i < ARRAY_SIZE(smb_init_seq); i++) {
+-		dev_dbg(chip->dev, "%d: Writing 0x%02x to 0x%02x\n", i,
+-			smb_init_seq[i].val, smb_init_seq[i].addr);
++	for (size_t i = 0; i < count; i++) {
++		dev_dbg(chip->dev, "%zu: Writing 0x%02x to 0x%02x\n", i,
++			regs[i].val, regs[i].addr);
+ 		rc = regmap_update_bits(chip->regmap,
+-					chip->base + smb_init_seq[i].addr,
+-					smb_init_seq[i].mask,
+-					smb_init_seq[i].val);
++					chip->base + regs[i].addr,
++					regs[i].mask, regs[i].val);
+ 		if (rc < 0)
+ 			return dev_err_probe(chip->dev, rc,
+-					     "%s: init command %d failed\n",
+-					     __func__, i);
++					     "init command %zu (0x%03x) failed\n",
++					     i, regs[i].addr);
+ 	}
  
-   interrupt-names:
-     minItems: 4
-     items:
-       - const: usb-plugin
-       - const: bat-ov
-       - const: wdog-bark
-       - const: usbin-icl-change
-       - const: chg-state-change
-+      - const: dcin-plugin
+ 	return 0;
+ }
  
-   io-channels:
-     items:
-       - description: USB in current in uA
-       - description: USB in voltage in uV
++static int smb_init_hw(struct smb_chip *chip)
++{
++	int rc;
++
++	rc = smb_init_regs(chip, smb_init_seq, ARRAY_SIZE(smb_init_seq));
++	if (rc < 0)
++		return rc;
++
++	return 0;
++}
++
+ static void smb_restore_charge_enable(void *data)
+ {
+ 	struct smb_chip *chip = data;
+ 	int rc;
  
-   io-channel-names:
-     items:
+ 	rc = regmap_update_bits(chip->regmap,
+ 				chip->base + CHARGING_ENABLE_CMD,
+ 				CHARGING_ENABLE_CMD_BIT,
 
 -- 
 2.55.0
