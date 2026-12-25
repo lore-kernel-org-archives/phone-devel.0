@@ -1,88 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798219669;
-	b=hMpcHDMzT975C6+AbwtoNuRo2m1WGIOpKCzA3Q23p+/hGfW8fyy6I2RO1FcjXDYurUyg
-	 rQUqhoKw3U7GJtkr096pM4mkwzm0Pm4T8M2FobZm7+gYbWfKTfNC6dpTRraB/M9o+b8ST
-	 g3h9xSQzACUYM/IR/Qjw3q/JG1vu01LR2tFjQMx7DUei221LXZ7r0OXyK0LpYbF3JVYRY
-	 2q6XmsfKxH42sd3mRoKda2U//2jF7WOoZm2RBbvX7katjOy7cjWKwjscbjZoHwF/rTZFl
-	 lk8bhOLt13P4gGS0i24NI/XR6IGzd1exAfqQs3KRftVJb69Q8/wdJFmdk2i7FMPIvNQ==
+	t=1798223527;
+	b=ENM/V5mjq6J3ZhV4rRW0aBSboUXlnSD22bWFczn4CkiQ8YiAI96N8cacxiZQJiwVwxZT
+	 AQiXqLB1gGc67oHNl0PtyvneXu4vbc5CvY//+9e+BG7g9Npnlmyu89N2Xt9ZrlhTE+Xaj
+	 W9i4l+jlJxjbxWWJOxFHXeB3JjAHESLq+QsvBM0lP0Hc93qkK2IyqgdeV6oVzoKWCle0y
+	 fUX8Ziw8PkTVIgnrj5eUe+f2c4EqCRvZRzSrENeosF/RVl4fdIWPhqumQM/7Qh8cItKdc
+	 7NTAPFl0ZB2ryUpmJfrqQMOPZr9HeQACYdM4AaP1K/PBRuWsS+aVPArhVdQINc3dSIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798219669;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=mV5lPeHc4jaofR9icUz7WpTVVMz4BRnvJImtEcLJLB8=;
-	b=L1MbKPLkFWf/IWaTgdBCfiZF8+Z4LC9LlV06tmQxksqye/DTuur0JaTONjshgFdjuuEy
-	 7eOuRB3Qmv7OT6ZxrjaHDHAFqFaTl+l41JMkWNO2I5b3wSfA4uqazCevu0Co74GQ5IEYs
-	 oFdbcQ+wya0XosumfpSg00L00shfxABNMy15JrJsxBJpCfudoN7IkrgvuisoTlO6wa4ef
-	 avTPWTppnxMURPlry2TQL91Q00wRpXko1U1ZaLaEKLDNZUL9xWVGXbyAbxShb6rbhW1hw
-	 Unl13WpNNR39TPKmdwih7Ktcnon1Mr26c+jxxg7FyXXhnjHg2zJUvVR9I6RvX5x2lhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798223527;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Z8OEuPG3urqREqw3ky3LwZtopWDwQwZhY0VGjd3m1ho=;
+	b=47Qj7nJ/SCowT5XTf9x/qi/Cl381dhVVml+3k87XJRA/jxBgXHuJVB4+x2hj0ALfEUeH
+	 5eYBpeGPrb0zLytvwyl5/uKwSbbqUEtc1cZpck/y5dN5QykqZ3+X+bfOubO/7SJmq9MGm
+	 8KKRrL5zVaBoceIQKXUBqa6pwcAJ44JL8h29lU4GiHeT6WDy4jNeJLHwq13DxqSv5dHqR
+	 Rbm6Bqw+zKf36+B7oC3eNiiQ8YTe6cbq3JFvJPKByCNXKJ+iMeVwnj0GmMpRZxbOkTwu8
+	 EiIbIEID4ARoFS1/J/Y2qenO3ERFINktwouiRyJCuDXJrLSNgUJjNslgvMBSMM4Vz/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XPnR2lHp;
-	arc=none smtp.remote-ip=209.85.167.42
-Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=FOupqFKV;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D78606A322
-	for <phone-devel@vger.kernel.org>; Fri, 25 Dec 2026 17:27:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2D78606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F8A1606A31A;
+	Fri, 25 Dec 2026 18:32:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F8A1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XPnR2lHp
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c5a49171e3so2660038e87.3
-        for <phone-devel@vger.kernel.org>; Fri, 25 Dec 2026 09:27:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798219666; x=1798824466; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mV5lPeHc4jaofR9icUz7WpTVVMz4BRnvJImtEcLJLB8=;
-        b=XPnR2lHpChbQ/cbGQr4qm5cw5uX9noRjzQmdFBN0uuvDWWxyNhOEksTrGnDmS4S+zJ
-         Lc2p0md/zvbmlb6Zuzr0Tg0y+LjfdhUDXepmUBvB9wYVsGhAoiMT7ZEkX7NLnmlyMjNH
-         xuvVwJGxZhYxa4sbNjqhUId73DLM53OogLVjmEhT2q2zAkUMgTHNAMxK+1ODq0/mdoxy
-         3FR7TBMZVHeUfHdVEWlA+iHbhGWOx0rxr+31498B6M4sYEs9bITY4SoqwM4Zrj8oOS/x
-         D3OCV5gPyQMAyhVitMMbDzN/ZNVrHv9+XmznJhf1Msj8F5WIB/+Vu9QKfNRwblE4p9YU
-         QBIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798219666; x=1798824466;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mV5lPeHc4jaofR9icUz7WpTVVMz4BRnvJImtEcLJLB8=;
-        b=LVlzMOAqLlIxLF2SKYchtLYuAKg1h8HITyw2i+heZyT3ncnzsTHOiL4v7VKiQtmH3e
-         bE74zlm029CIqYNwx4rHXKpuhWQ648/lbdUVX6/NJjBtEX5UrR9xKgO9kcpdCmMheQAE
-         r3TTuGm4rXQftP4n/tR2S3koFb+2FECVUdV5/I4yqpWT4ODCnQUNKbPizJP5n0GrO47a
-         TYGRKgkucOP2dUYTKzDg59AJbmNtdO98vA3MnttEv8vKbN+6etT9DkHIRnY8xdVkTmkb
-         V10gwErTb/lfNjg+cK9WQmEOJNJGwvuxaTX7FiwUHMVek5TFYam3Fe1lGrczSgnPivMh
-         ExAQ==
-X-Forwarded-Encrypted: i=1; AL+hErEYSjwDgHncdAEdITsqVa1lTZoEo0/n8WxoAdKjaO+0Pq+Eq2bPbsJvKDVnMtxO4UBJjyhWkgG7wUYtmQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uECyc1wCnNtCohdxYsHcM94tnwlXGip3B9eYuD0gPRgIJsVhSIk
-	ICero0spyvmo8wmQGdM7aaDGp7rCwq0XGdX9Z59/NKrQhUs4BUyUKmU=
-X-Gm-Gg: AZFdTZf747Yi8q75buznCNVZJ0zW+aZYgzbDBI1pYQY6l1DCi3OtRTkN6ZxYwiZUpG6
-	qZQAit3owKB800fmIY6Zyl/g6ez/sZ2n+/geHv6DoYwe1huv91jjWzw0U1P0rcp0MBdcG821p8W
-	KkAax6H0cu6jQrEngdBixjbJ3j3RRFYNXR5M52Qt1wO/XdIacVM/6bKExTK21Ry0M2nGh5aEJq3
-	pHB3vojyAMT7z4kh99RpDSRcdhRvVkZhHq1NLGTryz/Cx1D/R6iTCwyEv3rTj/jPYPyg4wKSXX+
-	RwdmCKazRq66Z+aI3rAGoiZ8Hp+TO4xoskD+SbnONg0ZaoZ3H3EXl8No4q33dc/XFpcdBkQyOiP
-	IXxyNATMGwbliWcFV+iaY2qMjZkm2Ze85QHVTs0SDarMyAUmlGgnt4OUIzBnNW3WKNFwzkDKcrh
-	Dej3qDYj4YzCleDr5SjZ92Wt/TcUczqpkGQPK8x7AS4n3xLclHppTDZUzdq+9/M6r41ktorrrXP
-	WRDr3KnWg4SgepaCFJBNRUNtFiu3yeGYYFQow2PgGN3+GdT7xJ3hAbIkKpVVLSV/NopeaaD3lVt
-	PSU1nkiCKYqJ74H8EyOzvGgjJsgc3VBPt0cxQTuPx5fj2n6L+JdCd6YXUhi4WPog7tVdzP90jxE
-	=
-X-Received: by 2002:ac2:4e09:0:b0:5c5:ccbe:3070 with SMTP id 2adb3069b0e04-5c5ccbe330cmr1740422e87.11.1798219665965;
-        Fri, 25 Dec 2026 09:27:45 -0800 (PST)
-Received: from [127.0.1.1] ([185.159.163.49])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c6a0bf3dbdsm5198371fa.25.2026.12.25.09.27.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 09:27:45 -0800 (PST)
-From: Asdlerto Korry <korryasdlerto@gmail.com>
-Date: Fri, 25 Dec 2026 19:26:39 +0200
-Subject: [PATCH v3 2/2] arm64: dts: qcom: sm7325: Add Samsung Galaxy M52 5G
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=FOupqFKV
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 9D41B534020E;
+	Fri, 25 Dec 2026 19:32:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1798223521;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=Z8OEuPG3urqREqw3ky3LwZtopWDwQwZhY0VGjd3m1ho=;
+	b=FOupqFKVLUV0mF+vSQ3L5M1u+DpPNs0ZV7GeT9GtBx045zDFu/zZoE8lDe2qe4sBVHwIZi
+	oH6kmiez+St7RPkKqr5FlB75hLmwZGRfqdneoTsSOK9tf+WDfFpWHf0j+YCMUJoRrK6+Bf
+	ndAI5W/HV+KtbA55otkMu7DrkziWkqA=
+Message-ID: <8ce20327-7e9c-42e8-9dee-b0a8197b280d@ixit.cz>
+Date: Fri, 25 Dec 2026 19:32:01 +0100
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -92,911 +60,118 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/5] Pixel 3 display fixes
+To: Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Casey Connolly <casey.connolly@linaro.org>,
+ Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Jessica Zhang <jesszhan0024@gmail.com>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Maxime Ripard <mripard@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>,
+ Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Vinod Koul <vkoul@kernel.org>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ phone-devel@vger.kernel.org
+References: <20261125-fix-blueline-panel-v3-0-914b4a30b73e@ixit.cz>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261125-fix-blueline-panel-v3-0-914b4a30b73e@ixit.cz>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261225-m52xq-dts-v3-2-5adde9c96384@gmail.com>
-References: <20261225-m52xq-dts-v3-0-5adde9c96384@gmail.com>
-In-Reply-To: <20261225-m52xq-dts-v3-0-5adde9c96384@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Kees Cook <kees@kernel.org>, 
- Tony Luck <tony.luck@intel.com>, 
- "Guilherme G. Piccoli" <gpiccoli@igalia.com>
-Cc: Asdlerto Korry <korryasdlerto@gmail.com>, phone-devel@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
 
-Add the device tree for the Samsung Galaxy M52 5G (samsung,m52xq)
-smartphone, which is based on the SM7325 SoC.
+On 25/11/2026 14:08, David Heidelberg via B4 Relay wrote:
+> 1. Update backlight intensity up to what vendor use for production
+>     phones.
+> 
+> 2. Keep panel power supplies in sync so panel can recover from blanking.
+> 
+> Signed-off-by: David Heidelberg <david@ixit.cz>
 
-Supported features are, as of now:
-* UFS
-* USB (peripheral)
-* microSD card slot
-* Display via simple-framebuffer
-* Power & volume buttons
-* Remoteprocs (ADSP, MPSS, WPSS)
-* WiFi & Bluetooth (WCN6750)
-* IPA
-* Venus video decoding/encoding
-* NFC (Samsung S3FWRN5)
-* Vibrator
-* GPU (with zap shader)
-* PMK8350 ADC thermistor, ramoops
-* Regulators, i2c, uart, gpi dma
+Series long-term tested, just for me I can confirm it works very reliably on:
+Panel version:
+  - 45.90.11
+  - 45.91.11
 
-Signed-off-by: Asdlerto Korry <korryasdlerto@gmail.com>
----
- arch/arm64/boot/dts/qcom/Makefile                 |   1 +
- arch/arm64/boot/dts/qcom/sm7325-samsung-m52xq.dts | 845 ++++++++++++++++++++++
- 2 files changed, 846 insertions(+)
+David
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 616596156..a113717fb 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -462,6 +462,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sm7225-fairphone-fp4.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm7325-motorola-dubai-csot.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm7325-motorola-dubai-tianma.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm7325-nothing-spacewar.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= sm7325-samsung-m52xq.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm7325-xiaomi-lisa.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm7325-xiaomi-taoyao.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm8150-hdk.dtb
-diff --git a/arch/arm64/boot/dts/qcom/sm7325-samsung-m52xq.dts b/arch/arm64/boot/dts/qcom/sm7325-samsung-m52xq.dts
-new file mode 100644
-index 000000000..fe00bc034
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/sm7325-samsung-m52xq.dts
-@@ -0,0 +1,845 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026, Asdlerto Korry <korryasdlerto@gmail.com>
-+ */
-+
-+/dts-v1/;
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/iio/qcom,spmi-adc7-pm7325.h>
-+#include <dt-bindings/input/linux-event-codes.h>
-+#include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
-+#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
-+
-+#include "sm7325.dtsi"
-+#include "pm7325.dtsi"
-+#include "pm8350c.dtsi" /* PM7350C */
-+#include "pmk8350.dtsi" /* PMK7325 */
-+
-+/* The following reserved memory regions have different addresses or sizes */
-+/delete-node/ &adsp_mem;
-+/delete-node/ &ipa_fw_mem;
-+/delete-node/ &rmtfs_mem;
-+
-+/* The ADSP firmware region covers the CDSP one, the CDSP is not used */
-+/delete-node/ &cdsp_mem;
-+
-+/ {
-+	model = "Samsung Galaxy M52 5G";
-+	compatible = "samsung,m52xq", "qcom,sm7325";
-+	chassis-type = "handset";
-+
-+	aliases {
-+		serial1 = &uart7;
-+	};
-+
-+	chosen {
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		framebuffer0: framebuffer {
-+			compatible = "simple-framebuffer";
-+			width = <1080>;
-+			height = <2400>;
-+			stride = <(1080 * 4)>;
-+			format = "a8r8g8b8";
-+			memory-region = <&splash_mem>;
-+
-+			clocks = <&gcc GCC_DISP_HF_AXI_CLK>,
-+				 <&dispcc DISP_CC_MDSS_MDP_CLK>,
-+				 <&dispcc DISP_CC_MDSS_BYTE0_CLK>,
-+				 <&dispcc DISP_CC_MDSS_BYTE0_INTF_CLK>,
-+				 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
-+				 <&dispcc DISP_CC_MDSS_VSYNC_CLK>;
-+			power-domains = <&dispcc DISP_CC_MDSS_CORE_GDSC>;
-+		};
-+	};
-+
-+	gpio-keys {
-+		compatible = "gpio-keys";
-+
-+		pinctrl-0 = <&volume_up_default>;
-+		pinctrl-names = "default";
-+
-+		key-volume-up {
-+			label = "Volume Up";
-+			gpios = <&pm7325_gpios 6 GPIO_ACTIVE_LOW>;
-+			linux,code = <KEY_VOLUMEUP>;
-+			debounce-interval = <15>;
-+		};
-+	};
-+
-+	reserved-memory {
-+		cdsp_secure_heap_mem: cdsp-secure-heap@81800000 {
-+			reg = <0x0 0x81800000 0x0 0x1e00000>;
-+			no-map;
-+		};
-+
-+		adsp_mem: adsp@86700000 {
-+			reg = <0x0 0x86700000 0x0 0x4800000>;
-+			no-map;
-+		};
-+
-+		/* Stock camera firmware region, its first 2 MiB are used by the ADSP */
-+		camera_mem: camera@8af00000 {
-+			reg = <0x0 0x8af00000 0x0 0x300000>;
-+			no-map;
-+		};
-+
-+		/* Reserved by the stock DT, the IPA firmware is not loaded here */
-+		reserved@8b700000 {
-+			reg = <0x0 0x8b700000 0x0 0x10000>;
-+			no-map;
-+		};
-+
-+		ipa_fw_mem: ipa-fw@8b710000 {
-+			reg = <0x0 0x8b710000 0x0 0xa000>;
-+			no-map;
-+		};
-+
-+		rmtfs_mem: rmtfs@9c900000 {
-+			compatible = "qcom,rmtfs-mem";
-+			reg = <0x0 0x9c900000 0x0 0x280000>;
-+			no-map;
-+
-+			qcom,client-id = <1>;
-+			qcom,vmid = <QCOM_SCM_VMID_MSS_MSA>,
-+				    <QCOM_SCM_VMID_NAV>;
-+		};
-+
-+		/* Larger than on other SM7325 devices */
-+		removed_mem: removed@c0000000 {
-+			reg = <0x0 0xc0000000 0x0 0x5f00000>;
-+			no-map;
-+		};
-+
-+		pil_trustedvm_mem: pil-trustedvm-region@d0800000 {
-+			reg = <0x0 0xd0800000 0x0 0x76f7000>;
-+			no-map;
-+		};
-+
-+		qrtr_shmem: qrtr-shmem@d7ef7000 {
-+			reg = <0x0 0xd7ef7000 0x0 0x9000>;
-+			no-map;
-+		};
-+
-+		neuron_block_0_mem: neuron-block@d7f00000 {
-+			reg = <0x0 0xd7f00000 0x0 0x80000>;
-+			no-map;
-+		};
-+
-+		neuron_block_1_mem: neuron-block@d7f80000 {
-+			reg = <0x0 0xd7f80000 0x0 0x80000>;
-+			no-map;
-+		};
-+
-+		ramoops@f0b00000 {
-+			compatible = "ramoops";
-+			reg = <0x0 0xf0b00000 0x0 0x100000>;
-+			record-size = <0x40000>;
-+			console-size = <0x40000>;
-+			ftrace-size = <0x40000>;
-+			pmsg-size = <0x40000>;
-+		};
-+
-+		/* ABL looks this node up by name to update the splash region */
-+		splash_mem: splash_region@e1000000 {
-+			reg = <0x0 0xe1000000 0x0 0x2300000>;
-+			no-map;
-+		};
-+
-+		dfps_data_mem: dfps-data@e3300000 {
-+			reg = <0x0 0xe3300000 0x0 0x100000>;
-+			no-map;
-+		};
-+	};
-+
-+	vreg_nfc_pvdd: regulator-nfc-pvdd {
-+		compatible = "regulator-fixed";
-+		regulator-name = "nfc_pvdd";
-+		gpio = <&tlmm 42 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+	};
-+
-+	vibrator {
-+		compatible = "gpio-vibrator";
-+		enable-gpios = <&tlmm 62 GPIO_ACTIVE_HIGH>;
-+
-+		pinctrl-0 = <&motor_en_default>;
-+		pinctrl-names = "default";
-+	};
-+
-+	vph_pwr: vph-pwr-regulator {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vph_pwr";
-+		regulator-min-microvolt = <3700000>;
-+		regulator-max-microvolt = <3700000>;
-+	};
-+
-+	/*
-+	 * The arch_timer label is unused here, but is required by ABL: the
-+	 * Gunyah overlay it applies references it, the boot fails without it.
-+	 */
-+	arch_timer: timer { };
-+};
-+
-+&apps_rsc {
-+	regulators-0 {
-+		compatible = "qcom,pm7325-rpmh-regulators";
-+		qcom,pmic-id = "b";
-+
-+		vdd-s1-supply = <&vph_pwr>;
-+		vdd-s2-supply = <&vph_pwr>;
-+		vdd-s7-supply = <&vph_pwr>;
-+		vdd-s8-supply = <&vph_pwr>;
-+
-+		vdd-l1-l4-l12-l15-supply = <&vreg_s7b_0p972>;
-+		vdd-l2-l7-supply = <&vreg_bob>;
-+		vdd-l6-l9-l10-supply = <&vreg_s8b_1p272>;
-+		vdd-l8-supply = <&vreg_s7b_0p972>;
-+		vdd-l11-l17-l18-l19-supply = <&vreg_s1b_1p872>;
-+		vdd-l13-supply = <&vreg_s7b_0p972>;
-+		vdd-l14-l16-supply = <&vreg_s8b_1p272>;
-+
-+		/*
-+		 * Keep S1b, S7b and S8b at the stock voltages: below them the
-+		 * LDOs they supply lose their dropout headroom and the
-+		 * touchscreen stops reporting touches.
-+		 */
-+		vreg_s1b_1p872: smps1 {
-+			regulator-name = "vreg_s1b_1p872";
-+			regulator-min-microvolt = <1872000>;
-+			regulator-max-microvolt = <2040000>;
-+		};
-+
-+		vreg_s7b_0p972: smps7 {
-+			regulator-name = "vreg_s7b_0p972";
-+			regulator-min-microvolt = <972000>;
-+			regulator-max-microvolt = <1120000>;
-+		};
-+
-+		vreg_s8b_1p272: smps8 {
-+			regulator-name = "vreg_s8b_1p272";
-+			regulator-min-microvolt = <1272000>;
-+			regulator-max-microvolt = <1500000>;
-+		};
-+
-+		vreg_l1b_0p912: ldo1 {
-+			regulator-name = "vreg_l1b_0p912";
-+			regulator-min-microvolt = <825000>;
-+			regulator-max-microvolt = <925000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l2b_3p072: ldo2 {
-+			regulator-name = "vreg_l2b_3p072";
-+			regulator-min-microvolt = <2700000>;
-+			regulator-max-microvolt = <3544000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l3b_0p504: ldo3 {
-+			regulator-name = "vreg_l3b_0p504";
-+			regulator-min-microvolt = <312000>;
-+			regulator-max-microvolt = <910000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l6b_1p2: ldo6 {
-+			regulator-name = "vreg_l6b_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1260000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l7b_2p952: ldo7 {
-+			regulator-name = "vreg_l7b_2p952";
-+			regulator-min-microvolt = <2952000>;
-+			regulator-max-microvolt = <2952000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l8b_0p904: ldo8 {
-+			regulator-name = "vreg_l8b_0p904";
-+			regulator-min-microvolt = <870000>;
-+			regulator-max-microvolt = <970000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l9b_1p2: ldo9 {
-+			regulator-name = "vreg_l9b_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1304000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l11b_1p504: ldo11 {
-+			regulator-name = "vreg_l11b_1p504";
-+			regulator-min-microvolt = <1504000>;
-+			regulator-max-microvolt = <2000000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l12b_0p751: ldo12 {
-+			regulator-name = "vreg_l12b_0p751";
-+			regulator-min-microvolt = <751000>;
-+			regulator-max-microvolt = <824000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l13b_0p53: ldo13 {
-+			regulator-name = "vreg_l13b_0p53";
-+			regulator-min-microvolt = <530000>;
-+			regulator-max-microvolt = <824000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l14b_1p08: ldo14 {
-+			regulator-name = "vreg_l14b_1p08";
-+			regulator-min-microvolt = <1080000>;
-+			regulator-max-microvolt = <1304000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l15b_0p765: ldo15 {
-+			regulator-name = "vreg_l15b_0p765";
-+			regulator-min-microvolt = <765000>;
-+			regulator-max-microvolt = <1020000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l16b_1p1: ldo16 {
-+			regulator-name = "vreg_l16b_1p1";
-+			regulator-min-microvolt = <1100000>;
-+			regulator-max-microvolt = <1300000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l17b_1p7: ldo17 {
-+			regulator-name = "vreg_l17b_1p7";
-+			regulator-min-microvolt = <1700000>;
-+			regulator-max-microvolt = <1900000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l18b_1p8: ldo18 {
-+			regulator-name = "vreg_l18b_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <2000000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l19b_1p8: ldo19 {
-+			regulator-name = "vreg_l19b_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <2000000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-1 {
-+		compatible = "qcom,pm8350c-rpmh-regulators";
-+		qcom,pmic-id = "c";
-+
-+		vdd-s1-supply = <&vph_pwr>;
-+		vdd-s2-supply = <&vph_pwr>;
-+		vdd-s5-supply = <&vph_pwr>;
-+		vdd-s7-supply = <&vph_pwr>;
-+		vdd-s9-supply = <&vph_pwr>;
-+		vdd-s10-supply = <&vph_pwr>;
-+
-+		vdd-l1-l12-supply = <&vreg_s1b_1p872>;
-+		vdd-l2-l8-supply = <&vreg_s1b_1p872>;
-+		vdd-l3-l4-l5-l7-l13-supply = <&vreg_bob>;
-+		vdd-l6-l9-l11-supply = <&vreg_bob>;
-+		vdd-l10-supply = <&vreg_s7b_0p972>;
-+		vdd-bob-supply = <&vph_pwr>;
-+
-+		vreg_s1c_2p19: smps1 {
-+			regulator-name = "vreg_s1c_2p19";
-+			regulator-min-microvolt = <2190000>;
-+			regulator-max-microvolt = <2210000>;
-+		};
-+
-+		vreg_s9c_1p084: smps9 {
-+			regulator-name = "vreg_s9c_1p084";
-+			regulator-min-microvolt = <1010000>;
-+			regulator-max-microvolt = <1170000>;
-+		};
-+
-+		vreg_l1c_1p8: ldo1 {
-+			regulator-name = "vreg_l1c_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1980000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l2c_1p62: ldo2 {
-+			regulator-name = "vreg_l2c_1p62";
-+			regulator-min-microvolt = <1620000>;
-+			regulator-max-microvolt = <1980000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l3c_2p8: ldo3 {
-+			regulator-name = "vreg_l3c_2p8";
-+			regulator-min-microvolt = <2800000>;
-+			regulator-max-microvolt = <3540000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l4c_1p62: ldo4 {
-+			regulator-name = "vreg_l4c_1p62";
-+			regulator-min-microvolt = <1620000>;
-+			regulator-max-microvolt = <3300000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l5c_1p62: ldo5 {
-+			regulator-name = "vreg_l5c_1p62";
-+			regulator-min-microvolt = <1620000>;
-+			regulator-max-microvolt = <3300000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l6c_2p96: ldo6 {
-+			regulator-name = "vreg_l6c_2p96";
-+			regulator-min-microvolt = <1650000>;
-+			regulator-max-microvolt = <3544000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l7c_3p0: ldo7 {
-+			regulator-name = "vreg_l7c_3p0";
-+			regulator-min-microvolt = <3000000>;
-+			regulator-max-microvolt = <3544000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l8c_1p62: ldo8 {
-+			regulator-name = "vreg_l8c_1p62";
-+			regulator-min-microvolt = <1620000>;
-+			regulator-max-microvolt = <2000000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l9c_2p96: ldo9 {
-+			regulator-name = "vreg_l9c_2p96";
-+			regulator-min-microvolt = <2700000>;
-+			regulator-max-microvolt = <3544000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l10c_0p88: ldo10 {
-+			regulator-name = "vreg_l10c_0p88";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <1050000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l11c_2p8: ldo11 {
-+			regulator-name = "vreg_l11c_2p8";
-+			regulator-min-microvolt = <2800000>;
-+			regulator-max-microvolt = <3544000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		/* Sensors behind the ADSP (accelerometer, light, proximity) */
-+		vreg_l12c_1p65: ldo12 {
-+			regulator-name = "vreg_l12c_1p65";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <2000000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-always-on;
-+		};
-+
-+		vreg_l13c_2p7: ldo13 {
-+			regulator-name = "vreg_l13c_2p7";
-+			regulator-min-microvolt = <2700000>;
-+			regulator-max-microvolt = <3544000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_bob: bob {
-+			regulator-name = "vreg_bob";
-+			regulator-min-microvolt = <3008000>;
-+			regulator-max-microvolt = <3960000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-2 {
-+		compatible = "qcom,pmr735a-rpmh-regulators";
-+		qcom,pmic-id = "e";
-+
-+		vreg_l2e_1p2: ldo2 {
-+			regulator-name = "vreg_l2e_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l3e_0p912: ldo3 {
-+			regulator-name = "vreg_l3e_0p912";
-+			regulator-min-microvolt = <912000>;
-+			regulator-max-microvolt = <1020000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l4e_1p776: ldo4 {
-+			regulator-name = "vreg_l4e_1p776";
-+			regulator-min-microvolt = <1776000>;
-+			regulator-max-microvolt = <1890000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l5e_0p8: ldo5 {
-+			regulator-name = "vreg_l5e_0p8";
-+			regulator-min-microvolt = <800000>;
-+			regulator-max-microvolt = <800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l6e_0p48: ldo6 {
-+			regulator-name = "vreg_l6e_0p48";
-+			regulator-min-microvolt = <480000>;
-+			regulator-max-microvolt = <904000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+};
-+
-+&gcc {
-+	protected-clocks = <GCC_CFG_NOC_LPASS_CLK>,
-+			   <GCC_MSS_CFG_AHB_CLK>,
-+			   <GCC_MSS_OFFLINE_AXI_CLK>,
-+			   <GCC_MSS_Q6SS_BOOT_CLK_SRC>,
-+			   <GCC_MSS_Q6_MEMNOC_AXI_CLK>,
-+			   <GCC_MSS_SNOC_AXI_CLK>,
-+			   <GCC_QSPI_CNOC_PERIPH_AHB_CLK>,
-+			   <GCC_QSPI_CORE_CLK>,
-+			   <GCC_QSPI_CORE_CLK_SRC>,
-+			   <GCC_SEC_CTRL_CLK_SRC>,
-+			   <GCC_WPSS_AHB_BDG_MST_CLK>,
-+			   <GCC_WPSS_AHB_CLK>,
-+			   <GCC_WPSS_RSCP_CLK>;
-+};
-+
-+&gpi_dma1 {
-+	status = "okay";
-+};
-+
-+&gpu {
-+	status = "okay";
-+};
-+
-+&gpu_zap_shader {
-+	firmware-name = "qcom/sm7325/samsung/m52xq/a660_zap.mbn";
-+};
-+
-+&i2c9 {
-+	clock-frequency = <100000>;
-+
-+	status = "okay";
-+
-+	nfc@27 {
-+		compatible = "samsung,s3fwrn5-i2c";
-+		reg = <0x27>;
-+
-+		interrupts-extended = <&tlmm 41 IRQ_TYPE_EDGE_RISING>;
-+
-+		en-gpios = <&tlmm 38 GPIO_ACTIVE_HIGH>;
-+		wake-gpios = <&tlmm 40 GPIO_ACTIVE_HIGH>;
-+
-+		pvdd-supply = <&vreg_nfc_pvdd>;
-+	};
-+};
-+
-+&ipa {
-+	firmware-name = "qcom/sm7325/samsung/m52xq/ipa_fws.mbn";
-+
-+	status = "okay";
-+};
-+
-+&lpass_audiocc {
-+	compatible = "qcom,qcm6490-lpassaudiocc";
-+	/delete-property/ power-domains;
-+};
-+
-+&pm7325_gpios {
-+	volume_up_default: volume-up-default-state {
-+		pins = "gpio6";
-+		function = PMIC_GPIO_FUNC_NORMAL;
-+		power-source = <1>;
-+		bias-pull-up;
-+		input-enable;
-+	};
-+};
-+
-+&pmk8350_vadc {
-+	channel@14b {
-+		reg = <PM7325_ADC7_GPIO2_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "pm7325_bat_therm";
-+	};
-+};
-+
-+&pon_pwrkey {
-+	status = "okay";
-+};
-+
-+&pon_resin {
-+	linux,code = <KEY_VOLUMEDOWN>;
-+
-+	status = "okay";
-+};
-+
-+&qupv3_id_0 {
-+	status = "okay";
-+};
-+
-+&qupv3_id_1 {
-+	status = "okay";
-+};
-+
-+&qup_uart7_cts {
-+	drive-strength = <2>;
-+	bias-disable;
-+};
-+
-+&qup_uart7_rts {
-+	drive-strength = <2>;
-+	bias-pull-down;
-+};
-+
-+&qup_uart7_rx {
-+	drive-strength = <2>;
-+	bias-disable;
-+};
-+
-+&qup_uart7_tx {
-+	drive-strength = <2>;
-+	bias-pull-up;
-+};
-+
-+&remoteproc_adsp {
-+	firmware-name = "qcom/sm7325/samsung/m52xq/adsp.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_cdsp {
-+	/delete-property/ memory-region;
-+};
-+
-+&remoteproc_mpss {
-+	firmware-name = "qcom/sm7325/samsung/m52xq/modem.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_wpss {
-+	firmware-name = "qcom/sm7325/samsung/m52xq/wpss.mbn";
-+
-+	status = "okay";
-+};
-+
-+&sdc2_clk {
-+	drive-strength = <16>;
-+	bias-disable;
-+};
-+
-+&sdc2_cmd {
-+	drive-strength = <10>;
-+	bias-pull-up;
-+};
-+
-+&sdc2_data {
-+	drive-strength = <10>;
-+	bias-pull-up;
-+};
-+
-+&sdhc_2 {
-+	cd-gpios = <&tlmm 91 GPIO_ACTIVE_LOW>;
-+
-+	pinctrl-0 = <&sdc2_clk>, <&sdc2_cmd>, <&sdc2_data>, <&sd_cd_default>;
-+	pinctrl-1 = <&sdc2_clk_sleep>, <&sdc2_cmd_sleep>, <&sdc2_data_sleep>, <&sd_cd_default>;
-+
-+	vmmc-supply = <&vreg_l9c_2p96>;
-+	vqmmc-supply = <&vreg_l6c_2p96>;
-+
-+	status = "okay";
-+};
-+
-+&tlmm {
-+	gpio-reserved-ranges = <56 4>; /* SPI (fingerprint reader) */
-+
-+	bluetooth_enable_default: bluetooth-enable-default-state {
-+		pins = "gpio85";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		output-low;
-+		bias-pull-down;
-+	};
-+
-+	motor_en_default: motor-en-default-state {
-+		pins = "gpio62";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	qup_uart7_sleep_cts: qup-uart7-sleep-cts-state {
-+		pins = "gpio28";
-+		function = "gpio";
-+		/*
-+		 * Configure a bias-bus-hold on CTS to lower power
-+		 * usage when Bluetooth is turned off. Bus hold will
-+		 * maintain a low power state regardless of whether
-+		 * the Bluetooth module drives the pin in either
-+		 * direction or leaves the pin fully unpowered.
-+		 */
-+		bias-bus-hold;
-+	};
-+
-+	qup_uart7_sleep_rts: qup-uart7-sleep-rts-state {
-+		pins = "gpio29";
-+		function = "gpio";
-+		/*
-+		 * Configure pull-down on RTS. As RTS is active low
-+		 * signal, pull it low to indicate the BT SoC that it
-+		 * can wakeup the system anytime from suspend state by
-+		 * pulling RX low (by sending wakeup bytes).
-+		 */
-+		bias-pull-down;
-+	};
-+
-+	qup_uart7_sleep_tx: qup-uart7-sleep-tx-state {
-+		pins = "gpio30";
-+		function = "gpio";
-+		/*
-+		 * Configure pull-up on TX when it isn't actively driven
-+		 * to prevent BT SoC from receiving garbage during sleep.
-+		 */
-+		bias-pull-up;
-+	};
-+
-+	qup_uart7_sleep_rx: qup-uart7-sleep-rx-state {
-+		pins = "gpio31";
-+		function = "gpio";
-+		/*
-+		 * Configure a pull-up on RX. This is needed to avoid
-+		 * garbage data when the TX pin of the Bluetooth module
-+		 * is floating which may cause spurious wakeups.
-+		 */
-+		bias-pull-up;
-+	};
-+
-+	sd_cd_default: sd-cd-default-state {
-+		pins = "gpio91";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	sw_ctrl_default: sw-ctrl-default-state {
-+		pins = "gpio86";
-+		function = "gpio";
-+		bias-pull-down;
-+	};
-+};
-+
-+&uart7 {
-+	/delete-property/ interrupts;
-+	interrupts-extended = <&intc GIC_SPI 608 IRQ_TYPE_LEVEL_HIGH>,
-+			      <&tlmm 31 IRQ_TYPE_EDGE_FALLING>;
-+
-+	pinctrl-1 = <&qup_uart7_sleep_cts>, <&qup_uart7_sleep_rts>,
-+		    <&qup_uart7_sleep_tx>, <&qup_uart7_sleep_rx>;
-+	pinctrl-names = "default", "sleep";
-+
-+	status = "okay";
-+
-+	bluetooth: bluetooth {
-+		compatible = "qcom,wcn6750-bt";
-+
-+		pinctrl-0 = <&bluetooth_enable_default>, <&sw_ctrl_default>;
-+		pinctrl-names = "default";
-+
-+		enable-gpios = <&tlmm 85 GPIO_ACTIVE_HIGH>;
-+		swctrl-gpios = <&tlmm 86 GPIO_ACTIVE_HIGH>;
-+
-+		vddio-supply = <&vreg_l19b_1p8>;
-+		vddaon-supply = <&vreg_s7b_0p972>;
-+		vddbtcxmx-supply = <&vreg_s7b_0p972>;
-+		vddrfacmn-supply = <&vreg_s7b_0p972>;
-+		vddrfa0p8-supply = <&vreg_s7b_0p972>;
-+		vddrfa1p7-supply = <&vreg_s1b_1p872>;
-+		vddrfa1p2-supply = <&vreg_s8b_1p272>;
-+		vddrfa2p2-supply = <&vreg_s1c_2p19>;
-+		vddasd-supply = <&vreg_l11c_2p8>;
-+
-+		max-speed = <3200000>;
-+	};
-+};
-+
-+&ufs_mem_hc {
-+	reset-gpios = <&tlmm 175 GPIO_ACTIVE_LOW>;
-+
-+	vcc-supply = <&vreg_l7b_2p952>;
-+	vcc-max-microamp = <800000>;
-+	vccq-supply = <&vreg_l9b_1p2>;
-+	vccq-max-microamp = <900000>;
-+
-+	status = "okay";
-+};
-+
-+&ufs_mem_phy {
-+	vdda-phy-supply = <&vreg_l10c_0p88>;
-+	vdda-pll-supply = <&vreg_l6b_1p2>;
-+
-+	status = "okay";
-+};
-+
-+&usb_1 {
-+	dr_mode = "peripheral";
-+	maximum-speed = "high-speed";
-+	phys = <&usb_1_hsphy>;
-+	phy-names = "usb2-phy";
-+	qcom,select-utmi-as-pipe-clk;
-+
-+	status = "okay";
-+};
-+
-+&usb_1_hsphy {
-+	vdda-pll-supply = <&vreg_l10c_0p88>;
-+	vdda18-supply = <&vreg_l1c_1p8>;
-+	vdda33-supply = <&vreg_l2b_3p072>;
-+
-+	status = "okay";
-+};
-+
-+&venus {
-+	firmware-name = "qcom/sm7325/samsung/m52xq/venus.mbn";
-+
-+	status = "okay";
-+};
-+
-+&wifi {
-+	status = "okay";
-+};
 
--- 
-2.53.0
+> ---
+> Changes in v3:
+> - Properly fix the panel driver power-on/off cycle.
+> - Vendor in later downstream kernel commits increased BL limit to 900.
+> - Link to v2: https://patch.msgid.link/20260810-fix-blueline-panel-v2-0-9344dfdbc3f9@ixit.cz
+> 
+> Changes in v2:
+> - Unintended change 255 -> 256 for default brigtness. Drop it.
+> - Added R-bs.
+> - Link to v1: https://patch.msgid.link/20260809-fix-blueline-panel-v1-0-e7f3a6beb1fa@ixit.cz
+> 
+> ---
+> David Heidelberg (5):
+>        drm/panel: lg-sw43408: use the full DCS brightness range
+>        drm/panel: lg-sw43408: skip backlight updates when unprepared
+>        drm/panel: lg-sw43408: split enable/disable from prepare/unprepare
+>        drm/panel: lg-sw43408: keep VPNL paired with VDDI and reset deasserted
+>        arm64: dts: qcom: sdm845-google: drop panel regulator-always-on
+> 
+>   .../arm64/boot/dts/qcom/sdm845-google-blueline.dts |   2 +
+>   arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi |  10 --
+>   .../boot/dts/qcom/sdm845-google-crosshatch.dts     |   3 +
+>   drivers/gpu/drm/panel/panel-lg-sw43408.c           | 153 ++++++++++++++++++---
+>   4 files changed, 138 insertions(+), 30 deletions(-)
+> ---
+> base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
+> change-id: 20260809-fix-blueline-panel-af2b7c967f2d
+> 
+> Best regards,
+> --
+> David Heidelberg <david@ixit.cz>
 
