@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798225331;
-	b=zD/GZOc7KMMtI5sravpyZAniyQn4GoNwfgfvyom1HrEZggSeOu2W6+xsEuegqaYGpTDo
-	 iNW/VcFLySoTE4+qAA9qStLFNTtf7CmQX6YXL6fwfA9VkDMkbAAJs1O/Kmx24sCo0rqTv
-	 0O1aLaec46ZI7r4DCxHAXPkOcHI5mm4J2654lQHV9yMnpOrLQftZAZI9XC0AXgZB9ljzp
-	 qVkzsNgSLj2O+bKwIbDN952XrJ/0ihyZk58NSqXu1+41rDFfeZbQQcieCxQ7kyg1J9CFu
-	 VrZNajAGZnJbhkJcy9SfcpkMs9baLJXkvYHHDyPZGlBOokeOYdCbRzU5F4Qzb8j2m3g==
+	t=1798225327;
+	b=xMbyHh7cZ987sd6MB3Dzo6QhP8ZLon491/CLk+hjVe2gvC9hab+BFIaV6rFfxhk8yaxO
+	 7aVcsrH2ZNUdMIoiq6tSG05fmhvpX36VWzBJ3dxvxe512kGZP4PAql3Qtc7lCwtOHfyOo
+	 x7GoWB1nEAAuDgzOJ/y0IDq0TrhiitdiMXsA4p2HFRKM6CQI7yG+WxACwe5brO8jSe7t+
+	 HifW6bQHccdxX0BJWdkazChuspdhzKDbka89uG+w4pvYzFnOqegGL6TRHUQiIrW+Xof+L
+	 bA2Lhtbb1V79FIBQ4gcOwit/NNw35WqpO3AzZL40o2vmqc6vnmInmOB0Wim9pI090VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798225331;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798225327;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=IoPIBlMM7p8x3DNUbZxCIRXiZCWbBobQ8OOa/X0YV1g=;
-	b=HV0ARB3F/HP1CKYhvKDDcdzP1FWJBEOsMfkpr4N+03L58W1NwMfSVJYFefdH+a0NqDjQ
-	 zdDxOPywrT9SMybKkXJBM0Yf7etH+PgNX/+HNn2iuQ2nvh9ML8h+LGXowrgKMp1+RyXH9
-	 wd9MO2Ira81qKDu2UpV6iagj0B7yLGt2IORyklKB6OD1OuNR9rN/51FftzXYqrzNceUd9
-	 DMOmiz5SwRSEFiHOulF6VwY3/xJMxqU0O2TfwmeEIa54dzuXPqfKBbRFOZLnnpwa+X7+4
-	 91Gao6YhU1m8Vr4aQjgXeHvdbgWZ6oA9s5olupvcKnISBc0W+kFznUNnglSLq05VdxA==
+	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=J95wj/pJ2clf8HMzsmTJuPm0gel6IsCG1nE8O+6eTFk=;
+	b=ohvG+IVbhkhrnBGIOh/uGGy283t3KsRFAg2/7xtJ70SeLG4Ir1/lSw8tZl6w3daUa360
+	 84lWwdm/h0mRKB4DouHjNk1v1hJJ6NOw9uSO2+A1K73MSBg0fcFzzlxltwlxK92Cmmj8B
+	 Yu7ZkpY3LpGe+Su+aUaeTCDkmYQ4oZo5lvn5nCiLk4rZ/8ShCr+moKuU964JJUS4Wg1wH
+	 IwmwXdWPgADOWwI/TxPHKlj9s0lyx/3VgU+TIM9BPrP4Ab4TP8VewOX7FtZT2I26npx6I
+	 6us/im7dh+ShllAv9Y9O5ruEa4SwKPYo5fGk1WJTI53t8RuP4jL2dWoBHd/Yk0qkhrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mainlining.org;
 	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=lRHEUdL8;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b="DkMC5UU/";
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=qdTytmJb;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=oVDzu4km;
 	arc=none smtp.remote-ip=5.75.144.95
 Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD8E7606A334;
-	Fri, 25 Dec 2026 19:02:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD8E7606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1050606A31A;
+	Fri, 25 Dec 2026 19:02:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1050606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=lRHEUdL8;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=DkMC5UU/
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=qdTytmJb;
+	dkim=pass (2048-bit key, unprotected) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=oVDzu4km
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Date:Subject:From; t=1798225317; bh=IoPIBlMM7p8x3DNUbZxCIRX
-	iZCWbBobQ8OOa/X0YV1g=; b=lRHEUdL8Ekx4Cc6UxD7+kFKtQoLeFXrGOqtukyJjBcO5aPgnRO
-	KU+XuII9lUJLifOwPEJpepvGXmIAjWe9EkAA==;
+	h=To:Message-Id:Subject:Date:From; t=1798225317; bh=J95wj/pJ2clf8HMzsmTJuPm
+	0gel6IsCG1nE8O+6eTFk=; b=qdTytmJbgxDPhPvz7bfTzPwQN1dKolmRZOTUzyl4oTJKduHQ1R
+	xBNo5UHFPZcT0+mNWlQ0F6u2mcQhN+6ryWDA==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Date:Subject:From; t=1798225317; bh=IoPIBlMM7p8x3DNUbZxCIRX
-	iZCWbBobQ8OOa/X0YV1g=; b=DkMC5UU/xurUEbGFOXij7ShW0EEy0hEu/XOtYrNv64ZFpl5Lcc
-	R7wAYKrw2T3t2HQOvp/XIWTUKwB1McuPYcvJVkATSfzUAk6rFJWz5KSxtWPeqWAfECdyAlmPA6x
-	KPz2DdBsJSsOwNZSNtBRGCmts0dREG3BS7zUZLhYhsderldMgkIXiipu1x/2CrHklfYtDI/HmDV
-	2OV+A5x4DWrPRDdR4HTNdjCDBvclfOWBBdu7imDG18CyzxgaA30CoL62rH1lfD6KXhIcct7kgSS
-	n4kpSdnPs3gcqUwewvzqM1UAHDkmjHK+LLexTgrqwXX3wD1bSX+OsqhRxIKRiKibBkA==;
-Message-Instance: m=1; h=sha256:0oJ++ZewNy1B+s2M57n1e1gkBAq0HcYjJP3n19xB
-	EOw=:ejvKq0XNFWK7o21UG6cYb1lJpGhjic6Plfu/uIuu+rc=;
+	h=To:Message-Id:Subject:Date:From; t=1798225317; bh=J95wj/pJ2clf8HMzsmTJuPm
+	0gel6IsCG1nE8O+6eTFk=; b=oVDzu4kmJvkbp1kgxpEBgvLAwHbYne/kH05R8zHOQDu+X1vvl8
+	K6OLGTVZy9c8MmHLiadsVkb/B0Ip36GgBwXtGapKumWkbvVKRyVnCLgGJYI9G63Mzee73EzYaR8
+	wjZQGDZ5JGOHgk1GndXO+D/yKajkzLtgLJUDH612bsrFsrG5M/BzJmG3wnIZ782bJgZtbOCt3C0
+	AQNnFu6klEuN7BDs/pI9W6V0S8FXV0JAxmd8CrDe7zFF+yOLRg90SgWvjJggWaO6XVWhgOS3o9y
+	1cK6pWhTJxYQjXWraPleBny/Wh7bM1PZOed5ynxwqRSD2EPG8w02/K6t7ZOUnVJyDkg==;
+Message-Instance: m=1; h=sha256:OFTGw/K3/G4M+Hun2gfgWtdyvTvR8xDKhpW0Te2/
+	7PA=:79I8YH0J74ukavE7lBzbIdXugtL5+tD8nGZTAipr1NA=;
 DKIM2-Signature: i=1; m=1; t=1798225317; d=mainlining.org; mf=PGJhcm5hYmFz
 	LmN6ZW1hbkBtYWlubGluaW5nLm9yZz4=; rt=PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFuZGVy
 	c3NvbkBrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtl
@@ -57,63 +57,62 @@ DKIM2-Signature: i=1; m=1; t=1798225317; d=mainlining.org; mf=PGJhcm5hYmFz
 	bGluaW5nLm9yZz4=,PGtyenlzenRvZi5rb3psb3dza2lAb3NzLnF1YWxjb21tLmNvbT4=,PGRl
 	dmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwu
 	b3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PHBob25lLWRldmVsQHZnZXIu
-	a2VybmVsLm9yZz4=; s=v2-ed25519-20261206:ed25519-sha256:jFulg4Hq/bXlcDKptssp
-	fUIi0rf2jy43MRLiGDw5HYZHqSl64U7WRYZptv306nIiipjRW70CCW/T26d30j/hBQ==|
-	v2-mldsa44-20261206:mldsa44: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
-	AAAAAAAAAA4cLjw=|v2-rsa-20261206:rsa-sha256:URfOoY5y0w5l5tiTRPUiQlUTe+v7
-	6I2QVCZGW77dpNJKK2vTo8bezHa5hlas001ziHsY6mRsEe5OfMceMj1rmOFCQ1swhQrcgdEA
-	ESMJ3yPBxvPCJZlSRjeofKIkV2VE3zniXcyHOng2bnGS+P8cNvXxHRFhu9YQVYrtoq1wv7CM
-	ago0bWtexhMgat6gs7XtuFKzRQ9obWd+79gkzb2f9u14+KKVrh5P+imB7qdehCQbikyJJduS
-	DxvguSfqr2l8FeLP5YMXVc3hzA8sdSmwG6IvpiAwzrfygxr02raWhx1viMwcvtvk2SkZWl1j
-	Hog/fyjaD9c2F8YLqcV5tHnp7g==;
+	a2VybmVsLm9yZz4=; s=v2-ed25519-20261206:ed25519-sha256:lFS5r6lNrYCPDjr06Eih
+	f3T7K7UonPLAguGEes7oPxEAP0YHTwuJAfYGYDFijVPhbOX+M40a6/gtvf+DrKloCg==|
+	v2-mldsa44-20261206:mldsa44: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
+	AAAAAAAAABIcKjs=|v2-rsa-20261206:rsa-sha256:gVeOH3iGtvZsUcUQ8umeC5tXfDOr
+	ioBIwLh3DB8GY10n2MbXbHCruQOytrDeMBEEbhSZJRUSXTb0bszKrfwDwf6dlovwXSrLO0Bf
+	oOnzwpTzybERtLuo1mFUUqc7HeK4lyE9O62CNIdTJanHAgEoUNiWX8KCO+TCpmZKVdFlrP2o
+	1hxgGMuPX29FT71q7gLRpKvNj9M0/XjP8pQ8/M/EEoTmOCsfMGy5jfm6mIHh8SxnvEHKWh0Z
+	8ARPLROn49rwxKjvbj8oBLHgbrSsXG+WcOGpLVfTIfwq5vC+P9nwvmoBwfO7/WqjCUpPc6eL
+	PjCmzEfX67uDsfs7/WuruSN/0A==;
 From: =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>
-Subject: [PATCH v2 0/2] Add support for Samsung Galaxy A20s
-Date: Fri, 25 Dec 2026 20:01:54 +0100
-Message-Id: <20261225-a20s-v2-0-bb6af1d21315@mainlining.org>
+Date: Fri, 25 Dec 2026 20:01:55 +0100
+Subject: [PATCH v2 1/2] dt-bindings: arm: qcom: Add Samsung Galaxy A20s
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -125,11 +124,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWNyw6CMBBFf4XM2pp2GgRc+R+GRSkDjNGWtEg0p
- P8uj7g8ybnnLhApMEW4ZgsEmjmydyvgKQM7GNeT4HZlQIkXhYjCoIxCFUVpdWOVxhxWdQzU8Wf
- P3OuD47t5kJ227WYMHCcfvvvPrDbvn9RHclZCiio3ZVdi1Uprbi/D7smOXX/2oYc6pfQDDkZG8
- a8AAAA=
-X-Change-ID: 20261222-a20s-1778c3bc1325
+Message-Id: <20261225-a20s-v2-1-bb6af1d21315@mainlining.org>
+References: <20261225-a20s-v2-0-bb6af1d21315@mainlining.org>
+In-Reply-To: <20261225-a20s-v2-0-bb6af1d21315@mainlining.org>
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -140,49 +137,35 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
  =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798225317; l=1342;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798225317; l=754;
  i=barnabas.czeman@mainlining.org; s=20240730; h=from:subject:message-id;
- bh=ejvKq0XNFWK7o21UG6cYb1lJpGhjic6Plfu/uIuu+rc=;
- b=HSXOlmue7XsVRxYKA5hqw5c1j0c4i7DeWFvCr5BT5UUO0hRbQNg19xPC3NC8jOUSwn1X+l6fz
- 8FsdRzqphBzC6b9DhbTejBA+P5p7gpMMz+Pzk7BoZ6vqHLAI9uCJb8t
+ bh=79I8YH0J74ukavE7lBzbIdXugtL5+tD8nGZTAipr1NA=;
+ b=PwGfKVKhYBDkE0rbuE/MmBBxR/AG5po5+ju/xAZ9ZcRCc07D2cJNQBsuwKENpgqlLGvGgUUNz
+ pE1NeLW+6VIADleRRhRgmffwhDPcfhj+HZT7xOq52a3j+Lyh+cyjET+
 X-Developer-Key: i=barnabas.czeman@mainlining.org; a=ed25519;
  pk=TWUSIGgwW/Sn4xnX25nw+lszj1AT/A3bzkahn7EhOFc=
 
-Add initial support for SDM450 based Samsung Galaxy A20s.
+Add SDM450 based Samsung Galaxy A20s.
 
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Barnabás Czémán <barnabas.czeman@mainlining.org>
 ---
-Changes in v2:
-- Define pinctrls for sdhci_2
-- Add __symbols__ node to make it able boot with vendor bootloader.
-- Use gpio_key_default pinctrl for gpio-keys defined in msm8953.dtsi.
-- Link to v1: https://patch.msgid.link/20261223-a20s-v1-0-95a8f829d0ca@mainlining.org
+ Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-To: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: phone-devel@vger.kernel.org
-Cc: ~postmarketos/upstreaming@lists.sr.ht
+diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
+index d659fb000036..136a8442fe53 100644
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -989,6 +989,7 @@ properties:
+           - enum:
+               - lenovo,tbx605f
+               - motorola,ali
++              - samsung,a20s
+           - const: qcom,sdm450
+ 
+       - items:
 
----
-Barnabás Czémán (2):
-      dt-bindings: arm: qcom: Add Samsung Galaxy A20s
-      arm64: dts: qcom: sdm450: Add initial support for Samsung Galaxy A20s
-
- Documentation/devicetree/bindings/arm/qcom.yaml  |   1 +
- arch/arm64/boot/dts/qcom/Makefile                |   1 +
- arch/arm64/boot/dts/qcom/sdm450-samsung-a20s.dts | 292 +++++++++++++++++++++++
- 3 files changed, 294 insertions(+)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261222-a20s-1778c3bc1325
-
-Best regards,
---  
-Barnabás Czémán <barnabas.czeman@mainlining.org>
+-- 
+2.98.0
 
