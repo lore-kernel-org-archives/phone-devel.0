@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.209.10.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.209.12.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798290772;
-	b=LMPbOgm1MgHpaL40elmDDTcoVmYzDJ3i3sCAr0D8OpyR79GSpORLpaoSQM8v/wxkzW7z
-	 93QEGkrETaE9YJ8AmAAWath2djV3qr2B8llPejAk+nhujs2S1R2t3VBr6IjSoK1o/35oZ
-	 a6PWjUn/6fs2NRNc99NH3cN4OJalWyHnQfRWn0RRn3F/iHwm5QJ3MWygx+tDdbslAS5Q+
-	 eqvim1dsbSEToQ3t9Ms5au8Cho6CfwAm5r6Lw6+Jb+Hu7yxyJ8Lai1LGa+7I6nWIrgzwu
-	 nyECGg+amZEufak9Jrt11g80YZIpHZ3RDBlEH5A7Xq4Dzj8t32ZzJ/rtTWfrDUTe7sA==
+	t=1798290774;
+	b=QOuBRm7jwK3jrI2t3lb6rQkeUxQ19jLA/mb42Nha1NKvM04DH/8HGPiiZzixOKA77ywj
+	 QhjqNYPL117SH9nB9xwXF0Y7IUxDaRxN9hVxr56kKax5YcW0MaSLE9NNm7NIBnjpbQegQ
+	 eq5+bi4+m/1s0Kif2PVCvbSlHL7ul1tE+Bq9cHk8JHM/KwvsJocPQE+iMdR4iHW8nzSUf
+	 vx6JN3Hi2zwYGT3MA+6TMg4xtsQJcRRKLVNucZz4m4LeiyaV3g5x/cCOLbN+XF521vkLJ
+	 RDPzurBtfBBrl+KEBDfDUFLawF2VfZDm39i+z16Q5xJypPyH6CluN7ELNbbQWYnQAiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798290772;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798290774;
 	h=DMARC-Filter:Received:x-libjamoibt:DKIM-Signature:X-Hornet-Cause:
 	 X-Hornet-Score:X-Hornet-Verdict:X-CNFS-Analysis:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=UoQ4OVEmN2/olm8dAWDepJnT4fB2F6NeLMW+TN9lfaw=;
-	b=cQJ3Jhdv9V3X8lsFyw5JxeHCd4jgGAhZYNjW8fun4Gm2K1xSQAlNZlpwKOaeA75gqMRZ
-	 bdrDguhrdqKpeav4RDulfPXI0GXifImxe0icoxoMru6/42dum/yuNmOqUh300fHNq51KS
-	 AVGaf5EkrXaHA/bIUXll1JSWYSbQUucDMDyWoLPGTaHpqt7eZcIHNcTTJWNKRhbHJhLMp
-	 uwaae5l1llfbE3YoTttlCfba4W9m+QjLz8ANle9CCFhjxoi3XsCzaPCzMuUZi3pkJHfGS
-	 YThpwkbaRmL5XAAsmwHdVR9u6kyD+kSUz6wlQhs2DIWwpEW3NH1sFrJonufEk9LPO0g==
+	bh=E8JCstceaJHvbj9GQRNv55zH+KlOMVfERCv9mLV+Ka8=;
+	b=Hu8UhJTgiikdjl3ccZPdKpKW4GJd5cb+eygTMt1NCFaMFQu4j7ys/igb/VSheoUB/gmK
+	 LyxESGua0qyal9geBd7xrjYdvb3tVjIgVe4mzkEO8ZGm8npNoELQdyfrRb3iInx8sLMGe
+	 mgA416X8/LEnImfIpZkjosROftqD9Hiq3uQZqtol+a6xHwhWCxh1W4VABk+XS4dSoKBus
+	 GoZ8QGolwjqw4tEv3BnAEfsC73ZMpf+v7naFQ5Ko+TJOaBPkT3GIwGmyjlMktsIF/OHsc
+	 JMU7y+3DcHEeA27CYl2UID2EHzs60WgE4wat+ggAYbT7lBMtxm9me5tTZ8NEUdw3VFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=blu.it;
 	spf=pass smtp.mailfrom=blu.it;
-	dkim=pass header.d=blu.it header.i=@blu.it header.a=rsa-sha256 header.s=s2014 header.b=9MbqjBSN;
-	arc=none smtp.remote-ip=213.209.10.17
-Received: from libero.it (smtp-17.italiaonline.it [213.209.10.17])
+	dkim=pass header.d=blu.it header.i=@blu.it header.a=rsa-sha256 header.s=s2014 header.b=rypNhUcV;
+	arc=none smtp.remote-ip=213.209.12.17
+Received: from libero.it (smtp-17-i2.italiaonline.it [213.209.12.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F892606A322
-	for <phone-devel@vger.kernel.org>; Sat, 26 Dec 2026 13:12:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F892606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC14606A334
+	for <phone-devel@vger.kernel.org>; Sat, 26 Dec 2026 13:12:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AC14606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=blu.it
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blu.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blu.it header.i=@blu.it header.a=rsa-sha256 header.s=s2014 header.b=9MbqjBSN
+	dkim=pass (2048-bit key) header.d=blu.it header.i=@blu.it header.a=rsa-sha256 header.s=s2014 header.b=rypNhUcV
 Received: from localhost ([79.33.110.223])
 	by smtp-17.iol.local with ESMTPA
-	id hRZYxMyZhmTA1hRZixWcL1; Sat, 26 Dec 2026 14:12:43 +0100
+	id hRZYxMyZhmTA1hRZkxWcLa; Sat, 26 Dec 2026 14:12:45 +0100
 x-libjamoibt: 1601
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=blu.it; s=s2014;
-	t=1798290763; bh=UoQ4OVEmN2/olm8dAWDepJnT4fB2F6NeLMW+TN9lfaw=;
+	t=1798290765; bh=E8JCstceaJHvbj9GQRNv55zH+KlOMVfERCv9mLV+Ka8=;
 	h=From;
-	b=9MbqjBSNp9LJZWmp0zRnhMPsS3AWzqRpzI9STUwMlsCmPAZVw3D4GRvy/EByCtj9c
-	 kBqzT2TAy7+XcTbUJSSIu/reS15Mwi8c/+/dhpfXNLNrkFIVW5IggodFm1+CvNEo8q
-	 4i31Pm1NKuaU8ONyuq2EjvCMETyesE6fTA8ER4pocbTFiwg1Qt5cQvFaqVFGB3AsPF
-	 5rMvSya9Ds+2cjSRZbU8kAH31BtNwOjBeEdrFuGsRYBzswNXgltuz31huFFzQGS4Ub
-	 xQq+AyTD2VOi5ynU3b9Okgh9XlTSu6hO+VNy2EAO/SwE0gsabW1mMC8sGbxlEJBUSH
-	 Tg44bT6bqWoqg==
+	b=rypNhUcVzaINHXFE7YZVd0SWKcLxWqhuvixhgEWYbbz0yJ8hUiny4DalPWBi/OWim
+	 WXh2wyonEN3yjsDqPIjHFjKCaLxcNwQd8FbtBGixRr1aETKlX71sy61BAObGg3zMl5
+	 hMmAerFAjXwcL1XrGyTANgtTOp5+J8mczeQ+8w7yHRZq195Uo2Ays33/BLukDgnZWE
+	 64xMcqBLoIXtDdEwUMZqui4k+AfboyFG0+cHCZseNffLSBrq5YlQvqGeWl4REEGu9E
+	 mV1rYCp9AiU9MjAnsuciR2qxyD9zxl4LZmwon4tqNzCMA2TfL0+pzkuXEek8DKjJTP
+	 Llj+DWCxMDo6g==
 X-Hornet-Cause: gggruggvucftvghtrhhoucdtuddrgeefjedrtddugdduheefgeegucdltddurdegfeeirddtvddmucetufdoteggodetrfdotffvucfrrhhofhhilhgvmecukffvtefnkfetqffpnffkpffgpdfqfgfvnecuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenucfjughrpefhvfevufffkffojghfggfgsedtkeertdertddtnecuhfhrohhmpefiihhulhhiohcuuegrrhgsrghgrghllhhouceoghhiuhhlihhordgssegslhhurdhitheqnecuggftrfgrthhtvghrnhepueduiefgvdelveetheekgffhjeejleeiteejjeeuhfffhfduveehudevvedttdetnecukfhppeejledrfeefrdduuddtrddvvdefnecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehinhgvthepjeelrdeffedruddutddrvddvfedphhgvlhhopehlohgtrghlhhhoshhtpdhmrghilhhfrhhomhepghhiuhhlihhordgssegslhhurdhithdpoffvtefjohhsthepshhmthhpqddujedrihholhdrlhhotggrlhdpmhhouggvpehsmhhtphhouhhtpdhnsggprhgtphhtthhopeduhedpghgvohfkrfepkffvpdhrtghpthhtoheprghnuggvrhhsshhonheskhgvrhhnvghlrdhorhhgpdhrtghpthhtohepkhhonhhrrgguhigstghioheskhgvrhhnvghlrdhorhhgpdhrtghpthhtoheprggsvghlvhgvshgrsehkvghrnhgvlhdrohhrghdprhgtphhtthhopehrohgshheskhgvrhhnvghlrdhorhhgpd
 X-Hornet-Score: -100
 X-Hornet-Verdict: clean
-X-CNFS-Analysis: v=2.4 cv=YeCNIQRf c=1 sm=1 tr=0 ts=6b2fbd4b cx=a_exe
+X-CNFS-Analysis: v=2.4 cv=YeCNIQRf c=1 sm=1 tr=0 ts=6b2fbd4d cx=a_exe
  a=lhwtEWkAuZ+IgPvQ8WOroA==:117 a=lhwtEWkAuZ+IgPvQ8WOroA==:17
- a=eXeYIlqptlPwRABy7y0A:9
+ a=T3ZU8Xg3S3WvPdjjAUAA:9
 From: Giulio Barbagallo <giulio.b@blu.it>
 To: Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>,
@@ -68,9 +68,9 @@ Cc: ~postmarketos/upstreaming@lists.sr.ht,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Giulio Barbagallo <giulio.b@blu.it>
-Subject: [PATCH 1/2] dt-bindings: arm: qcom: Add Samsung Galaxy A70
-Date: Sat, 26 Dec 2026 14:12:02 +0100
-Message-Id: <20261226131203.15121-2-giulio.b@blu.it>
+Subject: [PATCH 2/2] arm64: dts: qcom: sm6150: Add Samsung Galaxy A70
+Date: Sat, 26 Dec 2026 14:12:03 +0100
+Message-Id: <20261226131203.15121-3-giulio.b@blu.it>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261226131203.15121-1-giulio.b@blu.it>
 References: <20261226131203.15121-1-giulio.b@blu.it>
@@ -84,37 +84,700 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfNspkFnFSyddjsqT1Z3huR4C7VmQj1/EIHKctQOHASNCsrdIlZWPJK6m6tqInDDd6sHS1ofUBypDbEbh5hthEwZeA8KTRrXZx9F3cNhTV6V0MsNlv5Kt
- UidLrzNwQWW3fUCoM4Nm9f/ze/xlhDIdik4pqT+ipA07Y4jgl25Q79Sfw4J4qAmbe0dW+V+ay6QD9pYWg7Ugl4pcWCKle4KSQoBxxXV8rOfAdJB3uwKpPNUn
- WEKLlwgNQSn2ITTg+SBaT0uLgbaYILhGsqwMBQnDmhY1SF0/xb/dOy9wjTOuAekTMY4PE1UP9zHsq6eQoil8XlNMduXzpO+y/j8puX6/GgUl2Js3DqFrP5IM
- JFP8+wDKwZP45i6SwCRbUa4PuU4DDk0QgZA4VpT3ZuTm+YxlltZ4MQS6RSvpWVIEQ3tx84K4JadubXOLpf2YNYdy9HD83pGfzZtJ0/cUgwxk82vgcYSdSFTL
- a9T5Qt6AHyyXQ6Fjrr7RrQH2C0gf0Ud+wg5rz4xIoYbgShb3Qb1I+5BQvhDlvyl3HzCdHXdxnXezPl9VwPI8J1od0PKhgpSBqgSCvSa6wiDoOOaUtYJD2/pF
- lSlGAqOF43FuV5fOAdf+cwm3jVnvohy/VrZjPmDQYXvyhjaSP+hSFK1F4ENvZPuAeSM=
+X-CMAE-Envelope: MS4xfGjX+DqSFcZSTuLkN5nY2WhCuDZ8YyEPc/skNZ/09xKbNP+rhwqYJRk2XQ/Neu80coVELvX8vHbSkUdIWVV4aMbANhvHtMNA3t6+7pZfOVG0Y+jON345
+ sZVQ+XM0OLwZqk5RIW7uqNuSRuHKgHXLbijEqFFFqy+LbmHu/JJ9nQR7LEkD1WTQrZRx0tIVBFOO3QMygJXaHUeqYdWS7TAk03nl3Xsxe/7z0+qNJpVExtZp
+ 3xfXlXAk2hSTgUE/sUWIEn+hke0p4d1eNqhWfJTQaS1Mjtam7NsqlVtR+BSdKXTBp7odmV+QC2u05MbxEgk2DofwloprsRCWosq38fa77qnIZOlP0lOM+mIz
+ 6y2BaWJyYgqTcJylOcq0YJ9ch56e2GcnZAIKAlN9YGd7GnkYmi9w0ePPIM6UVU5WSlBE1cr1FYISyFtedKRfhj2epgNgTHJssoYhSow/3MYQz40CB8m4slPX
+ nx58rFpvkFwdOEa+/05fV3GrKZYtOVw1dz+h/vXJuYfdtbl2oSlkMO6//c6hHWZhTSfCzcZ+Vnjvyt5V1FtoMfnnCuNZtPdSmnsSy+CLQMrcWzXNT1+Kqgph
+ bkN7TW7Csk5ao8lncsWoQwA0FCfSjcp1n2vz6h4K9x6Su7G9oYlIUPlKg+IyS/ll5jA=
 
-Document the Samsung Galaxy A70 (samsung,a70q) smartphone, which is
-based on the Qualcomm SM6150 SoC.
+Add new device support for the SM6150-based Samsung Galaxy A70
+(SM-A705FN) phone.
+
+The initial device tree includes support for:
+* Regulators (PM6150, PM6150L)
+* UFS Storage
+* USB (peripheral)
+* SD card
+* Display via SimpleFB
+* Pstore/ramoops
+* Power & volume buttons
+* Camera flash/torch LED
+* Haptics
+* Hall Effect sensor
+* Real-time clock
+* Device-specific thermals
 
 Signed-off-by: Giulio Barbagallo <giulio.b@blu.it>
 ---
- Documentation/devicetree/bindings/arm/qcom.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
+ arch/arm64/boot/dts/qcom/Makefile             |   1 +
+ .../boot/dts/qcom/sm6150-samsung-a70q.dts     | 645 ++++++++++++++++++
+ 2 files changed, 646 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/qcom/sm6150-samsung-a70q.dts
 
-diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
-index d659fb000036..a7e4ad16a436 100644
---- a/Documentation/devicetree/bindings/arm/qcom.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom.yaml
-@@ -1127,6 +1127,11 @@ properties:
-               - xiaomi,willow
-           - const: qcom,sm6125
- 
-+      - items:
-+          - enum:
-+              - samsung,a70q
-+          - const: qcom,sm6150
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 61659615615e..43275a64251b 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -452,6 +452,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sm6125-sony-xperia-seine-pdx201.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm6125-xiaomi-ginkgo.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm6125-xiaomi-laurel-sprout.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm6125-xiaomi-willow.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm6150-samsung-a70q.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm6350-sony-xperia-lena-pdx213.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm6375-sony-xperia-murray-pdx225.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm7125-samsung-a52q.dtb
+diff --git a/arch/arm64/boot/dts/qcom/sm6150-samsung-a70q.dts b/arch/arm64/boot/dts/qcom/sm6150-samsung-a70q.dts
+new file mode 100644
+index 000000000000..3254bfd4d600
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm6150-samsung-a70q.dts
+@@ -0,0 +1,645 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (c) 2026, Giulio Barbagallo <giulio.b@blu.it>
++ */
 +
-       - items:
-           - enum:
-               - qcom,qcs615-ride
++/dts-v1/;
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/input/input.h>
++#include <dt-bindings/leds/common.h>
++#include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
++#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
++#include "talos.dtsi"
++#include "pm6150.dtsi"
++#include "pm6150l.dtsi"
++
++/ {
++	model = "Samsung Galaxy A70";
++	compatible = "samsung,a70q", "qcom,sm6150";
++	chassis-type = "handset";
++
++	chosen {
++		#address-cells = <2>;
++		#size-cells = <2>;
++		ranges;
++
++		framebuffer {
++			compatible = "simple-framebuffer";
++			memory-region = <&cont_splash_mem>;
++			width = <1080>;
++			height = <2400>;
++			stride = <(1080 * 4)>;
++			format = "a8r8g8b8";
++		};
++	};
++
++	clocks {
++		sleep_clk: sleep-clk {
++			compatible = "fixed-clock";
++			clock-frequency = <32000>;
++			#clock-cells = <0>;
++		};
++
++		xo_board_clk: xo-board-clk {
++			compatible = "fixed-clock";
++			clock-frequency = <38400000>;
++			#clock-cells = <0>;
++		};
++	};
++
++	gpio-keys {
++		compatible = "gpio-keys";
++		pinctrl-0 = <&key_vol_up_default>, <&hall_sensor_default>;
++		pinctrl-names = "default";
++
++		event-hall-sensor {
++			label = "Hall Effect Sensor";
++			gpios = <&pm6150_gpios 10 GPIO_ACTIVE_LOW>;
++			linux,input-type = <EV_SW>;
++			linux,code = <SW_LID>;
++			debounce-interval = <15>;
++			linux,can-disable;
++			wakeup-source;
++		};
++
++		key-vol-up {
++			label = "Volume Up";
++			gpios = <&pm6150l_gpios 8 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_VOLUMEUP>;
++			debounce-interval = <15>;
++			linux,can-disable;
++			wakeup-source;
++		};
++	};
++
++	reserved-memory {
++		#address-cells = <2>;
++		#size-cells = <2>;
++		ranges;
++
++		cont_splash_mem: memory@9c000000 {
++			reg = <0x0 0x9c000000 0x0 (1080 * 2400 * 4)>;
++			no-map;
++		};
++
++		ramoops@a1300000 {
++			compatible = "ramoops";
++			reg = <0x0 0xa1300000 0x0 0x100000>;
++			record-size = <0x40000>;
++			console-size = <0x40000>;
++			ftrace-size = <0x40000>;
++			pmsg-size = <0x40000>;
++		};
++	};
++
++	reg_sd_vmmc: regulator-sdcard-vmmc {
++		compatible = "regulator-fixed";
++		regulator-name = "sdcard-vmmc";
++		regulator-min-microvolt = <2950000>;
++		regulator-max-microvolt = <2950000>;
++
++		gpio = <&tlmm 121 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++
++		pinctrl-0 = <&sd_vmmc_en_default>;
++		pinctrl-names = "default";
++
++		vin-supply = <&vreg_l9c_3p0>;
++	};
++
++	thermal-zones {
++		cam-flash-thermal {
++			polling-delay-passive = <0>;
++
++			thermal-sensors = <&pm6150l_adc_tm 1>;
++
++			trips {
++				active-config0 {
++					temperature = <125000>;
++					hysteresis = <1000>;
++					type = "passive";
++				};
++			};
++		};
++
++		pa0-thermal {
++			polling-delay-passive = <0>;
++
++			thermal-sensors = <&pm6150l_adc_tm 0>;
++
++			trips {
++				active-config0 {
++					temperature = <125000>;
++					hysteresis = <1000>;
++					type = "passive";
++				};
++			};
++		};
++
++		sdm-skin-thermal {
++			polling-delay-passive = <0>;
++
++			thermal-sensors = <&pm6150_adc_tm 1>;
++
++			trips {
++				active-config0 {
++					temperature = <125000>;
++					hysteresis = <1000>;
++					type = "passive";
++				};
++			};
++		};
++
++		xo-thermal {
++			polling-delay-passive = <0>;
++
++			thermal-sensors = <&pm6150_adc_tm 0>;
++
++			trips {
++				active-config0 {
++					temperature = <125000>;
++					hysteresis = <1000>;
++					type = "passive";
++				};
++			};
++		};
++	};
++
++	vph_pwr: regulator-vph-pwr {
++		compatible = "regulator-fixed";
++		regulator-name = "vph_pwr";
++		regulator-min-microvolt = <3700000>;
++		regulator-max-microvolt = <3700000>;
++
++		regulator-always-on;
++		regulator-boot-on;
++	};
++};
++
++&aggre1_noc {
++	/*
++	 * FIXME: Disable clocks since the probe triggers a
++	 * stall when configuring QoS.
++	 */
++	/delete-property/ clocks;
++};
++
++&apps_rsc {
++	regulators-0 {
++		compatible = "qcom,pm6150-rpmh-regulators";
++		qcom,pmic-id = "a";
++
++		vdd-s1-supply = <&vph_pwr>;
++		vdd-s2-supply = <&vph_pwr>;
++		vdd-s3-supply = <&vph_pwr>;
++		vdd-s4-supply = <&vph_pwr>;
++		vdd-s5-supply = <&vph_pwr>;
++
++		/*
++		 * ARC regulators:
++		 * S1 - cx.lvl
++		 * S3 - mx.lvl
++		 * L7 - lmx.lvl
++		 * L8 - lcx.lvl
++		 */
++
++		vreg_l1a_1p2: ldo1 {
++			regulator-name = "vreg_l1a_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1252000>;
++		};
++
++		vreg_l2a_1p0: ldo2 {
++			regulator-name = "vreg_l2a_1p0";
++			regulator-min-microvolt = <1000000>;
++			regulator-max-microvolt = <1050000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3a_1p0: ldo3 {
++			regulator-name = "vreg_l3a_1p0";
++			regulator-min-microvolt = <1000000>;
++			regulator-max-microvolt = <1060000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l4a_0p9: ldo4 {
++			regulator-name = "vreg_l4a_0p9";
++			regulator-min-microvolt = <875000>;
++			regulator-max-microvolt = <975000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l5a_2p7: ldo5 {
++			regulator-name = "vreg_l5a_2p7";
++			regulator-min-microvolt = <2500000>;
++			regulator-max-microvolt = <2970000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l6a_0p6: ldo6 {
++			regulator-name = "vreg_l6a_0p6";
++			regulator-min-microvolt = <600000>;
++			regulator-max-microvolt = <650000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l9a_0p7: ldo9 {
++			regulator-name = "vreg_l9a_0p7";
++			regulator-min-microvolt = <400000>;
++			regulator-max-microvolt = <728000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l10a_1p8: ldo10 {
++			regulator-name = "vreg_l10a_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1829000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l11a_1p8: ldo11 {
++			regulator-name = "vreg_l11a_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1890000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l12a_1p8: ldo12 {
++			regulator-name = "vreg_l12a_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1950000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l13a_1p8: ldo13 {
++			regulator-name = "vreg_l13a_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1900000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l14a_1p8: ldo14 {
++			regulator-name = "vreg_l14a_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1850000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l15a_1p8: ldo15 {
++			regulator-name = "vreg_l15a_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1900000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l17a_3p1: ldo17 {
++			regulator-name = "vreg_l17a_3p1";
++			regulator-min-microvolt = <3000000>;
++			regulator-max-microvolt = <3230000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l18a_3p0: ldo18 {
++			regulator-name = "vreg_l18a_3p0";
++			regulator-min-microvolt = <3000000>;
++			regulator-max-microvolt = <3008000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-boot-on;
++		};
++
++		vreg_l19a_2p8: ldo19 {
++			regulator-name = "vreg_l19a_2p8";
++			regulator-min-microvolt = <2700000>;
++			regulator-max-microvolt = <3008000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-1 {
++		compatible = "qcom,pm6150l-rpmh-regulators";
++		qcom,pmic-id = "c";
++
++		vdd-s1-supply = <&vph_pwr>;
++		vdd-s2-supply = <&vph_pwr>;
++		vdd-s3-supply = <&vph_pwr>;
++		vdd-s4-supply = <&vph_pwr>;
++		vdd-s5-supply = <&vph_pwr>;
++		vdd-s6-supply = <&vph_pwr>;
++		vdd-s7-supply = <&vph_pwr>;
++		vdd-s8-supply = <&vph_pwr>;
++
++		vdd-l2-l3-supply = <&vreg_s8c_1p3>;
++		vdd-l4-l5-l6-supply = <&vreg_bob>;
++		vdd-l7-l11-supply = <&vreg_bob>;
++		vdd-l9-l10-supply = <&vreg_bob>;
++
++		vdd-bob-supply = <&vph_pwr>;
++
++		vreg_s1c_1p1: smps1 {
++			regulator-name = "vreg_s1c_1p1";
++			regulator-min-microvolt = <1128000>;
++			regulator-max-microvolt = <1128000>;
++		};
++
++		vreg_s2c_0p5: smps2 {
++			regulator-name = "vreg_s2c_0p5";
++			regulator-min-microvolt = <348000>;
++			regulator-max-microvolt = <648000>;
++		};
++
++		/* S7 - mss.lvl (ARC) */
++
++		vreg_s8c_1p3: smps8 {
++			regulator-name = "vreg_s8c_1p3";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1400000>;
++		};
++
++		vreg_l1c_1p8: ldo1 {
++			regulator-name = "vreg_l1c_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1900000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l2c_1p3: ldo2 {
++			regulator-name = "vreg_l2c_1p3";
++			regulator-min-microvolt = <1304000>;
++			regulator-max-microvolt = <1304000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3c_1p2: ldo3 {
++			regulator-name = "vreg_l3c_1p2";
++			regulator-min-microvolt = <1232000>;
++			regulator-max-microvolt = <1260000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l4c_1p8: ldo4 {
++			regulator-name = "vreg_l4c_1p8";
++			regulator-min-microvolt = <1650000>;
++			regulator-max-microvolt = <2950000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l5c_1p8: ldo5 {
++			regulator-name = "vreg_l5c_1p8";
++			regulator-min-microvolt = <1650000>;
++			regulator-max-microvolt = <2950000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l6c_3p0: ldo6 {
++			regulator-name = "vreg_l6c_3p0";
++			regulator-min-microvolt = <1650000>;
++			regulator-max-microvolt = <3100000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l7c_3p0: ldo7 {
++			regulator-name = "vreg_l7c_3p0";
++			regulator-min-microvolt = <3000000>;
++			regulator-max-microvolt = <3312000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l8c_1p8: ldo8 {
++			regulator-name = "vreg_l8c_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1900000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l9c_3p0: ldo9 {
++			regulator-name = "vreg_l9c_3p0";
++			regulator-min-microvolt = <2950000>;
++			regulator-max-microvolt = <3312000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l10c_3p3: ldo10 {
++			regulator-name = "vreg_l10c_3p3";
++			regulator-min-microvolt = <3200000>;
++			regulator-max-microvolt = <3312000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l11c_3p0: ldo11 {
++			regulator-name = "vreg_l11c_3p0";
++			regulator-min-microvolt = <2950000>;
++			regulator-max-microvolt = <3312000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_bob: bob {
++			regulator-name = "vreg_bob";
++			regulator-min-microvolt = <3296000>;
++			regulator-max-microvolt = <3960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
++		};
++	};
++};
++
++&dispcc {
++	/* HACK: disable until a panel driver is ready to retain simplefb */
++	status = "disabled";
++};
++
++&pm6150l_adc {
++	channel@4e {
++		reg = <ADC5_AMUX_THM2_100K_PU>;
++		qcom,ratiometric;
++		qcom,hw-settle-time = <200>;
++		qcom,pre-scaling = <1 1>;
++		label = "pa0_therm";
++	};
++
++	channel@52 {
++		reg = <ADC5_GPIO1_100K_PU>;
++		qcom,ratiometric;
++		qcom,hw-settle-time = <200>;
++		qcom,pre-scaling = <1 1>;
++		label = "camera_flash_therm";
++	};
++};
++
++&pm6150l_adc_tm {
++	status = "okay";
++
++	pa0-therm@0 {
++		reg = <0>;
++		io-channels = <&pm6150l_adc ADC5_AMUX_THM2_100K_PU>;
++		qcom,ratiometric;
++		qcom,hw-settle-time-us = <200>;
++	};
++
++	cam-flash-therm@1 {
++		reg = <1>;
++		io-channels = <&pm6150l_adc ADC5_GPIO1_100K_PU>;
++		qcom,ratiometric;
++		qcom,hw-settle-time-us = <200>;
++	};
++};
++
++&pm6150l_flash {
++	status = "okay";
++
++	led-0 {
++		function = LED_FUNCTION_FLASH;
++		color = <LED_COLOR_ID_WHITE>;
++		led-sources = <1>;
++		led-max-microamp = <500000>;
++		flash-max-microamp = <1500000>;
++		flash-max-timeout-us = <1280000>;
++	};
++};
++
++&pm6150l_gpios {
++	key_vol_up_default: key-vol-up-default-state {
++		pins = "gpio8";
++		function = PMIC_GPIO_FUNC_NORMAL;
++		power-source = <0>;
++		input-enable;
++		bias-pull-up;
++	};
++};
++
++&pm6150_adc {
++	channel@4c {
++		reg = <ADC5_XO_THERM_100K_PU>;
++		qcom,ratiometric;
++		qcom,hw-settle-time = <200>;
++		qcom,pre-scaling = <1 1>;
++		label = "xo_therm";
++	};
++
++	channel@4e {
++		reg = <ADC5_AMUX_THM2_100K_PU>;
++		qcom,ratiometric;
++		qcom,hw-settle-time = <200>;
++		qcom,pre-scaling = <1 1>;
++		label = "sdm_skin_therm";
++	};
++};
++
++&pm6150_adc_tm {
++	status = "okay";
++
++	xo-therm@0 {
++		reg = <0>;
++		io-channels = <&pm6150_adc ADC5_XO_THERM_100K_PU>;
++		qcom,ratiometric;
++		qcom,hw-settle-time-us = <200>;
++	};
++
++	sdm-skin-therm@1 {
++		reg = <1>;
++		io-channels = <&pm6150_adc ADC5_AMUX_THM2_100K_PU>;
++		qcom,ratiometric;
++		qcom,hw-settle-time-us = <200>;
++	};
++};
++
++&pm6150_gpios {
++	hall_sensor_default: hall-sensor-default-state {
++		pins = "gpio10";
++		function = PMIC_GPIO_FUNC_NORMAL;
++		power-source = <0>;
++		output-disable;
++		input-enable;
++		bias-disable;
++	};
++};
++
++&pm6150_resin {
++	linux,code = <KEY_VOLUMEDOWN>;
++	status = "okay";
++};
++
++&pm6150_rtc {
++	status = "okay";
++};
++
++&pm6150_vib {
++	status = "okay";
++};
++
++&sdhc_2 {
++	cd-gpios = <&tlmm 99 GPIO_ACTIVE_HIGH>;
++
++	vmmc-supply = <&reg_sd_vmmc>;
++	vqmmc-supply = <&vreg_l6c_3p0>;
++	bus-width = <4>;
++
++	pinctrl-0 = <&sdc2_state_on>, <&sdc2_card_det_n>;
++	pinctrl-1 = <&sdc2_state_off>, <&sdc2_card_det_n>;
++	pinctrl-names = "default", "sleep";
++
++	status = "okay";
++};
++
++&tlmm {
++	gpio-reserved-ranges = <0 4>,  /* SPI (fingerprint reader) */
++			       <6 4>,  /* SPI (eSE - embedded Secure Element) */
++			       <37 2>; /* MST */
++
++	sdc2_card_det_n: sdc2-card-det-n-state {
++		pins = "gpio99";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	sd_vmmc_en_default: sd-vmmc-en-default-state {
++		pins = "gpio121";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
++};
++
++&ufs_mem_hc {
++	reset-gpios = <&tlmm 123 GPIO_ACTIVE_LOW>;
++
++	vcc-supply = <&vreg_l11c_3p0>;
++	vcc-max-microamp = <600000>;
++	vccq2-supply = <&vreg_l12a_1p8>;
++	vccq2-max-microamp = <600000>;
++
++	status = "okay";
++};
++
++&ufs_mem_phy {
++	vdda-phy-supply = <&vreg_l4a_0p9>;
++	vdda-pll-supply = <&vreg_l11a_1p8>;
++
++	status = "okay";
++};
++
++&usb_1 {
++	/* USB 2.0 only, HW does not support USB 3.x */
++	qcom,select-utmi-as-pipe-clk;
++
++	dr_mode = "peripheral";
++	maximum-speed = "high-speed";
++
++	/* Remove USB3 phy */
++	phys = <&usb_1_hsphy>;
++	phy-names = "usb2-phy";
++
++	status = "okay";
++};
++
++&usb_1_hsphy {
++	vdd-supply = <&vreg_l4a_0p9>;
++	vdda-pll-supply = <&vreg_l11a_1p8>;
++	vdda-phy-dpdm-supply = <&vreg_l17a_3p1>;
++
++	status = "okay";
++};
 -- 
 2.34.1
 
