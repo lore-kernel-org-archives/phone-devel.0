@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798444138;
-	b=Gls6+Ly1rldC3d8C9/Q4S89C3+3h2+islDEiB1mvXILNAf4fyheazwGRCA75FSYNta3b
-	 ZmJrLPl6aACL0M8OdEjW3QErKDREAuJ5450I7ixJLXZQNTnKi44p+4r/dkrcT5aFKTSFq
-	 Q/yB6J1xCpxAixvQakD/yFWDAdamMRSmGKUXNmndQIa4Vyv8AL0wRhWiCCRP3b30aVPCu
-	 2gIX2305+2iLkj+YjZv92qmlF/4fZrRlsJPAZpD3NRCPl6hLlAhdxZjK+aHFIFOuoUpFu
-	 u/nFNDIolQN0PU0nYBFaLRHJWtyzYDjIoIWoE3msS/2m9EhSX6oBtsK8auyj2eUNdSA==
+	t=1798444177;
+	b=y9qLpc+mxszReYHWLrog+GMi3Ib6NfQ2PamXOfiqggd/e0P6en6jQuFU0ZzucnJhz2ac
+	 QY6vXR+Pzk0TZ9y9ByVC7hxRXN1ri+Pfafi/CXjZ3gcfKnkj2+QsslXBZBkag2DsRoxEy
+	 ne2JTk11mNe6TrBb3OQlojfkbaC4/f5aSOSSXdtBTdep0vF/kIfzzZ8ZCZvF8gfcgQicP
+	 BqV/YRT6vbq4x2Zjy+CTBjmmYpYLNoLtEOHRTGCnoHtHfrH9ptwoQk1YMml1qi9fC4k78
+	 GOdkK6Hkc0iqmemk846myO0AbxeA7VlpPtBexg7D8jzKyZyoeVkCkhoSFvMSvwdzzOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798444138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798444177;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=cis1OUySl6u0+arONFhf40MC4jduUcy9qaOn94ys2CM=;
-	b=pxiYWUJDM5y+JJWvBvUxSqqVD55IT3wDs4vGGkQF7w5S5LDd4ffxiB/BhR9pmTcZWAtv
-	 AFFVP0oG16OE4WfT68QuzZjaMbUmrOZvzlBBhgmTxAkGfPpInK/RzHAPxUKiwZGWC4R3C
-	 5chs1SXIOw8XIpdFoS1Ge7cDTA+pXnw0B1Cevh/iaVydhBf86wKit3Ap+Z8+RLI0KXHcr
-	 PFRTRyJrwpNhzz0MKHrTKatuXqGXSR4lO64f7eB78kmjvkd8S8uZdfErz77x5TbWv87az
-	 3OfYPYCQFl9ZyQWopgyaqJqIAquvURP7BY6ZZ6c79ssOzOrCZ0AIaTGQKVyab/Pjejw==
+	bh=WHJTNTuBMnEKy7wma6v3lQfh4h0TGa53QnZ787yoHwc=;
+	b=u4eW+emYWCQ72bH98Xj/LEe6O9DAywv/JMZNpqa0nTAzYWoEhCtXZNqzZzC0a7McKdBY
+	 9j0I04+od7XBw3BbvMYm9KiZ/G+rCx/uwgCKoZISRRoXPDyfreRYWvooZ1AbpYov8ipX4
+	 myPCn+qhht0lN61HNlewCRoAjooshZ055IuQmWkBSkA4gcHrvjAGA7Eduuai0XejPBhNb
+	 nF9fvpGKfDRyg6tKfiZ6L7SWfaiipAPz94TvDGI50wgNtGKSZUmZlTpjP6SH6r0sIGhil
+	 K9ix+sg74i0UOhYwSPBTzqeQXW1BIVNPmjLhcBkzj/wmYNxxAHRqJGVJHSBfNV7j7og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YOAUFywt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X2Vempw8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AA25606A31F;
-	Mon, 28 Dec 2026 07:48:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52FB6606A31F;
+	Mon, 28 Dec 2026 07:49:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YOAUFywt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADE8E1F000D9;
-	Mon, 28 Dec 2026 07:48:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X2Vempw8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CACF81F000D9;
+	Mon, 28 Dec 2026 07:49:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798444137;
-	bh=cis1OUySl6u0+arONFhf40MC4jduUcy9qaOn94ys2CM=;
+	s=k20260515; t=1798444176;
+	bh=WHJTNTuBMnEKy7wma6v3lQfh4h0TGa53QnZ787yoHwc=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=YOAUFywtpgfD0Pl0HCXVqYNoT4iucE/kkO7S+MLaWUfT+ba6vmpc5tMvbCWNd2UA5
-	 9B3bkofE52qOitZVtxyO1dzluAXFX/T2NXKelaa2deEG1zevNOMlzXEngt+8LfGfBG
-	 Lxl7UfmNZKQCz8+ME8SEwyHIEEfBLJQxy1WEBO1KgfHKN5jRsuIX8KBtDo7NZLbTuu
-	 bsFNDOf/RtTufVIp6q14V6P1bEkYzEZh7HDCQonAnMgmTjp8SsALQtTC3g+qPYeB4Y
-	 aJ3vu6GzE26RAeiXZB9dULXRXw09QJu+TPhR2lwhpV8QimKaC/e/jp2qtlBZU1S6rR
-	 e01ywlzBFUZdw==
+	b=X2Vempw8TSO72BO3iPzcU7lif87GzRFSefIkU43kzStDkW/4zHapA+onGWYEIz+q3
+	 5aGclhTv7OjJvR/wtWWXs6X9AlVLommF3fZsS2GDY9Hg74EVS0QDgoJi0Rdj1jUkvx
+	 43H+7tnEWdJVv+CpXSvbM1bbOaoXkYJKYOcJ9rUcxhDahPS55HaPfi8fid9w87irFi
+	 ZDovDdVcFDmXW8uIqvB2pZxz4Btj8I1P1GPa2yrRTVMdNljnFPgZMBa/nBTViiz+LS
+	 0H7f62KBAoM9GX/VqQI8UowAfOc65X2wlzLY6T6U2bCndvf851+ZK5FyAXp4QTNSir
+	 WXb09z1/SVpDQ==
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -50,32 +50,36 @@ List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH 1/2] dt-bindings: arm: qcom: Add Xiaomi Redmi 7
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 1/2] dt-bindings: arm: qcom: Add Samsung Galaxy A70
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>
+To: Giulio Barbagallo <giulio.b@blu.it>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- phone-devel@vger.kernel.org, ~postmarketos/upstreaming@lists.sr.ht, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261227-xiaomi-onclite-v1-1-be74722d614f@mainlining.org>
-References: <20261227-xiaomi-onclite-v1-0-be74722d614f@mainlining.org>
- <20261227-xiaomi-onclite-v1-1-be74722d614f@mainlining.org>
-Date: Mon, 28 Dec 2026 08:48:53 +0100
-Message-Id: <179844413346.57310.3717658822737817295.b4-reply@b4>
+ Conor Dooley <conor+dt@kernel.org>, Kees Cook <kees@kernel.org>, 
+ Tony Luck <tony.luck@intel.com>, 
+ "Guilherme G . Piccoli" <gpiccoli@igalia.com>, 
+ ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261226131203.15121-2-giulio.b@blu.it>
+References: <20261226131203.15121-1-giulio.b@blu.it>
+ <20261226131203.15121-2-giulio.b@blu.it>
+Date: Mon, 28 Dec 2026 08:49:32 +0100
+Message-Id: <179844417208.57310.4246239910004752811.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
-On 2026-12-27 09:34 +0100, Barnabás Czémán wrote:
-> Document SDM632 based Xiaomi Redmi 7 (onclite).
+On 2026-12-26 14:12 +0100, Giulio Barbagallo wrote:
+> Document the Samsung Galaxy A70 (samsung,a70q) smartphone, which is
+> based on the Qualcomm SM6150 SoC.
 > 
-> Signed-off-by: Barnabás Czémán <barnabas.czeman@mainlining.org>
+> Signed-off-by: Giulio Barbagallo <giulio.b@blu.it>
 > ---
->  Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
+>  Documentation/devicetree/bindings/arm/qcom.yaml | 5 +++++
+>  1 file changed, 5 insertions(+)
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
