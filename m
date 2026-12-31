@@ -1,67 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798706814;
-	b=HCMj5+W8zbVWPPB6NCVJG0Mc8Jer5wI81ERotbBwI/rCbEBT76xyBv8A0EfLQxvIVgdU
-	 RwV+U/aGcQXw7O8oKdnIVi/uFfvXBgwuJTbTpG8RwGHNE856lp+RVRXN7HKsfq8ZZJLYz
-	 UGGD4MpHMDh+7t4b+CSL3ZomlKdrtRXb2yIN56uftum8mUA6gtgmdRO+Z2eE+H5UYpQIw
-	 91RrYRr8lfitnDl13OaR6CUqgyFAZ/1YkEgqEXK5UXmgOnq+tEAVBwLksjeE1045CtrzM
-	 MjBaJfmB8k0I1T8LNbVM1YZeg0XCiIUEtjwSyAYXyfy6e8FwX2vH6rHQxWWuKUr/d/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798706814;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=hLyrr86fx5uhEIXnh9Zn5kJHrcB3ADhg9YF0mzCekDo=;
-	b=X3cPUBHKRHwNvBsEyNryk1oYP7YDxqiZ5/GE8OajSQPOsDNeI4WVvYX8hfLYedAI0dAW
-	 3xCZqR3qIiZgFPnpT/kfwRGue34jM1TxqrW3CM6vEiRbUAYUGNVAHQQClUB17xrHTwwKk
-	 eQZghS4yOUuNXttC0U4b5JKTPrDr5tUiU8H5/Hvj1cQR0Bjfxlm1K5HJHl9T5MJMEriyQ
-	 VNNaO2NbWRCAIeBf3KXVFeYRyjWhXbDgqJ3/AV5x2C21uDVUJ/ltprbnpHxe4fK7KWVeN
-	 DbOZgDJ/mOGAytwbZc1brK1fAIcHvPhO8Njq92LwLI6SgAUBuAfLeCv2IcZNhdv5oDQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=adinetech.com;
-	spf=pass smtp.mailfrom=adinetech.com;
-	dkim=pass header.d=adinetech.com header.i=@adinetech.com header.a=rsa-sha256 header.s=zmail header.b=SMBvi6Td;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.52
-Received: from sender-of-o52.zoho.in (sender-of-o52.zoho.in [103.117.158.52])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798716991;
+	b=V//SmcTjqUOEBTKAno2k1zN4XoHu96URWkpdwQCh5nCwSnQA6lQKlWrP2Xivw8xYRioP
+	 ulg7Oo8WBAUMZnDgsApb/TsvWJuqqcmyHYZcv7afzZj6Z/C08AaXx5K0NCEv19TRua+Hs
+	 oIvch3BAjxL4tvZFa4yj6agqMCjLsuratKONNz4RNrCXG60eG9uFkJM1kOlpgpjTg/H/B
+	 PFsNGNYZGRakRrcR2nYaW6kdBxKJRl2a2JbUOPydM+ANF/+f2+o8LmdWaDLK1F3Z6YvLA
+	 cRDn/9NGXbb4encpJtmQtnQjF7rGM5arL4STdYUiCc75X/KaDK7bXSL0ilqvMxEWI+w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798716991;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=d11fOxI/WAIsTkryLgME0EBat63ryVht6lzy7jweE3U=;
+	b=p2oiJXyVDvriP5le9Hu4UJm8nmlRHLhXyWH6Gyrfa2mdOlVonio1L11GCqoTtWuE6NBt
+	 JV+6Fb7NULHEx/mmg9g6Gw4itGDZABjnUcmsAFhZaY/NvKcqhkVx5pORG0l5q/wJetPlJ
+	 H9YKCr5AqIOEUncRNOOzVh1XuJ4VPmU4YnO8ref5prnV3Eyv2jtrSWybkX4lWPQb7Cr9O
+	 u+E+9RuaIK8/6pG4nwkFpJlneyjeG1s/o0myDyeizmmXfk8QlZ+c7JvoFX5RZdrpdqaS7
+	 lO+1A35Nx+/amzK6UYSls+sz+oSVg99v4X+Y4nTUn7i+hWvmPgpcZilM8LsfRQlIFNQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yi8fr2Ta;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE1D0606A31F;
-	Thu, 31 Dec 2026 08:46:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE1D0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=adinetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=adinetech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B75F6606A31F;
+	Thu, 31 Dec 2026 11:36:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=adinetech.com header.i=@adinetech.com header.a=rsa-sha256 header.s=zmail header.b=SMBvi6Td
-ARC-Seal: i=1; a=rsa-sha256; t=1798706789; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=RFxSJpyw5wByMhDExGDm6yUUpoyOVXOxIG9+RMEgThkpsYz80mal+Lg4a4Tfr0A3j1j9NGR3zHFu0J5QJjiYk0Ao+SnC2cSaLOcMmB9c+SFD9namP1NryWe9uJNegG4HzXh/9kFu63NAzV1k4ifD+3SQDV5w9+8LuMQhlOVMo50=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1798706789; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=hLyrr86fx5uhEIXnh9Zn5kJHrcB3ADhg9YF0mzCekDo=; 
-	b=dCXHC+veQgeBs636DOcgl0l18SYApMFvVO8mrO8TIWpF/Zgoy0CHq7tEaJDrN8E2pJanGEc0Mmqpsntssj1oW9AM/XcIvkPRYxZeNU+s0XmteR8ixeLgEwwo+MizPpVNIyFbLzm9NL2Hp7I05pqpAPd33x0WfzQnFTVSRyqdVqg=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=adinetech.com;
-	spf=pass  smtp.mailfrom=hello@adinetech.com;
-	dmarc=pass header.from=<hello@adinetech.com>
-DKIM-Signature: a=rsa-sha256; b=SMBvi6TdGykX06kgmcunNbEWN9TsXqIDrnjyH8yH+Pul6vcYe3CWPIlzAFi4f8gj5cOwuMny0A54MintzX6DPmNGYeW4VZrKieTixe3F/ohhtiz5jUeUgxhA/wWMdkixdQ2fXzHZG2G1LndB7MaPMieecuVJgX57bLYzaDJCCt4=; c=relaxed/relaxed; s=zmail; d=adinetech.com; v=1; bh=hLyrr86fx5uhEIXnh9Zn5kJHrcB3ADhg9YF0mzCekDo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1798706786827854.5482983687219;
-	Thu, 31 Dec 2026 14:16:26 +0530 (IST)
-From: Adine Vikash <hello@adinetech.com>
-To: Val Packett <val@packett.cool>,
-	Marc Lainez <marc.lainez@gmail.com>,
-	Sebastian Reichel <sre@kernel.org>
-Cc: linux-pm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	phone-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Adine Vikash <hello@adinetech.com>
-Subject: Re: [PATCH 2/5] power: supply: add Qualcomm QGauge (qcom_qg) fuel gauge driver
-Date: Thu, 31 Dec 2026 14:16:22 +0530
-Message-ID: <20261231084622.27803-1-hello@adinetech.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261112170841.2189322-3-val@packett.cool>
-References: <20261112170841.2189322-3-val@packett.cool>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yi8fr2Ta
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABA6B1F000DA;
+	Thu, 31 Dec 2026 11:36:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798716991;
+	bh=d11fOxI/WAIsTkryLgME0EBat63ryVht6lzy7jweE3U=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Yi8fr2TaxyOOgJRnaI1C3uQh2pS2CGttPKF3f7Aib3Incvge4We0HPDyCxB7LVm+i
+	 GyY6pOlhES3qvgglZGkiYsD6duHoaFPtiX7kYCy5TGXFSDloF88LNnHvVVNpLZleKf
+	 kqdZoukqrI3OAl1yY75U1IuI0Oq7VPdT4cgEemU4jQK5CSH7gYFdJjiSMwyysNCdIn
+	 j6VyAGQaW4jEUVwMrOFAivReT7z+UviixCcbdSWmfryxlTdtWw6LBDRFT2Mk8ejICh
+	 XZ5C65Wl+gaCYibSWrweodo6n8rWBi7SbILC8uu/1FYn+xEg9wMZ1w6eRRqKcD9x6y
+	 Oh88FUgzqYLmA==
+Message-ID: <a752cfc2-4247-4b25-8c1a-514940d36e81@kernel.org>
+Date: Thu, 31 Dec 2026 11:36:26 +0000
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -71,75 +51,77 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/9] media: qcom: camss: Fix data-lane check
+To: muzafferkadir@mainlining.org, Loic Poulain
+ <loic.poulain@oss.qualcomm.com>, Robert Foss <rfoss@kernel.org>,
+ Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
+ phone-devel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
+ <L6LGf1EKpr26k1OVl59WtbQEfUr7CHnj5WgY967laQN3kRjHhbTDh67MdX-Qb2MLITDyz66PcSQ1UTH_VBalAg==@protonmail.internalid>
+ <20261222-msm8952-camss-support-v1-4-a709c141d393@mainlining.org>
+From: Bryan O'Donoghue <bod@kernel.org>
+Content-Language: en-GB
+Autocrypt: addr=bod@kernel.org; keydata=
+ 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
+In-Reply-To: <20261222-msm8952-camss-support-v1-4-a709c141d393@mainlining.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Nov 12, 2026 at 02:07:28PM -0300, Val Packett wrote:
-> +static inline int qg_raw_to_ua(s16 raw)
-> +{
-> +	/*
-> +	 * Hardware convention: positive = discharge, negative = charge.
-> +	 * Power supply class convention (ABI): positive = charge.
-> +	 */
-> +	return -div_s64(152588LL * raw, 1000);
-> +}
+On 22/12/2026 08:16, Muzaffer Kadir via B4 Relay wrote:
+> From: Muzaffer Kadir <muzafferkadir@mainlining.org>
+> 
+> Some devices can use lane 4 in data-lanes.
+This commit log needs more detail.
 
-Hi Val, Marc,
-
-Thanks for working on upstreaming qcom_qg!
-
-Just a heads-up from PM6150 hardware (Realme 8 Pro / RMX3081, SM7125):
-Qualcomm QGauge ships in two current-ADC full-scale subtypes reported in
-PERPH_SUBTYPE (offset 0x05):
-
-  - 0x03 (QG_ADC_IBAT_5A):  152588 nA/LSB (+/-5 A full-scale, e.g. PMI632)
-  - 0x04 (QG_ADC_IBAT_10A): 305176 nA/LSB (+/-10 A full-scale, e.g. PM6150)
-
-On RMX3081 (verified live via SPMI regmap: 0x4804 = 0x0d, 0x4805 = 0x04,
-and cross-checked across full 0% -> 100% charge/discharge cycles),
-hardcoding 152588 nA/LSB in qg_raw_to_ua() under-reports battery current
-by 2x for both POWER_SUPPLY_PROP_CURRENT_NOW (qg_read_ibat()) and
-POWER_SUPPLY_PROP_CURRENT_AVG.
-
-Reading QG_PERPH_SUBTYPE right after QG_PERPH_TYPE in qcom_qg_probe()
-and defaulting to 152588 nA/LSB for anything other than 0x04 fixes 10A
-PM6150 boards without changing behavior on PMI632 / 5A hardware:
-
-+#define QG_PERPH_SUBTYPE		0x05
-+#define QG_PERPH_SUBTYPE_IBAT_10A	0x04
-+#define QG_IBAT_5A_LSB_NA		152588LL
-+#define QG_IBAT_10A_LSB_NA		305176LL
-
-/* In struct qcom_qg: */
-+	s64 ibat_lsb_na;
-
-/* In qg_raw_to_ua(): */
--static inline int qg_raw_to_ua(s16 raw)
-+static inline int qg_raw_to_ua(const struct qcom_qg *qg, s16 raw)
- {
- 	/*
- 	 * Hardware convention: positive = discharge, negative = charge.
- 	 * Power supply class convention (ABI): positive = charge.
- 	 */
--	return -div_s64(152588LL * raw, 1000);
-+	return -div_s64(qg->ibat_lsb_na * raw, 1000);
- }
-
-/* In qcom_qg_probe(), right after checking QG_PERPH_TYPE: */
-+	ret = regmap_read(qg->regmap, qg->base + QG_PERPH_SUBTYPE,
-+			  &perph_subtype);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Failed to read peripheral subtype");
-+
-+	qg->ibat_lsb_na = (perph_subtype == QG_PERPH_SUBTYPE_IBAT_10A) ?
-+			  QG_IBAT_10A_LSB_NA : QG_IBAT_5A_LSB_NA;
-
-(Plus passing qg into qg_raw_to_ua() in qg_read_ibat() and
-POWER_SUPPLY_PROP_CURRENT_AVG.)
-
-Happy to send this as a follow-up patch once qcom_qg lands, or feel free
-to fold it into v2 if you prefer!
-
-Best regards,
-Adine Vikash
+---
+bod
