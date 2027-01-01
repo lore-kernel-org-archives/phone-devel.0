@@ -1,88 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798772918;
-	b=bgw+IVOO34YP7IbWFBATfYYiU8t2lo1c0iXiw8dSXtopYDxKgCZh6wQ0sM9WMSnj/T70
-	 K4ncPKENIFebEecVGt1fwgxuV8I1LLLKaM7YJ4EAinsBz6i0O5WLcv/l4DCODtqIPCebS
-	 nkzK3WEPZKy1hBPcf+YVqSW1FI+va4b2TU0xAHBAiUnAWpJGAFXHL2ndtFhUUuBMGJ3We
-	 E5N7shw7xm7I81/02cXlCVAynA5Khq/sOoZ8oT4pBW/4JOrChaHymtRD/CuasdUra/KBk
-	 lP4kbH51ohR3K82nptKdO2trmY8xjEu8IfFfmdOX2splZmsi5jAkxKwTFazgsUWcQMQ==
+	t=1798820942;
+	b=T1fSkBBLjErBBjylo7f2BPcL9SONyIhR/zbMhxruksdyZXPVegxUrBOAsvbQbT8YyGSf
+	 wbQJ96TJwdGb18/cFChF2bYx9ZGPQ1FTPAng3Y+60YSmSiq4qt8fmQCaqdsW7l+JEQ3y3
+	 keqHfSaOQSQQ+TiEN2SiSoAnLpw8jhyCPjZCd4+mg3QXrsmfhOLTQC7blIMOqlcAEz+/v
+	 Ib79jnloj+exI8uEyBe0H4yYbeCZDRm4pb4zoA6tMhOW9om9bFdUzsdDt5O1DDMs1+sMJ
+	 EVBrPxjB4pc6wLxFMET7SZ+Oagpb20pa52OevS9sZUQzMU5CWqZ36CXEgu9qpxhAAQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798772918;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=a2fgoZGtXr2dyiod9h8fJdCcm4MGyf/mKB9W1c1J+4U=;
-	b=QEfVAU5mbd4UwJNHVXU12I2/R2KNzEg2GRhvOBfX2EuPMyG6BerE+8Wxd1VtmWjVZQrU
-	 an+6vGbJ+2zp3HSGDfrtiW8AH6jg3nI2g8sMBWIt+ij8gSf8AE0EzUwn8Q/bXCZBB0bNd
-	 2vZTETzotxqor6LrGIqd/g/Ba6PRvDL/qeiBt5vyTNKeh6jsl0t9bZkFtKBwHOpH8Kutv
-	 cH9FNB0aXex5pWmNOvikHcpXWOR7gT3SVMnwCcdNtCUZgDc13Lc0f1AplBqPkItMUNcDU
-	 KHvaTwbEt9d4u2r7w7agIOQHq3EGv8jotw1RZqvvU0LAEafNBb1zNgUIgwxwHKyW8bQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798820942;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7M+dxJCjIazYanL/jYl0IMLpTix6LOHdbjqxRKyUUdg=;
+	b=Qt//vikGRMUPQ5h3OvIfBbj6BV5TwOZeD6SPUbENqnTprna0UyUJ9GK3FAoRAOr7gRWz
+	 mfXTDksDYg5r1iaeTOXhhkyQKQwFIYlFh8qR7706UsLtqvC/5xaQfc4NAV03hsG1oRqiC
+	 3Wn1I6y7jQAjmiKfAnSjJvt4gu/BxYjDX++BqZYjE6Dw7+3SE2/krUdPiHE0FQeQoVyEK
+	 QLjMvt4+b/3ieEgpuNPwWrKWDTFF1vAJLzDaJ60dCHVcwBPGBKTXw570djD2CMprt/h65
+	 TIWMY0LRnjLTyRbaDA4vrhYKMY+ixlCCKF5gXR5m6ExpAmpU1T6SIiEbf7Py7RQgc4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AlhtvRTu;
-	arc=none smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5D1M0M5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F9B606A68C
-	for <phone-devel@vger.kernel.org>; Fri,  1 Jan 2027 03:08:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71F9B606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBDEF606A684;
+	Fri,  1 Jan 2027 16:29:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AlhtvRTu
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6d2903075dbso7083574a12.3
-        for <phone-devel@vger.kernel.org>; Thu, 31 Dec 2026 19:08:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798772916; x=1799377716; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=a2fgoZGtXr2dyiod9h8fJdCcm4MGyf/mKB9W1c1J+4U=;
-        b=AlhtvRTuNQvqmakpFN6V68BXt6MDEIMdpuojwxEj4bvh+KltOdOjTEne8gK+xod4o1
-         aAlVIBXVbc9vDchyRZMFs39g5veR27kyDxXmIF70vpbzq7mdUlloFdzeZHgqtwxIbOXs
-         F2eRrFK5M9j6YOslOtbUqDHadSgVTA5DWEU4fBpR5tZvU9jueF/TSN78A7tD+QSA5P98
-         QfB8egVTWf28qLDg16EF4rUIl4uoWGtUOwSVI4YHPZIukqbmhP1b3p8shDGeiPw5vFbM
-         4KxfVS+3aIgY1mVMUPOMMxzFtVEvhRgNzf4BzqCSUGSZNvhoLcdYEU00NEWN8hgfCyjI
-         sJTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798772916; x=1799377716;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=a2fgoZGtXr2dyiod9h8fJdCcm4MGyf/mKB9W1c1J+4U=;
-        b=P1ZpYci5Dy8/0Oj96Oo1ImrJsZe8yTs5lCa8Cz9eNskkXvIRUQQTGEHS1NqAbUHbk4
-         swty5dkkpKfMBHc8FEJhES0IHhX8lD3OE/SJVcE7CsQHEOC8UiWu3y3HEdCOEC/YfTHr
-         /2dW4PTWQK7azrRsVUmg4MsyiFx/bJd7E9LOKT0sF/I3ts19z9f2kbsScrPummncdUeO
-         NVxJFw+JH9CYCbOfCPQ9fwREu92/MQfE6iXlvQnFlYVwsTSOTdlz3f9l9aoj3tYGmSFL
-         Xd+08QhUWe95Iww/pbJphkYxzcOOk83jWds4PYLuXTCkGjChRtno1hSNOKtf4cVAkKEB
-         O1zg==
-X-Forwarded-Encrypted: i=1; AL+hErHBDMG8D5lQEeG69wE6HJg2QyxA9YqY2/3h8ua6cZLbACgHFBYqa6z7JsL2FeODU4yiI/5QSACwmqaSCg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQ7gzvl8jatf8OyXfS+mQx0QTbVFi90DERyEkoQl35ENnkpKh3
-	+U48pb1OIyD8pfocgS2fsfR+Z0UY+9rEmhZ7mlOaGQpHmtdDnJ9UomL14hTDxA==
-X-Gm-Gg: AZFdTZdwCK9ivH5M/C8NUvvUyo3JRJoA7neSZPCzLPLJyK6+kp0QxnQpa0CIvylEssh
-	g20HgzDi9kdesthELtdkfknBHad/bSzTOEULgjOJ8ueGp6wPUWZl9LkKQlBzRrzC7NnACobUMxD
-	JORhrJQjVCyYNl7ccaCOoqbUbppP3gMODBrV1snEbsPieRdmKQN9KKcWzJ0hTw9gtMOOP/y9HxN
-	KPv22jvhbbKdtxXnDrl9Dwm8d3yQ+XmynKZXTaoKJmIh0I3qhJWRDIl7ddrYTuva/pHsI9Td3af
-	CAR8QTm1KY/dHAbxjX6bN/GgmYw8UTN5g0c/uR1UVq8Vs8SlCH5JN3LoWFl887I1EMhaIBDBTe3
-	yhsmKbRYrq9/OVqKFMx5wiDwgQ3v/Q2yUDAeAkuP75WCDAtUkHb7Y0ZCFddXyyh+QmR09MPb8uj
-	VaHA9hM6WHPPzdOrFEzwyS6lQrSMF5rRBxMYRnBr8g71WLdHMM2YQAAMUTWqcqnFmoOGabJd9LH
-	Qu0pv8zCqgJj9pGvYW6I5EKryv7atU8pBjhd+xSzTU/LiwECRfz3oGpX1alsSdTxeo/eTkWBI3T
-	0dNbQWztSfA4M21lMjEL5YAjTY2RrjD9mDkNRfkJQzb6JBv3AE5NyUw=
-X-Received: by 2002:a05:6402:4286:b0:6d2:3db4:1319 with SMTP id 4fb4d7f45d1cf-6d2ffabd16cmr15958856a12.22.1798772915384;
-        Thu, 31 Dec 2026 19:08:35 -0800 (PST)
-Received: from [127.0.1.1] ([195.155.170.199])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d36e358512sm8866636a12.13.2026.12.31.19.08.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 19:08:34 -0800 (PST)
-From: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
-Date: Fri, 01 Jan 2027 06:08:24 +0300
-Subject: [PATCH v6 2/2] iio: proximity: add Imagis ISG5320A SAR sensor
- driver
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5D1M0M5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC01D1F000C4;
+	Fri,  1 Jan 2027 16:28:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798820942;
+	bh=7M+dxJCjIazYanL/jYl0IMLpTix6LOHdbjqxRKyUUdg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=j5D1M0M56vgLvwoif4Z1vWwe3fZ1oQGcWRttOxa3RjYOvCs/k3C0O8hTiTqhBVGei
+	 X/oU1TDSNIBet2azIrZzt219zNS4leuqf4au8pPW+YDQhNtvQlfZIaRXIzpEisHUf3
+	 31FpnSsJDeG0h4iS7drzjdHKOLn5jHf8kDZzu66svprJc82USR7c7yZCTpzp9ac/Gb
+	 RL5wegkHGdBwA+YigqUZttM4lH6yqe1tcvmqrFUyBKxlKIuZQCTPg0Rpdyy99Vg12j
+	 jbVF033x8qV/NhhF+QyH6FQHaCcEwK3nnCLAAoMLNad7oEcVM/3dpvVJ3tUoFE0/OG
+	 4ZGprNKnAu+WA==
+Date: Fri, 1 Jan 2027 16:28:52 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Adil =?UTF-8?B?SMO8c3Jldg==?= Tepe <tadilhusrev@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ phone-devel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>, Krzysztof
+ Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v6 1/2] dt-bindings: iio: proximity: add Imagis ISG5320A
+Message-ID: <20270101162852.008966cb@jic23-hlaptop>
+In-Reply-To: <20270101-isg5320a-v6-1-1b6733222110@gmail.com>
+References: <20270101-isg5320a-v6-0-1b6733222110@gmail.com>
+	<20270101-isg5320a-v6-1-1b6733222110@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: phone-devel@vger.kernel.org
 List-Id: <phone-devel.vger.kernel.org>
 List-Post: <mailto:phone-devel@vger.kernel.org>
@@ -92,904 +65,107 @@ List-Unsubscribe: <mailto:phone-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:phone-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-isg5320a-v6-2-1b6733222110@gmail.com>
-References: <20270101-isg5320a-v6-0-1b6733222110@gmail.com>
-In-Reply-To: <20270101-isg5320a-v6-0-1b6733222110@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
- Joshua Crofts <crofts@kernel.org>, 
- =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Add an IIO driver for the Imagis ISG5320A capacitive SAR/grip sensor
-(I2C), as fitted on the Samsung Galaxy XCover5. It exposes one
-IIO_PROXIMITY channel (the B-channel signal minus its baseline) and a
-rising/falling threshold proximity event.
+On Fri, 01 Jan 2027 06:08:23 +0300
+Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com> wrote:
 
-There is no public datasheet; the register map, init table and the
-reset and calibration sequences follow Samsung's vendor driver.
+> Add a binding for the Imagis ISG5320A capacitive SAR/grip proximity
+> sensor (I2C), as fitted on the Samsung Galaxy XCover5.
+>=20
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Signed-off-by: Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com>
+> ---
+> v4:
+> - vdd-supply is now required; the chip does not work unpowered. On the
+>   XCover5 it is a PMIC LDO.
+> - Krzysztof's Reviewed-by on v3 is dropped because of this change.
 
-Signed-off-by: Adil Hüsrev Tepe <tadilhusrev@gmail.com>
----
- MAINTAINERS                      |   7 +
- drivers/iio/proximity/Kconfig    |  11 +
- drivers/iio/proximity/Makefile   |   1 +
- drivers/iio/proximity/isg5320a.c | 806 +++++++++++++++++++++++++++++++++++++++
- 4 files changed, 825 insertions(+)
+It's not. However I'm not sure he'll care about that given the minor
+nature of the change.
+(note Sashiko had the Eagle eyes here not me ;)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 93abbb31506..3737b989542 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -13016,6 +13016,13 @@ M:	Stanislaw Gruszka <stf_xl@wp.pl>
- S:	Maintained
- F:	drivers/usb/atm/ueagle-atm.c
- 
-+IMAGIS ISG5320A SAR SENSOR DRIVER
-+M:	Adil Hüsrev Tepe <tadilhusrev@gmail.com>
-+L:	linux-iio@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/iio/proximity/imagis,isg5320a.yaml
-+F:	drivers/iio/proximity/isg5320a.c
-+
- IMAGIS TOUCHSCREEN DRIVER
- M:	Markuss Broks <markuss.broks@gmail.com>
- S:	Maintained
-diff --git a/drivers/iio/proximity/Kconfig b/drivers/iio/proximity/Kconfig
-index bb77fad2a1b..311a7b9e42a 100644
---- a/drivers/iio/proximity/Kconfig
-+++ b/drivers/iio/proximity/Kconfig
-@@ -67,6 +67,17 @@ config IRSD200
- 	  To compile this driver as a module, choose M here: the module will be
- 	  called irsd200.
- 
-+config ISG5320A
-+	tristate "Imagis ISG5320A capacitive SAR/grip sensor"
-+	depends on I2C
-+	select REGMAP_I2C
-+	help
-+	  Say Y here to build a driver for the Imagis ISG5320A capacitive
-+	  SAR/grip sensor.
-+
-+	  To compile this driver as a module, choose M here: the module will
-+	  be called isg5320a.
-+
- config ISL29501
- 	tristate "Intersil ISL29501 Time Of Flight sensor"
- 	depends on I2C
-diff --git a/drivers/iio/proximity/Makefile b/drivers/iio/proximity/Makefile
-index 4352833dd8a..6aa606fa5cb 100644
---- a/drivers/iio/proximity/Makefile
-+++ b/drivers/iio/proximity/Makefile
-@@ -9,6 +9,7 @@ obj-$(CONFIG_CROS_EC_MKBP_PROXIMITY) += cros_ec_mkbp_proximity.o
- obj-$(CONFIG_D3323AA)		+= d3323aa.o
- obj-$(CONFIG_HX9023S)		+= hx9023s.o
- obj-$(CONFIG_IRSD200)		+= irsd200.o
-+obj-$(CONFIG_ISG5320A)		+= isg5320a.o
- obj-$(CONFIG_ISL29501)		+= isl29501.o
- obj-$(CONFIG_LIDAR_LITE_V2)	+= pulsedlight-lidar-lite-v2.o
- obj-$(CONFIG_MB1232)		+= mb1232.o
-diff --git a/drivers/iio/proximity/isg5320a.c b/drivers/iio/proximity/isg5320a.c
-new file mode 100644
-index 00000000000..a4c6d0b74cd
---- /dev/null
-+++ b/drivers/iio/proximity/isg5320a.c
-@@ -0,0 +1,806 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Imagis ISG5320A capacitive SAR/grip sensor.
-+ *
-+ * The register map, init table and the reset/calibration sequences and
-+ * their timings follow Samsung's vendor driver for the Galaxy XCover5
-+ * (drivers/sensors/isg5320a.c, Copyright (C) Imagis Technology); there is
-+ * no public datasheet.
-+ *
-+ * The chip is used as one proximity channel: the B-channel signal minus its
-+ * baseline is exposed as in_proximity0_raw, and the chip's CLOSE/FAR
-+ * interrupt is exposed as IIO threshold events (rising = grip, falling =
-+ * release).
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/delay.h>
-+#include <linux/dev_printk.h>
-+#include <linux/device.h>
-+#include <linux/err.h>
-+#include <linux/errno.h>
-+#include <linux/i2c.h>
-+#include <linux/interrupt.h>
-+#include <linux/minmax.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/pm.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/time.h>
-+#include <linux/types.h>
-+
-+#include <linux/iio/events.h>
-+#include <linux/iio/iio.h>
-+
-+#define ISG5320A_REG_IRQSRC		0x00	/* read releases the INT line */
-+#define ISG5320A_REG_IRQSTS		0x01
-+#define   ISG5320A_IRQSTS_PROX		BIT(4)
-+#define ISG5320A_REG_OSCCON		0x06
-+#define   ISG5320A_OSC_SLEEP		0xB0
-+#define   ISG5320A_OSC_NORMAL		0xF0
-+#define ISG5320A_REG_IRQFUNC		0x07
-+#define   ISG5320A_IRQFUNC_ENABLE	0x0D
-+#define   ISG5320A_IRQFUNC_DISABLE	0x13
-+#define ISG5320A_REG_BS_ON_WD		0x19
-+#define   ISG5320A_BS_WD_OFF		0x0A
-+#define   ISG5320A_BS_WD_ON		0x8A
-+#define ISG5320A_REG_SCANCTRL1		0x38
-+#define   ISG5320A_SCAN_STOP		0x00
-+#define   ISG5320A_CFCAL_START		0xDD
-+#define   ISG5320A_CFCAL_BUSY		BIT(4)
-+#define ISG5320A_REG_SCANCTRL2		0x39
-+#define   ISG5320A_SCAN2_RESET		0x00
-+#define   ISG5320A_SCAN2_CLEAR		0x60
-+#define   ISG5320A_BFCAL_START		0x07
-+/* CDC16_T_H/L then BSL16_B_H/L, all big endian */
-+#define ISG5320A_REG_CDC16_T_H		0x5C
-+/* B_PROXCTL3..8: threshold, close and far hysteresis, 16 bit big endian */
-+#define ISG5320A_REG_B_PROXCTL3		0x9B
-+#define ISG5320A_REG_PROTECT		0xCD
-+#define   ISG5320A_PROTECT_UNLOCK	0xDE
-+#define ISG5320A_REG_SOFTRESET		0xFD
-+#define   ISG5320A_SOFTRESET_VAL	0xDE
-+#define ISG5320A_MAX_REG		0xFE
-+
-+#define ISG5320A_AUTOSUSPEND_MS		(5 * MSEC_PER_SEC)
-+
-+/*
-+ * Vendor setup table for the XCover5. The register layout is not documented.
-+ * Two entries that only repeat the value the register has after the soft
-+ * reset are left out (0x41, 0xC5). Other such entries are kept, because an
-+ * adjacent register changes and the two may be parts of one value.
-+ */
-+static const struct reg_sequence isg5320a_setup_reg[] = {
-+	{ 0x05, 0xFC }, { 0x06, 0xF1 }, { 0x07, 0x13 }, { 0x08, 0x01 },
-+	{ 0x09, 0x80 }, { 0x0A, 0x20 }, { 0x0B, 0x00 }, { 0x0C, 0x00 },
-+	{ 0x12, 0x89 }, { 0x19, 0x8A }, { 0x1B, 0x28 }, { 0x1D, 0x20 },
-+	{ 0x1E, 0x00 }, { 0x1F, 0x18 }, { 0x20, 0x05 }, { 0x21, 0x10 },
-+	{ 0x22, 0x10 }, { 0x23, 0x00 }, { 0x24, 0x00 }, { 0x25, 0x05 },
-+	{ 0x26, 0x05 }, { 0x27, 0x10 }, { 0x28, 0x20 }, { 0x29, 0x00 },
-+	{ 0x2A, 0x20 }, { 0x2B, 0x00 }, { 0x2C, 0x00 }, { 0x2D, 0x20 },
-+	{ 0x2F, 0x18 }, { 0x30, 0xC0 }, { 0x60, 0xF0 }, { 0x61, 0x8F },
-+	{ 0x62, 0x0C }, { 0x63, 0x00 }, { 0x64, 0x00 }, { 0x65, 0x44 },
-+	{ 0x66, 0x3C }, { 0x67, 0x01 }, { 0x68, 0x00 }, { 0x69, 0x00 },
-+	{ 0x6A, 0x10 }, { 0x6B, 0x00 }, { 0x6C, 0x10 }, { 0x6D, 0x40 },
-+	{ 0x6E, 0x22 }, { 0x6F, 0x00 }, { 0x70, 0x01 }, { 0x71, 0x60 },
-+	{ 0x72, 0xFF }, { 0x73, 0xFF }, { 0x74, 0xFF }, { 0x7B, 0x08 },
-+	{ 0x7C, 0x00 }, { 0x7D, 0x0C }, { 0x7E, 0x00 }, { 0x7F, 0xF8 },
-+	{ 0x80, 0xF8 }, { 0x81, 0x00 }, { 0x82, 0xF0 }, { 0x83, 0xF0 },
-+	{ 0x84, 0xF0 }, { 0x85, 0xF0 }, { 0x86, 0xF0 }, { 0x87, 0xF0 },
-+	{ 0x88, 0x00 }, { 0x89, 0x00 }, { 0x8A, 0x08 }, { 0x8B, 0x00 },
-+	{ 0x8C, 0x02 }, { 0x8D, 0x00 }, { 0x99, 0x21 }, { 0x9A, 0x3C },
-+	{ 0x9B, 0x01 }, { 0x9C, 0x2C }, { 0x9D, 0x00 }, { 0x9E, 0x00 },
-+	{ 0x9F, 0x00 }, { 0xA0, 0x96 }, { 0xA1, 0xC0 }, { 0xA2, 0x22 },
-+	{ 0xA3, 0x00 }, { 0xA4, 0x08 }, { 0xA5, 0x60 }, { 0xA6, 0xFF },
-+	{ 0xA7, 0xFF }, { 0xA8, 0xFF }, { 0xA9, 0x00 }, { 0xAF, 0x40 },
-+	{ 0xB0, 0x00 }, { 0xB1, 0x60 }, { 0xB2, 0x00 }, { 0xB3, 0xD0 },
-+	{ 0xB4, 0x10 }, { 0xB5, 0x28 }, { 0xB6, 0xF0 }, { 0xB7, 0xF6 },
-+	{ 0xB8, 0xFD }, { 0xB9, 0xDE }, { 0xBA, 0xFD }, { 0xBB, 0xF0 },
-+	{ 0xBC, 0x00 }, { 0xBD, 0xFF }, { 0xBE, 0x01 }, { 0xBF, 0x5E },
-+	{ 0xC0, 0x00 }, { 0xC1, 0x69 }, { 0xC2, 0xF0 }, { 0xC3, 0x00 },
-+	{ 0xC4, 0x00 }, { 0x13, 0x3A },
-+	{ 0x18, 0xF1 }, /* A channel on CS0, B channel on CS1 */
-+	{ 0x1C, 0x18 }, { 0x35, 0x00 }, { 0x36, 0x00 }, { 0x3A, 0x0A },
-+	{ 0x3B, 0x50 }, { 0x3C, 0x0A }, { 0x3D, 0x50 }, { 0x3E, 0x60 },
-+	{ 0x94, 0x10 }, { 0x95, 0xA9 }, { 0x96, 0x11 }, { 0x2E, 0x14 },
-+	{ 0x0E, 0xE0 }, { 0x0F, 0x1E }, { 0x10, 0xC0 }, { 0x11, 0xC1 },
-+	{ 0xD0, 0xE0 }, { 0xD1, 0x08 }, { 0xD2, 0x00 }, { 0xD3, 0xFF },
-+	{ 0xD4, 0xFF }, { 0xD5, 0x1E }, { 0xD6, 0x32 }, { 0xD7, 0xFF },
-+	{ 0xD8, 0x20 }, { 0xD9, 0x70 }, { 0xDA, 0x7F }, { 0xDB, 0xE0 },
-+	{ 0xDC, 0x00 }, { 0x76, 0x08 }, { 0x77, 0x00 }, { 0x79, 0x02 },
-+	{ 0x7A, 0x00 }, { 0xAA, 0x36 }, { 0xAB, 0xB0 }, { 0xAD, 0x04 },
-+	{ 0xAE, 0x00 },
-+};
-+
-+static const struct reg_sequence isg5320a_sleep_seq[] = {
-+	{ ISG5320A_REG_SCANCTRL1, ISG5320A_SCAN_STOP },
-+	{ ISG5320A_REG_OSCCON, ISG5320A_OSC_SLEEP },
-+	{ ISG5320A_REG_BS_ON_WD, ISG5320A_BS_WD_OFF },
-+};
-+
-+/*
-+ * Restart scanning and force a calibration. The delays (in us) match the
-+ * vendor driver.
-+ */
-+static const struct reg_sequence isg5320a_normal_seq[] = {
-+	{ ISG5320A_REG_BS_ON_WD, ISG5320A_BS_WD_ON },
-+	{ ISG5320A_REG_SCANCTRL1, ISG5320A_SCAN_STOP, 30 * USEC_PER_MSEC },
-+	{ ISG5320A_REG_BS_ON_WD, ISG5320A_BS_WD_OFF },
-+	{ ISG5320A_REG_SCANCTRL2, ISG5320A_SCAN2_CLEAR, 100 * USEC_PER_MSEC },
-+	{ ISG5320A_REG_OSCCON, ISG5320A_OSC_NORMAL },
-+	{ ISG5320A_REG_BS_ON_WD, ISG5320A_BS_WD_ON },
-+	{ ISG5320A_REG_SCANCTRL2, ISG5320A_SCAN2_RESET },
-+	{ ISG5320A_REG_SCANCTRL1, ISG5320A_CFCAL_START, 500 * USEC_PER_MSEC },
-+	/* 300 ms for the calibration to settle, to match the vendor driver */
-+	{ ISG5320A_REG_SCANCTRL2, ISG5320A_BFCAL_START, 300 * USEC_PER_MSEC },
-+};
-+
-+struct isg5320a_data {
-+	struct regmap *regmap;
-+	/* Serialises the multi-register chip sequences and the sample read. */
-+	struct mutex lock;
-+	/* Serialises event enable/disable and protects ev_enabled. */
-+	struct mutex ev_lock;
-+	u16 thresh;
-+	u16 close_hyst;
-+	u16 far_hyst;
-+	bool ev_enabled;
-+	bool close;
-+};
-+
-+static bool isg5320a_writeable_reg(struct device *dev, unsigned int reg)
-+{
-+	switch (reg) {
-+	case ISG5320A_REG_OSCCON:
-+	case ISG5320A_REG_IRQFUNC:
-+	case ISG5320A_REG_BS_ON_WD:
-+	case ISG5320A_REG_SCANCTRL1:
-+	case ISG5320A_REG_SCANCTRL2:
-+	case ISG5320A_REG_PROTECT:
-+	case ISG5320A_REG_SOFTRESET:
-+		return true;
-+	}
-+
-+	for (unsigned int i = 0; i < ARRAY_SIZE(isg5320a_setup_reg); i++)
-+		if (isg5320a_setup_reg[i].reg == reg)
-+			return true;
-+
-+	return false;
-+}
-+
-+static bool isg5320a_precious_reg(struct device *dev, unsigned int reg)
-+{
-+	/* Reading IRQSRC acknowledges the interrupt; keep debugfs off it. */
-+	return reg == ISG5320A_REG_IRQSRC;
-+}
-+
-+/*
-+ * No register cache: configuration registers are only written as whole bytes
-+ * from fixed sequences, never read-modify-written. The only reads are the
-+ * threshold registers, once at probe, and status and data registers that the
-+ * chip updates itself.
-+ */
-+static const struct regmap_config isg5320a_regmap_config = {
-+	.reg_bits = 8,
-+	.val_bits = 8,
-+	.max_register = ISG5320A_MAX_REG,
-+	.writeable_reg = isg5320a_writeable_reg,
-+	.precious_reg = isg5320a_precious_reg,
-+	.cache_type = REGCACHE_NONE,
-+};
-+
-+/*
-+ * Soft reset. The two waits follow the vendor driver, which
-+ *  - reads IRQSRC to release the INT line and then polls the line for up
-+ *    to 50 ms until it is high;
-+ *  - after the reset command waits 1 ms and then polls the line for up to
-+ *    50 ms until the chip pulls it low.
-+ * The INT line is not polled here, so the full time is waited in both
-+ * places.
-+ */
-+static int isg5320a_reset(struct isg5320a_data *data)
-+{
-+	unsigned int val;
-+	int ret;
-+
-+	/* Also checks that the chip answers at all. */
-+	ret = regmap_read(data->regmap, ISG5320A_REG_IRQSRC, &val);
-+	if (ret)
-+		return ret;
-+
-+	fsleep(50 * USEC_PER_MSEC);
-+
-+	ret = regmap_write(data->regmap, ISG5320A_REG_PROTECT,
-+			   ISG5320A_PROTECT_UNLOCK);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_write(data->regmap, ISG5320A_REG_SOFTRESET,
-+			   ISG5320A_SOFTRESET_VAL);
-+	if (ret)
-+		return ret;
-+
-+	fsleep(51 * USEC_PER_MSEC);
-+
-+	return 0;
-+}
-+
-+static int isg5320a_initialize(struct isg5320a_data *data)
-+{
-+	unsigned int val;
-+	__be16 buf[3];
-+	int ret;
-+
-+	ret = regmap_read(data->regmap, ISG5320A_REG_IRQSRC, &val);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_write(data->regmap, ISG5320A_REG_SCANCTRL1,
-+			   ISG5320A_SCAN_STOP);
-+	if (ret)
-+		return ret;
-+
-+	/* The vendor driver waits 30 ms after stopping the scan. */
-+	fsleep(30 * USEC_PER_MSEC);
-+
-+	ret = regmap_multi_reg_write(data->regmap, isg5320a_setup_reg,
-+				     ARRAY_SIZE(isg5320a_setup_reg));
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_bulk_read(data->regmap, ISG5320A_REG_B_PROXCTL3, buf,
-+			       sizeof(buf));
-+	if (ret)
-+		return ret;
-+
-+	data->thresh = be16_to_cpu(buf[0]);
-+	data->close_hyst = be16_to_cpu(buf[1]);
-+	data->far_hyst = be16_to_cpu(buf[2]);
-+
-+	return 0;
-+}
-+
-+static int isg5320a_mode_sleep(struct isg5320a_data *data)
-+{
-+	unsigned int val;
-+	int ret;
-+
-+	guard(mutex)(&data->lock);
-+
-+	ret = regmap_read(data->regmap, ISG5320A_REG_IRQSRC, &val);
-+	if (ret)
-+		return ret;
-+
-+	return regmap_multi_reg_write(data->regmap, isg5320a_sleep_seq,
-+				      ARRAY_SIZE(isg5320a_sleep_seq));
-+}
-+
-+static int isg5320a_mode_normal(struct isg5320a_data *data)
-+{
-+	unsigned int val;
-+	int ret;
-+
-+	guard(mutex)(&data->lock);
-+
-+	ret = regmap_read(data->regmap, ISG5320A_REG_IRQSRC, &val);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * The chip clears ISG5320A_CFCAL_BUSY once the calibration has run.
-+	 * Now and then the bit stays set and nothing is measured. Running
-+	 * the sequence again on the running chip does not help; it has to be
-+	 * put to sleep first.
-+	 */
-+	for (unsigned int tries = 3; tries; tries--) {
-+		ret = regmap_multi_reg_write(data->regmap, isg5320a_normal_seq,
-+					     ARRAY_SIZE(isg5320a_normal_seq));
-+		if (ret)
-+			return ret;
-+
-+		ret = regmap_read(data->regmap, ISG5320A_REG_SCANCTRL1, &val);
-+		if (ret)
-+			return ret;
-+
-+		if (!(val & ISG5320A_CFCAL_BUSY))
-+			return 0;
-+
-+		ret = regmap_multi_reg_write(data->regmap, isg5320a_sleep_seq,
-+					     ARRAY_SIZE(isg5320a_sleep_seq));
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return -ETIMEDOUT;
-+}
-+
-+static int isg5320a_read_sample(struct isg5320a_data *data, int *val)
-+{
-+	__be16 buf[2];
-+	u16 cdc, base;
-+	int ret;
-+
-+	ret = regmap_bulk_read(data->regmap, ISG5320A_REG_CDC16_T_H, buf,
-+			       sizeof(buf));
-+	if (ret)
-+		return ret;
-+
-+	cdc = be16_to_cpu(buf[0]);
-+	base = be16_to_cpu(buf[1]);
-+
-+	/*
-+	 * 0x0000 and 0xFFFF are not valid samples. The two registers belong to
-+	 * the same measurement, so if either is a sentinel the pair is not
-+	 * usable; report -EAGAIN rather than return a value computed from a
-+	 * sentinel or from halves of two different scan cycles.
-+	 */
-+	if (cdc == 0 || cdc == 0xFFFF || base == 0 || base == 0xFFFF)
-+		return -EAGAIN;
-+
-+	*val = (int)cdc - (int)base;
-+
-+	return 0;
-+}
-+
-+static int isg5320a_read_irq_status(struct isg5320a_data *data, bool *close)
-+{
-+	unsigned int val;
-+	int ret;
-+
-+	/*
-+	 * Read IRQSRC first: it releases the INT line, so acknowledging the
-+	 * interrupt must not be gated on anything else. The CLOSE/FAR state is
-+	 * in IRQSTS; the sample registers are read on demand by read_raw().
-+	 */
-+	ret = regmap_read(data->regmap, ISG5320A_REG_IRQSRC, &val);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_read(data->regmap, ISG5320A_REG_IRQSTS, &val);
-+	if (ret)
-+		return ret;
-+
-+	*close = val & ISG5320A_IRQSTS_PROX;
-+
-+	return 0;
-+}
-+
-+static irqreturn_t isg5320a_irq_thread(int irq, void *private)
-+{
-+	struct iio_dev *indio_dev = private;
-+	struct isg5320a_data *data = iio_priv(indio_dev);
-+	s64 timestamp = iio_get_time_ns(indio_dev);
-+	enum iio_event_direction dir;
-+	bool close;
-+	int ret;
-+
-+	guard(mutex)(&data->lock);
-+
-+	ret = isg5320a_read_irq_status(data, &close);
-+	if (ret) {
-+		dev_err_ratelimited(regmap_get_device(data->regmap),
-+				    "irq status read failed: %d\n", ret);
-+		return IRQ_HANDLED;
-+	}
-+
-+	if (close == data->close)
-+		return IRQ_HANDLED;
-+
-+	data->close = close;
-+
-+	dir = close ? IIO_EV_DIR_RISING : IIO_EV_DIR_FALLING;
-+	iio_push_event(indio_dev,
-+		       IIO_UNMOD_EVENT_CODE(IIO_PROXIMITY, 0,
-+					    IIO_EV_TYPE_THRESH, dir),
-+		       timestamp);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static int isg5320a_read_raw(struct iio_dev *indio_dev,
-+			     const struct iio_chan_spec *chan,
-+			     int *val, int *val2, long mask)
-+{
-+	struct isg5320a_data *data = iio_priv(indio_dev);
-+	struct device *dev = regmap_get_device(data->regmap);
-+	int ret;
-+
-+	switch (mask) {
-+	case IIO_CHAN_INFO_RAW: {
-+		PM_RUNTIME_ACQUIRE_AUTOSUSPEND(dev, pm);
-+		ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
-+		if (ret)
-+			return ret;
-+
-+		guard(mutex)(&data->lock);
-+
-+		ret = isg5320a_read_sample(data, val);
-+		if (ret)
-+			return ret;
-+
-+		return IIO_VAL_INT;
-+	}
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int isg5320a_read_event_config(struct iio_dev *indio_dev,
-+				      const struct iio_chan_spec *chan,
-+				      enum iio_event_type type,
-+				      enum iio_event_direction dir)
-+{
-+	struct isg5320a_data *data = iio_priv(indio_dev);
-+
-+	if (type != IIO_EV_TYPE_THRESH || dir != IIO_EV_DIR_EITHER)
-+		return -EINVAL;
-+
-+	guard(mutex)(&data->ev_lock);
-+
-+	return data->ev_enabled;
-+}
-+
-+static int isg5320a_events_on(struct isg5320a_data *data)
-+{
-+	struct device *dev = regmap_get_device(data->regmap);
-+	struct i2c_client *client = to_i2c_client(dev);
-+	unsigned int val;
-+	int ret;
-+
-+	/* One reference, held until isg5320a_events_off(), keeps the chip awake. */
-+	ret = pm_runtime_resume_and_get(dev);
-+	if (ret)
-+		return ret;
-+
-+	scoped_guard(mutex, &data->lock) {
-+		/*
-+		 * Read IRQSRC first to release the INT line, then seed the
-+		 * CLOSE/FAR state from IRQSTS so the first event is not a
-+		 * duplicate of the state at enable time.
-+		 */
-+		ret = regmap_read(data->regmap, ISG5320A_REG_IRQSRC, &val);
-+		if (ret)
-+			goto err_put;
-+
-+		ret = regmap_read(data->regmap, ISG5320A_REG_IRQSTS, &val);
-+		if (ret)
-+			goto err_put;
-+
-+		data->close = val & ISG5320A_IRQSTS_PROX;
-+
-+		ret = regmap_write(data->regmap, ISG5320A_REG_IRQFUNC,
-+				   ISG5320A_IRQFUNC_ENABLE);
-+		if (ret)
-+			goto err_put;
-+	}
-+
-+	/* The IRQ is requested with IRQF_NO_AUTOEN; unmask it with the events. */
-+	enable_irq(client->irq);
-+	data->ev_enabled = true;
-+
-+	return 0;
-+
-+err_put:
-+	pm_runtime_put_autosuspend(dev);
-+	return ret;
-+}
-+
-+static int isg5320a_events_off(struct isg5320a_data *data)
-+{
-+	struct device *dev = regmap_get_device(data->regmap);
-+	struct i2c_client *client = to_i2c_client(dev);
-+	int ret;
-+
-+	scoped_guard(mutex, &data->lock) {
-+		ret = regmap_write(data->regmap, ISG5320A_REG_IRQFUNC,
-+				   ISG5320A_IRQFUNC_DISABLE);
-+		/*
-+		 * On error leave ev_enabled set, the IRQ enabled and the
-+		 * runtime PM reference held: the chip interrupt may still be
-+		 * active, and a retry is not short-circuited by the
-+		 * state == ev_enabled check in isg5320a_write_event_config().
-+		 */
-+		if (ret)
-+			return ret;
-+
-+		data->ev_enabled = false;
-+	}
-+
-+	/*
-+	 * disable_irq() masks the line and waits for an in-flight handler to
-+	 * finish, so none can run against the chip once it autosuspends.
-+	 */
-+	disable_irq(client->irq);
-+
-+	/* Drop the reference kept by isg5320a_events_on(). */
-+	pm_runtime_put_autosuspend(dev);
-+
-+	return 0;
-+}
-+
-+static int isg5320a_write_event_config(struct iio_dev *indio_dev,
-+				       const struct iio_chan_spec *chan,
-+				       enum iio_event_type type,
-+				       enum iio_event_direction dir,
-+				       bool state)
-+{
-+	struct isg5320a_data *data = iio_priv(indio_dev);
-+
-+	if (type != IIO_EV_TYPE_THRESH || dir != IIO_EV_DIR_EITHER)
-+		return -EINVAL;
-+
-+	guard(mutex)(&data->ev_lock);
-+
-+	if (state == data->ev_enabled)
-+		return 0;
-+
-+	if (state)
-+		return isg5320a_events_on(data);
-+
-+	return isg5320a_events_off(data);
-+}
-+
-+static int isg5320a_read_event_value(struct iio_dev *indio_dev,
-+				     const struct iio_chan_spec *chan,
-+				     enum iio_event_type type,
-+				     enum iio_event_direction dir,
-+				     enum iio_event_info info,
-+				     int *val, int *val2)
-+{
-+	struct isg5320a_data *data = iio_priv(indio_dev);
-+
-+	if (type != IIO_EV_TYPE_THRESH || info != IIO_EV_INFO_VALUE)
-+		return -EINVAL;
-+
-+	switch (dir) {
-+	case IIO_EV_DIR_RISING:
-+		*val = data->thresh + data->close_hyst;
-+		return IIO_VAL_INT;
-+	case IIO_EV_DIR_FALLING:
-+		/*
-+		 * What the chip does with a far hysteresis above the
-+		 * threshold is not known; do not report a negative value.
-+		 */
-+		*val = max((int)data->thresh - (int)data->far_hyst, 0);
-+		return IIO_VAL_INT;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static const struct iio_event_spec isg5320a_events[] = {
-+	{
-+		.type = IIO_EV_TYPE_THRESH,
-+		.dir = IIO_EV_DIR_RISING,
-+		.mask_separate = BIT(IIO_EV_INFO_VALUE),
-+	},
-+	{
-+		.type = IIO_EV_TYPE_THRESH,
-+		.dir = IIO_EV_DIR_FALLING,
-+		.mask_separate = BIT(IIO_EV_INFO_VALUE),
-+	},
-+	{
-+		/* One chip-level IRQ enable (IRQFUNC) covers both directions. */
-+		.type = IIO_EV_TYPE_THRESH,
-+		.dir = IIO_EV_DIR_EITHER,
-+		.mask_separate = BIT(IIO_EV_INFO_ENABLE),
-+	},
-+};
-+
-+static const struct iio_chan_spec isg5320a_channels[] = {
-+	{
-+		.type = IIO_PROXIMITY,
-+		.indexed = 1,
-+		.channel = 0,
-+		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),
-+		.event_spec = isg5320a_events,
-+		.num_event_specs = ARRAY_SIZE(isg5320a_events),
-+	},
-+};
-+
-+static const struct iio_info isg5320a_info = {
-+	.read_raw = isg5320a_read_raw,
-+	.read_event_config = isg5320a_read_event_config,
-+	.write_event_config = isg5320a_write_event_config,
-+	.read_event_value = isg5320a_read_event_value,
-+};
-+
-+static void isg5320a_sleep_action(void *arg)
-+{
-+	struct isg5320a_data *data = arg;
-+
-+	/*
-+	 * Undo isg5320a_mode_normal(). Runtime PM is already disabled when
-+	 * this runs and the chip may or may not be asleep, so the sleep
-+	 * sequence is written unconditionally; it only sets registers to
-+	 * fixed values.
-+	 */
-+	isg5320a_mode_sleep(data);
-+}
-+
-+static void isg5320a_events_off_action(void *arg)
-+{
-+	struct isg5320a_data *data = arg;
-+	struct device *dev = regmap_get_device(data->regmap);
-+	struct i2c_client *client = to_i2c_client(dev);
-+
-+	guard(mutex)(&data->ev_lock);
-+
-+	if (!data->ev_enabled)
-+		return;
-+
-+	/*
-+	 * Teardown path: the IRQ is freed right after this devm action. Mask
-+	 * and drain it first so no handler runs against the autosuspended chip,
-+	 * then disable the chip interrupt (best-effort, the IRQ is going away)
-+	 * and always release the runtime PM reference isg5320a_events_on() took
-+	 * so it stays balanced even if the regmap write fails.
-+	 */
-+	disable_irq(client->irq);
-+
-+	scoped_guard(mutex, &data->lock) {
-+		regmap_write(data->regmap, ISG5320A_REG_IRQFUNC,
-+			     ISG5320A_IRQFUNC_DISABLE);
-+		data->ev_enabled = false;
-+	}
-+
-+	pm_runtime_put_autosuspend(dev);
-+}
-+
-+static int isg5320a_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct isg5320a_data *data;
-+	struct iio_dev *indio_dev;
-+	int ret;
-+
-+	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
-+	if (!indio_dev)
-+		return -ENOMEM;
-+
-+	data = iio_priv(indio_dev);
-+	i2c_set_clientdata(client, indio_dev);
-+
-+	/*
-+	 * The event interrupt is mandatory. Reject a missing or bad IRQ before
-+	 * powering and calibrating the chip; a device instantiated via the
-+	 * i2c_device_id table (sysfs new_device) would otherwise pass irq 0 to
-+	 * devm_request_threaded_irq().
-+	 */
-+	if (client->irq <= 0)
-+		return dev_err_probe(dev, client->irq ?: -ENODEV,
-+				     "no usable IRQ\n");
-+
-+	ret = devm_mutex_init(dev, &data->lock);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_mutex_init(dev, &data->ev_lock);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_regulator_get_enable(dev, "vdd");
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to enable vdd\n");
-+
-+	/*
-+	 * The chip's start-up time is not documented. The vendor driver waits
-+	 * 5 ms before the first access with the supply already on; 15 ms is
-+	 * used here and works on the XCover5.
-+	 */
-+	fsleep(15 * USEC_PER_MSEC);
-+
-+	data->regmap = devm_regmap_init_i2c(client, &isg5320a_regmap_config);
-+	if (IS_ERR(data->regmap))
-+		return dev_err_probe(dev, PTR_ERR(data->regmap),
-+				     "regmap init failed\n");
-+
-+	ret = isg5320a_reset(data);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "reset failed\n");
-+
-+	/* 300 ms between reset and init, to match the vendor driver */
-+	fsleep(300 * USEC_PER_MSEC);
-+
-+	ret = isg5320a_initialize(data);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "init failed\n");
-+
-+	ret = isg5320a_mode_normal(data);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "start failed\n");
-+
-+	ret = devm_add_action_or_reset(dev, isg5320a_sleep_action, data);
-+	if (ret)
-+		return ret;
-+
-+	pm_runtime_set_autosuspend_delay(dev, ISG5320A_AUTOSUSPEND_MS);
-+	pm_runtime_use_autosuspend(dev);
-+
-+	ret = devm_pm_runtime_set_active_enabled(dev);
-+	if (ret)
-+		return ret;
-+
-+	indio_dev->name = "isg5320a";
-+	indio_dev->modes = INDIO_DIRECT_MODE;
-+	indio_dev->info = &isg5320a_info;
-+	indio_dev->channels = isg5320a_channels;
-+	indio_dev->num_channels = ARRAY_SIZE(isg5320a_channels);
-+
-+	/*
-+	 * IRQF_NO_AUTOEN: the line is left masked and only unmasked by
-+	 * isg5320a_events_on(), so a latched or spurious interrupt cannot push
-+	 * events while they are disabled, and it cannot race the IIO device
-+	 * registration below.
-+	 */
-+	ret = devm_request_threaded_irq(dev, client->irq, NULL,
-+					isg5320a_irq_thread,
-+					IRQF_ONESHOT | IRQF_NO_AUTOEN,
-+					"isg5320a", indio_dev);
-+	if (ret)
-+		return ret;
-+
-+	/* On unbind: after the IIO device is gone, before the IRQ is freed. */
-+	ret = devm_add_action_or_reset(dev, isg5320a_events_off_action, data);
-+	if (ret)
-+		return ret;
-+
-+	return devm_iio_device_register(dev, indio_dev);
-+}
-+
-+static int isg5320a_runtime_suspend(struct device *dev)
-+{
-+	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-+	struct isg5320a_data *data = iio_priv(indio_dev);
-+
-+	return isg5320a_mode_sleep(data);
-+}
-+
-+static int isg5320a_runtime_resume(struct device *dev)
-+{
-+	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-+	struct isg5320a_data *data = iio_priv(indio_dev);
-+
-+	return isg5320a_mode_normal(data);
-+}
-+
-+/*
-+ * Runtime PM only. System sleep leaves the chip as it is, as the vendor
-+ * does (its suspend/resume only stop and restart the work items), so an
-+ * enabled grip event can still wake the system.
-+ */
-+static const struct dev_pm_ops isg5320a_pm_ops = {
-+	RUNTIME_PM_OPS(isg5320a_runtime_suspend, isg5320a_runtime_resume, NULL)
-+};
-+
-+static const struct of_device_id isg5320a_of_match[] = {
-+	{ .compatible = "imagis,isg5320a" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, isg5320a_of_match);
-+
-+static const struct i2c_device_id isg5320a_id[] = {
-+	{ .name = "isg5320a" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, isg5320a_id);
-+
-+static struct i2c_driver isg5320a_driver = {
-+	.driver = {
-+		.name = "isg5320a",
-+		.of_match_table = isg5320a_of_match,
-+		.pm = pm_ptr(&isg5320a_pm_ops),
-+		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
-+	},
-+	.probe = isg5320a_probe,
-+	.id_table = isg5320a_id,
-+};
-+module_i2c_driver(isg5320a_driver);
-+
-+MODULE_AUTHOR("Adil Hüsrev Tepe <tadilhusrev@gmail.com>");
-+MODULE_DESCRIPTION("Imagis ISG5320A capacitive SAR/grip sensor");
-+MODULE_LICENSE("GPL");
 
--- 
-2.53.0
+> - The example uses IRQ_TYPE_EDGE_FALLING: the chip pulls INT low on an
+>   event and releases it when IRQSRC is read, and the vendor kernel
+>   requests the interrupt as a falling edge.
+> - The example no longer sets wakeup-source. The property stays allowed
+>   as hardware description (the vendor kernel uses the INT line as a
+>   wake-up interrupt); the driver has no wakeup support yet.
+> - Drop the sentence about the phone from the description (Sashiko AI
+>   on v1).
+> ---
+>  .../bindings/iio/proximity/imagis,isg5320a.yaml    | 54 ++++++++++++++++=
+++++++
+>  1 file changed, 54 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/iio/proximity/imagis,isg53=
+20a.yaml b/Documentation/devicetree/bindings/iio/proximity/imagis,isg5320a.=
+yaml
+> new file mode 100644
+> index 00000000000..4671557ba58
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/iio/proximity/imagis,isg5320a.yaml
+> @@ -0,0 +1,54 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/iio/proximity/imagis,isg5320a.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Imagis ISG5320A SAR proximity (grip) sensor
+> +
+> +maintainers:
+> +  - Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com>
+> +
+> +description:
+> +  Imagis ISG5320A capacitive SAR/grip proximity sensor, connected over I=
+2C.
+> +
+> +properties:
+> +  compatible:
+> +    const: imagis,isg5320a
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +    description: active-low data-ready / proximity interrupt
+
+Sashiko also notes that you say active-low here but use an edge interrupt
+below.
+
+> +
+> +  vdd-supply: true
+> +
+> +  wakeup-source: true
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - vdd-supply
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    i2c {
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <0>;
+> +
+> +        proximity@28 {
+> +            compatible =3D "imagis,isg5320a";
+> +            reg =3D <0x28>;
+> +            interrupt-parent =3D <&gpa2>;
+> +            interrupts =3D <0 IRQ_TYPE_EDGE_FALLING>;
+> +            vdd-supply =3D <&grip_vdd>;
+> +        };
+> +    };
+> +...
+>=20
 
